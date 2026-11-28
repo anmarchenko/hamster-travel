@@ -45,6 +45,30 @@ defmodule HamsterTravelWeb.BrowserTest do
     existing_expense = day_expense_fixture(%{trip_id: recovery_trip.id})
     pdf_trip = trip_fixture(user, %{name: "PDF E2E"})
     sheet_trip = trip_fixture(user, %{name: "Expense Sheet E2E"})
+    report_trip = trip_fixture(user, %{name: "Financial Report E2E"})
+
+    accommodation_fixture(%{
+      trip_id: report_trip.id,
+      name: "Riverside hotel",
+      expense: %{price: Money.new(:EUR, 300), trip_id: report_trip.id}
+    })
+
+    activity_fixture(%{
+      trip_id: report_trip.id,
+      name: "Museum tickets",
+      expense: %{price: Money.new(:EUR, 60), trip_id: report_trip.id}
+    })
+
+    report_food = Planning.get_food_budget_category!(report_trip)
+
+    {:ok, _food} =
+      Planning.update_budget_category(report_food, %{
+        estimated_expense: %{price: Money.new(:EUR, 100)}
+      })
+
+    {:ok, _expense} =
+      Planning.create_budget_category_actual_expense(report_food, %{price: Money.new(:EUR, 20)})
+
     mobile_sheet_trip = trip_fixture(user, %{name: "Mobile Expense Sheet E2E", currency: "USD"})
     food = Planning.get_food_budget_category!(sheet_trip)
     {:ok, _other} = Planning.create_budget_category(sheet_trip, %{name: "Other"})
@@ -70,6 +94,7 @@ defmodule HamsterTravelWeb.BrowserTest do
           {"E2E_RECOVERY_TRIP", recovery_trip.slug},
           {"E2E_PDF_TRIP", pdf_trip.slug},
           {"E2E_SHEET_TRIP", sheet_trip.slug},
+          {"E2E_REPORT_TRIP", report_trip.slug},
           {"E2E_MOBILE_SHEET_TRIP", mobile_sheet_trip.slug}
         ]
       )

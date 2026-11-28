@@ -20,6 +20,125 @@ defmodule HamsterTravelWeb.Planning.ShowTripTest do
   end
 
   describe "Show trip page" do
+    test "shows typical hotel night instead of the item count and refreshes it after expense edits",
+         %{conn: conn} do
+      user = user_fixture(%{default_currency: "EUR"})
+      trip = trip_fixture(user, %{currency: "EUR"})
+
+      hotel =
+        accommodation_fixture(%{
+          trip_id: trip.id,
+          start_day: 0,
+          end_day: 1,
+          expense: %{price: Money.new(:EUR, 200), trip_id: trip.id}
+        })
+
+      {:ok, view, _html} = live(log_in_user(conn, user), ~p"/trips/#{trip.slug}?tab=budget")
+      assert has_element?(view, "#trip-financial-report dt", "Typical hotel night")
+      refute has_element?(view, "#trip-financial-report dt", "Budget items")
+      assert has_element?(view, "#trip-financial-report dl > div:last-child dd", "€100.00")
+
+      {:ok, _expense} = Planning.update_expense(hotel.expense, %{price: Money.new(:EUR, 600)})
+      assert_eventually_contains(view, "€300.00")
+      assert has_element?(view, "#trip-financial-report dl > div:last-child dd", "€300.00")
+
+      {:ok, _hotel} = Planning.delete_accommodation(hotel)
+      assert_eventually_contains(view, "—")
+      assert has_element?(view, "#trip-financial-report dl > div:last-child dd", "—")
+    end
+
+    test "shows the full budget on every tab, tab subtotals, and a collapsed live financial report",
+         %{conn: conn} do
+      user = user_fixture(%{default_currency: "EUR"})
+      trip = trip_fixture(user, %{currency: "EUR"})
+
+      accommodation_fixture(%{
+        trip_id: trip.id,
+        expense: %{price: Money.new(:EUR, 100), trip_id: trip.id}
+      })
+
+      transfer_fixture(%{
+        trip_id: trip.id,
+        expense: %{price: Money.new(:EUR, 50), trip_id: trip.id}
+      })
+
+      activity =
+        activity_fixture(%{
+          trip_id: trip.id,
+          day_index: 10,
+          expense: %{price: Money.new(:EUR, 25), trip_id: trip.id}
+        })
+
+      food = Planning.get_food_budget_category!(trip)
+
+      {:ok, _food} =
+        Planning.update_budget_category(food, %{estimated_expense: %{price: Money.new(:EUR, 200)}})
+
+      {:ok, view, _html} = live(log_in_user(conn, user), ~p"/trips/#{trip.slug}")
+
+      for tab <- ~w(itinerary activities budget notes) do
+        refute has_element?(view, "#trip-tab-panel-#{tab} [data-trip-budget]", "Full trip budget")
+        assert has_element?(view, "#trip-tab-panel-#{tab} [data-trip-budget]", "€375.00")
+      end
+
+      assert has_element?(view, "#trip-tab-panel-itinerary [data-tab-budget]", "€150.00")
+      assert has_element?(view, "#trip-tab-panel-activities [data-tab-budget]", "€25.00")
+      assert has_element?(view, "details#trip-financial-report:not([open])")
+      assert has_element?(view, "#trip-financial-report dd", "€375.00")
+      assert has_element?(view, "#trip-financial-report li", "€200.00")
+      assert has_element?(view, "#trip-financial-report dt", "Estimated spending")
+      refute has_element?(view, "#trip-financial-report table")
+      refute render(view) =~ "Totals and largest expenses include"
+      refute render(view) =~ "The daily average covers the full trip duration"
+
+      assert has_element?(
+               view,
+               "#trip-financial-report canvas[aria-label*='Food: planned €200.00, actual €0.00']"
+             )
+
+      {:ok, actual} =
+        Planning.create_budget_category_actual_expense(food, %{price: Money.new(:EUR, 30)})
+
+      assert_eventually_contains(view, "€30.00")
+      assert has_element?(view, "#trip-financial-report dd", "€375.00")
+      assert has_element?(view, "#trip-tab-panel-notes [data-trip-budget]", "€375.00")
+
+      {:ok, _expense} = Planning.update_expense(activity.expense, %{price: Money.new(:EUR, 45)})
+      assert_eventually_contains(view, "€395.00")
+      assert has_element?(view, "#trip-tab-panel-activities [data-tab-budget]", "€45.00")
+      assert has_element?(view, "#trip-financial-report dd", "€395.00")
+
+      {:ok, _expense} = Planning.delete_budget_category_actual_expense(actual)
+      assert_eventually_contains(view, "€0.00")
+      assert has_element?(view, "#trip-financial-report dd", "€395.00")
+    end
+
+    test "uses category estimates while planning and reconciled category totals after finishing",
+         %{conn: conn} do
+      user = user_fixture(%{default_currency: "EUR"})
+      trip = trip_fixture(user, %{currency: "EUR"})
+      food = Planning.get_food_budget_category!(trip)
+
+      {:ok, _food} =
+        Planning.update_budget_category(food, %{estimated_expense: %{price: Money.new(:EUR, 100)}})
+
+      {:ok, view, _html} = live(log_in_user(conn, user), ~p"/trips/#{trip.slug}?tab=budget")
+      assert has_element?(view, "#trip-financial-report dt", "Estimated spending")
+      assert has_element?(view, "#trip-financial-report dd", "€100.00")
+      assert has_element?(view, "#trip-financial-report li", "Category estimate")
+
+      {:ok, _expense} =
+        Planning.create_budget_category_actual_expense(food, %{price: Money.new(:EUR, 20)})
+
+      {:ok, _trip} = Planning.update_trip(trip, %{status: Trip.finished()})
+
+      {:ok, view, _html} = live(log_in_user(conn, user), ~p"/trips/#{trip.slug}?tab=budget")
+      assert has_element?(view, "#trip-financial-report dt", "Total spending")
+      assert has_element?(view, "#trip-financial-report dd", "€20.00")
+      assert has_element?(view, "#trip-financial-report canvas[aria-label='Food: €20.00']")
+      refute has_element?(view, "#trip-financial-report li", "Category estimate")
+    end
+
     test "prioritizes home and destination currencies across trip expense forms", %{conn: conn} do
       user = user_fixture(%{default_currency: "EUR"})
       trip = trip_fixture(user, %{currency: "CHF"})

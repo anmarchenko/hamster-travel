@@ -354,3 +354,75 @@ ul[data-task-list="true"] li > div p {
         min-width: 44px;
     }
 }
+
+/* A compact travel ledger: route teal, ticket coral, keepsake violet. */
+[data-budget-family="travel"] { --budget-ink: #0f766e; --budget-wash: #f0fdfa; }
+[data-budget-family="activities"] { --budget-ink: #c05a3e; --budget-wash: #fff4ee; }
+[data-budget-family="other"] { --budget-ink: #7c5bb3; --budget-wash: #f6f2ff; }
+.trip-budget-ledger { width: 100%; max-width: 76rem; }
+.financial-report {
+    width: 100%;
+    max-width: 76rem;
+    overflow: hidden;
+    border: 1px solid #e8dfd2;
+    border-radius: 1.25rem;
+    background: #fffcf6;
+    box-shadow: 0 4px 0 #f3ede2;
+}
+.financial-report-summary { background: #fff8eb; }
+.travel-wallet {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    color: #0f766e;
+    background: #ddf3e9;
+    border-radius: .9rem;
+    transform: rotate(-5deg);
+}
+.financial-report-summary:hover .travel-wallet { transform: rotate(0deg); }
+.financial-report-body { border-top: 1px dashed #e8dfd2; }
+.budget-stat {
+    min-width: 0;
+    padding: .9rem 1rem;
+    background: #fff;
+    border: 1px solid #eee5d8;
+    border-radius: .85rem;
+    border-bottom: 3px solid #efd5a6;
+}
+.budget-ranked-expense {
+    padding: .8rem;
+    background: #fff;
+    border: 1px solid #eee5d8;
+    border-radius: .85rem;
+}
+.budget-expense-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    color: var(--budget-ink);
+    background: var(--budget-wash);
+}
+.budget-ledger-section, .budget-day-group {
+    padding: 1rem;
+    border: 1px solid #eee5d8;
+    border-left: 4px solid var(--budget-ink);
+    border-radius: .9rem;
+}
+.trip-budget-ledger .budget-ledger-section > div:first-child,
+.trip-budget-ledger .budget-day-group > div:first-child { color: var(--budget-ink); }
+.dark .financial-report { background: #242321; border-color: #4c453c; box-shadow: 0 4px 0 #302b26; }
+.dark .financial-report-summary { background: #302a22; border-color: #594830; }
+.dark .financial-report-body { border-color: #4c453c; }
+.dark .budget-stat, .dark .budget-ranked-expense { background: #292929; border-color: #46403a; }
+.dark .budget-stat { border-bottom-color: #8c7045; }
+.dark [data-budget-family="travel"] { --budget-ink: #5eead4; --budget-wash: #163832; }
+.dark [data-budget-family="activities"] { --budget-ink: #fdba9a; --budget-wash: #3d2a24; }
+.dark [data-budget-family="other"] { --budget-ink: #c4b5fd; --budget-wash: #30273f; }
+.dark .budget-ledger-section, .dark .budget-day-group { border-color: #46403a; border-left-color: var(--budget-ink); }

@@ -20,6 +20,72 @@ test.beforeEach(async ({ page }) => {
   expect(login.headers().location).not.toBe('/users/log_in');
 });
 
+test('shows full and tab budgets with a responsive, live financial report', async ({ page }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const chartRequests = [];
+  page.on('request', request => {
+    if (request.url().includes('/chunks/chart-')) chartRequests.push(request.url());
+  });
+  await page.goto(`/trips/${process.env.E2E_REPORT_TRIP}`);
+  await expect(page.locator(connected)).toBeAttached();
+  for (const tab of ['itinerary', 'activities', 'budget', 'notes']) {
+    await page.locator(`#mobile-trip-tab-${tab}`).click();
+    await expect(page.locator(`#trip-tab-panel-${tab} [data-trip-budget]`)).toContainText('€460.00');
+  }
+  await expect(page.locator('#trip-tab-panel-itinerary [data-tab-budget]')).toContainText('€300.00');
+  await expect(page.locator('#trip-tab-panel-activities [data-tab-budget]')).toContainText('€60.00');
+  await page.locator('#mobile-trip-tab-budget').click();
+  const report = page.locator('#trip-financial-report');
+  await expect(report).not.toHaveAttribute('open');
+  expect(chartRequests).toHaveLength(0);
+  await report.locator('summary').click();
+  await expect(report).toHaveAttribute('open', '');
+  await expect(report.locator('dd').first()).toHaveText('€460.00');
+  await expect.poll(() => report.locator('[data-report-chart]').evaluate(canvas => canvas.width)).toBeGreaterThan(100);
+  await expect(report.locator('[data-report-chart][data-chart-ready="true"]')).toHaveCount(1);
+  await expect(report.locator('li').first()).toContainText('Riverside hotel');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('financial-report-mobile.png'), fullPage: true });
+
+  // Actual entries update the comparison without being added to category estimates twice.
+  const category = page.locator('[id^="budget-category-"]').filter({ has: page.locator('[data-sheet-grid]') }).first();
+  await category.locator('details > summary').click();
+  const grid = category.getByRole('grid');
+  await grid.getByRole('gridcell', { name: /Add expense/ }).tap();
+  await grid.locator('input').fill('15');
+  await grid.locator('input').press('Enter');
+  await expect.poll(async () => {
+    const data = JSON.parse(await report.getAttribute('data-chart'));
+    return data.recorded[data.labels.indexOf('Food')];
+  }).toBe(35);
+  await expect(report.locator('table')).toHaveCount(0);
+  await expect(report.locator('[data-report-chart]')).toHaveAttribute('aria-label', /Food: planned €100.00, actual €35.00/);
+  await expect(report.locator('dd').first()).toHaveText('€460.00');
+  await expect(report).toHaveAttribute('open', '');
+
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await expect.poll(() => report.locator('[data-report-chart]').evaluate(canvas => canvas.width)).toBeGreaterThan(400);
+  await page.screenshot({ path: testInfo.outputPath('financial-report-desktop.png'), fullPage: true });
+  await page.setViewportSize({ width: 2560, height: 1440 });
+  expect((await report.boundingBox()).width).toBeLessThanOrEqual(1216);
+  const chartData = JSON.parse(await report.getAttribute('data-chart'));
+  expect(chartData.families).toEqual(['travel', 'other', 'activities']);
+  await page.screenshot({ path: testInfo.outputPath('financial-report-wide.png'), fullPage: true });
+  await page.locator('[data-theme-toggle]:visible').first().click();
+  await expect(report).toHaveAttribute('open', '');
+  await page.locator('#trip-tab-notes').click();
+  await page.locator('#trip-tab-budget').click();
+  await expect(report.locator('[data-report-chart]')).toBeVisible();
+  await report.locator('summary').click();
+  await expect(report).not.toHaveAttribute('open');
+  await page.goto(`/trips/${process.env.E2E_NOTES_TRIP}?tab=budget`);
+  const emptyReport = page.locator('#trip-financial-report');
+  await emptyReport.locator('summary').click();
+  await expect(emptyReport.locator('[data-report-chart][data-chart-ready="true"]')).toHaveCount(1);
+  expect(errors).toEqual([]);
+});
+
 test('validates and displays mobile trip cover uploads', async ({ page }) => {
   await page.goto(`/trips/${process.env.E2E_COVER_TRIP}`);
   await expect(page.locator(connected)).toBeAttached();

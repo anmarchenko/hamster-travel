@@ -17,6 +17,7 @@ defmodule HamsterTravel.Planning do
     Activity,
     BudgetCategories,
     BudgetCategory,
+    BudgetReport,
     Common,
     DayExpense,
     DayExpenses,
@@ -678,6 +679,10 @@ defmodule HamsterTravel.Planning do
   def calculate_budget(%Trip{} = trip) do
     Expenses.calculate_budget(trip)
   end
+
+  @doc "Returns spending analytics and tab budgets for a fully loaded trip."
+  @spec budget_report(Trip.t(), atom() | String.t()) :: map()
+  def budget_report(%Trip{} = trip, currency), do: BudgetReport.build(trip, currency)
 
   # Budget category functions
 

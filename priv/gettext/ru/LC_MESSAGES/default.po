@@ -1793,3 +1793,93 @@ msgstr "Поиск по коду валюты"
 #, elixir-autogen, elixir-format
 msgid "No matching currencies"
 msgstr "Подходящие валюты не найдены"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:38
+#, elixir-autogen, elixir-format
+msgid "%{count} expenses could not be converted and are excluded from this report."
+msgstr "Не удалось конвертировать %{count} расходов. Они не включены в отчёт."
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:45
+#, elixir-autogen, elixir-format
+msgid "Average per trip day"
+msgstr "В среднем за день поездки"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:24
+#, elixir-autogen, elixir-format
+msgid "Financial report"
+msgstr "Финансовый отчёт"
+
+#: lib/hamster_travel_web/live/planning_live/show_trip.ex:1842
+#, elixir-autogen, elixir-format
+msgid "Full trip budget"
+msgstr "Полный бюджет поездки"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:94
+#, elixir-autogen, elixir-format
+msgid "Largest expenses"
+msgstr "Самые крупные расходы"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:52
+#, elixir-autogen, elixir-format
+msgid "No expenses yet. Add costs or category estimates to see your report."
+msgstr "Расходов пока нет. Добавьте стоимость услуг или оценки категорий, чтобы увидеть отчёт."
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:155
+#, elixir-autogen, elixir-format
+msgid "Other expenses"
+msgstr "Другие расходы"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:47
+#, elixir-autogen, elixir-format
+msgid "Budget items"
+msgstr "Статей бюджета"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex:58
+#, elixir-autogen, elixir-format
+msgid "Spending by category"
+msgstr "Расходы по категориям"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Estimated spending"
+msgstr "Планируемые расходы"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Total spending"
+msgstr "Общие расходы"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Category estimate"
+msgstr "Оценка категории"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Spending"
+msgstr "Расходы"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Planned"
+msgstr "План"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Actual"
+msgstr "Факт"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "%{category}: planned %{planned}, actual %{actual}"
+msgstr "%{category}: план %{planned}, факт %{actual}"
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Chart shares exclude refunds."
+msgstr "Доли на диаграмме не учитывают возвраты."
+
+#: lib/hamster_travel_web/live/planning_live/components/financial_report.ex
+#, elixir-autogen, elixir-format
+msgid "Typical hotel night"
+msgstr "Средняя стоимость ночи в отеле"

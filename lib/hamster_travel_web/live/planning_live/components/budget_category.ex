@@ -48,7 +48,7 @@ defmodule HamsterTravelWeb.Planning.BudgetCategory do
     ~H"""
     <div
       id={"budget-category-#{@category.id}"}
-      class="max-w-3xl py-1 min-[1920px]:max-w-6xl"
+      class="w-full py-1"
     >
       <div class="flex w-full items-start gap-2 py-1.5 leading-6 2xl:text-lg">
         <span class="flex min-w-0 flex-1 items-center gap-1.5">
