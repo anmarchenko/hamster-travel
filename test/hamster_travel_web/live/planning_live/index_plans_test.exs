@@ -39,6 +39,21 @@ defmodule HamsterTravelWeb.Planning.IndexPlansTest do
       assert has_element?(view, "#plans-search-input")
     end
 
+    test "author avatar opens their profile", %{conn: conn} do
+      user = user_fixture()
+      trip_fixture(user, %{status: "1_planned"})
+      conn = log_in_user(conn, user)
+      {:ok, view, _html} = live(conn, ~p"/plans")
+
+      {:ok, profile, _html} =
+        view
+        |> element("#trips-grid a[href='/profiles/#{user.id}']")
+        |> render_click()
+        |> follow_redirect(conn, ~p"/profiles/#{user.id}")
+
+      assert has_element?(profile, "h1", user.name)
+    end
+
     test "renders plans page with no plans", %{conn: conn} do
       # Create a user and log them in
       user = user_fixture()

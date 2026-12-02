@@ -2296,14 +2296,11 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       <div
         :for={participant <- @participants}
         id={"trip-participant-#{participant.id}"}
-        class="group relative h-9 w-9 shrink-0"
+        class="group relative flex shrink-0"
       >
-        <.avatar
-          size="sm"
-          src={participant.avatar_url}
-          name={participant.name}
-          random_color
-          class="h-9! w-9! ring-2 ring-white dark:ring-zinc-900"
+        <.user_avatar
+          user={participant}
+          class="ring-2 ring-white dark:ring-zinc-900"
         />
         <button
           :if={participant.id in @removable_participant_ids}

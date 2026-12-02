@@ -9,6 +9,34 @@ defmodule HamsterTravelWeb.Planning.ShowTripParticipantsTest do
   alias HamsterTravel.Social
 
   describe "trip participants on show page" do
+    test "participant avatar opens their profile", %{conn: conn} do
+      author = user_fixture()
+      participant = user_fixture(%{name: "Travel companion"})
+      {:ok, _} = Social.add_friends(author.id, participant.id)
+      trip = trip_fixture(author, %{})
+      {:ok, _} = Planning.add_trip_participant(trip, author, participant.id)
+      conn = log_in_user(conn, author)
+      {:ok, view, _html} = live(conn, ~p"/trips/#{trip.slug}")
+
+      {:ok, profile, _html} =
+        view
+        |> element("#trip-participant-#{participant.id} a[href='/profiles/#{participant.id}']")
+        |> render_click()
+        |> follow_redirect(conn, ~p"/profiles/#{participant.id}")
+
+      assert has_element?(profile, "h1", participant.name)
+      refute has_element?(profile, "#avatar-upload-form")
+
+      {:ok, own_profile, _html} =
+        profile
+        |> element("nav a[href='/profile']")
+        |> render_click()
+        |> follow_redirect(conn, ~p"/profile")
+
+      assert has_element?(own_profile, "h1", author.name)
+      assert has_element?(own_profile, "#avatar-upload-form")
+    end
+
     test "author can add participant and add form hides when all friends are in trip", %{
       conn: conn
     } do

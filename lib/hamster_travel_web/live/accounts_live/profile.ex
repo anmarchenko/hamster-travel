@@ -7,7 +7,7 @@ defmodule HamsterTravelWeb.Accounts.Profile do
   require Logger
 
   alias HamsterTravel.Accounts
-  alias HamsterTravel.Accounts.VisitedCity
+  alias HamsterTravel.Accounts.{User, VisitedCity}
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
   alias HamsterTravel.Utilities.PhotoUpload
@@ -16,14 +16,18 @@ defmodule HamsterTravelWeb.Accounts.Profile do
   @mapbox_style "mapbox://styles/altmer/cj11tgfi0005s2so7k1yl6w81"
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(params, _session, socket) do
+    profile_user = profile_user(params, socket)
+    own_profile? = profile_user.id == socket.assigns.current_user.id
     mapbox_options = Application.get_env(:hamster_travel, :mapbox, [])
     mapbox_style_url = Keyword.get(mapbox_options, :style_url) || @mapbox_style
 
     socket =
       socket
       |> assign(
-        page_title: gettext("My profile"),
+        page_title: if(own_profile?, do: gettext("My profile"), else: profile_user.name),
+        profile_user: profile_user,
+        own_profile?: own_profile?,
         mapbox_access_token: Keyword.get(mapbox_options, :access_token),
         mapbox_style_url: mapbox_style_url,
         avatar_upload_errors: [],
@@ -31,22 +35,15 @@ defmodule HamsterTravelWeb.Accounts.Profile do
         show_visited_cities_modal: false
       )
       |> assign_profile_data()
-      |> allow_upload(:avatar,
-        accept: PhotoUpload.extensions(),
-        max_entries: 1,
-        max_file_size: PhotoUpload.max_file_size(),
-        auto_upload: true,
-        progress: &handle_progress/3
-      )
-      |> allow_upload(:cover,
-        accept: PhotoUpload.extensions(),
-        max_entries: 1,
-        max_file_size: PhotoUpload.max_file_size(),
-        auto_upload: true,
-        progress: &handle_progress/3
-      )
+
+    socket = if own_profile?, do: allow_profile_uploads(socket), else: socket
 
     {:ok, socket}
+  end
+
+  @impl true
+  def handle_event(_event, _params, %{assigns: %{own_profile?: false}} = socket) do
+    {:noreply, socket}
   end
 
   @impl true
@@ -107,7 +104,7 @@ defmodule HamsterTravelWeb.Accounts.Profile do
       case Accounts.remove_user_avatar(user) do
         {:ok, updated_user} ->
           socket
-          |> assign(current_user: updated_user)
+          |> assign(current_user: updated_user, profile_user: updated_user)
           |> assign(avatar_upload_errors: [])
 
         {:error, changeset} ->
@@ -129,7 +126,7 @@ defmodule HamsterTravelWeb.Accounts.Profile do
       case Accounts.remove_user_cover(user) do
         {:ok, updated_user} ->
           socket
-          |> assign(current_user: updated_user)
+          |> assign(current_user: updated_user, profile_user: updated_user)
           |> assign(cover_upload_errors: [])
 
         {:error, changeset} ->
@@ -140,6 +137,10 @@ defmodule HamsterTravelWeb.Accounts.Profile do
           put_flash(socket, :error, gettext("Failed to remove cover."))
       end
 
+    {:noreply, socket}
+  end
+
+  def handle_progress(_name, _entry, %{assigns: %{own_profile?: false}} = socket) do
     {:noreply, socket}
   end
 
@@ -164,6 +165,33 @@ defmodule HamsterTravelWeb.Accounts.Profile do
       &Accounts.update_user_cover/2,
       gettext("Failed to update cover."),
       "Cover"
+    )
+  end
+
+  defp profile_user(_params, %{assigns: %{live_action: :index, current_user: user}}), do: user
+
+  defp profile_user(%{"user_id" => id}, _socket) do
+    case Ecto.UUID.cast(id) do
+      {:ok, id} -> Accounts.get_user!(id)
+      :error -> raise Ecto.NoResultsError, queryable: User
+    end
+  end
+
+  defp allow_profile_uploads(socket) do
+    socket
+    |> allow_upload(:avatar,
+      accept: PhotoUpload.extensions(),
+      max_entries: 1,
+      max_file_size: PhotoUpload.max_file_size(),
+      auto_upload: true,
+      progress: &handle_progress/3
+    )
+    |> allow_upload(:cover,
+      accept: PhotoUpload.extensions(),
+      max_entries: 1,
+      max_file_size: PhotoUpload.max_file_size(),
+      auto_upload: true,
+      progress: &handle_progress/3
     )
   end
 
@@ -239,7 +267,7 @@ defmodule HamsterTravelWeb.Accounts.Profile do
           case result do
             {:ok, updated_user} ->
               socket
-              |> assign(current_user: updated_user)
+              |> assign(current_user: updated_user, profile_user: updated_user)
               |> assign(upload_error_assign, [])
 
             {:error, error} ->
@@ -265,8 +293,8 @@ defmodule HamsterTravelWeb.Accounts.Profile do
   defp profile_cover_url(_), do: ~p"/images/user-profile-background.jpeg"
 
   defp assign_profile_data(socket) do
-    user = socket.assigns.current_user
-    profile_stats = Planning.profile_stats(user)
+    user = socket.assigns.profile_user
+    profile_stats = Planning.profile_stats(%{user | locale: socket.assigns.current_user.locale})
 
     visited_country_iso3_codes =
       profile_stats.visited_countries

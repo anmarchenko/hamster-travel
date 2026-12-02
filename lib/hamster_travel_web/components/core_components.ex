@@ -21,9 +21,11 @@ defmodule HamsterTravelWeb.CoreComponents do
   import PetalComponents.Field
   import PetalComponents.Form
   import PetalComponents.Button
+  import PetalComponents.Avatar
 
   use Gettext, backend: HamsterTravelWeb.Gettext
 
+  alias HamsterTravel.Accounts.User
   alias HamsterTravelWeb.Cldr
   alias Phoenix.LiveView.JS
 
@@ -80,6 +82,32 @@ defmodule HamsterTravelWeb.CoreComponents do
 
   def query_params(params) do
     Enum.reject(params, fn {_key, value} -> is_nil(value) or value == "" end)
+  end
+
+  @doc """
+  Renders a user's avatar linked to their profile.
+  """
+  attr(:user, User, required: true)
+  attr(:size, :string, default: "xs")
+  attr(:class, :string, default: nil)
+
+  def user_avatar(assigns) do
+    ~H"""
+    <.link
+      navigate={~p"/profiles/#{@user.id}"}
+      aria-label={@user.name}
+      title={@user.name}
+      class="inline-flex rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+    >
+      <.avatar
+        size={@size}
+        src={@user.avatar_url}
+        name={@user.name}
+        random_color
+        class={@class}
+      />
+    </.link>
+    """
   end
 
   defp trip_path(slug, tab, return_to) do

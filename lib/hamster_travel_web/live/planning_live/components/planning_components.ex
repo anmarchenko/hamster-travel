@@ -182,13 +182,7 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
         size={20}
         country={country.iso}
       />
-      <.avatar
-        size="xs"
-        src={@trip.author.avatar_url}
-        name={@trip.author.name}
-        random_color
-        class="w-6! h-6!"
-      />
+      <.user_avatar user={@trip.author} />
     </.inline>
     """
   end
