@@ -512,9 +512,9 @@ defmodule HamsterTravelWeb.CoreComponents do
   end
 
   attr(:href, :string, required: true)
-  attr(:method, :string, default: nil)
+  attr(:method, :string, default: "get")
   attr(:class, :string, default: "")
-  attr(:rest, :global)
+  attr(:rest, :global, include: ~w(target rel))
 
   slot(:inner_block, required: true)
 
@@ -541,7 +541,7 @@ defmodule HamsterTravelWeb.CoreComponents do
 
   def external_link(assigns) do
     ~H"""
-    <.ht_link href={@link} class={@class}>
+    <.ht_link href={@link} class={@class} target="_blank" rel="noopener noreferrer">
       {URI.parse(@link).host |> String.replace_prefix("www.", "") |> String.capitalize()}
     </.ht_link>
     """

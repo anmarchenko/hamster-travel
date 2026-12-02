@@ -3,6 +3,8 @@ defmodule HamsterTravelWeb.Planning.FinancialReport do
 
   use HamsterTravelWeb, :html
 
+  import HamsterTravelWeb.Icons.Airplane
+
   attr :report, :map, required: true
 
   def financial_report(assigns) do
@@ -82,11 +84,22 @@ defmodule HamsterTravelWeb.Planning.FinancialReport do
                   >
                     <path d="M3 3v4a3 3 0 0 0 6 0V3M6 3v18M18 3c-3 3-4 6-4 9h4m0-9v18" />
                   </svg>
-                  <.icon :if={!expense.food?} name={family_icon(expense.group)} class="h-4 w-4" />
+                  <.airplane :if={expense.group == :transfers} class="h-4 w-4" />
+                  <.icon
+                    :if={!expense.food? && expense.group != :transfers}
+                    name={family_icon(expense.group)}
+                    class="h-4 w-4"
+                  />
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="break-words font-medium">{expense.name || group_label(expense)}</p>
-                  <p class="text-xs text-zinc-500 dark:text-zinc-400">{group_label(expense)}</p>
+                  <p class="break-words font-medium">
+                    {if expense.food?,
+                      do: group_label(expense),
+                      else: expense.name || group_label(expense)}
+                  </p>
+                  <p :if={!expense.food?} class="text-xs text-zinc-500 dark:text-zinc-400">
+                    {group_label(expense)}
+                  </p>
                   <p
                     :if={expense.estimate? && @report.estimated?}
                     class="text-xs text-zinc-500 dark:text-zinc-400"
@@ -164,7 +177,7 @@ defmodule HamsterTravelWeb.Planning.FinancialReport do
   defp family(:activities), do: "activities"
   defp family(_key), do: "other"
 
-  defp family_icon(key) when key in [:hotels, :transfers], do: "hero-paper-airplane"
+  defp family_icon(:hotels), do: "hero-home"
   defp family_icon(:activities), do: "hero-ticket"
   defp family_icon(:other), do: "hero-banknotes"
   defp family_icon(_key), do: "hero-sparkles"

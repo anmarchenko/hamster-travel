@@ -4,6 +4,26 @@ defmodule HamsterTravel.Utilities.HtmlScrubber do
   allow_tag_with_uri_attributes("a", ["href"], ["http", "https", "mailto"])
   allow_tag_with_these_attributes("a", ["target", "rel", "class"])
 
+  def scrub_attributes("a", attributes) do
+    attributes =
+      attributes
+      |> Enum.map(&scrub_attribute("a", &1))
+      |> Enum.reject(&is_nil/1)
+
+    href = List.keyfind(attributes, "href", 0, {"href", ""}) |> elem(1)
+
+    if URI.parse(href).host do
+      rel = List.keyfind(attributes, "rel", 0, {"rel", ""}) |> elem(1)
+      rel = (String.split(rel) ++ ["noopener", "noreferrer"]) |> Enum.uniq() |> Enum.join(" ")
+
+      attributes
+      |> List.keystore("target", 0, {"target", "_blank"})
+      |> List.keystore("rel", 0, {"rel", rel})
+    else
+      attributes
+    end
+  end
+
   allow_tag_with_uri_attributes("img", ["src"], ["http", "https", "data"])
   allow_tag_with_these_attributes("img", ["class", "alt", "title", "width", "height"])
 

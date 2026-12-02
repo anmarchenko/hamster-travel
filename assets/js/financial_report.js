@@ -38,6 +38,9 @@ const FinancialReport = {
     const color = dark ? '#d4d4d8' : '#52525b';
     const surface = dark ? '#292929' : '#ffffff';
     const format = new Intl.NumberFormat(data.locale, { style: 'currency', currency: data.currency });
+    const compactFormat = new Intl.NumberFormat(data.locale, {
+      style: 'currency', currency: data.currency, notation: 'compact', maximumFractionDigits: 1,
+    });
     const percent = new Intl.NumberFormat(data.locale, { style: 'percent', maximumFractionDigits: 1 });
     const palette = dark
       ? { travel: '#5eead4', activities: '#fdba9a', other: '#c4b5fd' }
@@ -84,12 +87,53 @@ const FinancialReport = {
             const entry = entries[index];
             if (entry.amount / total < 0.08) return;
             const point = arc.tooltipPosition();
+            // Measure each line against the slice so labels stay inside the ring at any size.
+            const availableWidth = (y, fontSize) => {
+              const halfHeight = fontSize / 2 + 3;
+              let halfWidth = 0;
+              while (halfWidth < arc.outerRadius && [-1, 1].every(xDirection =>
+                [-1, 1].every(yDirection => arc.inRange(
+                  point.x + xDirection * (halfWidth + 3), y + yDirection * halfHeight,
+                )))) halfWidth += 1;
+              return Math.max(0, halfWidth * 2 - 2);
+            };
+            let fontSize = 12;
+            let amount = format.format(entry.amount);
+            while (fontSize > 10) {
+              ctx.font = `600 ${fontSize}px sans-serif`;
+              const amountFits = ctx.measureText(amount).width <= availableWidth(point.y, fontSize);
+              ctx.font = `bold ${fontSize}px sans-serif`;
+              const labelFits = ctx.measureText(entry.label).width <=
+                availableWidth(point.y - fontSize - 3, fontSize);
+              ctx.font = `${fontSize - 1}px sans-serif`;
+              const shareFits = ctx.measureText(percent.format(entry.amount / total)).width <=
+                availableWidth(point.y + fontSize + 3, fontSize - 1);
+              if (amountFits && labelFits && shareFits) break;
+              fontSize -= 1;
+            }
+            ctx.font = `600 ${fontSize}px sans-serif`;
+            if (ctx.measureText(amount).width > availableWidth(point.y, fontSize)) {
+              amount = compactFormat.format(entry.amount);
+            }
+            if (ctx.measureText(amount).width > availableWidth(point.y, fontSize)) return;
+            const lineHeight = fontSize + 3;
+            const labelWidth = availableWidth(point.y - lineHeight, fontSize);
+            ctx.font = `bold ${fontSize}px sans-serif`;
+            let label = entry.label;
+            while (label.length > 1 && ctx.measureText(label).width > labelWidth) {
+              label = `${label.replace(/…$/, '').slice(0, -1)}…`;
+            }
+            if (ctx.measureText(label).width > labelWidth) return;
+            const share = percent.format(entry.amount / total);
+            ctx.font = `${fontSize - 1}px sans-serif`;
+            if (ctx.measureText(share).width > availableWidth(point.y + lineHeight, fontSize - 1)) return;
             ctx.fillStyle = dark ? '#27272a' : '#fff';
-            ctx.font = 'bold 12px sans-serif';
-            const label = entry.label.length > 17 ? `${entry.label.slice(0, 16)}…` : entry.label;
-            ctx.fillText(label, point.x, point.y - 8);
-            ctx.font = '12px sans-serif';
-            ctx.fillText(percent.format(entry.amount / total), point.x, point.y + 9);
+            ctx.font = `bold ${fontSize}px sans-serif`;
+            ctx.fillText(label, point.x, point.y - lineHeight);
+            ctx.font = `600 ${fontSize}px sans-serif`;
+            ctx.fillText(amount, point.x, point.y);
+            ctx.font = `${fontSize - 1}px sans-serif`;
+            ctx.fillText(share, point.x, point.y + lineHeight);
           });
           const { left, right, top, bottom } = chart.chartArea;
           ctx.fillStyle = color;
@@ -102,7 +146,7 @@ const FinancialReport = {
         responsive: true,
         maintainAspectRatio: false,
         animation: false,
-        cutout: '58%',
+        cutout: '50%',
         plugins: {
           legend: { display: false },
           tooltip: {

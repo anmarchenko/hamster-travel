@@ -127,8 +127,49 @@ defmodule HamsterTravelWeb.CoreComponentsTest do
 
       html = render_component(&CoreComponents.formatted_text/1, text: input)
 
-      assert html =~ ~s|<a href="https://example.com">Visit</a>|
+      assert html =~
+               ~s|<a href="https://example.com" target="_blank" rel="noopener noreferrer">Visit</a>|
     end
+
+    test "opens existing external links in a new tab and preserves other link attributes" do
+      input = ~s|<a href="//example.com" target="_self" rel="nofollow" class="link">Visit</a>|
+
+      html = render_component(&CoreComponents.formatted_text/1, text: input)
+
+      assert html =~ ~s|target="_blank"|
+      assert html =~ ~s|rel="nofollow noopener noreferrer"|
+      assert html =~ ~s|class="link"|
+    end
+
+    test "preserves internal, anchor, and email links without forcing a new tab" do
+      for href <- ["/plans", "#details", "mailto:hello@example.com"] do
+        html =
+          render_component(&CoreComponents.formatted_text/1,
+            text: ~s|<a href="#{href}">Visit</a>|
+          )
+
+        assert html =~ ~s|href="#{href}"|
+        refute html =~ "target="
+      end
+    end
+
+    test "still strips unsafe link destinations and attributes" do
+      input = ~s|<a href="javascript:alert(1)" onclick="alert(1)">Visit</a>|
+
+      html = render_component(&CoreComponents.formatted_text/1, text: input)
+
+      assert html =~ "Visit</a>"
+      refute html =~ "href="
+      refute html =~ "onclick="
+    end
+  end
+
+  test "external_link opens in a new tab" do
+    html = render_component(&CoreComponents.external_link/1, link: "https://example.com")
+
+    assert html =~ ~s|href="https://example.com"|
+    assert html =~ ~s|target="_blank"|
+    assert html =~ ~s|rel="noopener noreferrer"|
   end
 
   defp render_money_input(value, options \\ []) do
