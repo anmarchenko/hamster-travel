@@ -1,7 +1,7 @@
 defmodule HamsterTravel.Planning.Activity do
   use Ecto.Schema
   import Ecto.Changeset
-  import HamsterTravel.EctoOrdered
+  import HamsterTravel.Utilities.EctoOrdered
 
   alias HamsterTravel.Planning.Expense
 

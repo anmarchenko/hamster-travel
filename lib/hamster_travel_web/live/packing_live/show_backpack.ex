@@ -4,7 +4,7 @@ defmodule HamsterTravelWeb.Packing.ShowBackpack do
   """
   use HamsterTravelWeb, :live_view
 
-  import HamsterTravel.Collections
+  import HamsterTravel.Utilities.Collections
 
   alias HamsterTravel.Packing
   alias HamsterTravel.Packing.Backpack

@@ -1,7 +1,7 @@
 defmodule HamsterTravel.Planning.Note do
   use Ecto.Schema
   import Ecto.Changeset
-  import HamsterTravel.EctoOrdered
+  import HamsterTravel.Utilities.EctoOrdered
 
   schema "notes" do
     field :title, :string

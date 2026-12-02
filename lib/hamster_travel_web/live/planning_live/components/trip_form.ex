@@ -7,9 +7,9 @@ defmodule HamsterTravelWeb.Planning.TripForm do
 
   alias Ecto.Changeset
 
-  alias HamsterTravel.Dates
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Trip
+  alias HamsterTravel.Utilities.Dates
 
   alias HamsterTravelWeb.Cldr
 

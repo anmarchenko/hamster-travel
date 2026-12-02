@@ -1,4 +1,4 @@
-defmodule HamsterTravel.EctoNameSlug do
+defmodule HamsterTravel.Utilities.EctoNameSlug do
   defmacro __using__(opts) do
     quote location: :keep, bind_quoted: [opts: opts] do
       module = Keyword.get(opts, :module)

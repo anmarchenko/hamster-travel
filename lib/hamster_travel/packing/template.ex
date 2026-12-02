@@ -2,7 +2,7 @@ defmodule HamsterTravel.Packing.Template do
   require Logger
 
   alias HamsterTravel.Packing.{Item, List}
-  alias HamsterTravel.Result
+  alias HamsterTravel.Utilities.Result
 
   @doc """
   Parses YAML template from the provided file and converts it to the list of
@@ -159,7 +159,7 @@ defmodule HamsterTravel.Packing.Template do
   end
 
   defp fill_ranks({:ok, list}) do
-    {:ok, HamsterTravel.EctoOrdered.fill_ranks(list)}
+    {:ok, HamsterTravel.Utilities.EctoOrdered.fill_ranks(list)}
   end
 
   defp fill_ranks(rest), do: rest

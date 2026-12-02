@@ -6,9 +6,9 @@ defmodule HamsterTravel.Packing do
   import Ecto.Query, warn: false
   use Gettext, backend: HamsterTravelWeb.Gettext
 
-  alias HamsterTravel.EctoOrdered
   alias HamsterTravel.Packing.Policy
   alias HamsterTravel.Repo
+  alias HamsterTravel.Utilities.EctoOrdered
 
   alias HamsterTravel.Packing.Backpack
   alias HamsterTravel.Packing.Item

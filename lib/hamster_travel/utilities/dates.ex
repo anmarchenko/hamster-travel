@@ -1,4 +1,4 @@
-defmodule HamsterTravel.Dates do
+defmodule HamsterTravel.Utilities.Dates do
   @moduledoc """
   Dates related functions
   """

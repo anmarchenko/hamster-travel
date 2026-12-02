@@ -1,4 +1,4 @@
-defmodule HamsterTravel.EctoOrdered do
+defmodule HamsterTravel.Utilities.EctoOrdered do
   @moduledoc """
 
   Copied and adapted from ecto-ordered library from zovafit:

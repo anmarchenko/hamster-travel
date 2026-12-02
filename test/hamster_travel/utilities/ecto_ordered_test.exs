@@ -1,4 +1,4 @@
-defmodule HamsterTravel.EctoOrderedTest do
+defmodule HamsterTravel.Utilities.EctoOrderedTest do
   use HamsterTravel.DataCase, async: true
 
   alias HamsterTravel.Packing.List

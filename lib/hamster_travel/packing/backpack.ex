@@ -1,5 +1,5 @@
 defmodule HamsterTravel.Packing.Backpack.NameSlug do
-  use HamsterTravel.EctoNameSlug, module: HamsterTravel.Packing.Backpack
+  use HamsterTravel.Utilities.EctoNameSlug, module: HamsterTravel.Packing.Backpack
 end
 
 defmodule HamsterTravel.Packing.Backpack do

@@ -83,6 +83,14 @@ mix test
 mix credo --strict
 ```
 
+Credo also enforces application module placement through
+`credo/checks/module_placement.ex`. Only context entry points and explicitly
+approved infrastructure modules belong directly in `lib/hamster_travel`.
+Context internals must use their context's directory and namespace; shared
+helpers use `utilities/` and `HamsterTravel.Utilities`. Register new contexts
+or infrastructure exceptions in `.credo.exs`. This check runs with the existing
+pre-commit and CI lint commands.
+
 ## Deployment
 
 Production is deployed locally with Docker Compose and the Go deployment tool.

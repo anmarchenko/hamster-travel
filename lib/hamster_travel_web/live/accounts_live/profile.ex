@@ -9,8 +9,8 @@ defmodule HamsterTravelWeb.Accounts.Profile do
   alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.VisitedCity
   alias HamsterTravel.Geo
-  alias HamsterTravel.PhotoUpload
   alias HamsterTravel.Planning
+  alias HamsterTravel.Utilities.PhotoUpload
   alias HamsterTravelWeb.CityInput
 
   @mapbox_style "mapbox://styles/altmer/cj11tgfi0005s2so7k1yl6w81"

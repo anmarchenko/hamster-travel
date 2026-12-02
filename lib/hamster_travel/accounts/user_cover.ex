@@ -2,7 +2,7 @@ defmodule HamsterTravel.Accounts.UserCover do
   use Waffle.Definition
   use Waffle.Ecto.Definition
 
-  alias HamsterTravel.PhotoUpload
+  alias HamsterTravel.Utilities.PhotoUpload
 
   @async false
   @versions [:original, :hero]

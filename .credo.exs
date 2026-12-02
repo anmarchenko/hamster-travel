@@ -23,6 +23,7 @@
         #
         included: [
           "lib/",
+          "credo/",
           "src/",
           "test/",
           "web/",
@@ -41,7 +42,7 @@
       # If you create your own checks, you must specify the source files for
       # them here, so they can be loaded by Credo before running the analysis.
       #
-      requires: [],
+      requires: ["credo/checks/**/*.ex"],
       #
       # If you want to enforce a style guide and need a more traditional linting
       # experience, you can change `strict` to `true` below:
@@ -66,6 +67,11 @@
       #
       checks: %{
         enabled: [
+          # Application architecture
+          {HamsterTravelChecks.ModulePlacement,
+           contexts: ~w(Accounts Geo Packing Planning Social),
+           infrastructure: ~w(Application Health Release Repo)},
+
           #
           ## Consistency Checks
           #

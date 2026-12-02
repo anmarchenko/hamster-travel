@@ -1,4 +1,4 @@
-defmodule HamsterTravel.Collections do
+defmodule HamsterTravel.Utilities.Collections do
   @moduledoc """
   Utilities to work with enums
   """

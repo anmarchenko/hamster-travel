@@ -16,13 +16,13 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   import HamsterTravelWeb.Icons.Airplane
 
   alias HamsterTravel.Geo
-  alias HamsterTravel.PhotoUpload
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Policy
   alias HamsterTravel.Planning.Trip
   alias HamsterTravel.Planning.TripCover
   alias HamsterTravel.Repo
   alias HamsterTravel.Social
+  alias HamsterTravel.Utilities.PhotoUpload
   alias HamsterTravelWeb.Cldr
   alias HamsterTravelWeb.CoreComponents
   alias HamsterTravelWeb.Planning.ShowTripTabs

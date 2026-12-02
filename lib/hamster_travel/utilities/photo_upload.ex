@@ -1,4 +1,4 @@
-defmodule HamsterTravel.PhotoUpload do
+defmodule HamsterTravel.Utilities.PhotoUpload do
   @moduledoc false
 
   @extensions ~w(.jpg .jpeg .png .webp .heic .heif)

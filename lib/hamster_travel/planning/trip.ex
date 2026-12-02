@@ -1,5 +1,5 @@
 defmodule HamsterTravel.Planning.Trip.NameSlug do
-  use HamsterTravel.EctoNameSlug, module: HamsterTravel.Planning.Trip
+  use HamsterTravel.Utilities.EctoNameSlug, module: HamsterTravel.Planning.Trip
 end
 
 defmodule HamsterTravel.Planning.Trip do
@@ -8,7 +8,6 @@ defmodule HamsterTravel.Planning.Trip do
   import Ecto.Changeset
 
   alias HamsterTravel.Accounts.User
-  alias HamsterTravel.Dates
   alias HamsterTravel.Planning.Accommodation
   alias HamsterTravel.Planning.BudgetCategory
   alias HamsterTravel.Planning.DayExpense
@@ -19,6 +18,7 @@ defmodule HamsterTravel.Planning.Trip do
   alias HamsterTravel.Planning.Trip.NameSlug
   alias HamsterTravel.Planning.TripCover
   alias HamsterTravel.Planning.TripParticipant
+  alias HamsterTravel.Utilities.Dates
 
   @primary_key {:id, :binary_id, autogenerate: true}
   @foreign_key_type :binary_id

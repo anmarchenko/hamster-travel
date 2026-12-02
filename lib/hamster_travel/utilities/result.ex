@@ -1,4 +1,4 @@
-defmodule HamsterTravel.Result do
+defmodule HamsterTravel.Utilities.Result do
   @moduledoc """
   Helpers module to work with result values
   """
