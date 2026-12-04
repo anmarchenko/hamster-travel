@@ -595,16 +595,12 @@ defmodule HamsterTravelWeb.CoreComponents do
       |> assign(:country, String.downcase(assigns.country))
 
     ~H"""
-    <picture>
-      <source type="image/webp" srcset={"https://flagcdn.com/w#{@size}/#{@country}.webp"} />
-      <source type="image/png" srcset={"https://flagcdn.com/w#{@size}/#{@country}.png"} />
-      <img
-        src={"https://flagcdn.com/w#{@size}/#{@country}.png"}
-        width={@size}
-        alt={"Country flag #{@country}"}
-        class={"rounded-xs shadow-md hover:shadow-lg transition-shadow duration-300 #{@class}"}
-      />
-    </picture>
+    <img
+      src={"https://flagcdn.com/#{@country}.svg"}
+      width={@size}
+      alt={"Country flag #{@country}"}
+      class={"rounded-xs shadow-md hover:shadow-lg transition-shadow duration-300 #{@class}"}
+    />
     """
   end
 
