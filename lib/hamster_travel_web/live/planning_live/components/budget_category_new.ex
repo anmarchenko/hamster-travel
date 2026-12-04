@@ -45,7 +45,7 @@ defmodule HamsterTravelWeb.Planning.BudgetCategoryNew do
         type="button"
         phx-click="add"
         phx-target={@myself}
-        class="inline-flex items-center gap-1.5 py-0.5 text-sm font-normal text-zinc-400 transition-colors hover:text-primary-600 focus-visible:text-primary-600 focus-visible:outline-none dark:text-zinc-500 dark:hover:text-primary-300"
+        class="inline-flex items-center gap-1.5 py-0.5 text-sm font-normal text-zinc-400 transition-colors hover:text-primary-600 focus-visible:text-primary-600 focus-visible:outline-hidden dark:text-zinc-500 dark:hover:text-primary-300"
       >
         <.icon name="hero-plus-solid" class="h-4 w-4" />
         {gettext("Add category")}

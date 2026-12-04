@@ -105,7 +105,7 @@ const FormattedTextArea = {
       content: hiddenInput.value || "",
       editorProps: {
         attributes: {
-          class: "focus:outline-none",
+          class: "focus:outline-hidden",
         },
       },
       onCreate: ({ editor }) => {

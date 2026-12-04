@@ -52,7 +52,7 @@ defmodule HamsterTravelWeb.Planning.DayExpense do
             rel="noopener noreferrer"
             aria-label={gettext("Open expense link")}
             title={gettext("Open expense link")}
-            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded text-zinc-400 transition-colors hover:text-violet-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-zinc-500 dark:hover:text-violet-300"
+            class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-zinc-400 transition-colors hover:text-violet-600 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-zinc-500 dark:hover:text-violet-300"
           >
             <.icon name="hero-link" class="h-4 w-4" />
           </.link>

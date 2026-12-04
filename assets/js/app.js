@@ -14,6 +14,7 @@ import collapse from '@alpinejs/collapse';
 
 // live_select UI component
 import live_select from 'live_select';
+import PetalComponents from '../../deps/petal_components/assets/js/petal_components';
 
 // hamster travel components
 import DayRangeSelect from './day_range_select';
@@ -49,6 +50,7 @@ let csrfToken = document
   .getAttribute('content');
 
 let hooks = {
+  ...PetalComponents,
   ...live_select,
   ...DayRangeSelect,
   ...DateRangePicker,

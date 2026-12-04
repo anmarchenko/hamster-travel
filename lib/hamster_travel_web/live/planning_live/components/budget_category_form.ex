@@ -47,8 +47,8 @@ defmodule HamsterTravelWeb.Planning.BudgetCategoryForm do
         phx-mounted={JS.focus_first(to: "#budget-category-form-#{@id}")}
         class={[
           "py-2",
-          @food && "max-w-3xl space-y-4 min-[1920px]:max-w-6xl",
-          !@food && "max-w-3xl space-y-4 min-[1920px]:max-w-6xl"
+          @food && "max-w-3xl space-y-4 3xl:max-w-6xl",
+          !@food && "max-w-3xl space-y-4 3xl:max-w-6xl"
         ]}
       >
         <div

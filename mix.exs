@@ -53,13 +53,13 @@ defmodule HamsterTravel.MixProject do
       {:phoenix_live_view, "~> 1.0"},
       {:phoenix_html, "~> 4.0"},
       {:html_sanitize_ex, "~> 1.4"},
-      {:petal_components, "~> 2.9.3"},
+      {:petal_components, "~> 4.18"},
       {:live_select, "~> 1.0"},
       {:live_stash, "~> 1.0"},
 
       # assets
       {:esbuild, "~> 0.2", runtime: Mix.env() == :dev},
-      {:tailwind, "~> 0.1", runtime: Mix.env() == :dev},
+      {:tailwind, "~> 0.5", runtime: Mix.env() == :dev},
       {
         :heroicons,
         github: "tailwindlabs/heroicons",
@@ -70,7 +70,7 @@ defmodule HamsterTravel.MixProject do
       },
 
       # hashing, random
-      {:bcrypt_elixir, "~> 3.0"},
+      {:bcrypt_elixir, "~> 4.0"},
       {:secure_random, "~> 0.5"},
 
       # http client
@@ -88,7 +88,7 @@ defmodule HamsterTravel.MixProject do
 
       # file uploads
       {:waffle, "~> 2.0"},
-      {:waffle_ecto, "~> 0.0.13"},
+      {:waffle_ecto, "~> 0.1"},
       {:ex_aws, "~> 2.6"},
       {:ex_aws_s3, "~> 2.5"},
       {:sweet_xml, "~> 0.7"},

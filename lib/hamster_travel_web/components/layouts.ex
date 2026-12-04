@@ -39,7 +39,7 @@ defmodule HamsterTravelWeb.Layouts do
             data-light-label={gettext("Switch to light mode")}
             aria-label={gettext("Toggle color mode")}
             aria-pressed="false"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-orange-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white dark:focus-visible:ring-offset-zinc-900"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-600 transition-colors hover:bg-orange-100 hover:text-zinc-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white dark:focus-visible:ring-offset-zinc-900"
           >
             <.icon name="hero-moon" class="hidden h-5 w-5 dark:inline-block" />
             <.icon name="hero-sun" class="h-5 w-5 dark:hidden" />
@@ -55,7 +55,7 @@ defmodule HamsterTravelWeb.Layouts do
             data-target-locale={other_locale(locale)}
             aria-label={locale_switch_label(locale)}
             title={locale_switch_label(locale)}
-            class="inline-flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold uppercase text-zinc-600 transition-colors hover:bg-orange-100 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white dark:focus-visible:ring-offset-zinc-900"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-full text-xs font-semibold uppercase text-zinc-600 transition-colors hover:bg-orange-100 hover:text-zinc-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 focus-visible:ring-offset-orange-50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white dark:focus-visible:ring-offset-zinc-900"
           >
             {locale}
           </button>

@@ -39,7 +39,7 @@ defmodule HamsterTravelWeb.Planning.Activity do
     ~H"""
     <div
       class={[
-        "flex w-full max-w-3xl flex-col gap-y-1.5 rounded-md border-l-4 px-2.5 py-1.5 transition-colors duration-200 min-[1920px]:max-w-6xl",
+        "flex w-full max-w-3xl flex-col gap-y-1.5 rounded-md border-l-4 px-2.5 py-1.5 transition-colors duration-200 3xl:max-w-6xl",
         activity_priority_accent(@activity.priority),
         @can_edit &&
           "draggable-activity sm:hover:bg-zinc-50 sm:dark:hover:bg-zinc-800"
@@ -67,7 +67,7 @@ defmodule HamsterTravelWeb.Planning.Activity do
               aria-expanded="false"
               aria-label={gettext("Toggle activity details")}
               title={gettext("Toggle activity details")}
-              class="ml-1 inline-flex h-6 w-6 items-center justify-center align-middle rounded text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+              class="ml-1 inline-flex h-6 w-6 items-center justify-center align-middle rounded-sm text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
               data-activity-toggle
               data-offline-local
               phx-click={toggle_activity_details(@activity.id)}
@@ -145,7 +145,7 @@ defmodule HamsterTravelWeb.Planning.Activity do
             <h2 id={"move-activity-modal-#{@activity.id}-title"} class="text-lg font-semibold">
               {gettext("Move to day")}
             </h2>
-            <p class="break-words text-sm text-zinc-500 dark:text-zinc-400">{@activity.name}</p>
+            <p class="wrap-break-word text-sm text-zinc-500 dark:text-zinc-400">{@activity.name}</p>
           </div>
         </div>
         <p
@@ -175,12 +175,12 @@ defmodule HamsterTravelWeb.Planning.Activity do
             data-day-index={day_index}
             disabled={day_index == @activity.day_index}
             class={[
-              "group flex w-full shrink-0 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
+              "group flex w-full shrink-0 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition duration-150 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900",
               if(day_index == @activity.day_index,
                 do:
                   "cursor-default border-dashed border-zinc-200 bg-zinc-50 text-zinc-500 dark:border-zinc-700 dark:bg-zinc-800/50 dark:text-zinc-400",
                 else:
-                  "cursor-pointer border-zinc-200 bg-white text-zinc-900 shadow-sm hover:border-primary-400 hover:bg-primary-50 active:bg-primary-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-primary-500 dark:hover:bg-primary-950 dark:active:bg-primary-900"
+                  "cursor-pointer border-zinc-200 bg-white text-zinc-900 shadow-xs hover:border-primary-400 hover:bg-primary-50 active:bg-primary-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-primary-500 dark:hover:bg-primary-950 dark:active:bg-primary-900"
               )
             ]}
           >
@@ -212,7 +212,7 @@ defmodule HamsterTravelWeb.Planning.Activity do
           <button
             type="button"
             phx-click={JS.push("close_move_modal", target: @myself)}
-            class="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 shadow-sm hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+            class="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-700 shadow-xs hover:bg-zinc-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
           >
             {gettext("Close")}
           </button>

@@ -1,10 +1,71 @@
-@import "tailwindcss/base";
+@import "tailwindcss" source(none);
 @import "../../deps/petal_components/assets/default.css";
-@import "../node_modules/flatpickr/dist/themes/light.css";
-@import "../node_modules/flatpickr/dist/themes/dark.css" (prefers-color-scheme: dark);
-@import "../node_modules/mapbox-gl/dist/mapbox-gl.css";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@import "../../deps/petal_components/assets/tailwind-gray.css";
+@import "./colors.css";
+@import "../node_modules/flatpickr/dist/themes/light.css" layer(components);
+@import "../node_modules/flatpickr/dist/themes/dark.css" layer(components) (prefers-color-scheme: dark);
+@import "../node_modules/mapbox-gl/dist/mapbox-gl.css" layer(components);
+
+@source "../js";
+@source "../../lib/hamster_travel_web.ex";
+@source "../../lib/hamster_travel_web";
+@source "../../deps/petal_components/lib";
+@source not "../../deps/petal_components/lib/petal_components/showcase";
+@source "../../deps/live_select/lib";
+
+@plugin "@tailwindcss/forms";
+@plugin "../vendor/heroicons.js";
+
+@theme {
+    /* Preserve the system UI font stack used before the Tailwind upgrade. */
+    --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+    /* Match Tailwind's breakpoint units so this sorts after xl and 2xl. */
+    --breakpoint-3xl: 120rem;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+@layer base {
+    /* Preserve Tailwind 3's defaults where the app relies on them. */
+    *, ::after, ::before, ::backdrop, ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    input::placeholder, textarea::placeholder {
+        color: var(--color-gray-400);
+    }
+
+    button:not(:disabled), [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    /* Icon-text slots already provide the pre-upgrade button spacing. */
+    .pc-button:not(.pc-button--with-icon) {
+        @apply gap-0;
+    }
+
+    /* Preserve the solid form surfaces used before the Petal 4 upgrade. */
+    .pc-text-input,
+    .pc-select,
+    .pc-date-input {
+        @apply bg-white disabled:bg-gray-100 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:disabled:bg-gray-700;
+    }
+
+    .pc-checkbox:not(:checked),
+    .pc-radio:not(:checked) {
+        @apply bg-white dark:bg-gray-800 dark:border-gray-600;
+    }
+
+    .pc-checkbox:disabled:not(:checked) {
+        @apply bg-gray-300 dark:bg-gray-600;
+    }
+}
 
 @media (prefers-color-scheme: dark) {
     .flatpickr-innerContainer,
@@ -107,7 +168,7 @@ body[data-offline-readonly] [data-offline-lock] :is(
 
 /* Rich Text Editor Styles */
 .toolbar-btn {
-    @apply p-1.5 rounded hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200;
+    @apply p-1.5 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200;
     @apply text-gray-600 dark:text-gray-400;
 }
 
@@ -142,7 +203,7 @@ ul[data-task-list="true"] li label {
 }
 
 ul[data-task-list="true"] li input[type="checkbox"] {
-    @apply h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500 pointer-events-none cursor-default;
+    @apply h-4 w-4 rounded-sm border-gray-300 text-primary-600 focus:ring-primary-500 pointer-events-none cursor-default;
 }
 
 ul[data-task-list="true"] li label span {
@@ -279,7 +340,7 @@ ul[data-task-list="true"] li > div p {
 }
 
 .budget-sheet-action {
-    @apply rounded border border-zinc-200 px-1.5 py-0.5 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800;
+    @apply rounded-sm border border-zinc-200 px-1.5 py-0.5 hover:bg-zinc-100 disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800;
 }
 
 .budget-sheet-action.budget-sheet-native-currency {
@@ -322,7 +383,7 @@ ul[data-task-list="true"] li > div p {
 }
 
 .budget-sheet-currency-picker [data-currency-choice] {
-    @apply block w-full rounded px-2 text-left hover:bg-zinc-100 focus-visible:bg-zinc-100 dark:hover:bg-zinc-700 dark:focus-visible:bg-zinc-700;
+    @apply block w-full rounded-sm px-2 text-left hover:bg-zinc-100 focus-visible:bg-zinc-100 dark:hover:bg-zinc-700 dark:focus-visible:bg-zinc-700;
     min-height: 44px;
 }
 

@@ -92,7 +92,7 @@ defmodule HamsterTravelWeb.Planning.FinancialReport do
                   />
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="break-words font-medium">
+                  <p class="wrap-break-word font-medium">
                     {if expense.food?,
                       do: group_label(expense),
                       else: expense.name || group_label(expense)}

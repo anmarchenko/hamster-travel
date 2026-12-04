@@ -148,12 +148,12 @@ defmodule HamsterTravelWeb.Planning.BudgetCategory do
         :if={@can_edit || Enum.any?(@category.actual_expenses)}
         id={"budget-actual-expenses-#{@category.id}"}
         phx-mounted={JS.ignore_attributes("open")}
-        class="group ml-4 max-w-3xl border-l border-zinc-200 py-1 pl-4 dark:border-zinc-700 min-[1920px]:max-w-6xl"
+        class="group ml-4 max-w-3xl border-l border-zinc-200 py-1 pl-4 dark:border-zinc-700 3xl:max-w-6xl"
       >
         <summary
           aria-label={gettext("Actual expenses for %{category}", category: category_label(@category))}
           data-offline-local
-          class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-sm py-1 text-xs font-medium focus-visible:outline-primary-500 [&::-webkit-details-marker]:hidden [@media(pointer:coarse)]:min-h-[44px]"
+          class="flex w-fit cursor-pointer list-none items-center gap-1.5 rounded-xs py-1 text-xs font-medium focus-visible:outline-primary-500 [&::-webkit-details-marker]:hidden [@media(pointer:coarse)]:min-h-[44px]"
         >
           <.icon name="hero-chevron-right" class="h-3.5 w-3.5 group-open:rotate-90" />
           <span>{gettext("Actual expenses")}</span>
@@ -248,7 +248,7 @@ defmodule HamsterTravelWeb.Planning.BudgetCategory do
               <select
                 id={"budget-sheet-paste-currency-#{@category.id}"}
                 data-sheet-paste-currency
-                class="budget-sheet-native-currency rounded border border-zinc-300 bg-transparent text-sm dark:border-zinc-600"
+                class="budget-sheet-native-currency rounded-sm border border-zinc-300 bg-transparent text-sm dark:border-zinc-600"
               ></select>
               <button
                 type="button"
@@ -294,7 +294,7 @@ defmodule HamsterTravelWeb.Planning.BudgetCategory do
               aria-label={gettext("Search currency codes")}
               placeholder={gettext("Search currency codes")}
               autocomplete="off"
-              class="min-w-0 rounded border-zinc-300 bg-transparent text-base dark:border-zinc-600"
+              class="min-w-0 rounded-sm border-zinc-300 bg-transparent text-base dark:border-zinc-600"
             />
             <div data-sheet-currency-options class="min-h-0 overflow-y-auto overscroll-contain"></div>
             <p data-sheet-currency-empty class="text-sm text-zinc-600 dark:text-zinc-400" hidden>

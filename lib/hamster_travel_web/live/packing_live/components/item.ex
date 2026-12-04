@@ -118,7 +118,7 @@ defmodule HamsterTravelWeb.Packing.Item do
   def render(assigns) do
     ~H"""
     <div
-      class="draggable-item cursor-grab rounded px-1 transition-colors duration-200 hover:bg-gray-100 active:cursor-grabbing dark:hover:bg-gray-800"
+      class="draggable-item cursor-grab rounded-sm px-1 transition-colors duration-200 hover:bg-gray-100 active:cursor-grabbing dark:hover:bg-gray-800"
       data-item-id={@item.id}
     >
       <.inline class="gap-0.5">
@@ -131,7 +131,7 @@ defmodule HamsterTravelWeb.Packing.Item do
           phx-auto-recover="ignore"
           phx-target={@myself}
         >
-          <label class="block cursor-pointer rounded">
+          <label class="block cursor-pointer rounded-sm">
             <.inline class={"min-h-8 w-full gap-0.5 #{decoration_classes(@item.checked)}"}>
               <span
                 class="flex h-8 w-8 shrink-0 items-center justify-center"

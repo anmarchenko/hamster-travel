@@ -50,7 +50,7 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
 
   def trips_empty_state(assigns) do
     ~H"""
-    <section class="relative overflow-hidden rounded-3xl border border-zinc-200/70 bg-gradient-to-b from-amber-50 to-white px-6 py-12 shadow-sm dark:border-zinc-700/60 dark:from-zinc-900 dark:to-zinc-950 sm:px-12 sm:py-16">
+    <section class="relative overflow-hidden rounded-3xl border border-zinc-200/70 bg-linear-to-b from-amber-50 to-white px-6 py-12 shadow-xs dark:border-zinc-700/60 dark:from-zinc-900 dark:to-zinc-950 sm:px-12 sm:py-16">
       <div class="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-violet-300/25 blur-3xl dark:bg-violet-500/20" />
       <div class="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-orange-200/35 blur-3xl dark:bg-amber-400/10" />
       <div class="relative mx-auto flex min-h-[58vh] max-w-2xl flex-col items-center justify-center text-center">
@@ -69,7 +69,7 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
         </p>
         <.link
           navigate={@cta_to}
-          class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 font-medium text-white shadow-lg shadow-violet-500/30 transition hover:-translate-y-0.5 hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-amber-50 dark:focus-visible:ring-offset-zinc-900"
+          class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 font-medium text-white shadow-lg shadow-violet-500/30 transition hover:-translate-y-0.5 hover:bg-violet-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 focus-visible:ring-offset-amber-50 dark:focus-visible:ring-offset-zinc-900"
         >
           <.icon name="hero-plus-circle-solid" class="h-5 w-5" />
           {@cta_label}

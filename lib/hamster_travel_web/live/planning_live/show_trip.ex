@@ -61,7 +61,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       full
       nomargin
       data-offline-lock
-      class="px-6 pt-2 pb-2 sm:mt-4 sm:p-6 min-[1920px]:max-w-[1920px]"
+      class="px-6 pt-2 pb-2 sm:mt-4 sm:p-6 3xl:max-w-[1920px]"
     >
       <div class="flex flex-col-reverse sm:flex-row">
         <div class="flex-1 flex flex-col gap-y-4">
@@ -155,7 +155,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
     <.container
       full
-      class="mt-*! p-*! py-3 sm:py-6 px-6 sm:px-10 mb-10 mt-0 sm:mt-4 bg-white dark:bg-zinc-800 rounded-md min-[1920px]:max-w-[1920px]"
+      class="mt-*! p-*! py-3 sm:py-6 px-6 sm:px-10 mb-10 mt-0 sm:mt-4 bg-white dark:bg-zinc-800 rounded-md 3xl:max-w-[1920px]"
     >
       <.planning_tabs active_tab={@active_tab} />
       <.render_tabs
@@ -1532,7 +1532,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
           <.day_heading
             day_index={i}
             start_date={@trip.start_date}
-            class="w-full max-w-3xl rounded-md py-1 text-left font-bold text-zinc-950 dark:text-zinc-50 min-[1920px]:max-w-6xl"
+            class="w-full max-w-3xl rounded-md py-1 text-left font-bold text-zinc-950 dark:text-zinc-50 3xl:max-w-6xl"
           />
           <div class="flex flex-col gap-y-1 sm:flex-row sm:gap-x-4 sm:gap-y-0">
             <.destinations_list
@@ -1700,7 +1700,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         <.day_heading
           day_index={day_index}
           start_date={@trip.start_date}
-          class="max-w-3xl rounded-md py-2 text-left font-bold text-zinc-950 dark:text-zinc-50 min-[1920px]:max-w-6xl"
+          class="max-w-3xl rounded-md py-2 text-left font-bold text-zinc-950 dark:text-zinc-50 3xl:max-w-6xl"
         />
 
         <.budget_day_group
@@ -2126,7 +2126,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
                 name="item_types[]"
                 value={type}
                 checked={type in @item_types}
-                class="rounded border-zinc-300 text-primary-600 focus:ring-primary-500 dark:border-zinc-600"
+                class="rounded-sm border-zinc-300 text-primary-600 focus:ring-primary-500 dark:border-zinc-600"
               />
               {label}
             </label>
@@ -2222,7 +2222,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
     <form id="cover-upload-form" phx-change="validate_cover" class="w-full sm:w-72">
       <div
         :if={!TripCover.present?(@trip.cover)}
-        class="w-full rounded-xl border border-dashed border-zinc-200/80 bg-white/80 px-4 py-5 text-sm text-zinc-600 shadow-sm dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-300"
+        class="w-full rounded-xl border border-dashed border-zinc-200/80 bg-white/80 px-4 py-5 text-sm text-zinc-600 shadow-xs dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-300"
         phx-drop-target={@uploads.cover.ref}
         data-cover-dropzone
       >
@@ -2325,7 +2325,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
           id="trip-open-invite-modal"
           type="button"
           phx-click="open_invite_participant_modal"
-          class="group inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-600 shadow-sm transition-all hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
+          class="group inline-flex h-8 w-8 items-center justify-center rounded-full border border-zinc-300 bg-white text-zinc-600 shadow-xs transition-all hover:shadow-md dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300"
           aria-label={gettext("Invite friend")}
         >
           <.icon name="hero-plus" class="h-5 w-5" />
@@ -2354,7 +2354,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
             type="text"
             x-model="search"
             placeholder={gettext("Search and select friends...")}
-            class="h-11 w-full rounded-xl border border-zinc-300 bg-white px-3 text-base text-zinc-700 shadow-sm outline-none transition focus:border-secondary-500 focus:ring-2 focus:ring-secondary-200 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:focus:ring-secondary-900"
+            class="h-11 w-full rounded-xl border border-zinc-300 bg-white px-3 text-base text-zinc-700 shadow-xs outline-hidden transition focus:border-secondary-500 focus:ring-2 focus:ring-secondary-200 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:focus:ring-secondary-900"
           />
         </div>
 

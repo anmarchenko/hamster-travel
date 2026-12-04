@@ -1,6 +1,6 @@
 <section class="min-h-screen bg-orange-50/60 dark:bg-zinc-950">
   <div class="mx-auto max-w-6xl px-4 pb-12 pt-8">
-    <div class="rounded-3xl bg-white shadow-sm dark:bg-zinc-900">
+    <div class="rounded-3xl bg-white shadow-xs dark:bg-zinc-900">
       <div
         class="group relative h-48 overflow-hidden rounded-t-3xl md:h-64"
         phx-drop-target={@own_profile? && @uploads.cover.ref}
@@ -11,7 +11,7 @@
           alt={gettext("User profile cover")}
           class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
         />
-        <div class="absolute inset-0 bg-gradient-to-br from-zinc-900/30 via-zinc-900/10 to-zinc-900/45">
+        <div class="absolute inset-0 bg-linear-to-br from-zinc-900/30 via-zinc-900/10 to-zinc-900/45">
         </div>
 
         <form
@@ -51,7 +51,7 @@
 
         <div
           :if={@own_profile? and (@uploads.cover.entries != [] or @cover_upload_errors != [])}
-          class="absolute bottom-4 right-4 z-20 w-[calc(100%-2rem)] max-w-md rounded-xl bg-black/45 px-3 py-2 text-xs text-white/90 backdrop-blur-sm"
+          class="absolute bottom-4 right-4 z-20 w-[calc(100%-2rem)] max-w-md rounded-xl bg-black/45 px-3 py-2 text-xs text-white/90 backdrop-blur-xs"
         >
           <div :for={entry <- @uploads.cover.entries} class="mt-1 first:mt-0">
             <div class="flex items-center gap-2">
@@ -137,7 +137,7 @@
             <div :if={@own_profile?} class="flex flex-wrap justify-center gap-3 md:justify-end">
               <.link
                 navigate={~p"/users/settings"}
-                class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+                class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-xs hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
               >
                 <.icon name="hero-cog-6-tooth" class="w-5 h-5" />
                 {gettext("Settings")}
@@ -146,7 +146,7 @@
               <.link
                 href={~p"/users/log_out"}
                 method="delete"
-                class="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-600 shadow-sm hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-300 dark:hover:bg-rose-900/30"
+                class="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-600 shadow-xs hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-300 dark:hover:bg-rose-900/30"
               >
                 <.icon name="hero-arrow-right-on-rectangle" class="w-5 h-5" />
                 {gettext("Log out")}
@@ -236,7 +236,7 @@
       </div>
     </div>
 
-    <div class="mt-8 rounded-3xl bg-white p-6 shadow-sm md:p-8 dark:bg-zinc-900">
+    <div class="mt-8 rounded-3xl bg-white p-6 shadow-xs md:p-8 dark:bg-zinc-900">
       <div class="flex items-center justify-between gap-4">
         <h2 class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white">
           {gettext("Visited countries")}
@@ -261,9 +261,9 @@
       <div :if={@visited_countries != []} class="mt-6 flex flex-wrap gap-3">
         <div
           :for={country <- @visited_countries}
-          class="flex items-center gap-2 rounded-full border border-zinc-100 bg-zinc-50 px-4 py-2 shadow-sm transition-shadow hover:shadow-md dark:border-zinc-700 dark:bg-zinc-800/60"
+          class="flex items-center gap-2 rounded-full border border-zinc-100 bg-zinc-50 px-4 py-2 shadow-xs transition-shadow hover:shadow-md dark:border-zinc-700 dark:bg-zinc-800/60"
         >
-          <.flag size={20} country={country.iso} class="rounded-sm" />
+          <.flag size={20} country={country.iso} class="rounded-xs" />
           <span class="text-sm font-medium text-zinc-700 dark:text-zinc-200">
             {country.name}
           </span>
@@ -327,7 +327,7 @@
               id={"profile-visited-city-#{visited_city.id}"}
               class="flex items-center gap-2 rounded-xl border border-zinc-100 bg-zinc-50 px-3 py-2 dark:border-zinc-700 dark:bg-zinc-800/60"
             >
-              <.flag size={20} country={visited_city.city.country_code} class="rounded-sm" />
+              <.flag size={20} country={visited_city.city.country_code} class="rounded-xs" />
               <span class="grow text-sm text-zinc-700 dark:text-zinc-200">
                 {Geo.city_name(visited_city.city, @current_user.locale)}
               </span>

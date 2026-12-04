@@ -18,13 +18,13 @@ defmodule HamsterTravelWeb.UserLoginLive do
         action={~p"/users/log_in"}
         phx-change="form_changed"
       >
-        <div class="-space-y-px rounded-md shadow-sm">
+        <div class="-space-y-px rounded-md shadow-xs">
           <div>
             <label for="email-address" class="sr-only">Email address</label>
             <.field
               type="email"
               autocomplete="email"
-              class="relative block w-full appearance-none rounded-none rounded-t-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm dark:text-gray-200"
+              class="relative block w-full appearance-none rounded-none rounded-t-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-hidden focus:ring-indigo-500 sm:text-sm dark:text-gray-200"
               field={@form[:email]}
               placeholder={gettext("Email")}
               required={true}
@@ -35,7 +35,7 @@ defmodule HamsterTravelWeb.UserLoginLive do
             <.field
               type="password"
               autocomplete="current-password"
-              class="relative block w-full appearance-none rounded-none rounded-b-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm dark:text-gray-200"
+              class="relative block w-full appearance-none rounded-none rounded-b-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-hidden focus:ring-indigo-500 sm:text-sm dark:text-gray-200"
               field={@form[:password]}
               placeholder={gettext("Password")}
               required={true}
@@ -54,7 +54,7 @@ defmodule HamsterTravelWeb.UserLoginLive do
         <div>
           <.button
             color="primary"
-            class="group relative flex w-full justify-center rounded-md border border-transparent py-2 px-4 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2"
+            class="group relative flex w-full justify-center rounded-md border border-transparent py-2 px-4 text-sm font-medium text-white focus:outline-hidden focus:ring-2 focus:ring-offset-2"
           >
             <span class="absolute inset-y-0 left-0 flex items-center pl-3">
               <!-- Heroicon name: mini/lock-closed -->

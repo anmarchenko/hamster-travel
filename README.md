@@ -117,3 +117,22 @@ mix assets.npm.update
 
 `mix assets.build` and `mix assets.deploy` run `mix assets.npm.install`
 automatically before compiling assets.
+
+When CLI versions change in `config/config.exs`, run `mix tailwind.install` and
+`mix esbuild.install` to refresh the cached executables before building assets.
+
+## Styles
+
+Tailwind CSS 4 runs through the standalone CLI managed by the `tailwind` Mix
+dependency. Its version is pinned in `config/config.exs`; no npm Tailwind package
+is needed. Petal Components 4 supplies the shared component styles and LiveView
+hooks. Alpine.js remains in use for the app's own interactions.
+
+`assets/css/app.css` declares source paths, plugins, and the class-based dark
+variant. Keep application colors in `assets/css/colors.css` and Heroicons in
+`assets/vendor/heroicons.js`. When adding a dependency that renders utility
+classes, add its template directory with `@source` in `app.css`.
+
+Build with `mix assets.build`, or use `mix assets.deploy` to verify minification
+and asset digests. The [Chromium tests](test/e2e/README.md) cover responsive
+navigation, dark mode, form styling, and icon sizing.

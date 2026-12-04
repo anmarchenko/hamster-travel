@@ -1,22 +1,22 @@
 {
   "dependencies": {
-    "@alpinejs/collapse": "^3.14.9",
-    "@alpinejs/persist": "^3.10.5",
-    "@tiptap/core": "^3.2.0",
-    "@tiptap/extension-image": "^3.14.0",
-    "@tiptap/extension-link": "^3.14.0",
-    "@tiptap/extension-task-item": "^3.14.0",
-    "@tiptap/extension-task-list": "^3.14.0",
-    "@tiptap/extension-underline": "^3.2.0",
-    "@tiptap/extension-youtube": "^3.14.0",
-    "@tiptap/markdown": "^3.14.0",
-    "@tiptap/pm": "^3.2.0",
-    "@tiptap/starter-kit": "^3.2.0",
-    "alpinejs": "^3.9.0",
-    "chart.js": "^4.6.1",
+    "@alpinejs/collapse": "^3.17.6",
+    "@alpinejs/persist": "^3.17.6",
+    "@tiptap/core": "^3.35.1",
+    "@tiptap/extension-image": "^3.35.1",
+    "@tiptap/extension-link": "^3.35.1",
+    "@tiptap/extension-task-item": "^3.35.1",
+    "@tiptap/extension-task-list": "^3.35.1",
+    "@tiptap/extension-underline": "^3.35.1",
+    "@tiptap/extension-youtube": "^3.35.1",
+    "@tiptap/markdown": "^3.35.1",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
+    "alpinejs": "^3.17.6",
+    "chart.js": "^4.6.2",
     "flatpickr": "^4.6.13",
     "live_select": "file:../deps/live_select",
-    "mapbox-gl": "^3.18.1",
-    "sortablejs": "^1.15.6"
+    "mapbox-gl": "^3.36.0",
+    "sortablejs": "^1.15.7"
   }
 }

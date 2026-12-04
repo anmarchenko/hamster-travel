@@ -22,7 +22,7 @@ defmodule HamsterTravelWeb.Planning.Note do
       class={[
         @reading && "flex flex-col gap-5",
         !@reading &&
-          "min-w-0 rounded-xl border border-zinc-200 border-l-4 border-l-primary-300 bg-white shadow-sm dark:border-zinc-700 dark:border-l-primary-700 dark:bg-zinc-900",
+          "min-w-0 rounded-xl border border-zinc-200 border-l-4 border-l-primary-300 bg-white shadow-xs dark:border-zinc-700 dark:border-l-primary-700 dark:bg-zinc-900",
         @can_edit && !@reading && "draggable-note"
       ]}
       data-note-id={@note.id}
@@ -140,7 +140,7 @@ defmodule HamsterTravelWeb.Planning.Note do
             type="button"
             data-open-offline-note={note.id}
             data-offline-local
-            class="group min-w-0 rounded-xl border border-zinc-200 border-l-4 border-l-primary-300 bg-white px-4 py-3 text-left shadow-sm transition hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-zinc-700 dark:border-l-primary-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
+            class="group min-w-0 rounded-xl border border-zinc-200 border-l-4 border-l-primary-300 bg-white px-4 py-3 text-left shadow-xs transition hover:bg-zinc-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-500 dark:border-zinc-700 dark:border-l-primary-700 dark:bg-zinc-900 dark:hover:bg-zinc-800"
           >
             <.preview_content title={note.title} preview={text_preview(note.text)} />
           </button>
@@ -189,7 +189,7 @@ defmodule HamsterTravelWeb.Planning.Note do
   defp preview_content(assigns) do
     ~H"""
     <span class="flex items-start gap-2">
-      <span class="min-w-0 flex-1 break-words text-lg font-semibold leading-snug tracking-tight text-zinc-900 sm:text-xl dark:text-zinc-100">
+      <span class="min-w-0 flex-1 wrap-break-word text-lg font-semibold leading-snug tracking-tight text-zinc-900 sm:text-xl dark:text-zinc-100">
         {@title}
       </span>
       <.icon
@@ -199,7 +199,7 @@ defmodule HamsterTravelWeb.Planning.Note do
     </span>
     <span
       :if={@preview != ""}
-      class="mt-1.5 line-clamp-3 break-words text-sm leading-relaxed text-zinc-600 dark:text-zinc-300"
+      class="mt-1.5 line-clamp-3 wrap-break-word text-sm leading-relaxed text-zinc-600 dark:text-zinc-300"
     >
       {@preview}
     </span>
@@ -222,7 +222,7 @@ defmodule HamsterTravelWeb.Planning.Note do
         <h2
           id={"#{@id}-title"}
           tabindex="-1"
-          class="break-words text-3xl font-semibold leading-tight tracking-tight text-zinc-900 outline-none sm:text-4xl dark:text-zinc-100"
+          class="wrap-break-word text-3xl font-semibold leading-tight tracking-tight text-zinc-900 outline-hidden sm:text-4xl dark:text-zinc-100"
         >
           {@note.title}
         </h2>
@@ -230,7 +230,7 @@ defmodule HamsterTravelWeb.Planning.Note do
       <div class="px-5 py-6 sm:px-9 sm:py-8">
         <.formatted_text
           text={@note.text}
-          class="break-words !space-y-4 !text-base !leading-relaxed text-zinc-700 dark:text-zinc-200 [&_pre]:overflow-x-auto"
+          class="wrap-break-word !space-y-4 !text-base !leading-relaxed text-zinc-700 dark:text-zinc-200 [&_pre]:overflow-x-auto"
         />
       </div>
     </div>

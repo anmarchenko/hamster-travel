@@ -33,7 +33,7 @@ config :hamster_travel, HamsterTravelWeb.Endpoint,
 
 # Configure esbuild (the version is required)
 config :esbuild,
-  version: "0.17.11",
+  version: "0.28.2",
   default: [
     # Phoenix digests app.js, but does not rewrite JavaScript import paths. Keep
     # esbuild's content-hashed chunk names and ship their original files alongside
@@ -47,10 +47,9 @@ config :esbuild,
   ]
 
 config :tailwind,
-  version: "3.4.12",
+  version: "4.3.5",
   default: [
     args: ~w(
-            --config=tailwind.config.js
             --input=css/app.css
             --output=../priv/static/assets/app.css
             ),

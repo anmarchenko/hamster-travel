@@ -20,6 +20,120 @@ test.beforeEach(async ({ page }) => {
   expect(login.headers().location).not.toBe('/users/log_in');
 });
 
+test('styles trip navigation and Petal forms across screen sizes and color modes', async ({ page, context }, testInfo) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(`/trips/${process.env.E2E_NOTES_TRIP}`);
+  await expect(page.locator(connected)).toBeAttached();
+  const fontFamily = 'ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
+  const brand = page.getByRole('heading', { name: 'Hamster Travel', exact: true });
+  await expect(page.locator('body')).toHaveCSS('font-family', fontFamily);
+  await expect(brand).toHaveCSS('font-family', fontFamily);
+  await expect(brand).toHaveCSS('font-weight', '500');
+  await expect(page.locator('#trip-tabs')).toBeHidden();
+  await expect(page.locator('#mobile-trip-tab-activities')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('styles-mobile-light.png'), fullPage: true });
+
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await expect(page.locator('#trip-tabs')).toBeVisible();
+  await expect(page.locator('#mobile-trip-tab-activities')).toBeHidden();
+  const editButton = page.locator('#trip-offline-header a[href*="/edit"]');
+  await expect.poll(() => editButton.evaluate(button => {
+    const icon = button.querySelector('.hero-pencil');
+    return icon.nextElementSibling.getBoundingClientRect().left - icon.getBoundingClientRect().right;
+  })).toBe(8);
+  const tab = page.locator('#trip-tab-activities');
+  await tab.click();
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+  await expect(tab.locator('.hero-ticket')).toHaveCSS('width', '20px');
+  await expect(tab.locator('.hero-ticket')).toHaveCSS('height', '20px');
+  expect(await tab.locator('.hero-ticket').evaluate(el => getComputedStyle(el).maskImage)).toContain('data:image/svg+xml');
+  // Petal's primary ramp must retain the app's violet identity.
+  await expect.poll(() => tab.evaluate(el => {
+    const reference = document.createElement('span');
+    reference.style.color = 'var(--color-violet-600)';
+    el.append(reference);
+    const matches = getComputedStyle(el).color === getComputedStyle(reference).color;
+    reference.remove();
+    return matches;
+  })).toBe(true);
+  await page.screenshot({ path: testInfo.outputPath('styles-desktop-light.png'), fullPage: true });
+
+  const header = page.locator('#trip-offline-header');
+  const workspace = page.locator('section:has(> #trip-tabs)');
+  for (const [viewportWidth, contentWidth] of [[1536, 1280], [1919, 1280], [1920, 1920], [2560, 1920], [3440, 1920]]) {
+    await page.setViewportSize({ width: viewportWidth, height: 1000 });
+    await expect(header).toHaveCSS('width', `${contentWidth}px`);
+    await expect(workspace).toHaveCSS('width', `${contentWidth}px`);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+  await page.screenshot({ path: testInfo.outputPath('styles-ultrawide-light.png'), fullPage: true });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
+  await page.locator('[data-theme-toggle]:visible').first().click();
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.screenshot({ path: testInfo.outputPath('styles-desktop-dark.png'), fullPage: true });
+  await page.locator('#trip-offline-header a[href*="/edit"]').click();
+  const input = page.locator('#trip-form input[name="trip[name]"]');
+  await expect(input).toBeVisible();
+  await expect(input).toHaveCSS('font-family', fontFamily);
+  await expect(input).toHaveCSS('border-top-style', 'solid');
+  expect(await input.evaluate(el => parseFloat(getComputedStyle(el).paddingLeft))).toBeGreaterThan(0);
+  const form = page.locator('#trip-form');
+  const controls = form.locator('input.pc-text-input, select.pc-text-input, input.pc-checkbox');
+  const darkBackground = await page.evaluate(() => {
+    const reference = document.createElement('span');
+    reference.style.color = 'var(--color-gray-800)';
+    document.body.append(reference);
+    const color = getComputedStyle(reference).color;
+    reference.remove();
+    return color;
+  });
+  for (const control of await controls.all()) {
+    await expect(control).toHaveCSS('background-color', darkBackground);
+  }
+  await page.screenshot({ path: testInfo.outputPath('styles-form-dark.png'), fullPage: true });
+  await page.locator('[data-theme-toggle]:visible').first().click();
+  await expect(page.locator('html')).not.toHaveClass(/dark/);
+  for (const control of await controls.all()) {
+    await expect(control).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  }
+  await input.focus();
+  await expect(input).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+
+  const privateTrip = form.locator('input[name="trip[private]"][type="checkbox"]');
+  await privateTrip.check();
+  await expect.poll(() => privateTrip.evaluate(el => {
+    const style = getComputedStyle(el);
+    return style.backgroundColor === style.color;
+  })).toBe(true);
+  await privateTrip.uncheck();
+  await expect(privateTrip).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+
+  const people = form.locator('input[name="trip[people_count]"]');
+  const normalBorder = await people.evaluate(el => getComputedStyle(el).borderTopColor);
+  await people.fill('0');
+  await people.press('Tab');
+  await form.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(people.locator('..')).toHaveClass(/pc-form-field-wrapper--error/);
+  await expect(people).not.toHaveCSS('border-top-color', normalBorder);
+  await expect(people).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await people.fill('2');
+  await people.press('Tab');
+  await expect(people.locator('..')).not.toHaveClass(/pc-form-field-wrapper--error/);
+  await page.screenshot({ path: testInfo.outputPath('styles-form-light.png'), fullPage: true });
+
+  await context.setOffline(true);
+  await expect(input).toHaveCSS('opacity', '0.5');
+  await expect(input).not.toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await context.setOffline(false);
+  await expect(page.locator(connected)).toBeAttached();
+  await expect(input).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  expect(errors).toEqual([]);
+});
+
 test('shows full and tab budgets with a responsive, live financial report', async ({ page }, testInfo) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -189,6 +303,46 @@ test('reads loaded trip notes offline and picks up online edits on the next disc
   await expect(reader.getByRole('heading', { name: 'Updated packing' })).toBeVisible();
   await reader.getByRole('button', { name: 'Back to notes' }).click();
   await expect(food).toBeVisible();
+});
+
+test('pastes Markdown and saves rich text formatting across editor remounts', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto(`/trips/${process.env.E2E_EDITOR_TRIP}?tab=notes`);
+  await expect(page.locator(connected)).toBeAttached();
+  await page.getByRole('link', { name: /Editor E2E note/ }).click();
+  const notebook = page.locator('[data-online-notebook]');
+  await notebook.getByRole('button', { name: 'Edit', exact: true }).click();
+  const editor = notebook.locator('[contenteditable="true"]');
+  await expect(editor).toContainText('Original itinerary');
+  await editor.fill('');
+  await editor.evaluate(el => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/plain', '**Museum tickets**\n\n- Train\n- Hotel\n\n[Booking](https://example.com/booking)');
+    el.dispatchEvent(new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }));
+  });
+  await expect(editor.locator('strong')).toHaveText('Museum tickets');
+  await expect(editor.locator('li')).toHaveText(['Train', 'Hotel']);
+  await expect(editor.locator('a')).toHaveAttribute('href', 'https://example.com/booking');
+
+  await editor.press('ControlOrMeta+End');
+  await editor.press('Enter');
+  await notebook.locator('[data-command="underline"]').click();
+  await page.keyboard.type('Bring passports');
+  await expect(editor.locator('u')).toHaveText('Bring passports');
+  await notebook.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(editor).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator(connected)).toBeAttached();
+  await expect(notebook.locator('strong')).toHaveText('Museum tickets');
+  await expect(notebook.locator('li')).toHaveText(['Train', 'Hotel']);
+  await expect(notebook.locator('u')).toHaveText('Bring passports');
+  await expect(notebook.getByRole('link', { name: 'Booking' })).toHaveAttribute('target', '_blank');
+
+  await notebook.getByRole('button', { name: 'Edit', exact: true }).click();
+  await expect(editor.locator('strong')).toHaveText('Museum tickets');
+  await expect(editor.locator('u')).toHaveText('Bring passports');
+  expect(errors).toEqual([]);
 });
 
 test('recovers an unsaved day expense after the LiveView socket drops', async ({ page, context }) => {
