@@ -49,27 +49,28 @@ in the same PR.
 ./scripts/refresh-dev-travel --check-schema
 ```
 
-The pre-commit hook and CI check the migration file checksums against the lock.
+The deployment checks verify the migration file checksums against the lock.
 Before proceeding, the refresh compares the applied migration versions on both
 databases. Make changes to an already-deployed schema in a new migration so the
 refresh can detect them.
 
-## Pre-commit checks
+## Project checks
 
-Enable the repository's hook once per checkout.
+Run all checks manually with:
 
 ```bash
-git config --local core.hooksPath .githooks
+./scripts/check
 ```
 
-The hook runs `mix format` and stages the formatting changes. It then runs the
-same checks as CI for the migration lock, compilation, strict Credo, and both Mix
-test suites. Set up Mix dependencies, local PostgreSQL on port 6000, and the
-[Chromium test prerequisites](test/e2e/README.md) before using it.
+The script checks formatting, the migration lock, compilation, strict Credo, both
+Mix test suites, production assets, JavaScript tests, and the Go deployment tool's
+tests and vet checks. Set up Mix dependencies, local PostgreSQL on port 6000, the
+Go toolchain, and the [Chromium test prerequisites](test/e2e/README.md) before using
+it. An installed `chromium` is detected automatically; set `E2E_CHROMIUM` to choose
+a different executable.
 
-Stage or set aside unstaged changes and untracked files before committing so the
-hook checks the files being committed. Run `./scripts/check` to check your working
-tree at any time.
+Commits do not run a Git hook. `mix deploy.run` runs this script and stops before
+deployment if any check fails.
 
 ## Run tests
 
@@ -88,8 +89,8 @@ Credo also enforces application module placement through
 approved infrastructure modules belong directly in `lib/hamster_travel`.
 Context internals must use their context's directory and namespace; shared
 helpers use `utilities/` and `HamsterTravel.Utilities`. Register new contexts
-or infrastructure exceptions in `.credo.exs`. This check runs with the existing
-pre-commit and CI lint commands.
+or infrastructure exceptions in `.credo.exs`. This check runs with the project
+lint commands.
 
 ## Deployment
 

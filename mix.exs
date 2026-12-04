@@ -162,7 +162,7 @@ defmodule HamsterTravel.MixProject do
       "deploy.help": ["cmd /usr/local/sbin/hamster-deploy help"],
       "deploy.status": ["deploy.privileged status"],
       "deploy.releases": ["deploy.privileged releases"],
-      "deploy.run": ["deploy.privileged deploy"],
+      "deploy.run": ["cmd scripts/check", "deploy.privileged deploy"],
       "deploy.rollback": ["deploy.privileged rollback"],
       "db.prod.backup": ["cmd scripts/backup-production"],
       "db.prod.upload": ["cmd scripts/upload-production-backup-s3"],

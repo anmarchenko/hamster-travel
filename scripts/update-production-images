@@ -17,11 +17,27 @@ def fetch(url):
 
 
 def latest_release(repo, prefix):
-    release = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases/latest"))
-    tag = release["tag_name"]
-    if release["prerelease"] or not re.fullmatch(rf"{prefix}\d+(?:\.\d+){{1,3}}", tag):
-        raise ValueError(f"Unexpected stable release tag for {repo}: {tag}")
-    return tag.removeprefix(prefix)
+    # GitHub's "latest" designation can point to an older branch's maintenance
+    # release. Compare stable versions across every page instead.
+    latest = None
+    page = 1
+    while True:
+        releases = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases?per_page=100&page={page}"))
+        for release in releases:
+            tag = release["tag_name"]
+            if release["draft"] or release["prerelease"]:
+                continue
+            if not re.fullmatch(rf"{re.escape(prefix)}\d+(?:\.\d+){{1,3}}", tag):
+                continue
+            version = tag.removeprefix(prefix)
+            if latest is None or tuple(map(int, version.split("."))) > tuple(map(int, latest.split("."))):
+                latest = version
+        if len(releases) < 100:
+            break
+        page += 1
+    if latest is None:
+        raise ValueError(f"No stable releases found for {repo}")
+    return latest
 
 
 def require_image(repo, tag):
