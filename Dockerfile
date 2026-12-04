@@ -1,8 +1,8 @@
 # Keep the builder and release runtime on the same Debian snapshot.
 # scripts/update-production-images maintains these pins.
 ARG ELIXIR_VERSION=1.20.5
-ARG OTP_VERSION=29.1.2
-ARG DEBIAN_VERSION=trixie-20261104-slim
+ARG OTP_VERSION=29.1.3
+ARG DEBIAN_VERSION=trixie-20261123-slim
 
 ARG BUILDER_IMAGE="hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-debian-${DEBIAN_VERSION}"
 ARG NODE_IMAGE="node:22-trixie-slim"
