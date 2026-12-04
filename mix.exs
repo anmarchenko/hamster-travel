@@ -77,14 +77,14 @@ defmodule HamsterTravel.MixProject do
       {:req, "~> 0.5"},
 
       # i18n, l10n
-      {:gettext, "~> 1.0"},
+      {:gettext, "~> 1.1"},
       {:ex_cldr, "~> 2.23"},
       {:ex_cldr_dates_times, "~> 2.0"},
       {:ex_cldr_numbers, "~> 2.0"},
 
       # (de)serialization
       {:jason, "~> 1.2"},
-      {:yaml_elixir, "~> 2.9"},
+      {:yaml_elixir, "~> 2.13"},
 
       # file uploads
       {:waffle, "~> 2.0"},

@@ -16,7 +16,7 @@
     "chart.js": "^4.6.2",
     "flatpickr": "^4.6.13",
     "live_select": "file:../deps/live_select",
-    "mapbox-gl": "^3.36.0",
+    "mapbox-gl": "^3.36.1",
     "sortablejs": "^1.15.7"
   }
 }
