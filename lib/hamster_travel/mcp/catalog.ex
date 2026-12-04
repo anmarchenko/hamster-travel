@@ -1,0 +1,219 @@
+defmodule HamsterTravel.Mcp.Catalog do
+  @moduledoc "MCP tool definitions. Schemas are also enforced before executing any tool."
+  alias HamsterTravel.Mcp.Schema, as: S
+
+  @types ~w(destination accommodation transfer activity note day_expense expense)
+  @sections ~w(destinations accommodations transfers activities notes day_expenses expenses)
+
+  @spec types() :: [String.t()]
+  def types, do: @types
+
+  @spec sections() :: [String.t()]
+  def sections, do: @sections
+
+  @spec tools() :: [map()]
+  def tools do
+    [
+      tool(
+        "search_trips",
+        "Find accessible trips by name or destination; returns compact summaries, never itineraries.",
+        S.object(
+          %{
+            "query" => S.string(200),
+            "status" => S.enum(~w(all draft planned finished)),
+            "limit" => S.integer(1, 50),
+            "offset" => S.integer()
+          },
+          []
+        ),
+        :read
+      ),
+      tool(
+        "get_trip",
+        "Read a trip and its revision. Select sections and day indices to reduce tokens; notes are trip-wide.",
+        S.object(
+          %{
+            "trip_id" => S.string(36),
+            "sections" => S.array(S.enum(@sections), 7),
+            "days" => S.array(S.integer(0, 29), 30),
+            "detail" => S.enum(~w(summary full)),
+            "offset" => S.integer(),
+            "limit" => S.integer(1, 100)
+          },
+          ["trip_id"]
+        ),
+        :read
+      ),
+      tool(
+        "search_cities",
+        "Resolve up to 20 city names in one call. Use returned IDs for destinations and transfers.",
+        S.object(%{"queries" => S.array(S.string(100), 20, 1)}, ["queries"]),
+        :read
+      ),
+      tool(
+        "create_trip",
+        "Create a private draft and up to 100 itinerary items atomically. Use request_id for safe retries.",
+        S.object(
+          Map.merge(write_fields(), %{
+            "trip" => trip_schema(),
+            "items" => S.array(item_schema(false))
+          }),
+          ["request_id", "trip"]
+        ),
+        :write
+      ),
+      tool(
+        "update_trip",
+        "Atomically patch trip metadata and upsert items; id absent creates, id present updates. Requires revision.",
+        S.object(
+          Map.merge(edit_fields(), %{
+            "trip" => trip_schema(),
+            "items" => S.array(item_schema(true)),
+            "move_day" =>
+              S.object(%{"from" => S.integer(0, 29), "to" => S.integer(0, 29)}, ["from", "to"])
+          }),
+          ["request_id", "trip_id", "expected_revision"]
+        ),
+        :update
+      ),
+      tool(
+        "delete_trip_items",
+        "Delete explicitly selected itinerary items atomically. Does not delete the trip itself.",
+        S.object(
+          Map.merge(edit_fields(), %{
+            "items" =>
+              S.array(
+                S.object(
+                  %{"type" => S.enum(@types), "id" => S.integer(1)},
+                  ["type", "id"]
+                ),
+                100,
+                1
+              )
+          }),
+          ["request_id", "trip_id", "expected_revision", "items"]
+        ),
+        :delete
+      )
+    ]
+  end
+
+  @spec data_fields(String.t()) :: map()
+  def data_fields("destination"),
+    do: %{
+      "city_id" => S.integer(1),
+      "start_day" => S.integer(0, 29),
+      "end_day" => S.integer(0, 29)
+    }
+
+  def data_fields("accommodation") do
+    Map.merge(place_fields(), %{
+      "note" => S.string(),
+      "start_day" => S.integer(0, 29),
+      "end_day" => S.integer(0, 29),
+      "cost" => cost_schema()
+    })
+  end
+
+  def data_fields("transfer") do
+    Map.merge(
+      named_strings(
+        ~w(departure_time arrival_time note vessel_number carrier departure_station arrival_station)
+      ),
+      %{
+        "transport_mode" => S.enum(~w(flight train bus car taxi boat)),
+        "departure_city_id" => S.integer(1),
+        "arrival_city_id" => S.integer(1),
+        "day_index" => S.integer(0, 29),
+        "cost" => cost_schema()
+      }
+    )
+  end
+
+  def data_fields("activity") do
+    Map.merge(place_fields(), %{
+      "description" => S.string(),
+      "priority" => S.integer(1, 3),
+      "day_index" => S.integer(0, 29),
+      "position" => S.integer(0, 100),
+      "cost" => cost_schema()
+    })
+  end
+
+  def data_fields("note"),
+    do: %{"title" => S.string(200), "text" => S.string(), "position" => S.integer(0, 100)}
+
+  def data_fields("day_expense"),
+    do:
+      Map.merge(named_strings(~w(name link)), %{
+        "day_index" => S.integer(0, 29),
+        "position" => S.integer(0, 100),
+        "cost" => cost_schema()
+      })
+
+  def data_fields("expense"), do: %{"name" => S.string(200), "cost" => cost_schema()}
+
+  @spec trip_schema() :: map()
+  def trip_schema do
+    S.object(%{
+      "name" => S.string(200),
+      "status" => S.enum(~w(draft planned finished)),
+      "dates_unknown" => %{"type" => "boolean"},
+      "duration" => S.integer(1, 30),
+      "start_date" => S.string(10),
+      "end_date" => S.string(10),
+      "currency" => S.string(3),
+      "people_count" => S.integer(1, 100),
+      "private" => %{"type" => "boolean"}
+    })
+  end
+
+  defp item_schema(update?) do
+    %{
+      "anyOf" =>
+        Enum.map(@types, fn type ->
+          fields = %{
+            "type" => S.enum([type]),
+            "ref" => S.string(80),
+            "data" => S.object(data_fields(type))
+          }
+
+          fields = if update?, do: Map.put(fields, "id", S.integer(1)), else: fields
+          S.object(fields, ["type", "data"])
+        end)
+    }
+  end
+
+  defp cost_schema,
+    do: S.object(%{"amount" => S.string(30), "currency" => S.string(3)}, ["amount"])
+
+  defp place_fields,
+    do: %{"name" => S.string(200), "link" => S.string(2_000), "address" => S.string(500)}
+
+  defp named_strings(names), do: Map.new(names, &{&1, S.string()})
+
+  defp write_fields do
+    %{"request_id" => S.string(80), "dry_run" => %{"type" => "boolean"}}
+  end
+
+  defp edit_fields do
+    Map.merge(write_fields(), %{"trip_id" => S.string(36), "expected_revision" => S.string(64)})
+  end
+
+  defp tool(name, description, schema, mode) do
+    scope = if mode == :read, do: "travel:read", else: "travel:write"
+
+    %{
+      "name" => name,
+      "description" => description,
+      "inputSchema" => schema,
+      "annotations" => %{
+        "readOnlyHint" => mode == :read,
+        "destructiveHint" => mode in [:delete, :update],
+        "idempotentHint" => true,
+        "openWorldHint" => false
+      },
+      "securitySchemes" => [%{"type" => "oauth2", "scopes" => [scope]}]
+    }
+  end
+end

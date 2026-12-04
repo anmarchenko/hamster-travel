@@ -17,6 +17,21 @@ defmodule HamsterTravelWeb.Router do
     plug :accepts, ["json"]
   end
 
+  scope "/", HamsterTravelWeb.Mcp do
+    pipe_through [:browser, :require_authenticated_user]
+    get "/oauth/authorize", OAuthController, :authorize
+    post "/oauth/authorize", OAuthController, :approve
+  end
+
+  scope "/", HamsterTravelWeb.Mcp do
+    pipe_through :api
+    get "/.well-known/oauth-protected-resource", OAuthController, :resource
+    get "/.well-known/oauth-protected-resource/mcp", OAuthController, :resource
+    get "/.well-known/oauth-authorization-server", OAuthController, :metadata
+    post "/oauth/token", OAuthController, :token
+    post "/oauth/revoke", OAuthController, :revoke
+  end
+
   scope "/", HamsterTravelWeb do
     pipe_through [:browser, :require_authenticated_user]
 

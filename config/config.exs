@@ -64,6 +64,10 @@ config :logger, :console,
 # Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
+config :phoenix,
+       :filter_parameters,
+       ~w(password code code_verifier access_token refresh_token token consent client_secret)
+
 # Use Jason for currency and localisation
 config :ex_cldr,
   json_library: Jason

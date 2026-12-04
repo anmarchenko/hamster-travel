@@ -8,6 +8,7 @@ x-app: &app
     PHX_HOST: hamster-travel.tail920074.ts.net
     PHX_SCHEME: https
     PHX_PORT: "443"
+    MCP_REDIRECT_URIS: https://chatgpt.com/connector_platform_oauth_redirect
     PHX_CHECK_ORIGINS: https://hamster-travel.tail920074.ts.net,http://127.0.0.1:4400,http://192.168.4.90:4400
     PORT: "4000"
     POOL_SIZE: "10"

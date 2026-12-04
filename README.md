@@ -35,7 +35,8 @@ The refresh removes all dev trips, deleted-trip history, and backpacks across al
 users. It gives Bunny ownership of the production trips Andrey Marchenko can open
 (including public trips) and of the backpacks owned by Andrey or his friends.
 Imported trips start with empty participant lists. The refresh skips trip covers
-and strips embedded images from rich text. Dev accounts and logins are preserved.
+and strips embedded images from rich text. MCP write receipts are cleared with the replaced data;
+OAuth credentials are not copied from production. Dev accounts and logins are preserved.
 The dev replacement runs in one transaction.
 
 When adding, removing, or editing a migration, review
@@ -137,3 +138,10 @@ classes, add its template directory with `@source` in `app.css`.
 Build with `mix assets.build`, or use `mix assets.deploy` to verify minification
 and asset digests. The [Chromium tests](test/e2e/README.md) cover responsive
 navigation, dark mode, form styling, and icon sizing.
+
+## MCP and ChatGPT
+
+The [MCP v1 specification](docs/mcp.md) documents the authenticated `/mcp` endpoint,
+six batched travel-planning tools, OAuth linking, and shared planning instructions sent during initialization.
+Export the exact tool schemas with `mix mcp.spec --output docs/mcp-tools.json`.
+Connect the hosted endpoint directly as a custom MCP plugin in ChatGPT; no separate plugin package is needed.

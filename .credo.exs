@@ -69,7 +69,7 @@
         enabled: [
           # Application architecture
           {HamsterTravelChecks.ModulePlacement,
-           contexts: ~w(Accounts Geo Packing Planning Social),
+           contexts: ~w(Accounts Geo Mcp Packing Planning Social),
            infrastructure: ~w(Application Health Release Repo)},
 
           #

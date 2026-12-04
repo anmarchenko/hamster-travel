@@ -38,7 +38,8 @@ WHERE payload ?& ARRAY['trips', 'backpacks']
 \if :replace
 -- Keep the wipe and import in one transaction. List dependencies explicitly
 -- so a new foreign key stops the refresh instead of wiping additional tables.
-TRUNCATE trips_tombstones, trip_participants, expenses, budget_category_food_settings,
+-- Reset MCP write receipts with the travel data they describe; keep local OAuth credentials.
+TRUNCATE mcp_receipts, trips_tombstones, trip_participants, expenses, budget_category_food_settings,
   budget_categories, notes, day_expenses, activities, transfers, accommodations, destinations,
   trips, backpack_items, backpack_lists, backpacks RESTART IDENTITY;
 

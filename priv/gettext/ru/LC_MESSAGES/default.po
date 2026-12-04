@@ -1883,3 +1883,28 @@ msgstr "Доли на диаграмме не учитывают возврат�
 #, elixir-autogen, elixir-format
 msgid "Typical hotel night"
 msgstr "Средняя стоимость ночи в отеле"
+
+#: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:25
+#, elixir-autogen, elixir-format
+msgid "Allow"
+msgstr "Разрешить"
+
+#: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:9
+#, elixir-autogen, elixir-format
+msgid "Allow %{client} to access your travel plans?"
+msgstr "Разрешить %{client} доступ к вашим планам поездок?"
+
+#: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:7
+#, elixir-autogen, elixir-format
+msgid "Connect Hamster Travel"
+msgstr "Подключить Hamster Travel"
+
+#: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:15
+#, elixir-autogen, elixir-format
+msgid "Create trips and edit or delete itinerary items in trips you can edit."
+msgstr "Создавать поездки, редактировать и удалять элементы маршрута в доступных для редактирования поездках."
+
+#: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:12
+#, elixir-autogen, elixir-format
+msgid "Read trips that you can access, including private trip details and notes."
+msgstr "Читать доступные вам поездки, включая подробности личных поездок и заметки."

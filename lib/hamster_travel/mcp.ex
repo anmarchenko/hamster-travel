@@ -1,0 +1,423 @@
+defmodule HamsterTravel.Mcp do
+  @moduledoc "Authenticated, bounded travel planning operations shared by MCP transports."
+  import Ecto.Query
+
+  alias HamsterTravel.Accounts.User
+  alias HamsterTravel.Geo
+  alias HamsterTravel.Mcp.{Catalog, Receipt, Records, Schema}
+  alias HamsterTravel.Planning
+  alias HamsterTravel.Planning.{Policy, PubSub, Trip}
+  alias HamsterTravel.Repo
+
+  @spec call(User.t(), [String.t()], String.t(), map()) :: {:ok, map()} | {:error, map()}
+  def call(user, scopes, name, args) do
+    with %{} = tool <- Enum.find(Catalog.tools(), &(&1["name"] == name)),
+         :ok <- authorize_tool(tool, scopes),
+         :ok <- Schema.validate(args, tool["inputSchema"]) do
+      execute(Repo.preload(user, :friendships, force: true), name, args)
+    else
+      nil -> {:error, %{code: "unknown_tool", message: "Unknown tool"}}
+      error -> error
+    end
+  end
+
+  defp authorize_tool(tool, scopes) do
+    [scheme] = tool["securitySchemes"]
+
+    if Enum.all?(scheme["scopes"], &(&1 in scopes)),
+      do: :ok,
+      else:
+        {:error,
+         %{code: "insufficient_scope", message: "Reconnect with the required travel scope"}}
+  end
+
+  defp execute(user, "search_trips", args) do
+    limit = args["limit"] || 20
+    offset = args["offset"] || 0
+    query = Trip |> Policy.user_trip_visibility_scope(user) |> filter_search(args)
+
+    trips =
+      Repo.all(
+        from t in query,
+          order_by: [desc: t.inserted_at, asc: t.id],
+          offset: ^offset,
+          limit: ^(limit + 1),
+          select: map(t, ^Records.summary_fields())
+      )
+
+    {:ok,
+     %{
+       trips: trips |> Enum.take(limit) |> Enum.map(&Records.summary/1),
+       next_offset: if(length(trips) > limit, do: offset + limit)
+     }}
+  end
+
+  defp execute(user, "get_trip", args) do
+    case fetch_trip(user, args["trip_id"]) do
+      nil -> {:error, %{code: "not_found", message: "Trip not found"}}
+      trip -> {:ok, read_trip(trip, user, args)}
+    end
+  end
+
+  defp execute(_user, "search_cities", args) do
+    results =
+      Enum.map(args["queries"], fn query ->
+        cities =
+          Enum.map(Geo.search_cities(query), fn city ->
+            %{
+              id: city.id,
+              name: city.name,
+              name_ru: city.name_ru,
+              country: city.country_code,
+              region: city.region_name,
+              lat: city.lat,
+              lon: city.lon
+            }
+          end)
+
+        %{query: query, cities: cities}
+      end)
+
+    {:ok, %{results: results}}
+  end
+
+  defp execute(user, name, args) do
+    PubSub.without_broadcasts(fn ->
+      Repo.transaction(fn -> write(user, name, args) end)
+    end)
+    |> case do
+      {:ok, {:written, result, trip}} ->
+        PubSub.broadcast({:ok, trip}, [:trip, :updated], trip.id)
+        {:ok, result}
+
+      {:ok, {:replayed, result}} ->
+        {:ok, result}
+
+      {:error, {:preview, result}} ->
+        {:ok, Map.put(result, :dry_run, true)}
+
+      {:error, _reason} = error ->
+        error
+    end
+  end
+
+  defp filter_search(query, args) do
+    query =
+      if args["status"] in [nil, "all"],
+        do: query,
+        else: where(query, [t], t.status == ^status(args["status"]))
+
+    if args["query"] in [nil, ""] do
+      query
+    else
+      pattern = "%" <> String.replace(args["query"], ["%", "_", "\\"], " ") <> "%"
+      where(query, [t], ilike(t.name, ^pattern) or ilike(t.search_text, ^pattern))
+    end
+  end
+
+  defp fetch_trip(user, id, lock \\ false) do
+    case Ecto.UUID.cast(id) do
+      {:ok, id} -> fetch_valid_trip(user, id, lock)
+      _ -> nil
+    end
+  end
+
+  defp fetch_valid_trip(user, id, lock) do
+    query = from t in Trip, where: t.id == ^id
+    query = Policy.user_trip_visibility_scope(query, user)
+    query = if lock, do: lock(query, "FOR UPDATE"), else: query
+
+    case Repo.one(query) do
+      nil -> nil
+      trip -> Planning.get_trip!(trip.id)
+    end
+  end
+
+  defp read_trip(trip, user, args) do
+    offset = args["offset"] || 0
+    limit = args["limit"] || 100
+    sections = args["sections"] || ~w(destinations accommodations transfers activities)
+    selected = Enum.map(sections, &String.to_existing_atom/1)
+
+    data =
+      Map.new(selected, fn section ->
+        records =
+          trip
+          |> Map.fetch!(section)
+          |> Records.ordered(section)
+          |> Enum.filter(&in_days?(&1, args["days"]))
+
+        entries =
+          records
+          |> Enum.drop(offset)
+          |> Enum.take(limit)
+          |> Enum.map(&Records.serialize(&1, section, args["detail"] || "summary"))
+
+        {section,
+         %{
+           items: entries,
+           total: length(records),
+           next_offset: if(length(records) > offset + limit, do: offset + limit)
+         }}
+      end)
+
+    Map.merge(data, %{
+      trip: Records.summary(trip),
+      revision: Records.revision(trip),
+      editable: Policy.authorized?(:edit, trip, user)
+    })
+  end
+
+  defp in_days?(_record, nil), do: true
+  defp in_days?(%{day_index: day}, days), do: day in days
+
+  defp in_days?(%{start_day: first, end_day: last}, days),
+    do: Enum.any?(days, &(&1 in first..last))
+
+  defp in_days?(_record, _days), do: true
+
+  defp write(user, name, args) do
+    # Serializes retries by this user, including whole-trip creates with no trip ID yet.
+    Repo.one!(from u in User, where: u.id == ^user.id, lock: "FOR UPDATE")
+    fingerprint = :crypto.hash(:sha256, :erlang.term_to_binary({name, args}, [:deterministic]))
+    receipt = Repo.get_by(Receipt, user_id: user.id, request_id: args["request_id"])
+
+    case receipt do
+      %Receipt{fingerprint: ^fingerprint, result: result} ->
+        {:replayed, result}
+
+      %Receipt{} ->
+        fail("idempotency_conflict", "request_id was already used with different arguments")
+
+      nil ->
+        perform_write(user, name, args, fingerprint)
+    end
+  end
+
+  defp perform_write(user, name, args, fingerprint) do
+    if args["request_id"] == "", do: fail("invalid_arguments", "request_id must not be empty")
+    trip = prepare_trip(user, name, args)
+
+    results =
+      args
+      |> Map.get("items", [])
+      |> Enum.with_index()
+      |> Enum.map(fn {item, index} ->
+        change_item(trip, name, item, index)
+      end)
+
+    trip = Planning.get_trip!(trip.id)
+    trip = maybe_move_day(trip, user, args["move_day"])
+    validate_all_days(trip)
+
+    result = %{
+      trip_id: trip.id,
+      url: HamsterTravelWeb.Endpoint.url() <> "/trips/" <> trip.slug,
+      revision: Records.revision(trip),
+      results: results
+    }
+
+    if args["dry_run"], do: Repo.rollback({:preview, result})
+
+    Repo.insert!(%Receipt{
+      user_id: user.id,
+      request_id: args["request_id"],
+      fingerprint: fingerprint,
+      result: result |> Jason.encode!() |> Jason.decode!()
+    })
+
+    {:written, result, trip}
+  end
+
+  defp prepare_trip(user, "create_trip", args) do
+    defaults = %{
+      "status" => "draft",
+      "private" => true,
+      "currency" => "EUR",
+      "people_count" => 2,
+      "dates_unknown" => true,
+      "duration" => 1
+    }
+
+    attrs = Map.merge(defaults, args["trip"])
+
+    Planning.create_trip(trip_attrs(attrs), user) |> unwrap()
+  end
+
+  defp prepare_trip(user, _name, args) do
+    trip = fetch_trip(user, args["trip_id"], true) || fail("not_found", "Trip not found")
+
+    unless Policy.authorized?(:edit, trip, user),
+      do: fail("forbidden", "Trip is read-only for this account")
+
+    unless Records.revision(trip) == args["expected_revision"],
+      do: fail("revision_conflict", "Trip changed; read it again before applying edits")
+
+    case args["trip"] do
+      nil -> trip
+      attrs -> Planning.update_trip(trip, trip_attrs(attrs)) |> unwrap()
+    end
+  end
+
+  defp trip_attrs(attrs) do
+    if attrs["currency"], do: money(%{"amount" => "0", "currency" => attrs["currency"]}, "EUR")
+    attrs = infer_known_dates(attrs)
+    if attrs["status"], do: Map.update!(attrs, "status", &status/1), else: attrs
+  end
+
+  defp infer_known_dates(%{"start_date" => _} = attrs), do: Map.put(attrs, "dates_unknown", false)
+  defp infer_known_dates(attrs), do: attrs
+
+  defp status("draft"), do: Trip.draft()
+  defp status("planned"), do: Trip.planned()
+  defp status("finished"), do: Trip.finished()
+
+  defp change_item(trip, name, item, index) do
+    {section, create, update, delete} = Records.entities()[item["type"]]
+    existing = find_item(trip, section, item["id"])
+
+    result =
+      if name == "delete_trip_items" do
+        delete.(existing)
+      else
+        attrs = item_attrs(trip, item, existing)
+        if existing, do: update.(existing, attrs), else: create.(trip, attrs)
+      end
+
+    record = unwrap(result, index)
+    %{index: index, type: item["type"], id: record.id, ref: item["ref"]}
+  end
+
+  defp find_item(_trip, _section, nil), do: nil
+
+  defp find_item(trip, section, id) do
+    # Refresh the collection so later operations can reference changes from this batch.
+    trip = Planning.get_trip!(trip.id)
+
+    record =
+      Enum.find(Map.fetch!(trip, section), &(&1.id == id)) ||
+        fail("not_found", "Item not found in trip")
+
+    if section == :expenses and not standalone?(record),
+      do: fail("invalid_arguments", "Edit linked expenses using the parent item's cost")
+
+    record
+  end
+
+  defp standalone?(expense) do
+    Enum.all?(
+      ~w(activity_id accommodation_id transfer_id day_expense_id budget_category_id)a,
+      &is_nil(Map.get(expense, &1))
+    )
+  end
+
+  defp item_attrs(trip, item, existing) do
+    attrs = item["data"] |> sanitize() |> add_expense(item["type"], trip, existing)
+
+    attrs =
+      if item["type"] == "activity" and is_nil(existing),
+        do: Map.put_new(attrs, "priority", 2),
+        else: attrs
+
+    attrs =
+      if item["type"] in ~w(activity day_expense) and Map.has_key?(attrs, "day_index") and
+           (is_nil(existing) or attrs["day_index"] != existing.day_index),
+         do: Map.put_new(attrs, "position", :last),
+         else: attrs
+
+    validate_city_ids(attrs)
+    attrs
+  end
+
+  defp sanitize(attrs) do
+    Enum.reduce(attrs, %{}, fn {key, value}, result ->
+      value =
+        if key in ~w(text description note), do: HtmlSanitizeEx.basic_html(value), else: value
+
+      if key == "link" and value != "" and URI.parse(value).scheme not in ["https", "http"],
+        do: fail("invalid_arguments", "Links must use HTTP or HTTPS")
+
+      Map.put(result, key, value)
+    end)
+  end
+
+  defp add_expense(attrs, type, trip, existing) do
+    case Map.pop(attrs, "cost") do
+      {nil, attrs} ->
+        attrs
+
+      {cost, attrs} ->
+        expense = %{"price" => money(cost, trip.currency), "trip_id" => trip.id}
+
+        expense =
+          case existing do
+            %{expense: %{id: id}} -> Map.put(expense, "id", id)
+            _ -> expense
+          end
+
+        if type == "expense",
+          do: Map.merge(attrs, expense),
+          else: Map.put(attrs, "expense", expense)
+    end
+  end
+
+  defp money(cost, currency) do
+    unless Regex.match?(~r/^\d{1,12}(\.\d{1,4})?$/, cost["amount"]),
+      do:
+        fail(
+          "invalid_arguments",
+          "Cost must be a non-negative decimal with up to 12 integer and 4 fractional digits"
+        )
+
+    case Money.new(cost["currency"] || currency, cost["amount"]) do
+      %Money{amount: amount} = price ->
+        if Decimal.compare(amount, 0) == :lt,
+          do: fail("invalid_arguments", "Cost cannot be negative")
+
+        price
+
+      _ ->
+        fail("invalid_arguments", "Invalid monetary amount or currency")
+    end
+  end
+
+  defp validate_city_ids(attrs) do
+    Enum.each(~w(city_id departure_city_id arrival_city_id), fn key ->
+      if attrs[key] && is_nil(Geo.get_city(attrs[key])),
+        do: fail("invalid_arguments", "Unknown city ID")
+    end)
+  end
+
+  defp maybe_move_day(trip, _user, nil), do: trip
+
+  defp maybe_move_day(trip, user, %{"from" => from, "to" => to}),
+    do: Planning.move_trip_day(trip, from, to, user) |> unwrap()
+
+  defp validate_all_days(trip) do
+    Enum.each(
+      [:destinations, :accommodations, :transfers, :activities, :day_expenses],
+      fn section ->
+        Enum.each(Map.fetch!(trip, section), fn record ->
+          days =
+            if Map.has_key?(record, :day_index),
+              do: [record.day_index],
+              else: [record.start_day, record.end_day]
+
+          unless Enum.all?(days, &(&1 in 0..(trip.duration - 1))),
+            do: fail("invalid_arguments", "Item day must be within trip duration")
+        end)
+      end
+    )
+  end
+
+  defp unwrap(result, index \\ nil)
+  defp unwrap({:ok, record}, _index), do: record
+
+  defp unwrap({:error, %Ecto.Changeset{} = changeset}, index) do
+    errors = Ecto.Changeset.traverse_errors(changeset, fn {message, _opts} -> message end)
+    Repo.rollback(%{code: "validation_error", index: index, fields: errors})
+  end
+
+  defp unwrap({:error, reason}, _index), do: fail("validation_error", to_string(reason))
+  defp fail(code, message), do: Repo.rollback(%{code: code, message: message})
+end

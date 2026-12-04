@@ -1,5 +1,29 @@
 import Config
 
+# Pre-registered public OAuth client. Redirect URIs must exactly match those shown by the MCP client.
+mcp_redirect_uris = System.get_env("MCP_REDIRECT_URIS", "") |> String.split(",", trim: true)
+
+if Enum.any?(mcp_redirect_uris, fn value ->
+     uri = URI.parse(value)
+
+     uri.scheme != "https" or is_nil(uri.host) or not is_nil(uri.fragment) or
+       not is_nil(uri.userinfo)
+   end) do
+  raise "MCP_REDIRECT_URIS must contain exact HTTPS callback URLs without fragments or userinfo"
+end
+
+config :hamster_travel,
+       :mcp_clients,
+       if(mcp_redirect_uris == [],
+         do: %{},
+         else: %{
+           "hamster-travel" => %{
+             name: "Hamster Travel travel planner",
+             redirect_uris: mcp_redirect_uris
+           }
+         }
+       )
+
 config :hamster_travel, :mapbox,
   access_token: System.get_env("MAPBOX_ACCESS_TOKEN"),
   style_url: System.get_env("MAPBOX_STYLE_URL")

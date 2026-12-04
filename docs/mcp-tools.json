@@ -1,0 +1,1334 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Find accessible trips by name or destination; returns compact summaries, never itineraries.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "query": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "all",
+              "draft",
+              "planned",
+              "finished"
+            ]
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "name": "search_trips",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:read"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read a trip and its revision. Select sections and day indices to reduce tokens; notes are trip-wide.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "maximum": 29,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "maxItems": 30,
+            "minItems": 0,
+            "type": "array"
+          },
+          "detail": {
+            "enum": [
+              "summary",
+              "full"
+            ]
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "offset": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sections": {
+            "items": {
+              "enum": [
+                "destinations",
+                "accommodations",
+                "transfers",
+                "activities",
+                "notes",
+                "day_expenses",
+                "expenses"
+              ]
+            },
+            "maxItems": 7,
+            "minItems": 0,
+            "type": "array"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "trip_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_trip",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:read"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Resolve up to 20 city names in one call. Use returned IDs for destinations and transfers.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "queries": {
+            "items": {
+              "maxLength": 100,
+              "type": "string"
+            },
+            "maxItems": 20,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "type": "object"
+      },
+      "name": "search_cities",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:read"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create a private draft and up to 100 itinerary items atomically. Use request_id for safe retries.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "city_id": {
+                          "maximum": 2147483647,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "end_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "start_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "destination"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "address": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "end_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "link": {
+                          "maxLength": 2000,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "note": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "start_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "accommodation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "arrival_city_id": {
+                          "maximum": 2147483647,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "arrival_station": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "arrival_time": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "carrier": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "day_index": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "departure_city_id": {
+                          "maximum": 2147483647,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "departure_station": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "departure_time": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "note": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "transport_mode": {
+                          "enum": [
+                            "flight",
+                            "train",
+                            "bus",
+                            "car",
+                            "taxi",
+                            "boat"
+                          ]
+                        },
+                        "vessel_number": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "address": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "day_index": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "description": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "link": {
+                          "maxLength": 2000,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "position": {
+                          "maximum": 100,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "priority": {
+                          "maximum": 3,
+                          "minimum": 1,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "activity"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "position": {
+                          "maximum": 100,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "text": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "title": {
+                          "maxLength": 200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "note"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "day_index": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "link": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "position": {
+                          "maximum": 100,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "day_expense"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "expense"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "maxItems": 100,
+            "minItems": 0,
+            "type": "array"
+          },
+          "request_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "trip": {
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "maxLength": 3,
+                "type": "string"
+              },
+              "dates_unknown": {
+                "type": "boolean"
+              },
+              "duration": {
+                "maximum": 30,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "end_date": {
+                "maxLength": 10,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 200,
+                "type": "string"
+              },
+              "people_count": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "private": {
+                "type": "boolean"
+              },
+              "start_date": {
+                "maxLength": 10,
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "draft",
+                  "planned",
+                  "finished"
+                ]
+              }
+            },
+            "required": [],
+            "type": "object"
+          }
+        },
+        "required": [
+          "request_id",
+          "trip"
+        ],
+        "type": "object"
+      },
+      "name": "create_trip",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:write"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Atomically patch trip metadata and upsert items; id absent creates, id present updates. Requires revision.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "anyOf": [
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "city_id": {
+                          "maximum": 2147483647,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "end_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "start_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "destination"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "address": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "end_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "link": {
+                          "maxLength": 2000,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "note": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "start_day": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "accommodation"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "arrival_city_id": {
+                          "maximum": 2147483647,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "arrival_station": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "arrival_time": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "carrier": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "day_index": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "departure_city_id": {
+                          "maximum": 2147483647,
+                          "minimum": 1,
+                          "type": "integer"
+                        },
+                        "departure_station": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "departure_time": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "note": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "transport_mode": {
+                          "enum": [
+                            "flight",
+                            "train",
+                            "bus",
+                            "car",
+                            "taxi",
+                            "boat"
+                          ]
+                        },
+                        "vessel_number": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "transfer"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "address": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "day_index": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "description": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "link": {
+                          "maxLength": 2000,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        },
+                        "position": {
+                          "maximum": 100,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "priority": {
+                          "maximum": 3,
+                          "minimum": 1,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "activity"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "position": {
+                          "maximum": 100,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "text": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "title": {
+                          "maxLength": 200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "note"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "day_index": {
+                          "maximum": 29,
+                          "minimum": 0,
+                          "type": "integer"
+                        },
+                        "link": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "name": {
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "position": {
+                          "maximum": 100,
+                          "minimum": 0,
+                          "type": "integer"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "day_expense"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "cost": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "amount": {
+                              "maxLength": 30,
+                              "type": "string"
+                            },
+                            "currency": {
+                              "maxLength": 3,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "amount"
+                          ],
+                          "type": "object"
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "expense"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "maxItems": 100,
+            "minItems": 0,
+            "type": "array"
+          },
+          "move_day": {
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "maximum": 29,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "to": {
+                "maximum": 29,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "type": "object"
+          },
+          "request_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "trip": {
+            "additionalProperties": false,
+            "properties": {
+              "currency": {
+                "maxLength": 3,
+                "type": "string"
+              },
+              "dates_unknown": {
+                "type": "boolean"
+              },
+              "duration": {
+                "maximum": 30,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "end_date": {
+                "maxLength": 10,
+                "type": "string"
+              },
+              "name": {
+                "maxLength": 200,
+                "type": "string"
+              },
+              "people_count": {
+                "maximum": 100,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "private": {
+                "type": "boolean"
+              },
+              "start_date": {
+                "maxLength": 10,
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "draft",
+                  "planned",
+                  "finished"
+                ]
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "trip_id",
+          "expected_revision"
+        ],
+        "type": "object"
+      },
+      "name": "update_trip",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:write"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Delete explicitly selected itinerary items atomically. Does not delete the trip itself.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "type": {
+                  "enum": [
+                    "destination",
+                    "accommodation",
+                    "transfer",
+                    "activity",
+                    "note",
+                    "day_expense",
+                    "expense"
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array"
+          },
+          "request_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "trip_id",
+          "expected_revision",
+          "items"
+        ],
+        "type": "object"
+      },
+      "name": "delete_trip_items",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:write"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    }
+  ]
+}
