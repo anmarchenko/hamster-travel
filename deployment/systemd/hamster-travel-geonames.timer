@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Hamster Travel GeoNames weekly on Sunday at 04:00 Berlin time
+
+[Timer]
+OnCalendar=Sun *-*-* 04:00:00 Europe/Berlin
+Unit=hamster-travel-geonames-production.service
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

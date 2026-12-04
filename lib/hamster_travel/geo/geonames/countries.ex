@@ -6,8 +6,8 @@ defmodule HamsterTravel.Geo.Geonames.Countries do
       {:ok, countries} ->
         CountriesImporter.process(countries)
 
-      _ ->
-        nil
+      {:error, _reason} = error ->
+        error
     end
   end
 end

@@ -30,7 +30,7 @@ defmodule HamsterTravel.Geo.Geonames.Client do
         if resp.status < 400 do
           Logger.info("Features downloaded for #{country_code}")
 
-          parse_geonames_archive(resp)
+          parse_geonames_archive(resp, country_code)
         else
           Logger.error("Failed to download features for #{country_code}: #{inspect(resp)}")
           {:error, "HTTP error: #{resp.status}"}
@@ -50,7 +50,7 @@ defmodule HamsterTravel.Geo.Geonames.Client do
         if resp.status < 400 do
           Logger.info("Alternate names downloaded for #{country_code}")
 
-          parse_geonames_archive(resp)
+          parse_geonames_archive(resp, country_code)
         else
           Logger.error("Failed to download alternate names for #{country_code}: #{inspect(resp)}")
           {:error, "HTTP error: #{resp.status}"}
@@ -62,14 +62,40 @@ defmodule HamsterTravel.Geo.Geonames.Client do
     end
   end
 
-  defp parse_geonames_archive(%Req.Response{body: [{~c"readme.txt", _}, {_, csv}]}) do
-    {:ok, csv}
+  defp parse_geonames_archive(%Req.Response{body: <<"PK", _::binary>> = zip}, country_code) do
+    case :zip.extract(zip, [:memory]) do
+      {:ok, files} -> extract_country_file(files, country_code)
+      {:error, reason} -> {:error, {:invalid_archive, reason}}
+    end
   end
 
-  # suboptimal - test-only case in production code!!
-  defp parse_geonames_archive(%Req.Response{body: csv}), do: {:ok, csv}
+  defp parse_geonames_archive(%Req.Response{body: files}, country_code) when is_list(files) do
+    extract_country_file(files, country_code)
+  end
+
+  defp parse_geonames_archive(%Req.Response{body: text}, _country_code) when is_binary(text) do
+    validate_text(text)
+  end
+
+  defp extract_country_file(files, country_code) do
+    case List.keyfind(files, String.to_charlist("#{country_code}.txt"), 0) do
+      {_, text} -> validate_text(text)
+      nil -> {:error, :missing_country_file}
+    end
+  end
+
+  defp validate_text(text) do
+    if String.valid?(text) and String.contains?(text, "\t") do
+      {:ok, text}
+    else
+      {:error, :invalid_dump}
+    end
+  end
 
   defp options do
-    Application.get_env(:hamster_travel, :geonames_req_options, [])
+    Keyword.merge(
+      [receive_timeout: 120_000],
+      Application.get_env(:hamster_travel, :geonames_req_options, [])
+    )
   end
 end

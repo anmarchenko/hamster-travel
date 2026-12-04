@@ -111,6 +111,15 @@ services:
     healthcheck:
       disable: true
 
+  geo-update:
+    <<: *app
+    profiles: [ops]
+    restart: "no"
+    command: [/app/bin/hamster_travel, eval, HamsterTravel.Release.update_geonames]
+    cpus: 2
+    healthcheck:
+      disable: true
+
 volumes:
   postgres_data:
     name: hamster-travel-production-postgres-18

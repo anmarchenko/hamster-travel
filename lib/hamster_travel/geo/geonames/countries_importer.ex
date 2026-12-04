@@ -19,6 +19,12 @@ defmodule HamsterTravel.Geo.Geonames.CountriesImporter do
         country_data == nil || Enum.member?(@non_existing_countries, country_data[:iso])
       end)
 
+    import_countries(countries)
+  end
+
+  defp import_countries([]), do: {:error, :empty_countries}
+
+  defp import_countries(countries) do
     {entries_count, _} =
       Repo.insert_all(
         Country,
@@ -28,6 +34,7 @@ defmodule HamsterTravel.Geo.Geonames.CountriesImporter do
       )
 
     Logger.info("Imported #{entries_count} countries")
+    {:ok, %{countries: entries_count, country_codes: Enum.map(countries, & &1.iso)}}
   end
 
   defp parse_country([

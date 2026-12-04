@@ -6,6 +6,7 @@ defmodule HamsterTravel.Release do
   @app :hamster_travel
 
   alias HamsterTravel.Accounts.UserAvatar
+  alias HamsterTravel.Geo.Geonames
 
   @waffle_check_image Base.decode64!(
                         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
@@ -22,6 +23,25 @@ defmodule HamsterTravel.Release do
   def rollback(repo, version) do
     load_app()
     {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :down, to: version))
+  end
+
+  @doc "Runs the GeoNames update without starting the web server or PDF workers."
+  @spec update_geonames() :: :ok
+  def update_geonames do
+    Logger.configure(level: :info)
+    load_app()
+    ensure_started!(:req)
+
+    for repo <- repos() do
+      {:ok, result, _} = Ecto.Migrator.with_repo(repo, fn _repo -> Geonames.import() end)
+
+      case result do
+        {:ok, summary} -> IO.puts("GeoNames update succeeded: #{inspect(summary)}")
+        {:error, reason} -> raise "GeoNames update failed: #{inspect(reason)}"
+      end
+    end
+
+    :ok
   end
 
   @doc """

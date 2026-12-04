@@ -1,0 +1,18 @@
+[Unit]
+Description=Refresh Hamster Travel development GeoNames data
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=oneshot
+User=marvin
+WorkingDirectory=/home/marvin/Projects/hamster-travel
+ExecStart=/home/marvin/Projects/hamster-travel/scripts/update-geonames dev
+Environment=PATH=/home/marvin/.local/share/mise/shims:/usr/local/bin:/usr/bin
+TimeoutStartSec=4h
+Nice=10
+MemoryMax=6G
+CPUQuota=200%
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true

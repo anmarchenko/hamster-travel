@@ -1,5 +1,8 @@
 defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
+  import Ecto.Query
+
   alias HamsterTravel.Geo.{City, Region}
+  alias HamsterTravel.Geo.Geonames.RegionCodes
   alias HamsterTravel.Repo
 
   defmodule FeaturesImportData do
@@ -31,13 +34,18 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
         end
       )
 
+    region_links = RegionCodes.prepare(features.regions, country_code)
+
     {regions_count, _} =
       Repo.insert_all(
         Region,
         features.regions,
-        on_conflict: {:replace_all_except, [:id, :inserted_at]},
+        on_conflict:
+          update_query(Region, [:name, :country_code, :region_code, :lat, :lon, :updated_at]),
         conflict_target: :geonames_id
       )
+
+    :ok = RegionCodes.restore(region_links)
 
     Logger.info("Imported #{regions_count} regions for #{country_code}")
 
@@ -50,7 +58,16 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
           Repo.insert_all(
             City,
             chunk,
-            on_conflict: {:replace_all_except, [:id, :inserted_at]},
+            on_conflict:
+              update_query(City, [
+                :name,
+                :country_code,
+                :region_code,
+                :lat,
+                :lon,
+                :population,
+                :updated_at
+              ]),
             conflict_target: :geonames_id
           )
 
@@ -58,6 +75,18 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
       end)
 
     Logger.info("Imported #{cities_count} cities for #{country_code}")
+    {:ok, %{regions: regions_count, cities: cities_count}}
+  end
+
+  # A missing translation in a new dump must not erase a previously imported name.
+  defp update_query(schema, fields) do
+    replacements =
+      Enum.map(fields, &{&1, dynamic(fragment("EXCLUDED.?", identifier(^Atom.to_string(&1))))})
+
+    from(row in schema,
+      update: [set: ^replacements],
+      update: [set: [name_ru: fragment("COALESCE(EXCLUDED.name_ru, ?)", row.name_ru)]]
+    )
   end
 
   defp parse_feature(

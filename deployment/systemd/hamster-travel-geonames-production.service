@@ -1,0 +1,14 @@
+[Unit]
+Description=Refresh Hamster Travel production GeoNames data after development succeeds
+Requires=hamster-travel-geonames-dev.service
+After=hamster-travel-geonames-dev.service network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/marvin/Projects/hamster-travel
+ExecStart=/home/marvin/Projects/hamster-travel/scripts/update-geonames production
+TimeoutStartSec=4h
+Nice=10
+UMask=0077
+PrivateTmp=true
