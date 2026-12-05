@@ -167,6 +167,30 @@ body[data-offline-readonly] [data-offline-lock] :is(
 }
 
 /* Rich Text Editor Styles */
+.formatted-content ul:not([data-task-list="true"]) {
+    @apply list-disc pl-5;
+}
+
+.formatted-content ol {
+    @apply list-decimal pl-5;
+}
+
+.formatted-content h1, .formatted-text-area h1 {
+    @apply text-2xl font-semibold;
+}
+
+.formatted-content h2, .formatted-text-area h2 {
+    @apply text-xl font-semibold;
+}
+
+.formatted-content :is(h3, h4, h5, h6), .formatted-text-area :is(h3, h4, h5, h6) {
+    @apply text-lg font-semibold;
+}
+
+.formatted-content blockquote {
+    @apply border-l-4 border-zinc-300 pl-4;
+}
+
 .toolbar-btn {
     @apply p-1.5 rounded-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors duration-200;
     @apply text-gray-600 dark:text-gray-400;

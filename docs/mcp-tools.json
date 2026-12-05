@@ -54,7 +54,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read a trip and its revision. Select sections and day indices to reduce tokens; notes are trip-wide.",
+      "description": "Read a trip/revision; full prose is Markdown. Select sections/days to reduce tokens; notes are trip-wide.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -163,7 +163,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a private draft and up to 100 itinerary items atomically. Use request_id for safe retries.",
+      "description": "Create a private draft and up to 100 items atomically. Prose is Markdown. Use request_id for safe retries.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -680,7 +680,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Atomically patch trip metadata and upsert items; id absent creates, id present updates. Requires revision.",
+      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -802,6 +802,35 @@
                       "maxLength": 80,
                       "type": "string"
                     },
+                    "text_edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "field": {
+                            "enum": [
+                              "note"
+                            ]
+                          },
+                          "find": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          },
+                          "replace": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "find",
+                          "replace"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 20,
+                      "minItems": 1,
+                      "type": "array"
+                    },
                     "type": {
                       "enum": [
                         "accommodation"
@@ -903,6 +932,35 @@
                       "maxLength": 80,
                       "type": "string"
                     },
+                    "text_edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "field": {
+                            "enum": [
+                              "note"
+                            ]
+                          },
+                          "find": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          },
+                          "replace": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "find",
+                          "replace"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 20,
+                      "minItems": 1,
+                      "type": "array"
+                    },
                     "type": {
                       "enum": [
                         "transfer"
@@ -982,6 +1040,35 @@
                       "maxLength": 80,
                       "type": "string"
                     },
+                    "text_edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "field": {
+                            "enum": [
+                              "description"
+                            ]
+                          },
+                          "find": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          },
+                          "replace": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "find",
+                          "replace"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 20,
+                      "minItems": 1,
+                      "type": "array"
+                    },
                     "type": {
                       "enum": [
                         "activity"
@@ -1025,6 +1112,35 @@
                     "ref": {
                       "maxLength": 80,
                       "type": "string"
+                    },
+                    "text_edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "field": {
+                            "enum": [
+                              "text"
+                            ]
+                          },
+                          "find": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          },
+                          "replace": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "find",
+                          "replace"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 20,
+                      "minItems": 1,
+                      "type": "array"
                     },
                     "type": {
                       "enum": [
@@ -1182,6 +1298,9 @@
             ],
             "type": "object"
           },
+          "recalculate_budget": {
+            "type": "boolean"
+          },
           "request_id": {
             "maxLength": 80,
             "type": "string"
@@ -1261,7 +1380,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Delete explicitly selected itinerary items atomically. Does not delete the trip itself.",
+      "description": "Delete explicitly requested items atomically. Linked expenses require delete_cost=true. Never infer removal from cleanup.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1276,6 +1395,9 @@
             "items": {
               "additionalProperties": false,
               "properties": {
+                "delete_cost": {
+                  "type": "boolean"
+                },
                 "id": {
                   "maximum": 2147483647,
                   "minimum": 1,

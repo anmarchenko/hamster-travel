@@ -41,6 +41,8 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
 
     assert initialized["result"]["protocolVersion"] == "2025-11-25"
     assert initialized["result"]["capabilities"]["tools"] == %{"listChanged" => false}
+    assert initialized["result"]["instructions"] =~ "accept and return Markdown"
+    assert initialized["result"]["instructions"] =~ "- [ ] / - [x] todos"
     tools = rpc(tokens, "tools/list") |> json_response(200)
     assert length(tools["result"]["tools"]) == 6
 

@@ -137,7 +137,7 @@ defmodule HamsterTravel.Mcp.PlanningTest do
     assert updated_trip.name == "Updated family trip"
     assert Enum.find(updated_trip.activities, &(&1.name == "Museum")).day_index == 2
     assert Enum.find(updated_trip.activities, &(&1.name == "Park")).day_index == 0
-    assert hd(updated_trip.notes).text == "Local dishes"
+    assert hd(updated_trip.notes).text == "<p>Local dishes</p>"
     assert Records.revision(updated_trip) == result.revision
     assert Records.revision(Planning.get_trip!(trip.id)) == result.revision
     refute_received {_, _}
@@ -473,7 +473,10 @@ defmodule HamsterTravel.Mcp.PlanningTest do
       end)
 
     {:ok, updated} = call(user, "update_trip", edit(first, %{"items" => patches}))
-    deletions = Enum.map(first.results, &%{"type" => &1.type, "id" => &1.id})
+
+    deletions =
+      Enum.map(first.results, &%{"type" => &1.type, "id" => &1.id, "delete_cost" => true})
+
     assert {:ok, _} = call(user, "delete_trip_items", edit(updated, %{"items" => deletions}))
     trip = Planning.get_trip!(first.trip_id)
 

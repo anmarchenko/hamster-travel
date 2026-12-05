@@ -30,7 +30,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "get_trip",
-        "Read a trip and its revision. Select sections and day indices to reduce tokens; notes are trip-wide.",
+        "Read a trip/revision; full prose is Markdown. Select sections/days to reduce tokens; notes are trip-wide.",
         S.object(
           %{
             "trip_id" => S.string(36),
@@ -52,7 +52,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "create_trip",
-        "Create a private draft and up to 100 itinerary items atomically. Use request_id for safe retries.",
+        "Create a private draft and up to 100 items atomically. Prose is Markdown. Use request_id for safe retries.",
         S.object(
           Map.merge(write_fields(), %{
             "trip" => trip_schema(),
@@ -64,11 +64,12 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "update_trip",
-        "Atomically patch trip metadata and upsert items; id absent creates, id present updates. Requires revision.",
+        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
         S.object(
           Map.merge(edit_fields(), %{
             "trip" => trip_schema(),
             "items" => S.array(item_schema(true)),
+            "recalculate_budget" => %{"type" => "boolean"},
             "move_day" =>
               S.object(%{"from" => S.integer(0, 29), "to" => S.integer(0, 29)}, ["from", "to"])
           }),
@@ -78,13 +79,17 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "delete_trip_items",
-        "Delete explicitly selected itinerary items atomically. Does not delete the trip itself.",
+        "Delete explicitly requested items atomically. Linked expenses require delete_cost=true. Never infer removal from cleanup.",
         S.object(
           Map.merge(edit_fields(), %{
             "items" =>
               S.array(
                 S.object(
-                  %{"type" => S.enum(@types), "id" => S.integer(1)},
+                  %{
+                    "type" => S.enum(@types),
+                    "id" => S.integer(1),
+                    "delete_cost" => %{"type" => "boolean"}
+                  },
                   ["type", "id"]
                 ),
                 100,
@@ -178,10 +183,41 @@ defmodule HamsterTravel.Mcp.Catalog do
             "data" => S.object(data_fields(type))
           }
 
-          fields = if update?, do: Map.put(fields, "id", S.integer(1)), else: fields
+          fields =
+            if update? do
+              fields |> Map.put("id", S.integer(1)) |> add_text_edits(type)
+            else
+              fields
+            end
+
           S.object(fields, ["type", "data"])
         end)
     }
+  end
+
+  defp add_text_edits(fields, type) do
+    prose_fields = Enum.filter(~w(text description note), &Map.has_key?(data_fields(type), &1))
+
+    if prose_fields == [] do
+      fields
+    else
+      Map.put(
+        fields,
+        "text_edits",
+        S.array(
+          S.object(
+            %{
+              "field" => S.enum(prose_fields),
+              "find" => S.string(),
+              "replace" => S.string()
+            },
+            ["field", "find", "replace"]
+          ),
+          20,
+          1
+        )
+      )
+    end
   end
 
   defp cost_schema,

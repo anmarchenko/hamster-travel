@@ -21,10 +21,20 @@ defmodule HamsterTravelWeb.McpTransport do
 
   Days are zero-based. Represent stops as activities with practical descriptions, addresses, and source links.
   Put activity timing/duration in description. Priority is 1 high, 2 normal (default), 3 optional. Notes are trip-wide:
-  use title and simple HTML text for cuisine, country context, sources, or shared preferences. Costs are decimal major
+  use title and Markdown text for cuisine, country context, sources, or shared preferences. All prose fields (text,
+  description, note) accept and return Markdown: bold/italic, headings, lists, links, code, and - [ ] / - [x] todos.
+  Do not send HTML or wrap the whole body in a code fence. Costs are decimal major
   currency units, never cents; omit unknown costs and label estimates in prose. Group nearby stops, allow travel and
   rest breaks, and consider the return journey for day trips. Omitted item IDs create; supplied IDs patch. Preserve
   unmentioned items. Use position to reorder, move_day for an entire day, and delete_trip_items for requested removals.
+  Omitted fields and costs survive patches; amount-only costs retain their currency. Existing prose requires
+  text_edits=[{field,find,replace}] with data={}: find="" appends Markdown blocks; otherwise find is one exact Markdown
+  excerpt from the latest full read, and replace is Markdown. Only affected blocks are converted; untouched HTML stays.
+  Keep surrounding text and source links. Do not replace a whole guide with an update fragment. Linked-item deletion
+  also deletes its cost and requires delete_cost=true; ask when cleanup/removal intent is ambiguous. Shortening never
+  clips ranges implicitly: explicitly adjust affected items first. Finishing that overwrites category estimates needs
+  recalculate_budget=true and explicit user intent;
+  duration changes adjust food budgets, and dates_unknown=true clears calendar dates. Explain these effects first.
 
   Read guide links with available host tools; ask for pasted text if inaccessible. Summarize instead of copying whole
   guides and preserve source links. Verify changing or high-stakes claims with current authoritative sources; mark

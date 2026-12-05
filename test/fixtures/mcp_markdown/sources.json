@@ -1,0 +1,38 @@
+[
+  {
+    "fixture": "todo",
+    "source_note_id": 303,
+    "source_title": "TODO",
+    "extracted_on": "2026-12-04"
+  },
+  {
+    "fixture": "bullets",
+    "source_note_id": 296,
+    "source_title": "Еда",
+    "extracted_on": "2026-12-04"
+  },
+  {
+    "fixture": "numbered",
+    "source_note_id": 306,
+    "source_title": "Сейшельская кухня",
+    "extracted_on": "2026-12-04"
+  },
+  {
+    "fixture": "bold",
+    "source_note_id": 302,
+    "source_title": "Кабо-Верде: страна, которую собрали из ветра, моря и тоски",
+    "extracted_on": "2026-12-04"
+  },
+  {
+    "fixture": "literal_numbers",
+    "source_note_id": 276,
+    "source_title": "Порядок действий по прилету",
+    "extracted_on": "2026-12-04"
+  },
+  {
+    "fixture": "legacy_breaks",
+    "source_note_id": 13,
+    "source_title": "Отчет о путешествии",
+    "extracted_on": "2026-12-04"
+  }
+]

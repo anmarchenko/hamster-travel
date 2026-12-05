@@ -49,6 +49,7 @@ docs
 prod_backup
 uploads
 .playwright-cli
+.mcp-evals
 legacy_csv
 legacy_csv_clean
 docker-compose.yml

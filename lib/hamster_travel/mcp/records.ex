@@ -1,5 +1,6 @@
 defmodule HamsterTravel.Mcp.Records do
   @moduledoc false
+  alias HamsterTravel.Mcp.Markdown
   alias HamsterTravel.Planning
 
   @spec entities() :: map()
@@ -86,6 +87,16 @@ defmodule HamsterTravel.Mcp.Records do
     |> compact()
   end
 
+  @spec for_mcp(struct(), atom(), String.t()) :: map()
+  def for_mcp(record, section, detail) do
+    record
+    |> serialize(section, detail)
+    |> Map.new(fn
+      {key, value} when key in [:text, :description, :note] -> {key, Markdown.to_markdown(value)}
+      pair -> pair
+    end)
+  end
+
   @spec revision(Planning.Trip.t()) :: String.t()
   def revision(trip) do
     sections =
@@ -94,7 +105,23 @@ defmodule HamsterTravel.Mcp.Records do
          trip |> Map.fetch!(section) |> Enum.map(&serialize(&1, section)) |> Enum.sort_by(& &1.id)}
       end)
 
-    {summary(trip), sections}
+    categories =
+      trip.budget_categories
+      |> Enum.map(fn category ->
+        setting =
+          case category.food_setting do
+            nil ->
+              nil
+
+            setting ->
+              Map.take(setting, ~w(days_count people_count price_per_day calculation_mode)a)
+          end
+
+        {category.id, category.name, category.kind, category.recalculated, setting}
+      end)
+      |> Enum.sort()
+
+    {summary(trip), sections, categories}
     |> :erlang.term_to_binary([:deterministic])
     |> then(&:crypto.hash(:sha256, &1))
     |> Base.encode16(case: :lower)

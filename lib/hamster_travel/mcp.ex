@@ -4,7 +4,7 @@ defmodule HamsterTravel.Mcp do
 
   alias HamsterTravel.Accounts.User
   alias HamsterTravel.Geo
-  alias HamsterTravel.Mcp.{Catalog, Receipt, Records, Schema}
+  alias HamsterTravel.Mcp.{Catalog, Markdown, MarkdownEdits, Receipt, Records, Schema}
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.{Policy, PubSub, Trip}
   alias HamsterTravel.Repo
@@ -151,7 +151,7 @@ defmodule HamsterTravel.Mcp do
           records
           |> Enum.drop(offset)
           |> Enum.take(limit)
-          |> Enum.map(&Records.serialize(&1, section, args["detail"] || "summary"))
+          |> Enum.map(&Records.for_mcp(&1, section, args["detail"] || "summary"))
 
         {section,
          %{
@@ -255,8 +255,40 @@ defmodule HamsterTravel.Mcp do
 
     case args["trip"] do
       nil -> trip
-      attrs -> Planning.update_trip(trip, trip_attrs(attrs)) |> unwrap()
+      attrs -> update_metadata(trip, attrs, args["recalculate_budget"])
     end
+  end
+
+  defp update_metadata(trip, attrs, recalculate_budget) do
+    updated = Planning.update_trip(trip, trip_attrs(attrs)) |> unwrap()
+    refreshed = Planning.get_trip!(trip.id)
+
+    if trip.status != Trip.finished() and updated.status == Trip.finished() and
+         recalculate_budget != true and estimates(trip) != estimates(refreshed),
+       do:
+         fail(
+           "budget_recalculation_required",
+           "Finishing overwrites category estimates with actual totals; use recalculate_budget=true only when requested"
+         )
+
+    for section <- [:destinations, :accommodations], original <- Map.fetch!(trip, section) do
+      saved = Enum.find(Map.fetch!(refreshed, section), &(&1.id == original.id))
+
+      if {original.start_day, original.end_day} != {saved.start_day, saved.end_day},
+        do:
+          fail(
+            "invalid_arguments",
+            "Shortening would clip existing ranges; explicitly adjust stays and destinations first"
+          )
+    end
+
+    updated
+  end
+
+  defp estimates(trip) do
+    trip.budget_categories
+    |> Enum.map(&{&1.id, &1.recalculated, &1.estimated_expense.price})
+    |> Enum.sort()
   end
 
   defp trip_attrs(attrs) do
@@ -278,6 +310,13 @@ defmodule HamsterTravel.Mcp do
 
     result =
       if name == "delete_trip_items" do
+        if Map.get(existing, :expense) != nil and item["delete_cost"] != true,
+          do:
+            fail(
+              "linked_cost_confirmation_required",
+              "Deleting this item also deletes its expense; use delete_cost=true only when requested"
+            )
+
         delete.(existing)
       else
         attrs = item_attrs(trip, item, existing)
@@ -312,7 +351,12 @@ defmodule HamsterTravel.Mcp do
   end
 
   defp item_attrs(trip, item, existing) do
-    attrs = item["data"] |> sanitize() |> add_expense(item["type"], trip, existing)
+    attrs =
+      item["data"]
+      |> protect_text(existing)
+      |> sanitize()
+      |> edit_text(item, existing)
+      |> add_expense(item["type"], trip, existing)
 
     attrs =
       if item["type"] == "activity" and is_nil(existing),
@@ -329,10 +373,69 @@ defmodule HamsterTravel.Mcp do
     attrs
   end
 
+  defp protect_text(attrs, nil), do: attrs
+
+  defp protect_text(attrs, existing) do
+    for key <- ~w(text description note), Map.has_key?(attrs, key) do
+      old = Map.get(existing, String.to_existing_atom(key))
+
+      if old not in [nil, ""] and attrs[key] not in [old, Markdown.to_markdown(old)],
+        do:
+          fail(
+            "text_edit_required",
+            "Use text_edits to append or replace an exact excerpt of existing prose"
+          )
+    end
+
+    # Echoing an unchanged body must not normalize or strip existing HTML attributes.
+    Map.reject(attrs, fn {key, value} ->
+      key in ~w(text description note) and
+        value in [
+          Map.get(existing, String.to_existing_atom(key)),
+          Markdown.to_markdown(Map.get(existing, String.to_existing_atom(key)))
+        ]
+    end)
+  end
+
+  defp edit_text(attrs, item, existing) do
+    Enum.reduce(item["text_edits"] || [], attrs, fn edit, result ->
+      field = edit["field"]
+      validate_text_target(item, existing, field)
+
+      old = Map.get(result, field, Map.get(existing, String.to_existing_atom(field)) || "")
+
+      edited =
+        case MarkdownEdits.apply(old, edit["find"], edit["replace"]) do
+          {:ok, edited} -> edited
+          {:error, code, message} -> fail(code, message)
+        end
+
+      if String.length(Markdown.to_markdown(edited)) >
+           max(8_000, String.length(Markdown.to_markdown(old))),
+         do:
+           fail(
+             "invalid_arguments",
+             "Edited Markdown exceeds 8000 characters or grows an existing longer body"
+           )
+
+      Map.put(result, field, edited)
+    end)
+  end
+
+  defp validate_text_target(item, existing, field) do
+    unless existing && Map.has_key?(Catalog.data_fields(item["type"]), field) &&
+             field in ~w(text description note) && not Map.has_key?(item["data"], field),
+           do:
+             fail(
+               "invalid_arguments",
+               "text_edits requires an existing prose field omitted from data"
+             )
+  end
+
   defp sanitize(attrs) do
     Enum.reduce(attrs, %{}, fn {key, value}, result ->
       value =
-        if key in ~w(text description note), do: HtmlSanitizeEx.basic_html(value), else: value
+        if key in ~w(text description note), do: Markdown.to_html(value), else: value
 
       if key == "link" and value != "" and URI.parse(value).scheme not in ["https", "http"],
         do: fail("invalid_arguments", "Links must use HTTP or HTTPS")
@@ -347,7 +450,10 @@ defmodule HamsterTravel.Mcp do
         attrs
 
       {cost, attrs} ->
-        expense = %{"price" => money(cost, trip.currency), "trip_id" => trip.id}
+        expense = %{
+          "price" => money(cost, existing_currency(existing, trip.currency)),
+          "trip_id" => trip.id
+        }
 
         expense =
           case existing do
@@ -360,6 +466,10 @@ defmodule HamsterTravel.Mcp do
           else: Map.put(attrs, "expense", expense)
     end
   end
+
+  defp existing_currency(%{price: %Money{currency: currency}}, _default), do: currency
+  defp existing_currency(%{expense: %{price: %Money{currency: currency}}}, _default), do: currency
+  defp existing_currency(_existing, default), do: default
 
   defp money(cost, currency) do
     unless Regex.match?(~r/^\d{1,12}(\.\d{1,4})?$/, cost["amount"]),

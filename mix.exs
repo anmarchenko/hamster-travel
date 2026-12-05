@@ -53,6 +53,8 @@ defmodule HamsterTravel.MixProject do
       {:phoenix_live_view, "~> 1.0"},
       {:phoenix_html, "~> 4.0"},
       {:html_sanitize_ex, "~> 1.4"},
+      {:mdex, "~> 0.15.1"},
+      {:floki, "~> 0.38"},
       {:petal_components, "~> 4.18"},
       {:live_select, "~> 1.0"},
       {:live_stash, "~> 1.0"},
@@ -111,7 +113,6 @@ defmodule HamsterTravel.MixProject do
 
       # test/lint/dev tools
       {:phoenix_live_reload, "~> 1.2", only: :dev},
-      {:floki, ">= 0.30.0", only: :test},
       {:lazy_html, ">= 0.1.0", only: :test},
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
       {:live_debugger, "~> 1.0", only: :dev},

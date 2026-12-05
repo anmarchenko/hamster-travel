@@ -49,3 +49,6 @@ uploads
 
 # python
 *.pyc
+
+# Private local MCP evaluation credentials, source snapshots, and raw traces.
+/.mcp-evals/

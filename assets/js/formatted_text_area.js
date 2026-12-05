@@ -19,7 +19,6 @@ const FormattedTextArea = {
       element: editorTarget,
       extensions: [
         StarterKit.configure({
-          heading: false,
           paragraph: {
             HTMLAttributes: {
               class: "leading-relaxed mb-1.5",

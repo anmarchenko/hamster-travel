@@ -37,6 +37,12 @@ OAuth uses the existing website login and consent, with separate hashed credenti
 writes store compact durable receipts and emit one trip update after commit. Individual planning
 notifications are suppressed during the batch; failed writes, previews, and receipt replays emit none.
 
+`Mcp.Markdown` converts stored editor HTML to Markdown for MCP reads and uses MDEx to parse incoming
+Markdown. Floki, already used in tests, is now a runtime HTML parser. The small HTML-to-Markdown
+adapter targets the app's editor vocabulary rather than a web-page extractor that might discard
+note content. Storage remains HTML; ordinary website context APIs are unchanged. Revisions continue
+to hash original stored HTML, including formatting attributes, rather than a lossy Markdown projection.
+
 Use the existing Phoenix, Plug, Jason, Ecto, and crypto stack. No additional MCP library is added.
 V1 needs stateless JSON responses, discovery, and six tools; a client stack, SSE processes, resource
 subscriptions, and additional supervision do not currently improve this interface. The protocol is
@@ -131,14 +137,16 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
 ## Shared conventions
 
 - All object schemas reject unknown keys, including nested objects. Null is not accepted; omit
-  unchanged optional fields. Empty strings can clear optional textual fields through Ecto casting.
+  unchanged optional fields. Empty strings can clear optional scalar text through Ecto casting;
+  existing nonempty prose (`text`, `description`, `note`) requires an explicit excerpt edit.
 - Trip IDs are UUID strings; item and city IDs are positive integers.
 - Days are zero-based, from 0 to `duration - 1`; trip length is 1–30 days. Day ranges are inclusive.
 - Dates use `YYYY-MM-DD`. Supplying `start_date` selects known-date mode; send both dates when
   changing an unknown-date trip. Known-date duration is derived from the inclusive date range.
 - `status` is `draft`, `planned`, or `finished`; internal database prefixes are not exposed.
 - Costs use `{ "amount": "12.50", "currency": "EUR" }`, in major currency units, not cents.
-  Currency defaults to the trip's currency. Amounts are nonnegative decimal strings with at most
+  Currency defaults to the existing expense currency on updates, otherwise the trip's currency.
+  Amounts are nonnegative decimal strings with at most
   12 integer digits and 4 fractional digits; supported currency validation is delegated to Money.
   Missing cost means unknown/unset and is not silently converted to a zero-price claim.
 - Notes are trip-wide. Activity timing/duration belongs in `description`; no activity time fields exist.
@@ -146,7 +154,15 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
 - `position` is a zero-based ordered-list insertion position, 0–100; omitted means append for new
   items and for day moves. For ordinary patches without a day change, omitted position preserves order.
   `rank` in reads is an opaque ordering value, not an accepted write field.
-- `text`, `description`, and `note` are sanitized to basic HTML. Links must use HTTP or HTTPS.
+- All prose (`text`, `description`, `note`) crosses MCP as **Markdown**, including full-detail reads,
+  new content and `text_edits.find`/`replace`. Markdown is parsed and sanitized into the existing
+  editor-compatible HTML. Titles, names and addresses remain plain strings. Links must use HTTP or HTTPS.
+- Supported formatting: paragraphs, hard line breaks (two trailing spaces), bold, italic,
+  strikethrough, headings, quotes, code, images, links, ordered/nested bullet lists and GFM todos
+  (`- [ ]` / `- [x]`). Todos map to the editor's actual task-list nodes and checked state.
+  Full reads may use inline HTML for underline or emphasis boundaries Markdown cannot express.
+  Videos are exposed as links. Tables and arbitrary HTML layout are not part of this dialect.
+  Adjacent compatible lists and redundant blank paragraphs can normalize in a Markdown projection.
 - Most text fields allow 8,000 characters; trip names, activity/stay names and note titles allow 200;
   activity/stay links allow 2,000 and their addresses 500. Exact bounds are in the JSON schema.
 - Write item batches contain at most 100 operations; execution is sequential and atomic.
@@ -191,6 +207,7 @@ Returns `{trip: TripSummary, revision, editable, ...requestedSections}`. Each se
 `note`. Full detail includes them. Both include stable IDs, scalar record fields, costs when present,
 and ordering rank for ordered records. Destination results include city name and country code.
 Records are ordered by scheduled day and rank/time, or start day; notes by rank; expenses by ID.
+Full-detail prose is Markdown, never a dump of the editor's HTML attributes.
 
 `expenses` includes linked and category expenses; linked costs can also appear on their parent items.
 Read the expense section only when budget details are needed. Do not sum parent costs and that
@@ -245,8 +262,9 @@ Scope: `travel:write`. Mutating, potentially destructive overwrite, idempotent v
 | `trip_id` | yes | editable trip UUID |
 | `expected_revision` | yes | latest revision from read or successful write |
 | `trip` | no | patch of the metadata above |
-| `items` | no | up to 100 `{type, id?, data, ref?}` operations |
+| `items` | no | up to 100 `{type, id?, data, ref?, text_edits?}` operations |
 | `move_day` | no | `{from: zeroBasedDay, to: zeroBasedDay}` |
+| `recalculate_budget` | no | false; acknowledge overwriting category estimates when finishing |
 | `dry_run` | no | validate without saving |
 
 An absent ID creates; a present ID patches that item. Omitted fields and unmentioned items are
@@ -254,7 +272,32 @@ preserved. There is no implicit replace-all or deletion. Metadata changes run fi
 operations in array order, then an optional whole-day move. Each item ID must belong to this trip.
 A day move shifts destinations, stays, transfers, activities, and day expenses together using the
 existing application rules. Notes are not day-bound. Invalid final day bounds roll the batch back,
-including attempted duration shortening; existing destination/stay clamping behavior is retained.
+including attempted duration shortening. Implicit destination/stay clipping is rejected: explicitly
+adjust affected ranges first, then shorten using the new revision. Switching `dates_unknown` to true
+clears calendar dates. Duration changes adjust food-budget settings and totals using application rules.
+Finishing a trip can replace category estimates with actual totals; if it would change them, the
+batch requires `recalculate_budget: true`. Explain these effects and obtain the user's intent.
+
+Existing nonempty prose cannot be replaced or cleared through `data`. Read full detail and send
+up to 20 `text_edits` on the existing item, each `{field, find, replace}`. `field` must be a supported
+`text`, `description`, or `note` field, omitted from `data` (which can be `{}`). An empty `find`
+appends; a nonempty `find` must match exactly once. Edits run sequentially; missing/repeated matches
+roll back the entire batch. New or previously empty prose can still be supplied directly in `data`.
+Both `find` and `replace` use Markdown from the latest full read, including formatting markers and
+checkbox state. Append adds Markdown blocks and leaves the existing HTML byte for byte intact.
+Literal text edits preserve surrounding markup when possible; formatting edits convert only the
+affected top-level blocks. Untouched blocks retain their exact HTML. If the Markdown projection
+does not map independently to blocks (for example adjacent list groups), the containing region is
+converted together. Attributes inside an edited region may normalize; prose, links and task state
+are checked against the requested result. Unsafe link edits and unreconcilable excerpts fail atomically.
+The resulting Markdown must fit 8,000 characters; an existing longer body may be edited without
+growing. An unchanged Markdown echo preserves the original stored HTML and revision.
+
+For example, append a reminder without resending the existing guide:
+
+```json
+{"type":"note","id":42,"data":{},"text_edits":[{"field":"text","find":"","replace":"- [ ] Bring water and snacks."}]}
+```
 
 ## Shared item data for create/update
 
@@ -284,8 +327,10 @@ outside v1's write surface.
 Scope: `travel:write`. Mutating, destructive, idempotent via receipt, closed-world.
 
 Required arguments: `request_id`, `trip_id`, `expected_revision`, and `items` containing 1–100
-`{type, id}` objects. Allowed types are the seven types above. Optional `dry_run` defaults to false.
-Deletes selected records and applies existing database cascade behavior to linked expenses. Any
+`{type, id, delete_cost?}` objects. Allowed types are the seven types above. Optional `dry_run` defaults to false.
+Deleting a parent with a linked expense requires `delete_cost: true` on that item, acknowledging
+that both the parent and cost will be removed. Without it, the entire batch fails without changes.
+This flag records intent; it is not proof of human confirmation. Ask about ambiguous cleanup requests. Any
 missing or foreign item causes the entire batch to roll back. Cannot delete a trip, change sharing,
 or manage participants. Removing the trip itself is intentionally left to the existing website.
 
@@ -306,8 +351,8 @@ the now-stale revision. Reusing the key with a different payload yields `idempot
 writes and previews do not consume the key; reuse after a changed payload is nevertheless discouraged.
 Receipt keys have no automatic expiry in v1. JSON object key order does not affect the fingerprint.
 
-The revision hashes the full serialized trip metadata and supported itinerary records, independent
-of read projections. Existing participant authorization is checked separately. MCP writes lock the
+The revision hashes the full serialized trip metadata, supported itinerary records, budget-category
+metadata and food settings, independent of read projections. Existing participant authorization is checked separately. MCP writes lock the
 user for retry serialization and the target trip for the revision check and mutation. This serializes
 competing MCP writers; browser writers retain existing locking behavior, so the revision is a
 precondition rather than a global collaboration lock across every legacy writer.
@@ -328,6 +373,13 @@ Domain error codes:
 | insufficient_scope | Reconnect with the tool's required scope |
 | revision_conflict | Read current data, reconcile, retry with a new request ID |
 | idempotency_conflict | Use a new request ID for a different operation |
+| text_edit_required | Read full prose and append or replace an exact excerpt via text_edits |
+| text_edit_conflict | Reread full prose and choose an excerpt that matches exactly once |
+| linked_cost_confirmation_required | Clarify removal intent; explicitly acknowledge the linked cost with delete_cost=true |
+| budget_recalculation_required | Clarify whether finishing should overwrite estimates, then set recalculate_budget=true |
+
+Safety regressions and live model evaluation results are recorded in
+[the evaluation journal](evals/mcp-data-preservation-2026-12-04.md).
 
 ## Example: create a whole itinerary
 
@@ -341,7 +393,7 @@ ID instead of the illustrative ID below.
   "items": [
     {"type":"destination","data":{"city_id":123,"start_day":0,"end_day":2}},
     {"type":"activity","ref":"first-morning","data":{"name":"Explore the neighbourhood","day_index":0,"priority":2,"description":"A gentle arrival-day walk; allow breaks for the children."}},
-    {"type":"note","data":{"title":"Planning assumptions","text":"<p>Relaxed pace, public transport, and an afternoon rest.</p>"}}
+    {"type":"note","data":{"title":"Planning assumptions","text":"**Family pace**\n\n- Public transport\n- An afternoon rest"}}
   ]
 }
 ```
@@ -352,10 +404,15 @@ then pass its revision to `update_trip` with all note additions/patches in one `
 ## Server instructions and custom MCP connection
 
 The initialization response includes shared planning guidance in `instructions`: efficient reads and
-batched writes, family constraints, guide imports and source handling, trip-wide HTML notes, day and
+batched writes, family constraints, guide imports and source handling, Markdown prose and todos, day and
 cost conventions, and bounded retry behavior. Tool schemas carry operation-specific details.
 The custom MCP connection supplies the tools and instructions together; no separate skills, plugin
 manifest, or packaging/build step is required.
+
+Converter regression coverage includes six complete notes extracted from the development database:
+task lists, bullet/numbered lists, emphasis, links and legacy line breaks. Fixed HTML→Markdown and
+Markdown→HTML snapshots are paired with independent text/link/emphasis/task-state assertions.
+See [fixture provenance](../test/fixtures/mcp_markdown/README.md).
 
 1. Apply migrations with `mix ecto.migrate` in the target environment.
 2. Set the normal production `PHX_HOST`/scheme/port so the canonical endpoint is its public HTTPS URL.

@@ -1,0 +1,8 @@
+- [x] Регистрация въезда
+- [x] Паром Маэ - Ладиг [https://www.seychelles-ferry.com](<https://www.seychelles-ferry.com>)[https://booking.catcocos.com](<https://booking.catcocos.com>)
+- [x] Паром Ладиг - Праслин [https://www.seychelles-ferry.com](<https://www.seychelles-ferry.com>)
+- [x] Паром Праслин - Маэ [https://www.seychelles-ferry.com](<https://www.seychelles-ferry.com>)
+- [x] Забронировать экскурсию - [черепахи острова Курьез](<https://www.getyourguide.com/ru-ru/grand-anse-l184416/praslin-curieuse-st-pierre-full-day-boat-trip-with-lunch-t662789?ranking_uuid=a7a0396b-4ff9-49fa-9132-5c8f362c6f27&q=%D0%A1%D0%B5%D0%B9%D1%88%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B5+%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0&_pc=1,2&_pc=3,1&date_from=2026-10-21>)
+- [x] Машина на Праслине: [capricorn ](<https://www.capricorncarrental.com>)[elitecar](<https://elitecarsseychelles.com>)[kreolocars](<https://kreolocars-seychelles.com>)
+- [x] Машина на Маэ [doffay](<https://www.doffaycarrental.com>)[okap](<https://okap.sc/reserve-your-car-rental/>)
+- [x] Сим карта
