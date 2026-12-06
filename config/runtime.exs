@@ -37,6 +37,13 @@ end
 
 config :hamster_travel, :trip_pdf_renderer, HamsterTravelWeb.TripPdf.ChromicRenderer
 
+if config_env() == :dev do
+  # ChromicPDF's default executable list does not include Google Chrome's stable binary.
+  if executable = System.get_env("CHROME_BIN") || System.find_executable("google-chrome-stable") do
+    config :hamster_travel, ChromicPDF, chrome_executable: executable
+  end
+end
+
 if config_env() == :test do
   config :hamster_travel, ChromicPDF, on_demand: true
 

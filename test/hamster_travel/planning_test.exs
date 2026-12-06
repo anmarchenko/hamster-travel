@@ -337,6 +337,61 @@ defmodule HamsterTravel.PlanningTest do
              ]
     end
 
+    test "profile_stats/1 sums completed budgets once in the preferred currency", %{
+      user: user,
+      friend: friend
+    } do
+      user = %{user | default_currency: "USD"}
+      own_trip = trip_fixture(user, %{status: Trip.finished()})
+      shared_trip = trip_fixture(friend, %{status: Trip.finished()})
+      {:ok, _} = Planning.add_trip_participant(own_trip, user, friend.id)
+      {:ok, _} = Planning.add_trip_participant(shared_trip, friend, user.id)
+
+      for {trip, amount, role} <- [
+            {own_trip, 100, nil},
+            {own_trip, -10, nil},
+            {own_trip, 50, "category_estimate"},
+            {own_trip, 50, "category_actual"},
+            {shared_trip, 60, nil},
+            {trip_fixture(user, %{status: Trip.planned()}), 900, nil},
+            {trip_fixture(user, %{status: Trip.draft()}), 800, nil},
+            {trip_fixture(friend, %{status: Trip.finished()}), 700, nil}
+          ] do
+        {:ok, _} =
+          Planning.create_expense(trip, %{price: Money.new(:EUR, amount), budget_role: role})
+      end
+
+      {:ok, _} = Planning.create_expense(own_trip, %{price: Money.new(:USD, 30)})
+      {:ok, _} = Planning.create_expense(own_trip, %{price: Money.new(:JPY, 500)})
+      stats = Planning.profile_stats(user)
+
+      assert stats.total_trips == 2
+      assert Money.equal?(stats.total_spent, Money.new(:USD, 250))
+      assert stats.unavailable_expenses == 1
+      assert Enum.map(stats.budget_rankings.most_expensive, & &1.id) == [shared_trip.id]
+      assert stats.budget_rankings_excluded_trips == 1
+    end
+
+    test "profile_stats/1 counts unique countries by continent including manually added places",
+         %{
+           user: user,
+           city: berlin
+         } do
+      trip = trip_fixture(user, %{status: Trip.finished()})
+
+      {:ok, _} =
+        Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 1})
+
+      {:ok, _} = Accounts.create_visited_city(user, %{city_id: berlin.id})
+      japan = country_fixture(%{iso: "JP"})
+      tokyo = city_fixture(japan, region_fixture(japan))
+      {:ok, _} = Accounts.create_visited_city(user, %{city_id: tokyo.id})
+
+      assert %{countries: 2, continents: %{"EU" => 1, "AS" => 1}} = Planning.profile_stats(user)
+      assert Money.equal?(Planning.profile_stats(user).total_spent, Money.new(:EUR, 0))
+      assert Planning.profile_stats(nil).continents == %{}
+    end
+
     test "profile_stats/1 localizes country names" do
       ru_user = user_fixture(%{locale: "ru"})
       france = country_fixture(%{name_ru: "Франция"})

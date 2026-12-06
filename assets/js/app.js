@@ -60,6 +60,7 @@ let hooks = {
   ...PackingDragDrop,
   BudgetExpenseSheet: lazyHook(() => import('./budget_expense_sheet'), 'BudgetExpenseSheet'),
   FinancialReport: lazyHook(() => import('./financial_report'), 'FinancialReport'),
+  ProfileHistory: lazyHook(() => import('./profile_history'), 'ProfileHistory'),
   FormattedTextArea: lazyHook(() => import('./formatted_text_area'), 'FormattedTextArea'),
   UserMap: lazyHook(() => import('./user_map'), 'UserMap'),
   OfflineReadOnly,

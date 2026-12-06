@@ -27,6 +27,10 @@ defmodule HamsterTravel.Planning do
     Expenses,
     Note,
     Notes,
+    ProfileBudget,
+    ProfileCosts,
+    ProfileHistory,
+    ProfilePlaces,
     Transfer,
     Transfers,
     Trip,
@@ -106,7 +110,17 @@ defmodule HamsterTravel.Planning do
           total_trips: non_neg_integer(),
           countries: non_neg_integer(),
           days_on_the_road: non_neg_integer(),
-          visited_countries: list(%{iso: String.t(), iso3: String.t(), name: String.t()}),
+          total_spent: Money.t() | nil,
+          unavailable_expenses: non_neg_integer(),
+          budget_rankings: ProfileBudget.rankings(),
+          budget_rankings_excluded_trips: non_neg_integer(),
+          yearly_trips: [ProfileHistory.trip_year()],
+          yearly_spending: [ProfileBudget.spending_year()],
+          place_rankings: ProfilePlaces.rankings(),
+          cost_rankings: ProfileCosts.rankings(),
+          continents: %{String.t() => non_neg_integer()},
+          visited_countries:
+            list(%{iso: String.t(), iso3: String.t(), name: String.t(), continent: String.t()}),
           visited_cities:
             list(%{name: String.t(), lat: float(), lon: float(), country_iso: String.t()})
         }
@@ -114,7 +128,11 @@ defmodule HamsterTravel.Planning do
   @doc """
   Returns profile stats and visited countries for the given user.
 
-  Fetches the user's trips once and derives totals from that data.
+  Fetches completed trips once, including trips the user participated in.
+  Spending uses whole-trip budgets in the user's preferred currency, excluding
+  category actual entries already represented by reconciled category totals.
+  Unconvertible expenses are excluded and counted explicitly. Spending is nil
+  when none of the nonzero expenses can be converted.
   """
   @spec profile_stats(User.t() | nil) :: profile_stats()
   def profile_stats(nil) do
@@ -122,6 +140,15 @@ defmodule HamsterTravel.Planning do
       total_trips: 0,
       countries: 0,
       days_on_the_road: 0,
+      total_spent: Money.new(:EUR, 0),
+      unavailable_expenses: 0,
+      budget_rankings: ProfileBudget.build([], :EUR).rankings,
+      budget_rankings_excluded_trips: 0,
+      yearly_trips: [],
+      yearly_spending: [],
+      place_rankings: %{countries: [], cities: []},
+      cost_rankings: %{hotels: [], activities: []},
+      continents: %{},
       visited_countries: [],
       visited_cities: []
     }
@@ -135,15 +162,19 @@ defmodule HamsterTravel.Planning do
       |> Accounts.list_visited_cities()
       |> Enum.map(& &1.city)
 
-    visited_countries =
+    countries =
       finished_trips
       |> Enum.flat_map(& &1.countries)
       |> Kernel.++(Enum.map(manually_added_cities, & &1.country))
       |> Enum.uniq_by(& &1.iso)
+
+    visited_countries =
+      countries
       |> Enum.map(fn country ->
         %{
           iso: country.iso,
           iso3: country.iso3,
+          continent: country.continent,
           name: Geo.country_name(country, user.locale)
         }
       end)
@@ -164,9 +195,21 @@ defmodule HamsterTravel.Planning do
       end)
       |> Enum.sort_by(&String.downcase(&1.name))
 
+    budget = ProfileBudget.build(finished_trips, user.default_currency || "EUR")
+
     %{
       total_trips: length(finished_trips),
       countries: length(visited_countries),
+      total_spent: budget.total,
+      unavailable_expenses: budget.unavailable_expenses,
+      budget_rankings: budget.rankings,
+      budget_rankings_excluded_trips: budget.excluded_trips,
+      yearly_trips: ProfileHistory.build(finished_trips, user.locale || "en"),
+      yearly_spending: budget.yearly_spending,
+      place_rankings: ProfilePlaces.build(finished_trips, user.locale || "en"),
+      cost_rankings:
+        ProfileCosts.build(finished_trips, user.default_currency || "EUR", user.locale || "en"),
+      continents: Enum.frequencies_by(countries, & &1.continent),
       days_on_the_road:
         Enum.reduce(finished_trips, 0, fn trip, acc ->
           acc + (trip.duration || 0)

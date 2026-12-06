@@ -6,10 +6,14 @@ defmodule HamsterTravelWeb.Accounts.Profile do
 
   require Logger
 
+  import HamsterTravelWeb.Accounts.ProfileCosts, only: [cost_highlights: 1]
+  import HamsterTravelWeb.Accounts.ProfileHistory, only: [yearly_statistics: 1]
+
   alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.{User, VisitedCity}
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
+  alias HamsterTravel.Planning.TripCover
   alias HamsterTravel.Utilities.PhotoUpload
   alias HamsterTravelWeb.CityInput
 
@@ -292,6 +296,12 @@ defmodule HamsterTravelWeb.Accounts.Profile do
 
   defp profile_cover_url(_), do: ~p"/images/user-profile-background.jpeg"
 
+  defp ranked_trip_cover_url(trip) do
+    if TripCover.present?(trip.cover),
+      do: TripCover.url({trip.cover, trip}, :card),
+      else: placeholder_image(trip.id)
+  end
+
   defp assign_profile_data(socket) do
     user = socket.assigns.profile_user
     profile_stats = Planning.profile_stats(%{user | locale: socket.assigns.current_user.locale})
@@ -306,11 +316,43 @@ defmodule HamsterTravelWeb.Accounts.Profile do
       total_trips: profile_stats.total_trips,
       countries_count: profile_stats.countries,
       days_on_the_road: profile_stats.days_on_the_road,
+      total_spent: profile_stats.total_spent,
+      unavailable_expenses: profile_stats.unavailable_expenses,
+      budget_rankings: profile_stats.budget_rankings,
+      budget_rankings_excluded_trips: profile_stats.budget_rankings_excluded_trips,
+      yearly_trips: profile_stats.yearly_trips,
+      place_rankings: profile_stats.place_rankings,
+      cost_rankings: profile_stats.cost_rankings,
+      yearly_spending:
+        if(socket.assigns.own_profile?, do: profile_stats.yearly_spending, else: []),
+      display_currency: user.default_currency || "EUR",
+      continents: profile_continents(profile_stats.continents, profile_stats.visited_countries),
       visited_country_iso3_codes_json: Jason.encode!(visited_country_iso3_codes),
       visited_cities_json: Jason.encode!(profile_stats.visited_cities),
       extra_visited_cities: Accounts.list_visited_cities(user),
       visited_city_form: new_visited_city_form(user)
     )
+  end
+
+  defp profile_continents(counts, countries) do
+    grouped_countries = Enum.group_by(countries, & &1.continent)
+
+    [
+      {"EU", gettext("Europe")},
+      {"AS", gettext("Asia")},
+      {"AF", gettext("Africa")},
+      {"NA", gettext("North America")},
+      {"SA", gettext("South America")},
+      {"OC", gettext("Oceania")}
+    ]
+    |> Enum.map(fn {code, name} ->
+      %{
+        code: code,
+        name: name,
+        countries: Map.get(counts, code, 0),
+        visited_countries: Map.get(grouped_countries, code, [])
+      }
+    end)
   end
 
   defp new_visited_city_form(user) do

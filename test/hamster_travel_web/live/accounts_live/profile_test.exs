@@ -10,7 +10,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
   alias HamsterTravel.Accounts.UserCover
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.Trip
+  alias HamsterTravel.Planning.{Trip, TripCover}
   alias HamsterTravel.Repo
 
   describe "Profile page" do
@@ -23,6 +23,15 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
       france = country_fixture()
       region = region_fixture(france)
       paris = city_fixture(france, region)
+      japan = country_fixture(%{iso: "JP"})
+
+      tokyo =
+        city_fixture(japan, region_fixture(japan, %{geonames_id: "1850144"}), %{
+          name: "Tokyo",
+          geonames_id: "1850147"
+        })
+
+      {:ok, _} = Accounts.create_visited_city(user, %{city_id: tokyo.id})
 
       finished_trip_de = trip_fixture(user, %{status: Trip.finished()})
 
@@ -42,7 +51,12 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
           end_day: 1
         })
 
-      planned_trip = trip_fixture(user, %{status: Trip.planned()})
+      planned_trip =
+        trip_fixture(user, %{
+          status: Trip.planned(),
+          start_date: ~D[2026-04-01],
+          end_date: ~D[2026-04-03]
+        })
 
       {:ok, _} =
         Planning.create_destination(planned_trip, %{city_id: paris.id, start_day: 0, end_day: 1})
@@ -58,11 +72,333 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
       assert has_element?(view, "#profile-visited-countries-map")
       assert html =~ "data-visited-country-iso3-codes="
       assert html =~ "data-mapbox-style-url="
+      assert has_element?(view, "#profile-continents [data-continent=EU] dd", "2")
+      assert has_element?(view, "#profile-continents [data-continent=AS] dd", "1")
+      assert has_element?(view, "#profile-country-list:not([open])")
+      assert has_element?(view, "#profile-country-list [data-country-continent=EU] h3", "Europe")
+      assert has_element?(view, "[data-country-continent=EU] [data-country=FR]", france.name)
+
+      assert has_element?(
+               view,
+               "[data-country-continent=EU] [data-country=DE]",
+               berlin.country.name
+             )
+
+      assert has_element?(view, "[data-country-continent=AS] [data-country=JP]", japan.name)
+      refute has_element?(view, "[data-country-continent=EU] [data-country=JP]")
+      refute has_element?(view, "#profile-country-list [data-country-continent=AF]")
       stats = stats_map(html)
 
       assert stats["Total trips"] == "2"
-      assert stats["Countries"] == "2"
+      assert stats["Countries"] == "3"
       assert stats["Days on the road"] == Integer.to_string(expected_days)
+      assert has_element?(view, "#profile-top-countries [data-place=DE]", "2 days")
+      assert has_element?(view, "#profile-top-countries [data-place=FR]", "2 days")
+      refute has_element?(view, "#profile-top-countries [data-place=JP]")
+      assert has_element?(view, "#profile-top-cities [data-place='#{berlin.id}']", "2 days")
+
+      assert has_element?(
+               view,
+               "#profile-top-countries [data-place=DE] img[src='https://flagcdn.com/de.svg']"
+             )
+
+      assert has_element?(
+               view,
+               "#profile-top-countries [data-place=FR] img[src='https://flagcdn.com/fr.svg']"
+             )
+
+      assert has_element?(
+               view,
+               "#profile-top-cities [data-place='#{berlin.id}'] span[title='Germany'] img[src='https://flagcdn.com/de.svg']"
+             )
+
+      refute has_element?(view, "#profile-top-cities [data-place='#{berlin.id}']", "Germany")
+      refute has_element?(view, "#profile-top-cities [data-place='#{tokyo.id}']")
+    end
+
+    test "shows completed trip spending only to the owner", %{conn: conn} do
+      user = user_fixture(%{default_currency: "EUR"})
+      trip = trip_fixture(user, %{status: Trip.finished()})
+      {:ok, _} = Planning.create_expense(trip, %{name: "Hotel", price: Money.new(:EUR, 250)})
+
+      {:ok, owner_view, _} = live(log_in_user(conn, user), ~p"/profile")
+      assert has_element?(owner_view, "#profile-total-spent dt", "Total spent")
+      assert has_element?(owner_view, "#profile-total-spent dd", "250")
+
+      viewer = user_fixture()
+      {:ok, visitor_view, _} = live(log_in_user(conn, viewer), ~p"/profiles/#{user.id}")
+      refute has_element?(visitor_view, "#profile-total-spent")
+      refute render(visitor_view) =~ "Total spent"
+      refute has_element?(visitor_view, "#profile-trip-budgets")
+      refute has_element?(visitor_view, "#profile-item-costs")
+      refute has_element?(visitor_view, "#profile-yearly-spending")
+    end
+
+    test "ranks hotel nights and activities with Booking.com links, correct flags and trip links",
+         %{conn: conn} do
+      user = user_fixture(%{default_currency: "EUR"})
+      geonames_fixture()
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      france = country_fixture()
+      paris = city_fixture(france, region_fixture(france))
+
+      trip =
+        trip_fixture(user, %{
+          name: "Costly holiday",
+          status: Trip.finished(),
+          end_date: ~D[2023-06-21]
+        })
+
+      {:ok, _} =
+        Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 2})
+
+      {:ok, _} = Planning.create_destination(trip, %{city_id: paris.id, start_day: 3, end_day: 9})
+
+      for index <- 1..6 do
+        price = if index == 6, do: Money.new(:USD, 660), else: Money.new(:EUR, index * 30)
+
+        link =
+          case index do
+            6 -> "https://www.booking.com/hotel/fr/paris-stay.html"
+            5 -> "https://hotel.example/official?offer=weekend"
+            _index -> nil
+          end
+
+        {:ok, _} =
+          Planning.create_accommodation(trip, %{
+            name: "Ranked hotel #{index}",
+            link: link,
+            start_day: 0,
+            end_day: 2,
+            expense: %{price: price, trip_id: trip.id}
+          })
+
+        {:ok, _} =
+          Planning.create_activity(trip, %{
+            name: "Ranked activity #{index}",
+            day_index: 0,
+            priority: 2,
+            expense: %{price: Money.new(:EUR, index * 100), trip_id: trip.id}
+          })
+      end
+
+      planned = trip_fixture(user, %{status: Trip.planned()})
+      accommodation_fixture(%{trip_id: planned.id, name: "Unfinished luxury hotel"})
+      activity_fixture(%{trip_id: planned.id, name: "Unfinished expensive activity"})
+      {:ok, view, html} = live(log_in_user(conn, user), ~p"/profile")
+
+      for group <- ["hotels", "activities"] do
+        assert view
+               |> element("#profile-top-#{group} ol")
+               |> render()
+               |> Floki.parse_fragment!()
+               |> Floki.find("li")
+               |> length() == 5
+      end
+
+      assert has_element?(view, "#profile-top-hotels li:first-child", "Ranked hotel 6")
+      assert has_element?(view, "#profile-top-hotels li:first-child", "200.00")
+      assert has_element?(view, "#profile-top-hotels li:first-child", "3 nights")
+
+      assert has_element?(
+               view,
+               "#profile-top-hotels li:first-child a[href='https://www.booking.com/hotel/fr/paris-stay.html'][target='_blank']"
+             )
+
+      assert has_element?(view, "#profile-top-hotels li:first-child [data-hotel-country=FR]")
+      assert has_element?(view, "#profile-top-hotels li:nth-child(2) [data-hotel-country=DE]")
+
+      assert has_element?(
+               view,
+               "#profile-top-hotels li:nth-child(2) a[href='https://hotel.example/official?offer=weekend']"
+             )
+
+      assert has_element?(view, "#profile-top-hotels li:nth-child(3)", "Ranked hotel 4")
+      refute has_element?(view, "#profile-top-hotels li:nth-child(3) a")
+      refute has_element?(view, "#profile-top-hotels a[href*='booking.com/searchresults.html']")
+
+      assert has_element?(view, "#profile-top-activities li:first-child", "Ranked activity 6")
+
+      assert has_element?(
+               view,
+               "#profile-top-activities li:first-child a[href='/trips/#{trip.slug}?tab=activities']"
+             )
+
+      refute html =~ "Unfinished luxury hotel"
+      refute html =~ "Unfinished expensive activity"
+
+      viewer = user_fixture()
+      {:ok, visitor_view, html} = live(log_in_user(conn, viewer), ~p"/profiles/#{user.id}")
+      refute has_element?(visitor_view, "#profile-item-costs")
+      refute html =~ "Ranked hotel"
+      refute html =~ "Ranked activity"
+    end
+
+    test "yearly charts retain empty years, count cross-year trips once and keep spending private",
+         %{conn: conn} do
+      user = user_fixture(%{default_currency: "USD"})
+
+      first =
+        trip_fixture(user, %{
+          name: "Private winter trip",
+          private: true,
+          status: Trip.finished(),
+          start_date: ~D[2023-12-31],
+          end_date: ~D[2024-01-02]
+        })
+
+      last =
+        trip_fixture(user, %{
+          status: Trip.finished(),
+          start_date: ~D[2025-02-01],
+          end_date: ~D[2025-02-03]
+        })
+
+      {:ok, _} = Planning.create_expense(first, %{price: Money.new(:EUR, 100)})
+      {:ok, _} = Planning.create_expense(last, %{price: Money.new(:USD, 220)})
+
+      trip_fixture(user, %{
+        status: Trip.planned(),
+        start_date: ~D[2026-01-01],
+        end_date: ~D[2026-01-03]
+      })
+
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/profile")
+      trips = yearly_chart(view, "profile-yearly-trips")
+      spending = yearly_chart(view, "profile-yearly-spending")
+
+      assert trips["years"] == [2023, 2024, 2025]
+      assert trips["totals"] == [1, 0, 1]
+      assert trips["datasets"] |> hd() |> Map.fetch!("data") == [1, 0, 1]
+      assert spending["years"] == trips["years"]
+      assert spending["totals"] == [110.0, 0.0, 220.0]
+      assert spending["currency"] == "USD"
+
+      assert Enum.find(spending["datasets"], &(&1["key"] == "trip:#{first.id}"))["data"] == [
+               110.0,
+               0,
+               0
+             ]
+
+      assert has_element?(view, "#profile-yearly-trips canvas[data-yearly-chart]")
+      assert has_element?(view, "#profile-yearly-spending canvas[data-yearly-chart]")
+      refute has_element?(view, "#profile-history details")
+
+      viewer = user_fixture()
+      {:ok, visitor_view, html} = live(log_in_user(conn, viewer), ~p"/profiles/#{user.id}")
+      assert yearly_chart(visitor_view, "profile-yearly-trips")["totals"] == [1, 0, 1]
+      refute has_element?(visitor_view, "#profile-yearly-spending")
+      refute html =~ "Private winter trip"
+    end
+
+    test "renders five linked trips per budget ranking and compares daily costs separately", %{
+      conn: conn
+    } do
+      user = user_fixture(%{default_currency: "EUR"})
+      geonames_fixture()
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      france = country_fixture()
+      paris = city_fixture(france, region_fixture(france))
+
+      trips =
+        [1, 2, 10, 4, 2, 20, 7]
+        |> Enum.with_index(1)
+        |> Enum.map(fn {duration, index} ->
+          trip =
+            trip_fixture(user, %{
+              name: "Budget trip #{index}",
+              status: Trip.finished(),
+              start_date: Date.add(~D[2026-01-01], index),
+              end_date: Date.add(~D[2026-01-01], index + duration - 1)
+            })
+
+          {:ok, _} = Planning.create_expense(trip, %{price: Money.new(:EUR, index * 100)})
+
+          {:ok, _} =
+            Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 0})
+
+          if index == 7 do
+            {:ok, _} =
+              Planning.create_destination(trip, %{city_id: paris.id, start_day: 1, end_day: 1})
+
+            trip
+            |> Ecto.Changeset.change(cover: %{file_name: "cover.jpg", updated_at: nil})
+            |> Repo.update!()
+          else
+            trip
+          end
+        end)
+
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/profile")
+
+      for key <- [:most_expensive, :most_expensive_per_day] do
+        assert view
+               |> element("#profile-budget-#{key} ol")
+               |> render()
+               |> Floki.parse_fragment!()
+               |> Floki.find("li")
+               |> length() == 5
+      end
+
+      [_first, _second, _third, _fourth, fifth, _sixth, seventh] = trips
+
+      refute has_element?(view, "#profile-budget-cheapest")
+
+      assert has_element?(
+               view,
+               "#profile-budget-most_expensive li:first-child a[href='/trips/#{seventh.slug}']"
+             )
+
+      refute has_element?(view, "#profile-budget-cheapest_per_day")
+
+      assert has_element?(
+               view,
+               "#profile-budget-most_expensive_per_day li:first-child a[href='/trips/#{fifth.slug}']"
+             )
+
+      assert has_element?(view, "#profile-budget-most_expensive_per_day li:first-child", "250.00")
+
+      cover_url = TripCover.url({seventh.cover, seventh}, :card)
+
+      assert has_element?(
+               view,
+               "#profile-budget-most_expensive li:first-child img[data-trip-cover][src='#{cover_url}']"
+             )
+
+      refute has_element?(view, "#profile-trip-budgets img[src^='https://flagcdn.com/']")
+
+      assert has_element?(
+               view,
+               "#profile-budget-most_expensive_per_day li:first-child img[data-trip-cover][src^='/images/placeholder-']"
+             )
+    end
+
+    test "shows a budget empty state when completed trips have no costs", %{conn: conn} do
+      user = user_fixture()
+      trip_fixture(user, %{status: Trip.finished()})
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/profile")
+
+      assert has_element?(
+               view,
+               "#profile-trip-budgets",
+               "No trip budgets available for comparison."
+             )
+
+      refute has_element?(view, "#profile-trip-budgets ol")
+    end
+
+    test "marks spending as incomplete when an expense cannot be converted", %{conn: conn} do
+      user = user_fixture(%{default_currency: "EUR"})
+      trip = trip_fixture(user, %{status: Trip.finished()})
+      {:ok, _} = Planning.create_expense(trip, %{price: Money.new(:JPY, 500)})
+
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/profile")
+      assert has_element?(view, "#profile-total-spent dd", "Unavailable")
+      assert has_element?(view, "#profile-total-spent", "Some expenses could not be converted.")
+      chart = yearly_chart(view, "profile-yearly-spending")
+      assert chart["totals"] == [nil]
+      assert chart["partial"] == [true]
+      assert chart["datasets"] == []
     end
 
     test "renders another user's stats, cover, avatar and visited countries", %{conn: conn} do
@@ -105,6 +441,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
              }
 
       assert has_element?(view, "#profile-visited-countries-map")
+      refute has_element?(view, "#profile-total-spent")
       refute has_element?(view, "#avatar-upload-form")
       refute has_element?(view, "#cover-upload-form")
       refute has_element?(view, "[data-cover-dropzone]")
@@ -320,20 +657,30 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
     end
   end
 
+  defp yearly_chart(view, id) do
+    view
+    |> element("##{id}")
+    |> render()
+    |> Floki.parse_fragment!()
+    |> Floki.attribute("data-chart")
+    |> hd()
+    |> Jason.decode!()
+  end
+
   defp stats_map(html) do
     html
     |> Floki.parse_document!()
-    |> Floki.find("div.flex.items-center.gap-4.rounded-2xl")
+    |> Floki.find("#profile-stats > div")
     |> Enum.reduce(%{}, fn stat, acc ->
       label =
         stat
-        |> Floki.find("p.text-xs")
+        |> Floki.find("dt")
         |> Floki.text()
         |> String.trim()
 
       value =
         stat
-        |> Floki.find("p.text-xl")
+        |> Floki.find("dd")
         |> Floki.text()
         |> String.trim()
 

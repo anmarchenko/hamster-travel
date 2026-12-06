@@ -1908,3 +1908,158 @@ msgstr "Создавать поездки, редактировать и уда�
 #, elixir-autogen, elixir-format
 msgid "Read trips that you can access, including private trip details and notes."
 msgstr "Читать доступные вам поездки, включая подробности личных поездок и заметки."
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:323
+#, elixir-autogen, elixir-format
+msgid "Africa"
+msgstr "Африка"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:322
+#, elixir-autogen, elixir-format
+msgid "Asia"
+msgstr "Азия"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:279
+#, elixir-autogen, elixir-format
+msgid "Continents"
+msgstr "Континенты"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:321
+#, elixir-autogen, elixir-format
+msgid "Europe"
+msgstr "Европа"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:324
+#, elixir-autogen, elixir-format
+msgid "North America"
+msgstr "Северная Америка"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:326
+#, elixir-autogen, elixir-format
+msgid "Oceania"
+msgstr "Океания"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:230
+#, elixir-autogen, elixir-format
+msgid "Some expenses could not be converted."
+msgstr "Некоторые расходы не удалось конвертировать."
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:325
+#, elixir-autogen, elixir-format
+msgid "South America"
+msgstr "Южная Америка"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:216
+#, elixir-autogen, elixir-format
+msgid "Total spent"
+msgstr "Всего потрачено"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:315
+#, elixir-autogen, elixir-format
+msgid "View all countries (%{count})"
+msgstr "Все страны (%{count})"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unavailable"
+msgstr "Недоступно"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Trip budgets"
+msgstr "Бюджеты поездок"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most expensive trips"
+msgstr "Самые дорогие поездки"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most expensive per day"
+msgstr "Самая высокая стоимость дня"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "No trip budgets available for comparison."
+msgstr "Нет бюджетов поездок для сравнения."
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Trips without comparable budgets are excluded."
+msgstr "Поездки без сопоставимых бюджетов не включены."
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Travel by year"
+msgstr "Путешествия по годам"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Trips per year"
+msgstr "Поездки по годам"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Spending per year"
+msgstr "Расходы по годам"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "No completed trips yet."
+msgstr "Пока нет завершённых поездок."
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Unspecified country"
+msgstr "Страна не указана"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Partial total"
+msgstr "Неполная сумма"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Trips"
+msgstr "Поездки"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most time spent"
+msgstr "Больше всего дней"
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "No itinerary days recorded yet."
+msgstr "Пока нет данных о днях в маршруте."
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "Hotels and activities"
+msgstr "Отели и впечатления"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "Most expensive hotels per night"
+msgstr "Самые дорогие отели за ночь"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "Most expensive activities"
+msgstr "Самые дорогие впечатления"
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "No comparable hotel costs."
+msgstr "Нет сопоставимых расходов на отели."
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "No comparable activity costs."
+msgstr "Нет сопоставимых расходов на впечатления."
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "per night"
+msgstr "за ночь"

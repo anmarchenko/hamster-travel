@@ -1,15 +1,15 @@
 <section class="min-h-screen bg-orange-50/60 dark:bg-zinc-950">
   <div class="mx-auto max-w-6xl px-4 pb-12 pt-8">
-    <div class="rounded-3xl bg-white shadow-xs dark:bg-zinc-900">
+    <div class="rounded-2xl bg-white shadow-xs dark:bg-zinc-900">
       <div
-        class="group relative h-48 overflow-hidden rounded-t-3xl md:h-64"
+        class="group relative h-28 overflow-hidden rounded-t-2xl md:h-36"
         phx-drop-target={@own_profile? && @uploads.cover.ref}
         data-cover-dropzone={@own_profile?}
       >
         <img
           src={profile_cover_url(@profile_user)}
           alt={gettext("User profile cover")}
-          class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+          class="h-full w-full object-cover"
         />
         <div class="absolute inset-0 bg-linear-to-br from-zinc-900/30 via-zinc-900/10 to-zinc-900/45">
         </div>
@@ -85,8 +85,8 @@
         </div>
       </div>
 
-      <div class="relative px-6 pb-8 md:px-10">
-        <div class="-mt-12 flex flex-col gap-3">
+      <div class="relative px-6 pb-6 md:px-8">
+        <div class="-mt-8 flex flex-col gap-3">
           <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div class="flex flex-col items-center gap-4 md:flex-row md:items-end">
               <div class="relative flex flex-col items-center gap-2">
@@ -96,7 +96,7 @@
                     src={@profile_user.avatar_url}
                     name={@profile_user.name}
                     random_color
-                    class="!h-24 !w-24 shadow-xl ring-4 ring-white md:!h-28 md:!w-28 dark:ring-zinc-900"
+                    class="!h-20 !w-20 ring-4 ring-white dark:ring-zinc-900"
                   />
                 </label>
                 <.avatar
@@ -105,7 +105,7 @@
                   src={@profile_user.avatar_url}
                   name={@profile_user.name}
                   random_color
-                  class="!h-24 !w-24 shadow-xl ring-4 ring-white md:!h-28 md:!w-28 dark:ring-zinc-900"
+                  class="!h-20 !w-20 ring-4 ring-white dark:ring-zinc-900"
                 />
                 <button
                   :if={@own_profile? and @profile_user.avatar_url != nil}
@@ -128,7 +128,7 @@
                 </form>
               </div>
               <div class="text-center md:text-left">
-                <h1 class="text-2xl font-semibold text-zinc-900 md:text-3xl dark:text-white">
+                <h1 class="text-2xl font-semibold text-zinc-900 dark:text-white">
                   {@profile_user.name}
                 </h1>
               </div>
@@ -137,7 +137,7 @@
             <div :if={@own_profile?} class="flex flex-wrap justify-center gap-3 md:justify-end">
               <.link
                 navigate={~p"/users/settings"}
-                class="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-xs hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700"
+                class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-zinc-600 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 <.icon name="hero-cog-6-tooth" class="w-5 h-5" />
                 {gettext("Settings")}
@@ -146,10 +146,10 @@
               <.link
                 href={~p"/users/log_out"}
                 method="delete"
-                class="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2 text-sm font-medium text-rose-600 shadow-xs hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-900/20 dark:text-rose-300 dark:hover:bg-rose-900/30"
+                class="inline-flex items-center rounded-lg p-2 text-zinc-500 hover:bg-zinc-50 dark:text-zinc-400 dark:hover:bg-zinc-800"
               >
                 <.icon name="hero-arrow-right-on-rectangle" class="w-5 h-5" />
-                {gettext("Log out")}
+                <span class="sr-only">{gettext("Log out")}</span>
               </.link>
             </div>
           </div>
@@ -193,51 +193,48 @@
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 gap-4 border-t border-zinc-100 pt-6 md:grid-cols-3 dark:border-zinc-800">
-          <% stats = [
-            %{
-              label: gettext("Total trips"),
-              value: @total_trips,
-              icon: "hero-paper-airplane",
-              icon_classes: "text-zinc-500 dark:text-zinc-300",
-              bg_classes: "bg-zinc-100 dark:bg-zinc-800/60"
-            },
-            %{
-              label: gettext("Countries"),
-              value: @countries_count,
-              icon: "hero-globe-europe-africa",
-              icon_classes: "text-zinc-500 dark:text-zinc-300",
-              bg_classes: "bg-zinc-100 dark:bg-zinc-800/60"
-            },
-            %{
-              label: gettext("Days on the road"),
-              value: @days_on_the_road,
-              icon: "hero-calendar-days",
-              icon_classes: "text-zinc-500 dark:text-zinc-300",
-              bg_classes: "bg-zinc-100 dark:bg-zinc-800/60"
-            }
-          ] %>
-
-          <div
-            :for={stat <- stats}
-            class="flex items-center gap-4 rounded-2xl bg-zinc-50 px-4 py-4 dark:bg-zinc-800/60"
-          >
-            <div class={"flex h-12 w-12 items-center justify-center rounded-xl #{stat.bg_classes} #{stat.icon_classes}"}>
-              <.icon name={stat.icon} class="h-5 w-5" />
-            </div>
-            <div>
-              <p class="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
-                {stat.label}
-              </p>
-              <p class="text-xl font-semibold text-zinc-900 dark:text-white">{stat.value}</p>
-            </div>
+        <dl
+          id="profile-stats"
+          class={[
+            "mt-6 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-zinc-100 pt-5 dark:border-zinc-800",
+            if(@own_profile?, do: "md:grid-cols-4", else: "md:grid-cols-3")
+          ]}
+        >
+          <div :for={
+            {label, value} <- [
+              {gettext("Total trips"), @total_trips},
+              {gettext("Countries"), @countries_count},
+              {gettext("Days on the road"), @days_on_the_road}
+            ]
+          }>
+            <dt class="text-xs text-zinc-500 dark:text-zinc-400">{label}</dt>
+            <dd class="mt-1 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+              {value}
+            </dd>
           </div>
-        </div>
+          <div :if={@own_profile?} id="profile-total-spent">
+            <dt class="text-xs text-zinc-500 dark:text-zinc-400">{gettext("Total spent")}</dt>
+            <dd class="mt-1 text-2xl font-semibold tabular-nums text-zinc-900 dark:text-white">
+              <.money_display
+                :if={@total_spent}
+                money={@total_spent}
+                display_currency={to_string(@total_spent.currency)}
+              />
+              <span :if={is_nil(@total_spent)}>{gettext("Unavailable")}</span>
+            </dd>
+            <p
+              :if={@unavailable_expenses > 0}
+              class="mt-1 text-xs text-amber-700 dark:text-amber-400"
+            >
+              {gettext("Some expenses could not be converted.")}
+            </p>
+          </div>
+        </dl>
       </div>
     </div>
 
-    <div class="mt-8 rounded-3xl bg-white p-6 shadow-xs md:p-8 dark:bg-zinc-900">
-      <div class="flex items-center justify-between gap-4">
+    <div class="mt-8 rounded-2xl bg-white p-6 shadow-xs md:p-8 dark:bg-zinc-900">
+      <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <h2 class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white">
           {gettext("Visited countries")}
         </h2>
@@ -258,31 +255,249 @@
         {gettext("No visited countries yet.")}
       </p>
 
-      <div :if={@visited_countries != []} class="mt-6 flex flex-wrap gap-3">
-        <div
-          :for={country <- @visited_countries}
-          class="flex items-center gap-2 rounded-full border border-zinc-100 bg-zinc-50 px-4 py-2 shadow-xs transition-shadow hover:shadow-md dark:border-zinc-700 dark:bg-zinc-800/60"
-        >
-          <.flag size={20} country={country.iso} class="rounded-xs" />
-          <span class="text-sm font-medium text-zinc-700 dark:text-zinc-200">
-            {country.name}
-          </span>
-        </div>
-      </div>
-
       <div
         :if={@visited_countries != []}
-        id="profile-visited-countries-map"
-        class="mt-6 h-[30rem] w-full overflow-hidden rounded-2xl border border-zinc-100 dark:border-zinc-700"
-        phx-hook="UserMap"
-        phx-update="ignore"
-        data-mapbox-access-token={@mapbox_access_token || ""}
-        data-mapbox-style-url={@mapbox_style_url}
-        data-visited-country-iso3-codes={@visited_country_iso3_codes_json}
-        data-visited-cities={@visited_cities_json}
+        class="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_13rem]"
       >
+        <div
+          id="profile-visited-countries-map"
+          class="h-80 w-full overflow-hidden rounded-xl border border-zinc-100 md:h-96 dark:border-zinc-800"
+          phx-hook="UserMap"
+          phx-update="ignore"
+          data-mapbox-access-token={@mapbox_access_token || ""}
+          data-mapbox-style-url={@mapbox_style_url}
+          data-visited-country-iso3-codes={@visited_country_iso3_codes_json}
+          data-visited-cities={@visited_cities_json}
+        >
+        </div>
+        <aside id="profile-continents" aria-labelledby="profile-continents-heading">
+          <h3
+            id="profile-continents-heading"
+            class="text-sm font-medium text-zinc-900 dark:text-white"
+          >
+            {gettext("Continents")}
+          </h3>
+          <dl class="mt-5 space-y-4">
+            <div :for={continent <- @continents} data-continent={continent.code}>
+              <div class="flex items-center justify-between gap-3 text-sm">
+                <dt class={
+                  if continent.countries > 0,
+                    do: "text-zinc-700 dark:text-zinc-200",
+                    else: "text-zinc-500 dark:text-zinc-400"
+                }>
+                  {continent.name}
+                </dt>
+                <dd class="tabular-nums text-zinc-700 dark:text-zinc-200">
+                  {continent.countries}
+                </dd>
+              </div>
+              <div
+                class="mt-2 h-1 overflow-hidden rounded-full bg-zinc-100 dark:bg-zinc-800"
+                aria-hidden="true"
+              >
+                <div
+                  class="h-full rounded-full bg-secondary-500"
+                  style={"width: #{continent.countries / @countries_count * 100}%"}
+                >
+                </div>
+              </div>
+            </div>
+          </dl>
+        </aside>
       </div>
+
+      <details :if={@visited_countries != []} id="profile-country-list" class="mt-5">
+        <summary class="w-fit cursor-pointer text-sm text-zinc-600 dark:text-zinc-300">
+          {gettext("View all countries (%{count})", count: @countries_count)}
+        </summary>
+        <div class="mt-5 space-y-5">
+          <section
+            :for={continent <- @continents}
+            :if={continent.countries > 0}
+            data-country-continent={continent.code}
+            aria-labelledby={"profile-country-continent-#{continent.code}"}
+          >
+            <h3
+              id={"profile-country-continent-#{continent.code}"}
+              class="text-sm font-medium text-zinc-700 dark:text-zinc-200"
+            >
+              {continent.name}
+              <span class="ml-1 font-normal tabular-nums text-zinc-500 dark:text-zinc-400">
+                {continent.countries}
+              </span>
+            </h3>
+            <div class="mt-2 flex flex-wrap gap-2">
+              <div
+                :for={country <- continent.visited_countries}
+                data-country={country.iso}
+                class="flex items-center gap-2 rounded-full bg-zinc-50 px-3 py-1.5 dark:bg-zinc-800/60"
+              >
+                <.flag size={20} country={country.iso} class="rounded-xs" />
+                <span class="text-sm text-zinc-700 dark:text-zinc-200">{country.name}</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </details>
     </div>
+
+    <section
+      :if={@own_profile?}
+      id="profile-trip-budgets"
+      class="mt-8 rounded-2xl bg-white p-4 shadow-xs sm:p-6 md:p-8 dark:bg-zinc-900"
+      aria-labelledby="profile-trip-budgets-heading"
+    >
+      <h2
+        id="profile-trip-budgets-heading"
+        class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white"
+      >
+        {gettext("Trip budgets")}
+      </h2>
+
+      <p
+        :if={@budget_rankings.most_expensive == []}
+        class="mt-4 text-sm text-zinc-500 dark:text-zinc-400"
+      >
+        {gettext("No trip budgets available for comparison.")}
+      </p>
+
+      <% rankings = [
+        %{key: :most_expensive, title: gettext("Most expensive trips"), daily?: false},
+        %{key: :most_expensive_per_day, title: gettext("Most expensive per day"), daily?: true}
+      ] %>
+      <div
+        :if={@budget_rankings.most_expensive != []}
+        class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2"
+      >
+        <section :for={ranking <- rankings} id={"profile-budget-#{ranking.key}"} class="min-w-0">
+          <h3 class="text-sm font-medium text-zinc-900 dark:text-white">{ranking.title}</h3>
+          <ol class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800">
+            <li :for={{trip, rank} <- Enum.with_index(@budget_rankings[ranking.key], 1)}>
+              <.link
+                navigate={~p"/trips/#{trip.slug}"}
+                class="group flex items-start gap-2 rounded-lg py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
+              >
+                <span
+                  class="w-3 shrink-0 pt-0.5 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
+                  aria-hidden="true"
+                >
+                  {rank}
+                </span>
+                <img
+                  data-trip-cover
+                  src={ranked_trip_cover_url(trip)}
+                  alt=""
+                  width="40"
+                  height="40"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-10 w-10 shrink-0 rounded-md object-cover"
+                />
+                <div class="min-w-0 flex-1">
+                  <p
+                    class="truncate text-sm font-medium text-zinc-700 group-hover:text-secondary-600 dark:text-zinc-200 dark:group-hover:text-secondary-400"
+                    title={trip.name}
+                  >
+                    {trip.name}
+                  </p>
+                  <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    {trip.duration} {ngettext("day", "days", trip.duration)}
+                    <span :if={trip.start_date}>· {trip.start_date.year}</span>
+                  </p>
+                </div>
+                <div class="shrink-0 text-right">
+                  <.money_display
+                    money={if ranking.daily?, do: trip.per_day, else: trip.total}
+                    display_currency={@display_currency}
+                    class="text-sm font-medium tabular-nums text-zinc-900 dark:text-white"
+                  />
+                  <p :if={ranking.daily?} class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                    {gettext("per day")}
+                  </p>
+                </div>
+              </.link>
+            </li>
+          </ol>
+        </section>
+      </div>
+      <p
+        :if={@budget_rankings.most_expensive != [] and @budget_rankings_excluded_trips > 0}
+        class="mt-5 text-xs text-zinc-500 dark:text-zinc-400"
+      >
+        {gettext("Trips without comparable budgets are excluded.")}
+      </p>
+    </section>
+
+    <.yearly_statistics
+      trips={@yearly_trips}
+      spending={@yearly_spending}
+      show_spending={@own_profile?}
+      currency={@display_currency}
+    />
+
+    <section
+      id="profile-place-rankings"
+      class="mt-8 rounded-2xl bg-white p-4 shadow-xs sm:p-6 md:p-8 dark:bg-zinc-900"
+      aria-labelledby="profile-place-rankings-heading"
+    >
+      <h2
+        id="profile-place-rankings-heading"
+        class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white"
+      >
+        {gettext("Most time spent")}
+      </h2>
+      <p
+        :if={@place_rankings.countries == []}
+        class="mt-4 text-sm text-zinc-500 dark:text-zinc-400"
+      >
+        {gettext("No itinerary days recorded yet.")}
+      </p>
+      <% place_groups = [
+        %{key: :countries, title: gettext("Countries")},
+        %{key: :cities, title: gettext("Cities")}
+      ] %>
+      <div
+        :if={@place_rankings.countries != []}
+        class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2"
+      >
+        <section :for={group <- place_groups} id={"profile-top-#{group.key}"} class="min-w-0">
+          <h3 class="text-sm font-medium text-zinc-900 dark:text-white">{group.title}</h3>
+          <ol class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800">
+            <li
+              :for={{place, rank} <- Enum.with_index(@place_rankings[group.key], 1)}
+              class="flex items-center gap-3 py-3"
+              data-place={if group.key == :countries, do: place.iso, else: place.id}
+            >
+              <span
+                class="w-3 shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
+                aria-hidden="true"
+              >
+                {rank}
+              </span>
+              <span
+                class="shrink-0"
+                title={if group.key == :cities, do: place.country_name, else: place.name}
+              >
+                <.flag
+                  size={20}
+                  country={if group.key == :countries, do: place.iso, else: place.country_iso}
+                />
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="wrap-break-word text-sm font-medium text-zinc-700 dark:text-zinc-200">
+                  {place.name}
+                </p>
+              </div>
+              <span class="shrink-0 text-sm font-medium tabular-nums text-zinc-900 dark:text-white">
+                {place.days} {ngettext("day", "days", place.days)}
+              </span>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <.cost_highlights :if={@own_profile?} rankings={@cost_rankings} currency={@display_currency} />
 
     <.modal
       :if={@own_profile? and @show_visited_cities_modal}

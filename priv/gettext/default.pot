@@ -1913,3 +1913,158 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Read trips that you can access, including private trip details and notes."
 msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:323
+#, elixir-autogen, elixir-format
+msgid "Africa"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:322
+#, elixir-autogen, elixir-format
+msgid "Asia"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:279
+#, elixir-autogen, elixir-format
+msgid "Continents"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:321
+#, elixir-autogen, elixir-format
+msgid "Europe"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:324
+#, elixir-autogen, elixir-format
+msgid "North America"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:326
+#, elixir-autogen, elixir-format
+msgid "Oceania"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:230
+#, elixir-autogen, elixir-format
+msgid "Some expenses could not be converted."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.ex:325
+#, elixir-autogen, elixir-format
+msgid "South America"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:216
+#, elixir-autogen, elixir-format
+msgid "Total spent"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex:315
+#, elixir-autogen, elixir-format
+msgid "View all countries (%{count})"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Unavailable"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Trip budgets"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most expensive trips"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most expensive per day"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "No trip budgets available for comparison."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Trips without comparable budgets are excluded."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Travel by year"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Trips per year"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Spending per year"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "No completed trips yet."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Unspecified country"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Partial total"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_history.ex
+#, elixir-autogen, elixir-format
+msgid "Trips"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "Most time spent"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile.html.heex
+#, elixir-autogen, elixir-format
+msgid "No itinerary days recorded yet."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "Hotels and activities"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "Most expensive hotels per night"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "Most expensive activities"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "No comparable hotel costs."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "No comparable activity costs."
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_costs.ex
+#, elixir-autogen, elixir-format
+msgid "per night"
+msgstr ""

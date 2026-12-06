@@ -158,7 +158,14 @@ defmodule HamsterTravel.Planning.Trips do
       distinct: true
     )
     |> Repo.all()
-    |> Repo.preload([:countries, :cities])
+    |> Repo.preload([
+      :accommodations,
+      :activities,
+      :countries,
+      :cities,
+      :expenses,
+      destinations: [city: :country]
+    ])
   end
 
   def get_trip(id) do
