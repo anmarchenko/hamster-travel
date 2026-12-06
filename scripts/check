@@ -4,8 +4,14 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 export MIX_ENV=test
 
-if [[ -z "${E2E_CHROMIUM:-}" ]] && command -v chromium >/dev/null 2>&1; then
-  export E2E_CHROMIUM="$(command -v chromium)"
+if [[ -z "${E2E_CHROMIUM:-}" ]]; then
+  for chromium_candidate in chromium chromium-browser google-chrome google-chrome-stable \
+    /opt/google/chrome/chrome; do
+    if chromium_path="$(command -v "$chromium_candidate")" && [[ -x "$chromium_path" ]]; then
+      export E2E_CHROMIUM="$chromium_path"
+      break
+    fi
+  done
 fi
 
 mix format --check-formatted

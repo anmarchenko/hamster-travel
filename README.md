@@ -67,8 +67,9 @@ The script checks formatting, the migration lock, compilation, strict Credo, bot
 Mix test suites, production assets, JavaScript tests, and the Go deployment tool's
 tests and vet checks. Set up Mix dependencies, local PostgreSQL on port 6000, the
 Go toolchain, and the [Chromium test prerequisites](test/e2e/README.md) before using
-it. An installed `chromium` is detected automatically; set `E2E_CHROMIUM` to choose
-a different executable.
+it. The checks automatically detect Chromium or Google Chrome, including
+`/opt/google/chrome/chrome`. Set `E2E_CHROMIUM` to choose a different executable;
+otherwise, Playwright's bundled Chromium is the fallback.
 
 Commits do not run a Git hook. `mix deploy.run` runs this script and stops before
 deployment if any check fails.
