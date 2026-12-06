@@ -1,0 +1,34 @@
+[Unit]
+Description=Deploy checked Hamster Travel master
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+Type=exec
+User=root
+Group=root
+ExecStart=/usr/bin/python3 /usr/local/libexec/hamster-travel-deploy-service --check-user @CHECK_USER@
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+StateDirectory=hamster-travel-deploy
+StateDirectoryMode=0755
+CacheDirectory=hamster-travel-deploy
+CacheDirectoryMode=0755
+LoadCredentialEncrypted=op-token:/etc/hamster-travel/credentials/deploy-op.cred
+Environment=PATH=/usr/local/bin:/usr/bin
+UMask=0022
+RuntimeMaxSec=40min
+TimeoutStopSec=5min
+KillMode=control-group
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=read-only
+ProtectSystem=strict
+ReadWritePaths=/var/lib/hamster-travel-deploy /var/cache/hamster-travel-deploy /run
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true

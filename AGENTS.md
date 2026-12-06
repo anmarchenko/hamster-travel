@@ -190,9 +190,12 @@ mix gettext
 - Check if port 4000 is already in use before running `mix dev`.
 - The user is GitHub user `anmarchenko` and owns `https://github.com/anmarchenko/hamster-travel`.
 - Never commit changes unless the user explicitly asks for a commit.
-- There is no pre-commit hook. Before every deployment, run all checks with `./scripts/check` and require success.
-  Use `mix deploy.run` for deployment; it runs the check script automatically before invoking the deployment tool.
-  Never skip the checks or invoke the deployment tool directly to bypass them.
+- There is no pre-commit hook. Use `mix deploy.run` to request deployment through the installed system service;
+  callers do not need sudo, pkexec, or Docker access. The service fetches GitHub `master`, runs `./scripts/check`
+  as an unprivileged user, and deploys a separate immutable checkout of that exact commit only after success.
+  Local branches, uncommitted changes, source-path overrides, and other revisions are not deployment inputs.
+  If GitHub master advances during checks, request deployment again. Never skip or bypass the service's checks.
+  One-time service installation or upgrades use `mix deploy.service.install` and require admin authentication.
 - When the user explicitly asks to commit, push, or deploy, treat that request as authorization for the named actions and
   complete them without asking for redundant confirmation. Report any real failure that prevents completion.
 

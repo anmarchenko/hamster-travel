@@ -87,3 +87,17 @@ defmodule Mix.Tasks.Deploy.Install do
 
   def run(_arguments), do: Mix.raise("usage: mix deploy.build")
 end
+
+defmodule Mix.Tasks.Deploy.InstallService do
+  @moduledoc false
+  use Mix.Task
+
+  @impl Mix.Task
+  def run([]) do
+    HamsterTravel.MixTasks.Privileged.run!("/usr/bin/python3", [
+      Path.expand("deployment/install-deployment-service.py")
+    ])
+  end
+
+  def run(_arguments), do: Mix.raise("usage: mix deploy.service.install")
+end

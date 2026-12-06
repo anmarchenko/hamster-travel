@@ -61,7 +61,7 @@ def install(payload):
         references_file.write_text(json.dumps(references, indent=2) + '\n')
         os.chmod(references_file, 0o644)
         output(['/usr/bin/install', '-D', '-o', 'root', '-g', 'root', '-m', '0755',
-                str(REPO / 'ops/production-credentials.py'), '/usr/local/libexec/hamster-production-credentials'])
+                str(REPO / 'deployment/production-credentials.py'), '/usr/local/libexec/hamster-production-credentials'])
         for file in staging.iterdir():
             os.replace(file, STORE / file.name)
     print('Installed root-protected op tokens, references, and credential helper.')

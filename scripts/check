@@ -22,5 +22,6 @@ mix test --warnings-as-errors
 mix test.e2e --warnings-as-errors
 MIX_ENV=prod mix assets.deploy
 node --test test/js/*.mjs
+python3 -m unittest discover -s test/deployment -p 'test_*.py'
 go -C deployment test ./...
 go -C deployment vet ./...

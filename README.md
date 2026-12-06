@@ -64,15 +64,19 @@ Run all checks manually with:
 ```
 
 The script checks formatting, the migration lock, compilation, strict Credo, both
-Mix test suites, production assets, JavaScript tests, and the Go deployment tool's
+Mix test suites, production assets, JavaScript and deployment service tests, and the Go deployment tool's
 tests and vet checks. Set up Mix dependencies, local PostgreSQL on port 6000, the
 Go toolchain, and the [Chromium test prerequisites](test/e2e/README.md) before using
 it. The checks automatically detect Chromium or Google Chrome, including
 `/opt/google/chrome/chrome`. Set `E2E_CHROMIUM` to choose a different executable;
 otherwise, Playwright's bundled Chromium is the fallback.
 
-Commits do not run a Git hook. `mix deploy.run` runs this script and stops before
-deployment if any check fails.
+Commits do not run a Git hook. `mix deploy.run` requests deployment through the
+local system service without an admin prompt. The service fetches GitHub `master`,
+runs this script as an unprivileged user, and deploys that exact commit from a
+separate checkout only if every check passes. Local edits and branches are never
+deployed. See [deployment service setup](deployment/README.md#unattended-deployment-service)
+for the one-time installation.
 
 ## Run tests
 

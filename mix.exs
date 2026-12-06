@@ -161,9 +161,15 @@ defmodule HamsterTravel.MixProject do
         "deploy.install"
       ],
       "deploy.help": ["cmd /usr/local/sbin/hamster-deploy help"],
+      "deploy.service.install": [
+        "cmd --cd deployment go test ./...",
+        "cmd --cd deployment go vet ./...",
+        "cmd --cd deployment go build -trimpath -o /tmp/hamster-deploy ./cmd/hamster-deploy",
+        "deploy.install_service"
+      ],
       "deploy.status": ["deploy.privileged status"],
       "deploy.releases": ["deploy.privileged releases"],
-      "deploy.run": ["cmd scripts/check", "deploy.privileged deploy"],
+      "deploy.run": ["cmd python3 scripts/request-deployment"],
       "deploy.rollback": ["deploy.privileged rollback"],
       "db.prod.backup": ["cmd scripts/backup-production"],
       "db.prod.upload": ["cmd scripts/upload-production-backup-s3"],
