@@ -1,6 +1,20 @@
 defmodule HamsterTravel.Planning.Common do
   @moduledoc false
 
+  alias HamsterTravel.Planning.Expense
+
+  # An expense may first be added while editing an unpriced MCP item.
+  @spec cast_expense(Ecto.Changeset.t()) :: Ecto.Changeset.t()
+  def cast_expense(changeset) do
+    trip_id = Ecto.Changeset.get_field(changeset, :trip_id)
+
+    Ecto.Changeset.cast_assoc(changeset, :expense,
+      with: fn expense, attrs ->
+        Expense.changeset(%{expense | trip_id: trip_id}, attrs)
+      end
+    )
+  end
+
   def items_for_day(day_index, items) do
     Enum.filter(items, fn item ->
       item.start_day <= day_index && item.end_day >= day_index

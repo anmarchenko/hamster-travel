@@ -2,7 +2,7 @@ defmodule HamsterTravel.Planning.Transfer do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias HamsterTravel.Planning.Expense
+  alias HamsterTravel.Planning.Common
 
   @transport_modes ~w(flight train bus car taxi boat)
 
@@ -56,7 +56,7 @@ defmodule HamsterTravel.Planning.Transfer do
       :departure_city_id,
       :arrival_city_id
     ])
-    |> cast_assoc(:expense, with: &Expense.changeset/2)
+    |> Common.cast_expense()
     |> validate_required([
       :transport_mode,
       :departure_time,

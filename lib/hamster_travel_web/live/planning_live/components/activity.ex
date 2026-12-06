@@ -87,6 +87,7 @@ defmodule HamsterTravelWeb.Planning.Activity do
         </div>
         <div class="flex items-center gap-2 pl-7 sm:w-44 sm:justify-end sm:pl-0 sm:pt-0.5">
           <.money_display
+            :if={@activity.expense}
             money={@activity.expense.price}
             display_currency={@display_currency}
             class="text-base font-normal tabular-nums text-zinc-500 dark:text-zinc-400 sm:text-right 2xl:text-lg"

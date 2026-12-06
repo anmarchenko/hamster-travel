@@ -71,6 +71,7 @@ defmodule HamsterTravelWeb.Planning.DayExpense do
         </span>
         <div class="ml-auto flex shrink-0 items-center justify-end sm:w-44">
           <.money_display
+            :if={@day_expense.expense}
             money={@day_expense.expense.price}
             display_currency={@display_currency}
             class="text-right text-base font-normal tabular-nums text-zinc-500 dark:text-zinc-400 2xl:text-lg"

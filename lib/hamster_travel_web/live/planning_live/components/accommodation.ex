@@ -58,6 +58,7 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
 
       <div class="text-left">
         <.money_display
+          :if={@price}
           money={@price}
           display_currency={@display_currency}
           class="inline-flex text-sm font-normal"

@@ -8,7 +8,7 @@ defmodule HamsterTravelWeb.Planning.AccommodationForm do
   alias HamsterTravel.Planning
 
   alias HamsterTravelWeb.FormSubmission
-  alias HamsterTravelWeb.Planning.DayRangeSelect
+  alias HamsterTravelWeb.Planning.{DayRangeSelect, ExpenseForm}
 
   attr :currency_options, :list, required: true
   attr :action, :atom, required: true
@@ -121,6 +121,9 @@ defmodule HamsterTravelWeb.Planning.AccommodationForm do
 
   @impl true
   def handle_event("form_changed", %{"accommodation" => accommodation_params}, socket) do
+    accommodation_params =
+      ExpenseForm.preserve_unknown_cost(accommodation_params, socket.assigns[:accommodation])
+
     changeset =
       case socket.assigns.action do
         :new ->
@@ -139,6 +142,9 @@ defmodule HamsterTravelWeb.Planning.AccommodationForm do
 
   @impl true
   def handle_event("form_submit", %{"accommodation" => accommodation_params}, socket) do
+    accommodation_params =
+      ExpenseForm.preserve_unknown_cost(accommodation_params, socket.assigns[:accommodation])
+
     if socket.assigns.can_edit do
       FormSubmission.submit_once(socket, fn socket ->
         on_submit(socket, socket.assigns.action, accommodation_params)

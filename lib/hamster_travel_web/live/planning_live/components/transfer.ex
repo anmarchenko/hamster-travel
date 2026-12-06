@@ -51,7 +51,11 @@ defmodule HamsterTravelWeb.Planning.Transfer do
         <.transfer_icon type={@transfer.transport_mode} />
         {@transfer.vessel_number}
         {@transfer.carrier}
-        <.money_display money={@transfer.expense.price} display_currency={@display_currency} />
+        <.money_display
+          :if={@transfer.expense}
+          money={@transfer.expense.price}
+          display_currency={@display_currency}
+        />
         <.edit_delete_buttons
           :if={@can_edit}
           class="ml-auto"

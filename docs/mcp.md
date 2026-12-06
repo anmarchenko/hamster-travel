@@ -149,6 +149,8 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
   Amounts are nonnegative decimal strings with at most
   12 integer digits and 4 fractional digits; supported currency validation is delegated to Money.
   Missing cost means unknown/unset and is not silently converted to a zero-price claim.
+  Linked itinerary items can therefore have no expense row. Website cards must omit their price,
+  and editing an unpriced item must preserve that state until a price is explicitly entered.
 - Notes are trip-wide. Activity timing/duration belongs in `description`; no activity time fields exist.
 - Priority: 1 high, 2 normal, 3 optional; default for new activities is 2.
 - `position` is a zero-based ordered-list insertion position, 0–100; omitted means append for new

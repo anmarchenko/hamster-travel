@@ -2,7 +2,7 @@ defmodule HamsterTravel.Planning.Accommodation do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias HamsterTravel.Planning.Expense
+  alias HamsterTravel.Planning.Common
   alias HamsterTravel.Planning.Validations
   alias Money
 
@@ -24,7 +24,7 @@ defmodule HamsterTravel.Planning.Accommodation do
   def changeset(accommodation, attrs) do
     accommodation
     |> cast(attrs, [:name, :link, :address, :note, :start_day, :end_day, :trip_id])
-    |> cast_assoc(:expense, with: &Expense.changeset/2)
+    |> Common.cast_expense()
     |> validate_required([:name, :start_day, :end_day, :trip_id])
     |> validate_number(:start_day, greater_than_or_equal_to: 0)
     |> validate_number(:end_day, greater_than_or_equal_to: 0)

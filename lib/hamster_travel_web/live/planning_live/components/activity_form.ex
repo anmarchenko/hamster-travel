@@ -7,6 +7,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   alias HamsterTravel.Planning
   alias HamsterTravelWeb.FormSubmission
+  alias HamsterTravelWeb.Planning.ExpenseForm
 
   attr :currency_options, :list, required: true
   attr :action, :atom, required: true
@@ -158,6 +159,9 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   @impl true
   def handle_event("form_changed", %{"activity" => activity_params}, socket) do
+    activity_params =
+      ExpenseForm.preserve_unknown_cost(activity_params, socket.assigns[:activity])
+
     activity_params = default_blank_cost(activity_params)
 
     changeset =
@@ -174,6 +178,9 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   @impl true
   def handle_event("form_submit", %{"activity" => activity_params}, socket) do
+    activity_params =
+      ExpenseForm.preserve_unknown_cost(activity_params, socket.assigns[:activity])
+
     if socket.assigns.can_edit do
       activity_params = default_blank_cost(activity_params)
 

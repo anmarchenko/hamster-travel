@@ -8,6 +8,7 @@ defmodule HamsterTravelWeb.Planning.TransferForm do
   alias HamsterTravel.Planning
 
   alias HamsterTravelWeb.{CityInput, FormSubmission}
+  alias HamsterTravelWeb.Planning.ExpenseForm
 
   attr :currency_options, :list, required: true
   attr :action, :atom, required: true
@@ -234,6 +235,9 @@ defmodule HamsterTravelWeb.Planning.TransferForm do
 
   @impl true
   def handle_event("form_submit", %{"transfer" => transfer_params}, socket) do
+    transfer_params =
+      ExpenseForm.preserve_unknown_cost(transfer_params, socket.assigns[:transfer])
+
     if socket.assigns.can_edit do
       transfer_params =
         transfer_params
@@ -250,6 +254,9 @@ defmodule HamsterTravelWeb.Planning.TransferForm do
   end
 
   def handle_event("form_changed", %{"transfer" => transfer_params}, socket) do
+    transfer_params =
+      ExpenseForm.preserve_unknown_cost(transfer_params, socket.assigns[:transfer])
+
     transfer_params =
       transfer_params
       |> CityInput.process_selected_value_on_submit("departure_city")

@@ -2832,16 +2832,19 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   end
 
   defp expense_id_exists?(trip, "hotel", id) do
-    Enum.any?(trip.accommodations, &(to_string(&1.expense.id) == id))
+    Enum.any?(trip.accommodations, &expense_id_matches?(&1, id))
   end
 
   defp expense_id_exists?(trip, "transfer", id) do
-    Enum.any?(trip.transfers, &(to_string(&1.expense.id) == id))
+    Enum.any?(trip.transfers, &expense_id_matches?(&1, id))
   end
 
   defp expense_id_exists?(trip, "activity", id) do
-    Enum.any?(trip.activities, &(to_string(&1.expense.id) == id))
+    Enum.any?(trip.activities, &expense_id_matches?(&1, id))
   end
+
+  defp expense_id_matches?(%{expense: %{id: expense_id}}, id), do: to_string(expense_id) == id
+  defp expense_id_matches?(_item, _id), do: false
 
   defp open_form(socket, mode, type, id) when type in @open_form_types do
     open_form(socket, mode, type, id, %{})

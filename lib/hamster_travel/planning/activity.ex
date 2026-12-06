@@ -3,7 +3,7 @@ defmodule HamsterTravel.Planning.Activity do
   import Ecto.Changeset
   import HamsterTravel.Utilities.EctoOrdered
 
-  alias HamsterTravel.Planning.Expense
+  alias HamsterTravel.Planning.Common
 
   schema "activities" do
     field :name, :string
@@ -34,7 +34,7 @@ defmodule HamsterTravel.Planning.Activity do
       :trip_id,
       :position
     ])
-    |> cast_assoc(:expense, with: &Expense.changeset/2)
+    |> Common.cast_expense()
     |> validate_required([:name, :day_index, :priority, :trip_id])
     |> validate_number(:day_index, greater_than_or_equal_to: 0)
     |> validate_inclusion(:priority, 1..3)
