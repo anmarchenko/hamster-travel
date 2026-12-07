@@ -9,7 +9,7 @@ Contents:
 - `cmd/hamster-deploy`: CLI entry point;
 - `internal/deploy`: deployment transaction and tests;
 - `compose.yaml`: production Docker Compose definition;
-- `deployment_service.py` and `install-deployment-service.py`: the deployment socket service and installer;
+- `deployment_service.py` and `install-service`: the deployment job and installer;
 - `production-credentials.py` and `install-production-credentials.py`: scoped credential handling and setup;
 - `systemd/`: system units, with user units in `systemd/user/`;
 - `app.env.example` and `database.env.example`: scoped secret templates.
@@ -43,67 +43,45 @@ without changing containers or displaying resolved values.
 
 ## Unattended deployment service
 
-Install or upgrade the service once from the repository:
+One-time installation or upgrade, from a local admin terminal:
 
 ```bash
 mix deploy.service.install
 ```
 
-This builds and tests the Go deployer, then asks for admin authentication to
-install root-owned service code, the deployer, and the systemd socket units.
-If the coding environment cannot elevate privileges, build and test there first,
-then run the same command in a local terminal to approve installation. Existing
-production infrastructure, 1Password deployment credentials, mise toolchains,
-and the local test PostgreSQL server on port 6000 must already be configured.
-No new secrets or Docker access are given to agents.
+This builds the existing Go deployer and installs a root-owned systemd oneshot
+service plus a narrow polkit rule. The rule lets `marvin` start only
+`hamster-travel-deploy.service`, without a password. It does not grant sudo or
+Docker access. The installer also removes the old socket-based service.
 
-After installation, any agent running under `marvin` (or its primary group) can run:
+Normal deployment:
 
 ```bash
 mix deploy.run
 ```
 
-The client sends a fixed request over `/run/hamster-travel-deploy.sock` and streams
-the result. It never uses sudo or pkexec. The socket is owned by root, with mode
-0660 and group `marvin`. The installer supports a different account through
-`sudo python3 deployment/install-deployment-service.py --check-user USER` after the binary
-has been built. That account's primary group receives socket access.
-
-The root service fetches only `refs/heads/master` from the fixed
-`https://github.com/anmarchenko/hamster-travel.git` repository. It pins the resulting
-commit, prepares dependencies, and runs all of `./scripts/check` as the checks
-account with a separate cache/home and no production credentials. Checks and
-image builds use different checkouts; checked code never owns the privileged
-build source. Tracked-file changes during checks fail the request. If GitHub
-master advances before deployment, the request fails and can be repeated.
-
-After successful checks, the existing Go deployer builds the pinned source,
-runs migrations and storage verification, checks local/public health, and restores
-the previous image on a failed cutover. Source paths, revisions, command names,
-and environment overrides cannot be supplied by a client. A lock rejects
-concurrent requests; disconnecting an agent does not interrupt an accepted job.
-Service jobs have a 40-minute runtime limit, with time allowed for restoration
-when stopping. Persistent caches avoid repeated Hex/npm downloads.
-
-The service uses systemd's
-[inetd socket interface](https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html)
-(`Accept=yes`, `StandardInput=socket`). Its code and the deployed source are
-root-owned; the requesting agent remains unprivileged. Status and logs:
+This calls `systemctl --no-ask-password start hamster-travel-deploy.service` and
+waits for the job to finish. View progress with:
 
 ```bash
-systemctl status hamster-travel-deploy.socket
-journalctl -u 'hamster-travel-deploy@*'
+journalctl -fu hamster-travel-deploy.service
 ```
 
-The root worker explicitly retains `CAP_SETUID` and `CAP_SETGID` so it can drop
-privileges for checks while keeping `NoNewPrivileges` and seccomp hardening.
-Without the explicit ambient capabilities, systemd can remove `CAP_SETUID` from
-the worker and launching checks fails with `Operation not permitted`. Unit
-changes require another `mix deploy.service.install` from a local admin terminal.
+The job fetches GitHub `master` into a root-owned checkout, pins its commit, then
+runs `mix deps.get`, the browser dependency install, and all of `./scripts/check`
+as `marvin` in a clean copy. It uses `/home/marvin` and the existing mise tools,
+Hex, Rebar, and caches. It does not create another home or reinstall toolchains.
+The existing local PostgreSQL on port 6000 and production credentials are reused.
 
-Administrative rollback, configuration recovery, and service installation retain
-their existing admin authentication. Normal deployment requests deploy GitHub
-master even when made from another branch or a dirty working tree.
+If checks fail, tracked files change, or master advances during checks, the job
+stops. Otherwise the existing Go deployer builds that exact root-owned source,
+runs migrations and storage verification, checks health, and restores the previous
+image on failed cutover. Check processes receive no production credentials.
+
+systemd handles job status, logs, concurrent starts, and continued execution when
+an agent disconnects. No custom daemon, socket protocol, or request client is
+needed. Local branches and uncommitted changes are never deployment inputs.
+Administrative rollback and service upgrades still require admin authentication.
 
 ## Weekly base image updates
 

@@ -169,7 +169,7 @@ defmodule HamsterTravel.MixProject do
       ],
       "deploy.status": ["deploy.privileged status"],
       "deploy.releases": ["deploy.privileged releases"],
-      "deploy.run": ["cmd python3 scripts/request-deployment"],
+      "deploy.run": ["cmd systemctl --no-ask-password start hamster-travel-deploy.service"],
       "deploy.rollback": ["deploy.privileged rollback"],
       "db.prod.backup": ["cmd scripts/backup-production"],
       "db.prod.upload": ["cmd scripts/upload-production-backup-s3"],

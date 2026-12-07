@@ -72,7 +72,7 @@ it. The checks automatically detect Chromium or Google Chrome, including
 otherwise, Playwright's bundled Chromium is the fallback.
 
 Commits do not run a Git hook. `mix deploy.run` requests deployment through the
-local system service without an admin prompt. The service fetches GitHub `master`,
+local systemd service without an admin prompt. The service fetches GitHub `master`,
 runs this script as an unprivileged user, and deploys that exact commit from a
 separate checkout only if every check passes. Local edits and branches are never
 deployed. See [deployment service setup](deployment/README.md#unattended-deployment-service)

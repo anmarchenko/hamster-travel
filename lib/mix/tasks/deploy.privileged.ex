@@ -94,8 +94,8 @@ defmodule Mix.Tasks.Deploy.InstallService do
 
   @impl Mix.Task
   def run([]) do
-    HamsterTravel.MixTasks.Privileged.run!("/usr/bin/python3", [
-      Path.expand("deployment/install-deployment-service.py")
+    HamsterTravel.MixTasks.Privileged.run!("/usr/bin/bash", [
+      Path.expand("deployment/install-service")
     ])
   end
 

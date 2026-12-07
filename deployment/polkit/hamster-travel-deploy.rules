@@ -1,0 +1,8 @@
+polkit.addRule(function(action, subject) {
+    if (subject.user === "marvin" &&
+        action.id === "org.freedesktop.systemd1.manage-units" &&
+        action.lookup("unit") === "hamster-travel-deploy.service" &&
+        action.lookup("verb") === "start") {
+        return polkit.Result.YES;
+    }
+});

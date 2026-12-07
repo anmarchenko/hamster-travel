@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if (( EUID != 0 )); then
+  printf 'Run mix deploy.service.install and approve the one-time admin prompt.\n' >&2
+  exit 1
+fi
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+for prerequisite in /tmp/hamster-deploy /usr/bin/mise \
+  /usr/local/libexec/hamster-production-credentials \
+  /etc/hamster-travel/credentials/deploy-op.cred; do
+  test -f "$prerequisite" || { printf 'Missing prerequisite: %s\n' "$prerequisite" >&2; exit 1; }
+done
+
+# Replace the previous socket-based service without interrupting an active deployment.
+if [[ -n "$(systemctl list-units --plain --no-legend --state=activating,active \
+  'hamster-travel-deploy@*' hamster-travel-deploy.service)" ]]; then
+  printf 'Wait for the current deployment to finish before upgrading the service.\n' >&2
+  exit 1
+fi
+systemctl disable --now hamster-travel-deploy.socket 2>/dev/null || true
+rm -f /etc/systemd/system/hamster-travel-deploy.socket /etc/systemd/system/hamster-travel-deploy@.service
+
+install -o root -g root -m 0755 /tmp/hamster-deploy /usr/local/sbin/hamster-deploy
+install -D -o root -g root -m 0755 deployment/deployment_service.py /usr/local/libexec/hamster-travel-deploy-service
+install -D -o root -g root -m 0644 deployment/systemd/hamster-travel-deploy.service \
+  /etc/systemd/system/hamster-travel-deploy.service
+install -D -o root -g root -m 0644 deployment/polkit/hamster-travel-deploy.rules \
+  /etc/polkit-1/rules.d/60-hamster-travel-deploy.rules
+systemd-analyze verify /etc/systemd/system/hamster-travel-deploy.service
+systemctl daemon-reload
+printf 'Installed. Run mix deploy.run without sudo; view progress with journalctl -fu hamster-travel-deploy.service.\n'
