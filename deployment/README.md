@@ -95,6 +95,12 @@ systemctl status hamster-travel-deploy.socket
 journalctl -u 'hamster-travel-deploy@*'
 ```
 
+The root worker explicitly retains `CAP_SETUID` and `CAP_SETGID` so it can drop
+privileges for checks while keeping `NoNewPrivileges` and seccomp hardening.
+Without the explicit ambient capabilities, systemd can remove `CAP_SETUID` from
+the worker and launching checks fails with `Operation not permitted`. Unit
+changes require another `mix deploy.service.install` from a local admin terminal.
+
 Administrative rollback, configuration recovery, and service installation retain
 their existing admin authentication. Normal deployment requests deploy GitHub
 master even when made from another branch or a dirty working tree.
