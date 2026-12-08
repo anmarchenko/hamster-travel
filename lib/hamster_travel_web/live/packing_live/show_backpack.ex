@@ -9,7 +9,6 @@ defmodule HamsterTravelWeb.Packing.ShowBackpack do
   alias HamsterTravel.Packing
   alias HamsterTravel.Packing.Backpack
   alias HamsterTravel.Packing.List
-  alias HamsterTravel.Packing.Policy
 
   alias HamsterTravelWeb.Packing.List, as: ListComponent
   alias HamsterTravelWeb.Packing.ListNew
@@ -34,7 +33,7 @@ defmodule HamsterTravelWeb.Packing.ShowBackpack do
         </div>
         <.inline wrap class="gap-1.5 text-xs">
           <.button
-            :if={Policy.authorized?(:edit, @backpack, @current_user)}
+            :if={Packing.authorized?(:edit, @backpack, @current_user)}
             link_type="live_redirect"
             to={backpack_url(@backpack.slug, :edit)}
             color="secondary"
@@ -43,7 +42,7 @@ defmodule HamsterTravelWeb.Packing.ShowBackpack do
             <.icon_text icon="hero-pencil" label={gettext("Edit")} class="h-4 w-4" />
           </.button>
           <.button
-            :if={Policy.authorized?(:copy, @backpack, @current_user)}
+            :if={Packing.authorized?(:copy, @backpack, @current_user)}
             link_type="live_redirect"
             to={backpack_url(@backpack.id, :copy)}
             color="secondary"
@@ -56,7 +55,7 @@ defmodule HamsterTravelWeb.Packing.ShowBackpack do
             />
           </.button>
           <.button
-            :if={Policy.authorized?(:delete, @backpack, @current_user)}
+            :if={Packing.authorized?(:delete, @backpack, @current_user)}
             phx-click="delete_backpack"
             data-confirm={gettext("Are you sure you want to delete backpack?")}
             color="danger"
@@ -296,7 +295,7 @@ defmodule HamsterTravelWeb.Packing.ShowBackpack do
   def handle_event("delete_backpack", _params, socket) do
     %{backpack: backpack, current_user: user} = socket.assigns
 
-    if Policy.authorized?(:delete, backpack, user) do
+    if Packing.authorized?(:delete, backpack, user) do
       Packing.delete_backpack(backpack)
 
       socket =

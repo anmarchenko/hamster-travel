@@ -123,7 +123,7 @@ defmodule HamsterTravelWeb.Planning.DayRangeSelect do
         end_day_selection: normalize_day_selection(assigns.end_day_field.value),
         # the days list, comes from the server when the component is mounted
         days: Enum.map(0..(assigns.duration - 1), fn index -> index end),
-        locale: Gettext.get_locale(HamsterTravelWeb.Gettext)
+        locale: Gettext.get_locale(HamsterTravel.Utilities.Gettext)
       )
       |> assign(assigns)
 

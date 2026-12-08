@@ -219,7 +219,7 @@ defmodule HamsterTravelWeb.Layouts do
   defp current_locale(%{locale: locale}) when locale in ["en", "ru"], do: locale
 
   defp current_locale(_current_user) do
-    case Gettext.get_locale(HamsterTravelWeb.Gettext) do
+    case Gettext.get_locale(HamsterTravel.Utilities.Gettext) do
       locale when locale in ["en", "ru"] -> locale
       _locale -> "en"
     end

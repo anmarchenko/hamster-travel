@@ -144,7 +144,7 @@ defmodule HamsterTravelWeb.Planning.FinancialReport do
       total: Decimal.to_float(report.total.amount),
       area_note: gettext("Chart shares exclude refunds."),
       currency: report.currency,
-      locale: Gettext.get_locale(HamsterTravelWeb.Gettext)
+      locale: Gettext.get_locale(HamsterTravel.Utilities.Gettext)
     }
   end
 
@@ -206,5 +206,5 @@ defmodule HamsterTravelWeb.Planning.FinancialReport do
   defp money(nil), do: "—"
 
   defp money(value),
-    do: Money.to_string!(value, locale: Gettext.get_locale(HamsterTravelWeb.Gettext))
+    do: Money.to_string!(value, locale: Gettext.get_locale(HamsterTravel.Utilities.Gettext))
 end

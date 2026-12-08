@@ -41,7 +41,7 @@ defmodule HamsterTravelWeb.LayoutsTest do
 
     test "renders a control that switches from Russian to English" do
       html =
-        Gettext.with_locale(HamsterTravelWeb.Gettext, "ru", fn ->
+        Gettext.with_locale(HamsterTravel.Utilities.Gettext, "ru", fn ->
           render_app_layout(current_user: user_with_locale("ru"))
         end)
 

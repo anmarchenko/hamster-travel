@@ -5,7 +5,6 @@ defmodule HamsterTravelWeb.Packing.CreateBackpack do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.Packing
-  alias HamsterTravel.Packing.Policy
 
   alias HamsterTravelWeb.Packing.BackpackForm
 
@@ -28,7 +27,7 @@ defmodule HamsterTravelWeb.Packing.CreateBackpack do
     socket =
       with %{"copy" => backpack_id} <- params,
            backpack when backpack != nil <- Packing.get_backpack(backpack_id),
-           true <- Policy.authorized?(:copy, backpack, socket.assigns.current_user) do
+           true <- Packing.authorized?(:copy, backpack, socket.assigns.current_user) do
         socket
         |> assign(copy_from: backpack)
         |> assign(back_url: backpack_url(backpack.slug))

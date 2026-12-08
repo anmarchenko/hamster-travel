@@ -5,7 +5,6 @@ defmodule HamsterTravelWeb.Planning.EditTrip do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.Policy
 
   alias HamsterTravelWeb.Planning.TripForm
 
@@ -30,7 +29,7 @@ defmodule HamsterTravelWeb.Planning.EditTrip do
     trip = Planning.fetch_trip!(slug, user)
     return_to = return_to(params)
 
-    if Policy.authorized?(:edit, trip, user) do
+    if Planning.authorized?(:edit, trip, user) do
       socket =
         socket
         |> assign(active_nav: plans_nav_item())

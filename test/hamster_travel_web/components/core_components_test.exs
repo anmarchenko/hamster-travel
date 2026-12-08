@@ -66,7 +66,7 @@ defmodule HamsterTravelWeb.CoreComponentsTest do
 
     test "formats a saved amount using the Russian decimal separator" do
       html =
-        Gettext.with_locale(HamsterTravelWeb.Gettext, "ru", fn ->
+        Gettext.with_locale(HamsterTravel.Utilities.Gettext, "ru", fn ->
           render_money_input(Money.new(:EUR, "12.34", locale: :en))
         end)
 
@@ -76,7 +76,7 @@ defmodule HamsterTravelWeb.CoreComponentsTest do
 
     test "formats a saved amount using the English decimal separator" do
       html =
-        Gettext.with_locale(HamsterTravelWeb.Gettext, "en", fn ->
+        Gettext.with_locale(HamsterTravel.Utilities.Gettext, "en", fn ->
           render_money_input(Money.new(:EUR, "12.34", locale: :en))
         end)
 

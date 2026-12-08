@@ -1,5 +1,7 @@
 import Config
 
+config :hamster_travel, :public_url, "http://localhost:4000"
+
 # Configure your database
 config :hamster_travel, HamsterTravel.Repo,
   username: "postgres",

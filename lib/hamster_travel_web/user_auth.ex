@@ -1,7 +1,7 @@
 defmodule HamsterTravelWeb.UserAuth do
   use HamsterTravelWeb, :verified_routes
 
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
   import Phoenix.Controller
   import Plug.Conn
 
@@ -250,7 +250,7 @@ defmodule HamsterTravelWeb.UserAuth do
   defp user_locale(_user), do: "en"
 
   defp set_locale(locale) do
-    Gettext.put_locale(HamsterTravelWeb.Gettext, locale)
+    Gettext.put_locale(HamsterTravel.Utilities.Gettext, locale)
     {:ok, _} = Cldr.put_locale(HamsterTravelWeb.Cldr, locale)
     {:ok, _} = Localize.put_locale(locale)
   end

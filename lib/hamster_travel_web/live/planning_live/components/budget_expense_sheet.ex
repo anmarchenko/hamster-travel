@@ -1,7 +1,7 @@
 defmodule HamsterTravelWeb.Planning.BudgetExpenseSheet do
   @moduledoc false
 
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   alias HamsterTravelWeb.Cldr
 
@@ -68,7 +68,7 @@ defmodule HamsterTravelWeb.Planning.BudgetExpenseSheet do
     {display, original, converted?} =
       Cldr.convert_money_for_display(expense.price, display_currency)
 
-    locale = Gettext.get_locale(HamsterTravelWeb.Gettext)
+    locale = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
 
     %{
       id: to_string(expense.id),
@@ -188,7 +188,7 @@ defmodule HamsterTravelWeb.Planning.BudgetExpenseSheet do
 
   defp price(raw, currency, grouped?) when is_binary(raw) and byte_size(raw) <= 80 do
     raw = String.trim(raw)
-    locale = Gettext.get_locale(HamsterTravelWeb.Gettext)
+    locale = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
 
     cond do
       Regex.match?(~r/^[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?$/, raw) and locale == "en" and

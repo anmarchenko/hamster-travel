@@ -4,7 +4,6 @@ defmodule HamsterTravelWeb.McpTransport do
   import Plug.Conn
 
   alias HamsterTravel.Mcp
-  alias HamsterTravel.Mcp.{Catalog, OAuth}
 
   @versions ~w(2025-03-26 2025-06-18 2025-11-25)
   @instructions """
@@ -119,10 +118,10 @@ defmodule HamsterTravelWeb.McpTransport do
   end
 
   defp dispatch("ping", %{}, _user, _scopes), do: {:ok, %{}}
-  defp dispatch("tools/list", %{}, _user, _scopes), do: {:ok, %{tools: Catalog.tools()}}
+  defp dispatch("tools/list", %{}, _user, _scopes), do: {:ok, %{tools: Mcp.tools()}}
 
   defp dispatch("tools/call", %{"name" => name} = params, user, scopes) when is_binary(name) do
-    if Enum.any?(Catalog.tools(), &(&1["name"] == name)) do
+    if Enum.any?(Mcp.tools(), &(&1["name"] == name)) do
       call_tool(user, scopes, name, params["arguments"] || %{})
     else
       {:error, -32_602, "Unknown tool"}
@@ -156,7 +155,7 @@ defmodule HamsterTravelWeb.McpTransport do
 
   defp authenticate(conn) do
     case get_req_header(conn, "authorization") do
-      ["Bearer " <> token] -> OAuth.authenticate(token)
+      ["Bearer " <> token] -> Mcp.oauth_authenticate(token)
       _ -> :error
     end
   end

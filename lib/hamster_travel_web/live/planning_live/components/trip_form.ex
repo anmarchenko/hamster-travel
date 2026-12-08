@@ -87,7 +87,7 @@ defmodule HamsterTravelWeb.Planning.TripForm do
                 type="select"
                 options={
                   for status <- Trip.statuses(),
-                      do: {Gettext.gettext(HamsterTravelWeb.Gettext, status), status}
+                      do: {Gettext.gettext(HamsterTravel.Utilities.Gettext, status), status}
                 }
               />
             </div>

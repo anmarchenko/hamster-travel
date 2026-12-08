@@ -23,7 +23,7 @@ defmodule HamsterTravelWeb.CoreComponents do
   import PetalComponents.Button
   import PetalComponents.Avatar
 
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   alias HamsterTravel.Accounts.User
   alias HamsterTravelWeb.Cldr
@@ -770,9 +770,9 @@ defmodule HamsterTravelWeb.CoreComponents do
     # should be written to the errors.po file. The :count option is
     # set by Ecto and indicates we should also apply plural rules.
     if count = opts[:count] do
-      Gettext.dngettext(HamsterTravelWeb.Gettext, "errors", msg, msg, count, opts)
+      Gettext.dngettext(HamsterTravel.Utilities.Gettext, "errors", msg, msg, count, opts)
     else
-      Gettext.dgettext(HamsterTravelWeb.Gettext, "errors", msg, opts)
+      Gettext.dgettext(HamsterTravel.Utilities.Gettext, "errors", msg, opts)
     end
   end
 
@@ -848,7 +848,7 @@ defmodule HamsterTravelWeb.CoreComponents do
   def money_input(assigns) do
     field = assigns.field
     errors = if used_input?(assigns.field), do: assigns.field.errors, else: []
-    locale = Gettext.get_locale(HamsterTravelWeb.Gettext)
+    locale = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
 
     assigns =
       assigns

@@ -1,5 +1,7 @@
 import Config
 
+config :hamster_travel, :public_url, "http://localhost:4002"
+
 # Only in tests, remove the complexity from the password hashing algorithm
 config :bcrypt_elixir, :log_rounds, 1
 

@@ -17,10 +17,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.Policy
   alias HamsterTravel.Planning.Trip
-  alias HamsterTravel.Planning.TripCover
-  alias HamsterTravel.Repo
   alias HamsterTravel.Social
   alias HamsterTravel.Utilities.PhotoUpload
   alias HamsterTravelWeb.Cldr
@@ -100,7 +97,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
               />
             </.button>
             <.button
-              :if={Policy.authorized?(:delete, @trip, @current_user)}
+              :if={Planning.authorized?(:delete, @trip, @current_user)}
               phx-click="delete_trip"
               data-confirm={gettext("Are you sure you want to delete this trip?")}
               color="danger"
@@ -120,14 +117,14 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         </div>
         <div class="sm:pl-6">
           <div class="flex flex-col items-start gap-3 sm:items-end">
-            <div :if={TripCover.present?(@trip.cover)} class="relative w-fit">
+            <div :if={Planning.cover_present?(@trip.cover)} class="relative w-fit">
               <label
                 for={@can_edit && @uploads.cover.ref}
                 class={["block", @can_edit && "cursor-pointer", !@can_edit && "pointer-events-none"]}
               >
                 <img
                   class="max-h-80 mb-4 sm:mb-0 sm:h-56 sm:w-auto sm:max-h-full shadow-lg rounded-md"
-                  src={TripCover.url({@trip.cover, @trip}, :hero)}
+                  src={Planning.cover_url({@trip.cover, @trip}, :hero)}
                   data-cover-image
                 />
               </label>
@@ -563,7 +560,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
     %{trip: trip, current_user: user} = socket.assigns
 
     socket =
-      if Policy.authorized?(:delete, trip, user) do
+      if Planning.authorized?(:delete, trip, user) do
         case Planning.delete_trip(trip) do
           {:ok, _trip} ->
             push_navigate(socket, to: socket.assigns.return_to)
@@ -2221,7 +2218,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
     ~H"""
     <form id="cover-upload-form" phx-change="validate_cover" class="w-full sm:w-72">
       <div
-        :if={!TripCover.present?(@trip.cover)}
+        :if={!Planning.cover_present?(@trip.cover)}
         class="w-full rounded-xl border border-dashed border-zinc-200/80 bg-white/80 px-4 py-5 text-sm text-zinc-600 shadow-xs dark:border-zinc-700 dark:bg-zinc-900/40 dark:text-zinc-300"
         phx-drop-target={@uploads.cover.ref}
         data-cover-dropzone
@@ -2246,7 +2243,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       <.live_file_input
         upload={@uploads.cover}
         class="sr-only"
-        aria-label={TripCover.present?(@trip.cover) && gettext("Change cover")}
+        aria-label={Planning.cover_present?(@trip.cover) && gettext("Change cover")}
       />
 
       <div
@@ -2539,7 +2536,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   end
 
   defp can_edit?(_trip, nil), do: false
-  defp can_edit?(trip, user), do: Policy.authorized?(:edit, trip, user)
+  defp can_edit?(trip, user), do: Planning.authorized?(:edit, trip, user)
 
   defp assign_projected_trip(socket, trip) do
     fields = [
@@ -2557,7 +2554,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       if previous && Map.take(previous, fields) == Map.take(trip, fields) do
         socket
       else
-        assign(socket, :day_projection, HamsterTravel.Planning.DayProjection.build(trip))
+        assign(socket, :day_projection, Planning.project_days(trip))
       end
 
     assign(socket, :trip, trip)
@@ -2611,7 +2608,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   defp can_add_participants?(_trip, nil, _available_participants), do: false
 
   defp can_add_participants?(trip, current_user, available_participants) do
-    available_participants != [] and Policy.participant?(trip, current_user)
+    available_participants != [] and Planning.participant?(trip, current_user)
   end
 
   defp removable_participant_ids(%Trip{}, nil), do: []
@@ -2985,21 +2982,8 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
     {:noreply, socket}
   end
 
-  defp preload_entity_associations(:destination, entity),
-    do: Repo.preload(entity, city: Geo.city_preloading_query())
-
-  defp preload_entity_associations(:accommodation, entity), do: Repo.preload(entity, [:expense])
-
-  defp preload_entity_associations(:activity, entity), do: Repo.preload(entity, [:expense])
-  defp preload_entity_associations(:day_expense, entity), do: Repo.preload(entity, [:expense])
-
-  defp preload_entity_associations(:transfer, entity),
-    do:
-      Repo.preload(entity, [
-        :expense,
-        departure_city: Geo.city_preloading_query(),
-        arrival_city: Geo.city_preloading_query()
-      ])
+  defp preload_entity_associations(type, entity),
+    do: Planning.preload_itinerary_record(type, entity)
 
   defp get_entities_key(:destination), do: :destinations
   defp get_entities_key(:accommodation), do: :accommodations
@@ -3007,7 +2991,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   defp get_entities_key(:day_expense), do: :day_expenses
   defp get_entities_key(:transfer), do: :transfers
 
-  defp maybe_preload_countries(trip, :destination), do: Repo.preload(trip, :countries)
+  defp maybe_preload_countries(trip, :destination), do: Planning.preload_trip_countries(trip)
   defp maybe_preload_countries(trip, _), do: trip
 
   defp refresh_budget_state(socket, trip) do
@@ -3078,7 +3062,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   end
 
   defp set_locale(locale) do
-    Gettext.put_locale(HamsterTravelWeb.Gettext, locale)
+    Gettext.put_locale(HamsterTravel.Utilities.Gettext, locale)
     {:ok, _} = Elixir.Cldr.put_locale(HamsterTravelWeb.Cldr, locale)
     {:ok, _} = Localize.put_locale(locale)
     :ok

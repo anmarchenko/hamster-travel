@@ -5,7 +5,6 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
 
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Trip
-  alias HamsterTravel.Planning.TripCover
   alias HamsterTravelWeb.CoreComponents
 
   attr(:budget, Money, required: true)
@@ -115,8 +114,8 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
     budget = Planning.calculate_budget(assigns.trip)
 
     cover_url =
-      if TripCover.present?(assigns.trip.cover) do
-        TripCover.url({assigns.trip.cover, assigns.trip}, :card)
+      if Planning.cover_present?(assigns.trip.cover) do
+        Planning.cover_url({assigns.trip.cover, assigns.trip}, :card)
       else
         placeholder_image(assigns.trip.id)
       end
@@ -198,7 +197,7 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
         @class
       ])
     }>
-      {Gettext.gettext(HamsterTravelWeb.Gettext, @status)}
+      {Gettext.gettext(HamsterTravel.Utilities.Gettext, @status)}
     </span>
     """
   end

@@ -13,7 +13,6 @@ defmodule HamsterTravelWeb.Accounts.Profile do
   alias HamsterTravel.Accounts.{User, VisitedCity}
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.TripCover
   alias HamsterTravel.Utilities.PhotoUpload
   alias HamsterTravelWeb.CityInput
 
@@ -297,8 +296,8 @@ defmodule HamsterTravelWeb.Accounts.Profile do
   defp profile_cover_url(_), do: ~p"/images/user-profile-background.jpeg"
 
   defp ranked_trip_cover_url(trip) do
-    if TripCover.present?(trip.cover),
-      do: TripCover.url({trip.cover, trip}, :card),
+    if Planning.cover_present?(trip.cover),
+      do: Planning.cover_url({trip.cover, trip}, :card),
       else: placeholder_image(trip.id)
   end
 

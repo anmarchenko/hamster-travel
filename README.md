@@ -98,6 +98,42 @@ helpers use `utilities/` and `HamsterTravel.Utilities`. Register new contexts
 or infrastructure exceptions in `.credo.exs`. This check runs with the project
 lint commands.
 
+## Context boundaries
+
+[Boundary](https://boundary.hexdocs.pm/Boundary.html) checks module dependencies
+when the project compiles. Each context exports its entry point and an explicit
+list of schemas. Call other contexts through their entry points; their policy,
+query, upload, and other implementation modules remain private. Exporting a
+schema also makes its public functions available; these are not struct-only exports.
+
+The web layer may use context APIs, exported data, and shared utilities. It may
+use Ecto changesets and type helpers, but cannot access Repo, build Ecto queries,
+or call SQL adapters. Domain contexts cannot depend on the web layer. Application
+startup has a separate boundary because it must start both layers.
+
+The `HamsterTravelChecks.DataOwnership` Credo check additionally rejects foreign
+schemas in queries, Repo writes, and Ecto.Multi operations. It follows static
+aliases and local bindings and prohibits raw SQL and string table sources in
+contexts. Query composition and association preloads should use the owning
+context's public API. The check does not infer arbitrary runtime data flow or
+resolve association names to their database tables, so these still need review.
+Database advisory locking lives in Repo as shared infrastructure.
+
+Plain alias references are checked as well as function calls. The User schema
+has a narrow exception for alias references so its reciprocal Ecto association
+metadata can name other contexts' schemas; its function calls remain checked.
+Test-support modules have separate, unchecked boundaries so fixtures can access
+persistence directly. Production modules have no unchecked boundaries.
+
+Use `mix compile --warnings-as-errors` and `mix credo --strict` to enforce these
+rules; both run in `./scripts/check`. Register new context boundaries, their
+exports and dependencies, and the ownership check's context list when adding a
+context. Architecture regression tests live in `test/architecture` and `test/credo`.
+
+The shared translation backend is `HamsterTravel.Utilities.Gettext`. Domain code
+uses the `:public_url` application setting for absolute links; production derives
+it from the same `PHX_SCHEME`, `PHX_HOST`, and `PHX_PORT` values as the endpoint.
+
 ## Deployment
 
 Production is deployed locally with Docker Compose and the Go deployment tool.

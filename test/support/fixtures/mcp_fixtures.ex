@@ -1,4 +1,5 @@
 defmodule HamsterTravel.McpFixtures do
+  use Boundary, top_level?: true, check: [in: false, out: false]
   @moduledoc false
   alias HamsterTravel.Mcp.OAuth
 

@@ -3,11 +3,12 @@ defmodule HamsterTravel.Planning.Trips do
 
   import Ecto.Query, warn: false
 
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   alias Ecto.Multi
 
   alias HamsterTravel.Accounts.User
+  alias HamsterTravel.Geo
   alias HamsterTravel.Social
 
   alias HamsterTravel.Planning.{
@@ -942,4 +943,22 @@ defmodule HamsterTravel.Planning.Trips do
       is_nil(expense.day_expense_id) and
       is_nil(expense.budget_category_id)
   end
+
+  def preload_itinerary_record(:destination, entity),
+    do: Repo.preload(entity, city: Geo.city_preloading_query())
+
+  def preload_itinerary_record(:accommodation, entity), do: Repo.preload(entity, [:expense])
+
+  def preload_itinerary_record(:activity, entity), do: Repo.preload(entity, [:expense])
+  def preload_itinerary_record(:day_expense, entity), do: Repo.preload(entity, [:expense])
+
+  def preload_itinerary_record(:transfer, entity),
+    do:
+      Repo.preload(entity, [
+        :expense,
+        departure_city: Geo.city_preloading_query(),
+        arrival_city: Geo.city_preloading_query()
+      ])
+
+  def preload_trip_countries(trip), do: Repo.preload(trip, :countries)
 end

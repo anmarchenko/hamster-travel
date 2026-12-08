@@ -3,6 +3,8 @@ defmodule HamsterTravel.Accounts do
   The Accounts context.
   """
 
+  use Boundary, deps: [HamsterTravel.{Geo, Repo, Utilities}], exports: [User, VisitedCity]
+
   import Ecto.Query, warn: false
   require Logger
 
@@ -475,6 +477,34 @@ defmodule HamsterTravel.Accounts do
     :telemetry.execute([:hamster_travel, :accounts, :users], %{count: users_count})
     users_count
   end
+
+  @doc "Locks a user until the caller's current transaction completes."
+  @spec lock_user!(User.t()) :: User.t()
+  def lock_user!(%User{id: id}),
+    do: Repo.one!(from u in User, where: u.id == ^id, lock: "FOR UPDATE")
+
+  @spec list_users_by_ids([Ecto.UUID.t()]) :: [User.t()]
+  def list_users_by_ids(ids) do
+    Repo.all(
+      from u in User,
+        where: u.id in ^ids,
+        order_by: [asc: fragment("LOWER(?)", u.name), asc: u.inserted_at]
+    )
+  end
+
+  @spec avatar_versions() :: [atom()]
+  defdelegate avatar_versions(), to: UserAvatar, as: :__versions
+
+  @spec avatar_url(term(), atom()) :: String.t() | nil
+  defdelegate avatar_url(file_and_scope, version), to: UserAvatar, as: :url
+
+  @spec store_avatar(term()) :: {:ok, String.t()} | {:error, term()}
+  defdelegate store_avatar(file_and_scope), to: UserAvatar, as: :store
+
+  @spec delete_avatar(term()) :: :ok | {:error, term()}
+  defdelegate delete_avatar(file_and_scope), to: UserAvatar, as: :delete
+  @spec preload_user(User.t()) :: User.t()
+  def preload_user(user), do: Repo.preload(user, :friendships, force: true)
 
   defp preload_visited_city_after_db_call({:ok, %VisitedCity{} = visited_city}) do
     {:ok, visited_city_preloading(visited_city)}

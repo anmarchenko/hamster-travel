@@ -13,22 +13,7 @@ defmodule HamsterTravel.Geo.Geonames do
   @doc "Refreshes GeoNames without deleting records. Only one import can run per database."
   @spec import() :: {:ok, map()} | {:error, term()}
   def import do
-    Repo.checkout(
-      fn ->
-        case Repo.query!("SELECT pg_try_advisory_lock($1)", [@lock_key]).rows do
-          [[true]] ->
-            try do
-              import_all()
-            after
-              Repo.query!("SELECT pg_advisory_unlock($1)", [@lock_key])
-            end
-
-          [[false]] ->
-            {:error, :already_running}
-        end
-      end,
-      timeout: :infinity
-    )
+    Repo.with_advisory_lock(@lock_key, &import_all/0)
   end
 
   defp import_all do

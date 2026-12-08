@@ -3,7 +3,7 @@ defmodule HamsterTravelWeb.Packing.IndexBackpacks do
   Page showing all the backpacks
   """
   use HamsterTravelWeb, :live_view
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   import HamsterTravelWeb.Packing.PackingComponents
 

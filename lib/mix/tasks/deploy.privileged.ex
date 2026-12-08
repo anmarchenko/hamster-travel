@@ -37,6 +37,7 @@ defmodule HamsterTravel.MixTasks.Privileged do
 end
 
 defmodule Mix.Tasks.Deploy.Privileged do
+  use Boundary, classify_to: HamsterTravel.MixTasks
   @moduledoc false
   use Mix.Task
 
@@ -71,6 +72,7 @@ defmodule Mix.Tasks.Deploy.Privileged do
 end
 
 defmodule Mix.Tasks.Deploy.Install do
+  use Boundary, classify_to: HamsterTravel.MixTasks
   @moduledoc false
   use Mix.Task
 
@@ -89,6 +91,7 @@ defmodule Mix.Tasks.Deploy.Install do
 end
 
 defmodule Mix.Tasks.Deploy.InstallService do
+  use Boundary, classify_to: HamsterTravel.MixTasks
   @moduledoc false
   use Mix.Task
 

@@ -7,6 +7,8 @@
 # General application configuration
 import Config
 
+config :hamster_travel, :public_url, "http://localhost"
+
 config :hamster_travel,
   ecto_repos: [HamsterTravel.Repo]
 

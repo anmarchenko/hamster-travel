@@ -1,4 +1,5 @@
 defmodule Mix.Tasks.Test.E2e do
+  use Boundary, classify_to: HamsterTravel.MixTasks
   use Mix.Task
 
   @shortdoc "Builds the assets and runs the Chromium end-to-end suite"

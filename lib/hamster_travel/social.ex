@@ -3,10 +3,13 @@ defmodule HamsterTravel.Social do
   The Social context.
   """
 
+  use Boundary, deps: [HamsterTravel.{Accounts, Repo}], exports: [Friendship]
+
   import Ecto.Query, warn: false
 
   alias Ecto.Multi
 
+  alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.User
   alias HamsterTravel.Repo
   alias HamsterTravel.Social.Friendship
@@ -27,13 +30,7 @@ defmodule HamsterTravel.Social do
 
   @spec list_friends(String.t()) :: list(User.t())
   def list_friends(user_id) when is_binary(user_id) do
-    from(u in User,
-      join: f in Friendship,
-      on: f.friend_id == u.id,
-      where: f.user_id == ^user_id,
-      order_by: [asc: fragment("LOWER(?)", u.name), asc: u.inserted_at]
-    )
-    |> Repo.all()
+    user_id |> list_friend_ids() |> Accounts.list_users_by_ids()
   end
 
   @spec add_friends(String, String) :: {:ok, any} | {:error, atom, any, any}

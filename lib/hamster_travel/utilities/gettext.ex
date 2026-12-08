@@ -1,11 +1,11 @@
-defmodule HamsterTravelWeb.Gettext do
+defmodule HamsterTravel.Utilities.Gettext do
   @moduledoc """
   A module providing Internationalization with a gettext-based API.
 
   By using [Gettext](https://hexdocs.pm/gettext),
   your module gains a set of macros for translations, for example:
 
-      use Gettext, backend: HamsterTravelWeb.Gettext
+      use Gettext, backend: HamsterTravel.Utilities.Gettext
 
       # Simple translation
       gettext("Here is the string to translate")

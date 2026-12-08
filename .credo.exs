@@ -68,9 +68,10 @@
       checks: %{
         enabled: [
           # Application architecture
+          {HamsterTravelChecks.DataOwnership, []},
           {HamsterTravelChecks.ModulePlacement,
            contexts: ~w(Accounts Geo Mcp Packing Planning Social),
-           infrastructure: ~w(Application Health Release Repo)},
+           infrastructure: ~w(Application Health Release Repo Utilities)},
 
           #
           ## Consistency Checks

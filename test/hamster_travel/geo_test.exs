@@ -125,10 +125,10 @@ defmodule HamsterTravel.GeoTest do
     end
 
     test "city_text/1 falls back to country name in russian locale" do
-      Gettext.put_locale(HamsterTravelWeb.Gettext, "ru")
+      Gettext.put_locale(HamsterTravel.Utilities.Gettext, "ru")
 
       on_exit(fn ->
-        Gettext.put_locale(HamsterTravelWeb.Gettext, "en")
+        Gettext.put_locale(HamsterTravel.Utilities.Gettext, "en")
       end)
 
       city = %City{

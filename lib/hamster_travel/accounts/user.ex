@@ -1,4 +1,8 @@
 defmodule HamsterTravel.Accounts.User do
+  # Ecto associations below are data relationships, not calls to other contexts.
+  # Disable plain alias checks only here to permit reciprocal schema metadata;
+  # function calls and database ownership checks remain enforced.
+  use Boundary, deps: [HamsterTravel.Repo], check: [aliases: false]
   use Ecto.Schema
   import Ecto.Changeset
 

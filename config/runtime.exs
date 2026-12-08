@@ -100,6 +100,8 @@ if config_env() == :prod do
       "#{phx_scheme}://#{phx_host}:#{phx_port}"
     end
 
+  config :hamster_travel, :public_url, default_origin
+
   check_origins =
     System.get_env("PHX_CHECK_ORIGINS", default_origin)
     |> String.split(",", trim: true)

@@ -1,4 +1,5 @@
 defmodule Mix.Tasks.Geo.Update do
+  use Boundary, classify_to: HamsterTravel.MixTasks
   @moduledoc "Refreshes GeoNames countries, regions, cities, and Russian translations."
   @shortdoc "Update GeoNames data without deleting existing records"
   use Mix.Task

@@ -1,15 +1,15 @@
 defmodule HamsterTravelWeb.Mcp.OAuthController do
   use HamsterTravelWeb, :controller
 
-  alias HamsterTravel.Mcp.OAuth
+  alias HamsterTravel.Mcp
 
   plug :put_view, html: HamsterTravelWeb.Mcp.OAuthHTML
 
   def resource(conn, _params) do
     json(conn, %{
-      resource: OAuth.resource(),
+      resource: Mcp.oauth_resource(),
       authorization_servers: [base_url()],
-      scopes_supported: OAuth.scopes()
+      scopes_supported: Mcp.oauth_scopes()
     })
   end
 
@@ -23,13 +23,13 @@ defmodule HamsterTravelWeb.Mcp.OAuthController do
       grant_types_supported: ["authorization_code", "refresh_token"],
       code_challenge_methods_supported: ["S256"],
       token_endpoint_auth_methods_supported: ["none"],
-      scopes_supported: OAuth.scopes(),
+      scopes_supported: Mcp.oauth_scopes(),
       authorization_response_iss_parameter_supported: true
     })
   end
 
   def authorize(conn, params) do
-    case OAuth.validate_authorization(params) do
+    case Mcp.oauth_validate_authorization(params) do
       :ok ->
         consent =
           Phoenix.Token.sign(HamsterTravelWeb.Endpoint, "mcp-consent", %{
@@ -38,7 +38,7 @@ defmodule HamsterTravelWeb.Mcp.OAuthController do
           })
 
         render(conn, :consent,
-          client: OAuth.client(params["client_id"]),
+          client: Mcp.oauth_client(params["client_id"]),
           scope: params["scope"],
           consent: consent
         )
@@ -54,11 +54,11 @@ defmodule HamsterTravelWeb.Mcp.OAuthController do
     with {:ok, %{user_id: user_id, params: request}} <-
            Phoenix.Token.verify(HamsterTravelWeb.Endpoint, "mcp-consent", consent, max_age: 600),
          true <- user_id == user.id,
-         :ok <- OAuth.validate_authorization(request) do
+         :ok <- Mcp.oauth_validate_authorization(request) do
       response =
         case params["decision"] do
           "allow" ->
-            {:ok, code} = OAuth.authorize(user, request)
+            {:ok, code} = Mcp.oauth_authorize(user, request)
             %{"code" => code}
 
           _ ->
@@ -79,14 +79,14 @@ defmodule HamsterTravelWeb.Mcp.OAuthController do
       |> put_resp_header("cache-control", "no-store")
       |> put_resp_header("pragma", "no-cache")
 
-    case OAuth.exchange(params) do
+    case Mcp.oauth_exchange(params) do
       {:ok, result} -> json(conn, result)
       {:error, error} -> oauth_error(conn, error)
     end
   end
 
   def revoke(conn, params) do
-    OAuth.revoke(params["token"], params["client_id"])
+    Mcp.oauth_revoke(params["token"], params["client_id"])
     send_resp(conn, 200, "")
   end
 

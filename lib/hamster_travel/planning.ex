@@ -5,6 +5,23 @@ defmodule HamsterTravel.Planning do
   Use these functions to manage trips and their associations.
   """
 
+  use Boundary,
+    deps: [HamsterTravel.{Accounts, Geo, Repo, Social, Utilities}],
+    exports: [
+      Accommodation,
+      Activity,
+      BudgetCategory,
+      BudgetCategoryFoodSetting,
+      DayExpense,
+      Destination,
+      Expense,
+      Note,
+      Transfer,
+      Trip,
+      TripParticipant,
+      TripTombstone
+    ]
+
   alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.User
   alias HamsterTravel.Geo
@@ -1524,4 +1541,41 @@ defmodule HamsterTravel.Planning do
   def day_expenses_for_day(day_index, day_expenses) do
     DayExpenses.day_expenses_for_day(day_index, day_expenses)
   end
+
+  @spec search_trips(User.t() | nil, keyword()) :: [Trip.t()]
+  defdelegate search_trips(user, opts \\ []), to: HamsterTravel.Planning.TripAccess, as: :search
+
+  @spec get_visible_trip(User.t() | nil, term(), keyword()) :: Trip.t() | nil
+  defdelegate get_visible_trip(user, id, opts \\ []),
+    to: HamsterTravel.Planning.TripAccess,
+    as: :get_visible
+
+  @spec authorized?(atom(), Trip.t(), User.t() | nil) :: boolean()
+  defdelegate authorized?(action, trip, user), to: HamsterTravel.Planning.Policy
+
+  @spec participant?(Trip.t(), User.t() | nil) :: boolean()
+  defdelegate participant?(trip, user), to: HamsterTravel.Planning.Policy
+
+  @spec project_days(Trip.t()) :: map()
+  defdelegate project_days(trip), to: HamsterTravel.Planning.DayProjection, as: :build
+
+  @spec cover_present?(term()) :: boolean()
+  defdelegate cover_present?(cover), to: HamsterTravel.Planning.TripCover, as: :present?
+
+  @spec cover_url(term(), atom()) :: String.t() | nil
+  defdelegate cover_url(file_and_scope, version), to: HamsterTravel.Planning.TripCover, as: :url
+
+  @spec without_broadcasts((-> result)) :: result when result: term()
+  defdelegate without_broadcasts(fun), to: HamsterTravel.Planning.PubSub
+
+  @spec notify_trip_updated(Trip.t()) :: {:ok, Trip.t()}
+  def notify_trip_updated(trip),
+    do: HamsterTravel.Planning.PubSub.broadcast({:ok, trip}, [:trip, :updated], trip.id)
+
+  @doc "Loads the associations needed to display an itinerary record after a change."
+  @spec preload_itinerary_record(atom(), struct()) :: struct()
+  defdelegate preload_itinerary_record(type, record), to: HamsterTravel.Planning.Trips
+
+  @spec preload_trip_countries(Trip.t()) :: Trip.t()
+  defdelegate preload_trip_countries(trip), to: HamsterTravel.Planning.Trips
 end

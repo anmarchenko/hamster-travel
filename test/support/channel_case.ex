@@ -1,4 +1,6 @@
 defmodule HamsterTravelWeb.ChannelCase do
+  use Boundary, top_level?: true, check: [in: false, out: false]
+
   @moduledoc """
   This module defines the test case to be used by
   channel tests.

@@ -4,7 +4,7 @@ defmodule HamsterTravelWeb.UserSessionController do
   alias HamsterTravel.Accounts
   alias HamsterTravelWeb.UserAuth
 
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   def create(conn, %{"_action" => "password_updated", "user" => user_params}) do
     conn

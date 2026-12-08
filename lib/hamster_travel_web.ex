@@ -16,6 +16,12 @@ defmodule HamsterTravelWeb do
   below. Instead, define any helper function in modules
   and import those modules here.
   """
+
+  use Boundary,
+    deps: [HamsterTravel, Ecto.{Association.NotLoaded, Changeset, NoResultsError, Type, UUID}],
+    exports: [Endpoint, Telemetry],
+    check: [apps: [:ecto, :ecto_sql]]
+
   def static_paths,
     do:
       ~w(assets fonts images favicon.ico robots.txt manifest.json favicon-16x16.png favicon-32x32.png android-chrome-512x512.png android-chrome-192x192.png apple-touch-icon.png)
@@ -44,7 +50,7 @@ defmodule HamsterTravelWeb do
         layouts: [html: HamsterTravelWeb.Layouts]
 
       import Plug.Conn
-      use Gettext, backend: HamsterTravelWeb.Gettext
+      use Gettext, backend: HamsterTravel.Utilities.Gettext
 
       unquote(verified_routes())
     end
@@ -86,7 +92,7 @@ defmodule HamsterTravelWeb do
       import Phoenix.HTML
       # Core UI components and translation
       import HamsterTravelWeb.CoreComponents
-      use Gettext, backend: HamsterTravelWeb.Gettext
+      use Gettext, backend: HamsterTravel.Utilities.Gettext
 
       # use PETAL components
       import PetalComponents.Alert

@@ -3,6 +3,8 @@ defmodule HamsterTravel.Geo do
   The Geo context.
   """
 
+  use Boundary, deps: [HamsterTravel.{Repo, Utilities}], exports: [City, Country, Region]
+
   import Ecto.Query, warn: false
 
   alias HamsterTravel.Geo.{City, Country, Region}
@@ -137,7 +139,7 @@ defmodule HamsterTravel.Geo do
   end
 
   def city_text(city) do
-    case Gettext.get_locale(HamsterTravelWeb.Gettext) do
+    case Gettext.get_locale(HamsterTravel.Utilities.Gettext) do
       "ru" ->
         [
           city.name_ru || city.name,
@@ -153,7 +155,7 @@ defmodule HamsterTravel.Geo do
   end
 
   def country_name(country) do
-    country_name(country, Gettext.get_locale(HamsterTravelWeb.Gettext))
+    country_name(country, Gettext.get_locale(HamsterTravel.Utilities.Gettext))
   end
 
   def country_name(country, "ru") do
@@ -165,11 +167,11 @@ defmodule HamsterTravel.Geo do
   end
 
   def city_name(city) do
-    city_name(city, Gettext.get_locale(HamsterTravelWeb.Gettext))
+    city_name(city, Gettext.get_locale(HamsterTravel.Utilities.Gettext))
   end
 
   def city_name(nil, _locale) do
-    Gettext.gettext(HamsterTravelWeb.Gettext, "Unknown city")
+    Gettext.gettext(HamsterTravel.Utilities.Gettext, "Unknown city")
   end
 
   def city_name(city, "ru") do
@@ -193,4 +195,7 @@ defmodule HamsterTravel.Geo do
     |> Enum.reject(&(&1 in [nil, ""]))
     |> Enum.join(", ")
   end
+
+  @spec import_geonames() :: {:ok, map()} | {:error, term()}
+  defdelegate import_geonames(), to: HamsterTravel.Geo.Geonames, as: :import
 end

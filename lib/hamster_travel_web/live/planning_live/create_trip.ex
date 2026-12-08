@@ -5,7 +5,6 @@ defmodule HamsterTravelWeb.Planning.CreateTrip do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.Policy
   alias HamsterTravelWeb.Planning.TripForm
 
   @impl true
@@ -32,7 +31,7 @@ defmodule HamsterTravelWeb.Planning.CreateTrip do
     socket =
       with %{"copy" => trip_id} <- params,
            trip when trip != nil <- Planning.get_trip(trip_id),
-           true <- Policy.authorized?(:copy, trip, socket.assigns.current_user) do
+           true <- Planning.authorized?(:copy, trip, socket.assigns.current_user) do
         socket
         |> assign(copy_from: trip)
         |> assign(back_url: trip_url(trip.slug, :show, return_to))

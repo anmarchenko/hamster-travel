@@ -134,7 +134,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileHistory do
       datasets: Enum.map(series, &dataset(&1, assigns.rows)),
       money: assigns.money?,
       currency: assigns.currency,
-      locale: Gettext.get_locale(HamsterTravelWeb.Gettext),
+      locale: Gettext.get_locale(HamsterTravel.Utilities.Gettext),
       total_label: gettext("Total"),
       partial_label: gettext("Partial total"),
       unavailable_label: gettext("Unavailable"),

@@ -90,14 +90,14 @@ defmodule HamsterTravelWeb.UserAuthTest do
       conn = conn |> put_session(:user_token, user_token) |> UserAuth.fetch_current_user([])
 
       assert conn.assigns.current_user.id == user.id
-      assert Gettext.get_locale(HamsterTravelWeb.Gettext) == "ru"
+      assert Gettext.get_locale(HamsterTravel.Utilities.Gettext) == "ru"
     end
 
     test "uses English for an unauthenticated visitor", %{conn: conn} do
       conn = UserAuth.fetch_current_user(conn, [])
 
       assert conn.assigns.current_user == nil
-      assert Gettext.get_locale(HamsterTravelWeb.Gettext) == "en"
+      assert Gettext.get_locale(HamsterTravel.Utilities.Gettext) == "en"
     end
   end
 

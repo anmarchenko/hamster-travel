@@ -3,7 +3,7 @@ defmodule HamsterTravelWeb.TripPdfTest do
 
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
-  alias HamsterTravelWeb.Gettext, as: HTGettext
+  alias HamsterTravel.Utilities.Gettext, as: HTGettext
   alias HamsterTravelWeb.TripPdf
 
   import HamsterTravel.GeoFixtures

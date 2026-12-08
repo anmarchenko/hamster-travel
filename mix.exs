@@ -8,7 +8,8 @@ defmodule HamsterTravel.MixProject do
       elixir: "~> 1.19",
       elixirc_options: [warnings_as_errors: true],
       elixirc_paths: elixirc_paths(Mix.env()),
-      compilers: Mix.compilers(),
+      compilers: [:boundary] ++ Mix.compilers(),
+      boundary: [default: [check: [aliases: true]]],
       listeners: [Phoenix.CodeReloader],
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
@@ -112,6 +113,7 @@ defmodule HamsterTravel.MixProject do
       {:telemetry_metrics_statsd, "~> 0.7"},
 
       # test/lint/dev tools
+      {:boundary, "~> 0.12", runtime: false},
       {:phoenix_live_reload, "~> 1.2", only: :dev},
       {:lazy_html, ">= 0.1.0", only: :test},
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},

@@ -3,8 +3,12 @@ defmodule HamsterTravel.Packing do
   The Packing context.
   """
 
+  use Boundary,
+    deps: [HamsterTravel.{Accounts, Repo, Social, Utilities}],
+    exports: [Backpack, Item, List]
+
   import Ecto.Query, warn: false
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   alias HamsterTravel.Packing.Policy
   alias HamsterTravel.Repo
@@ -300,4 +304,7 @@ defmodule HamsterTravel.Packing do
   defp total_pages(total_entries, page_size) do
     max(1, div(total_entries + page_size - 1, page_size))
   end
+
+  @spec authorized?(atom(), Backpack.t(), map() | nil) :: boolean()
+  defdelegate authorized?(action, backpack, user), to: Policy
 end

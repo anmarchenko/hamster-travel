@@ -5,7 +5,6 @@ defmodule HamsterTravelWeb.Packing.EditBackpack do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.Packing
-  alias HamsterTravel.Packing.Policy
 
   alias HamsterTravelWeb.Packing.BackpackForm
 
@@ -27,7 +26,7 @@ defmodule HamsterTravelWeb.Packing.EditBackpack do
     user = socket.assigns.current_user
     backpack = Packing.fetch_backpack!(slug, user)
 
-    if Policy.authorized?(:edit, backpack, user) do
+    if Packing.authorized?(:edit, backpack, user) do
       socket =
         socket
         |> assign(active_nav: backpacks_nav_item())

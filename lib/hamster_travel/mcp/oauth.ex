@@ -9,7 +9,7 @@ defmodule HamsterTravel.Mcp.OAuth do
   @scopes ~w(travel:read travel:write)
 
   @spec resource() :: String.t()
-  def resource, do: HamsterTravelWeb.Endpoint.url() <> "/mcp"
+  def resource, do: HamsterTravel.Utilities.public_url() <> "/mcp"
 
   @spec scopes() :: [String.t()]
   def scopes, do: @scopes

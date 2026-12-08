@@ -1,7 +1,9 @@
 defmodule HamsterTravel.Application do
+  @moduledoc false
+
+  use Boundary, top_level?: true, deps: [HamsterTravel, HamsterTravelWeb, HamsterTravel.Repo]
   # See https://hexdocs.pm/elixir/Application.html
   # for more information on OTP Applications
-  @moduledoc false
 
   use Application
   require Logger

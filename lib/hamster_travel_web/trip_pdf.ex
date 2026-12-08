@@ -1,7 +1,7 @@
 defmodule HamsterTravelWeb.TripPdf do
   @moduledoc false
 
-  use Gettext, backend: HamsterTravelWeb.Gettext
+  use Gettext, backend: HamsterTravel.Utilities.Gettext
 
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
@@ -90,7 +90,7 @@ defmodule HamsterTravelWeb.TripPdf do
         """
       end
 
-    language = escape_html(Gettext.get_locale(HamsterTravelWeb.Gettext))
+    language = escape_html(Gettext.get_locale(HamsterTravel.Utilities.Gettext))
 
     """
     <!doctype html>

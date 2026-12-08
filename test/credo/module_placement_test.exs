@@ -45,7 +45,6 @@ defmodule HamsterTravelChecks.ModulePlacementTest do
       {"HamsterTravel.Accounts.User", "lib/hamster_travel/planning/user.ex"},
       {"HamsterTravel.Accounts", "lib/hamster_travel/accounts/internal.ex"},
       {"HamsterTravel.Accounts", "lib/hamster_travel/account_helpers.ex"},
-      {"HamsterTravel.Utilities", "lib/hamster_travel/utilities.ex"},
       {"HamsterTravel.Repo.Helper", "lib/hamster_travel/repo/helper.ex"}
     ]
 

@@ -1,20 +1,51 @@
 defmodule HamsterTravel.Mcp do
   @moduledoc "Authenticated, bounded travel planning operations shared by MCP transports."
-  import Ecto.Query
 
+  use Boundary, deps: [HamsterTravel.{Accounts, Geo, Planning, Repo, Utilities}]
+
+  alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.User
   alias HamsterTravel.Geo
-  alias HamsterTravel.Mcp.{Catalog, Markdown, MarkdownEdits, Receipt, Records, Schema}
+  alias HamsterTravel.Mcp.{Catalog, Markdown, MarkdownEdits, OAuth, Receipt, Records, Schema}
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.{Policy, PubSub, Trip}
+  alias HamsterTravel.Planning.Trip
   alias HamsterTravel.Repo
+
+  @spec tools() :: [map()]
+  defdelegate tools(), to: Catalog
+
+  @spec oauth_resource() :: String.t()
+  defdelegate oauth_resource(), to: OAuth, as: :resource
+
+  @spec oauth_scopes() :: [String.t()]
+  defdelegate oauth_scopes(), to: OAuth, as: :scopes
+
+  @spec oauth_client(String.t()) :: map() | nil
+  defdelegate oauth_client(id), to: OAuth, as: :client
+
+  @spec oauth_validate_authorization(map()) :: :ok | {:error, String.t()}
+  defdelegate oauth_validate_authorization(params),
+    to: OAuth,
+    as: :validate_authorization
+
+  @spec oauth_authorize(User.t(), map()) :: {:ok, String.t()} | {:error, String.t()}
+  defdelegate oauth_authorize(user, params), to: OAuth, as: :authorize
+
+  @spec oauth_exchange(map()) :: {:ok, map()} | {:error, String.t()}
+  defdelegate oauth_exchange(params), to: OAuth, as: :exchange
+
+  @spec oauth_authenticate(String.t()) :: {:ok, User.t(), [String.t()]} | :error
+  defdelegate oauth_authenticate(token), to: OAuth, as: :authenticate
+
+  @spec oauth_revoke(String.t(), String.t()) :: :ok
+  defdelegate oauth_revoke(token, client_id), to: OAuth, as: :revoke
 
   @spec call(User.t(), [String.t()], String.t(), map()) :: {:ok, map()} | {:error, map()}
   def call(user, scopes, name, args) do
     with %{} = tool <- Enum.find(Catalog.tools(), &(&1["name"] == name)),
          :ok <- authorize_tool(tool, scopes),
          :ok <- Schema.validate(args, tool["inputSchema"]) do
-      execute(Repo.preload(user, :friendships, force: true), name, args)
+      execute(Accounts.preload_user(user), name, args)
     else
       nil -> {:error, %{code: "unknown_tool", message: "Unknown tool"}}
       error -> error
@@ -34,15 +65,13 @@ defmodule HamsterTravel.Mcp do
   defp execute(user, "search_trips", args) do
     limit = args["limit"] || 20
     offset = args["offset"] || 0
-    query = Trip |> Policy.user_trip_visibility_scope(user) |> filter_search(args)
 
     trips =
-      Repo.all(
-        from t in query,
-          order_by: [desc: t.inserted_at, asc: t.id],
-          offset: ^offset,
-          limit: ^(limit + 1),
-          select: map(t, ^Records.summary_fields())
+      Planning.search_trips(user,
+        query: args["query"],
+        status: args["status"],
+        offset: offset,
+        limit: limit + 1
       )
 
     {:ok,
@@ -82,12 +111,12 @@ defmodule HamsterTravel.Mcp do
   end
 
   defp execute(user, name, args) do
-    PubSub.without_broadcasts(fn ->
+    Planning.without_broadcasts(fn ->
       Repo.transaction(fn -> write(user, name, args) end)
     end)
     |> case do
       {:ok, {:written, result, trip}} ->
-        PubSub.broadcast({:ok, trip}, [:trip, :updated], trip.id)
+        Planning.notify_trip_updated(trip)
         {:ok, result}
 
       {:ok, {:replayed, result}} ->
@@ -101,37 +130,7 @@ defmodule HamsterTravel.Mcp do
     end
   end
 
-  defp filter_search(query, args) do
-    query =
-      if args["status"] in [nil, "all"],
-        do: query,
-        else: where(query, [t], t.status == ^status(args["status"]))
-
-    if args["query"] in [nil, ""] do
-      query
-    else
-      pattern = "%" <> String.replace(args["query"], ["%", "_", "\\"], " ") <> "%"
-      where(query, [t], ilike(t.name, ^pattern) or ilike(t.search_text, ^pattern))
-    end
-  end
-
-  defp fetch_trip(user, id, lock \\ false) do
-    case Ecto.UUID.cast(id) do
-      {:ok, id} -> fetch_valid_trip(user, id, lock)
-      _ -> nil
-    end
-  end
-
-  defp fetch_valid_trip(user, id, lock) do
-    query = from t in Trip, where: t.id == ^id
-    query = Policy.user_trip_visibility_scope(query, user)
-    query = if lock, do: lock(query, "FOR UPDATE"), else: query
-
-    case Repo.one(query) do
-      nil -> nil
-      trip -> Planning.get_trip!(trip.id)
-    end
-  end
+  defp fetch_trip(user, id, lock \\ false), do: Planning.get_visible_trip(user, id, lock: lock)
 
   defp read_trip(trip, user, args) do
     offset = args["offset"] || 0
@@ -164,7 +163,7 @@ defmodule HamsterTravel.Mcp do
     Map.merge(data, %{
       trip: Records.summary(trip),
       revision: Records.revision(trip),
-      editable: Policy.authorized?(:edit, trip, user)
+      editable: Planning.authorized?(:edit, trip, user)
     })
   end
 
@@ -178,7 +177,7 @@ defmodule HamsterTravel.Mcp do
 
   defp write(user, name, args) do
     # Serializes retries by this user, including whole-trip creates with no trip ID yet.
-    Repo.one!(from u in User, where: u.id == ^user.id, lock: "FOR UPDATE")
+    Accounts.lock_user!(user)
     fingerprint = :crypto.hash(:sha256, :erlang.term_to_binary({name, args}, [:deterministic]))
     receipt = Repo.get_by(Receipt, user_id: user.id, request_id: args["request_id"])
 
@@ -212,7 +211,7 @@ defmodule HamsterTravel.Mcp do
 
     result = %{
       trip_id: trip.id,
-      url: HamsterTravelWeb.Endpoint.url() <> "/trips/" <> trip.slug,
+      url: HamsterTravel.Utilities.public_url() <> "/trips/" <> trip.slug,
       revision: Records.revision(trip),
       results: results
     }
@@ -247,7 +246,7 @@ defmodule HamsterTravel.Mcp do
   defp prepare_trip(user, _name, args) do
     trip = fetch_trip(user, args["trip_id"], true) || fail("not_found", "Trip not found")
 
-    unless Policy.authorized?(:edit, trip, user),
+    unless Planning.authorized?(:edit, trip, user),
       do: fail("forbidden", "Trip is read-only for this account")
 
     unless Records.revision(trip) == args["expected_revision"],

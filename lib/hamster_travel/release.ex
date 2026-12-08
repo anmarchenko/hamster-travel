@@ -3,10 +3,12 @@ defmodule HamsterTravel.Release do
   Used for executing DB release tasks when run in production without Mix
   installed.
   """
+  use Boundary, top_level?: true, deps: [HamsterTravel]
+
   @app :hamster_travel
 
-  alias HamsterTravel.Accounts.UserAvatar
-  alias HamsterTravel.Geo.Geonames
+  alias HamsterTravel.Accounts
+  alias HamsterTravel.Geo
 
   @waffle_check_image Base.decode64!(
                         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
@@ -33,7 +35,7 @@ defmodule HamsterTravel.Release do
     ensure_started!(:req)
 
     for repo <- repos() do
-      {:ok, result, _} = Ecto.Migrator.with_repo(repo, fn _repo -> Geonames.import() end)
+      {:ok, result, _} = Ecto.Migrator.with_repo(repo, fn _repo -> Geo.import_geonames() end)
 
       case result do
         {:ok, summary} -> IO.puts("GeoNames update succeeded: #{inspect(summary)}")
@@ -57,11 +59,13 @@ defmodule HamsterTravel.Release do
     file_name = "waffle-production-check.png"
     upload = %{binary: @waffle_check_image, filename: file_name}
     file_and_scope = {file_name, scope}
-    version_urls = Map.new(UserAvatar.__versions(), &{&1, UserAvatar.url(file_and_scope, &1)})
+
+    version_urls =
+      Map.new(Accounts.avatar_versions(), &{&1, Accounts.avatar_url(file_and_scope, &1)})
 
     check_result =
       try do
-        assert_stored!(UserAvatar.store({upload, scope}), file_name)
+        assert_stored!(Accounts.store_avatar({upload, scope}), file_name)
 
         Enum.each(version_urls, fn {version, url} ->
           assert_public_object!(url, version)
@@ -71,7 +75,7 @@ defmodule HamsterTravel.Release do
       rescue
         exception -> {:error, exception, __STACKTRACE__}
       after
-        :ok = UserAvatar.delete(file_and_scope)
+        :ok = Accounts.delete_avatar(file_and_scope)
       end
 
     Enum.each(version_urls, fn {version, url} ->

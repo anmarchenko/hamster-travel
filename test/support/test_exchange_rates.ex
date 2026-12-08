@@ -1,4 +1,6 @@
 defmodule HamsterTravel.TestExchangeRates do
+  use Boundary, top_level?: true, check: [in: false, out: false]
+
   @moduledoc """
   Test exchange rates module that provides fixed exchange rates for testing.
 
