@@ -149,10 +149,13 @@ defmodule HamsterTravel.Planning do
   Spending uses whole-trip budgets in the user's preferred currency, excluding
   category actual entries already represented by reconciled category totals.
   Unconvertible expenses are excluded and counted explicitly. Spending is nil
-  when none of the nonzero expenses can be converted.
+  when none of the nonzero expenses can be converted. Rankings default to five
+  entries; pass `:ranking_limit` to request more.
   """
-  @spec profile_stats(User.t() | nil) :: profile_stats()
-  def profile_stats(nil) do
+  @spec profile_stats(User.t() | nil, keyword()) :: profile_stats()
+  def profile_stats(user, opts \\ [])
+
+  def profile_stats(nil, _opts) do
     %{
       total_trips: 0,
       countries: 0,
@@ -171,7 +174,8 @@ defmodule HamsterTravel.Planning do
     }
   end
 
-  def profile_stats(%User{} = user) do
+  def profile_stats(%User{} = user, opts) do
+    ranking_limit = Keyword.get(opts, :ranking_limit, 5)
     finished_trips = Trips.list_profile_finished_trips(user)
 
     manually_added_cities =
@@ -212,7 +216,7 @@ defmodule HamsterTravel.Planning do
       end)
       |> Enum.sort_by(&String.downcase(&1.name))
 
-    budget = ProfileBudget.build(finished_trips, user.default_currency || "EUR")
+    budget = ProfileBudget.build(finished_trips, user.default_currency || "EUR", ranking_limit)
 
     %{
       total_trips: length(finished_trips),
@@ -223,9 +227,14 @@ defmodule HamsterTravel.Planning do
       budget_rankings_excluded_trips: budget.excluded_trips,
       yearly_trips: ProfileHistory.build(finished_trips, user.locale || "en"),
       yearly_spending: budget.yearly_spending,
-      place_rankings: ProfilePlaces.build(finished_trips, user.locale || "en"),
+      place_rankings: ProfilePlaces.build(finished_trips, user.locale || "en", ranking_limit),
       cost_rankings:
-        ProfileCosts.build(finished_trips, user.default_currency || "EUR", user.locale || "en"),
+        ProfileCosts.build(
+          finished_trips,
+          user.default_currency || "EUR",
+          user.locale || "en",
+          ranking_limit
+        ),
       continents: Enum.frequencies_by(countries, & &1.continent),
       days_on_the_road:
         Enum.reduce(finished_trips, 0, fn trip, acc ->

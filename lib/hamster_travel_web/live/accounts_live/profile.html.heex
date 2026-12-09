@@ -347,12 +347,12 @@
       class="mt-8 rounded-2xl bg-white p-4 shadow-xs sm:p-6 md:p-8 dark:bg-zinc-900"
       aria-labelledby="profile-trip-budgets-heading"
     >
-      <h2
-        id="profile-trip-budgets-heading"
-        class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white"
-      >
-        {gettext("Trip budgets")}
-      </h2>
+      <.ranking_header
+        id="profile-trip-budgets"
+        title={gettext("Trip budgets")}
+        rankings={@budget_rankings}
+        expanded_rankings={@expanded_rankings}
+      />
 
       <p
         :if={@budget_rankings.most_expensive == []}
@@ -367,18 +367,32 @@
       ] %>
       <div
         :if={@budget_rankings.most_expensive != []}
+        id="profile-trip-budgets-lists"
         class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2"
       >
         <section :for={ranking <- rankings} id={"profile-budget-#{ranking.key}"} class="min-w-0">
           <h3 class="text-sm font-medium text-zinc-900 dark:text-white">{ranking.title}</h3>
-          <ol class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800">
-            <li :for={{trip, rank} <- Enum.with_index(@budget_rankings[ranking.key], 1)}>
+          <ol
+            id={"profile-budget-#{ranking.key}-list"}
+            class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800"
+          >
+            <li :for={
+              {trip, rank} <-
+                Enum.with_index(
+                  visible_entries(
+                    @budget_rankings[ranking.key],
+                    @expanded_rankings,
+                    "profile-trip-budgets"
+                  ),
+                  1
+                )
+            }>
               <.link
                 navigate={~p"/trips/#{trip.slug}"}
                 class="group flex items-start gap-2 rounded-lg py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50"
               >
                 <span
-                  class="w-3 shrink-0 pt-0.5 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
+                  class="w-5 shrink-0 pt-0.5 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
                   aria-hidden="true"
                 >
                   {rank}
@@ -440,12 +454,12 @@
       class="mt-8 rounded-2xl bg-white p-4 shadow-xs sm:p-6 md:p-8 dark:bg-zinc-900"
       aria-labelledby="profile-place-rankings-heading"
     >
-      <h2
-        id="profile-place-rankings-heading"
-        class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white"
-      >
-        {gettext("Most time spent")}
-      </h2>
+      <.ranking_header
+        id="profile-place-rankings"
+        title={gettext("Most time spent")}
+        rankings={@place_rankings}
+        expanded_rankings={@expanded_rankings}
+      />
       <p
         :if={@place_rankings.countries == []}
         class="mt-4 text-sm text-zinc-500 dark:text-zinc-400"
@@ -458,18 +472,32 @@
       ] %>
       <div
         :if={@place_rankings.countries != []}
+        id="profile-place-rankings-lists"
         class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2"
       >
         <section :for={group <- place_groups} id={"profile-top-#{group.key}"} class="min-w-0">
           <h3 class="text-sm font-medium text-zinc-900 dark:text-white">{group.title}</h3>
-          <ol class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800">
+          <ol
+            id={"profile-top-#{group.key}-list"}
+            class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800"
+          >
             <li
-              :for={{place, rank} <- Enum.with_index(@place_rankings[group.key], 1)}
+              :for={
+                {place, rank} <-
+                  Enum.with_index(
+                    visible_entries(
+                      @place_rankings[group.key],
+                      @expanded_rankings,
+                      "profile-place-rankings"
+                    ),
+                    1
+                  )
+              }
               class="flex items-center gap-3 py-3"
               data-place={if group.key == :countries, do: place.iso, else: place.id}
             >
               <span
-                class="w-3 shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
+                class="w-5 shrink-0 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
                 aria-hidden="true"
               >
                 {rank}
@@ -497,7 +525,12 @@
       </div>
     </section>
 
-    <.cost_highlights :if={@own_profile?} rankings={@cost_rankings} currency={@display_currency} />
+    <.cost_highlights
+      :if={@own_profile?}
+      rankings={@cost_rankings}
+      currency={@display_currency}
+      expanded_rankings={@expanded_rankings}
+    />
 
     <.modal
       :if={@own_profile? and @show_visited_cities_modal}

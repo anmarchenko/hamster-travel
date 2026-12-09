@@ -224,6 +224,10 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
                "#profile-top-activities li:first-child a[href='/trips/#{trip.slug}?tab=activities']"
              )
 
+      view |> element("#profile-item-costs-toggle") |> render_click()
+      assert length(ranking_rows(view, "profile-top-hotels")) == 6
+      assert length(ranking_rows(view, "profile-top-activities")) == 6
+
       refute html =~ "Unfinished luxury hotel"
       refute html =~ "Unfinished expensive activity"
 
@@ -373,6 +377,138 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
              )
     end
 
+    test "expands both rankings per section to thirty and collapses back to five", %{conn: conn} do
+      geonames_fixture()
+      user = user_fixture(%{default_currency: "EUR"})
+
+      HamsterTravel.Geo.Country
+      |> Repo.all()
+      |> Enum.sort_by(& &1.iso)
+      |> Enum.take(31)
+      |> Enum.with_index(1)
+      |> Enum.each(fn {country, index} ->
+        region = region_fixture(country, %{geonames_id: "region-#{index}"})
+
+        city =
+          city_fixture(country, region, %{geonames_id: "city-#{index}", name: "City #{index}"})
+
+        date = Date.add(~D[2020-01-01], index * 3)
+
+        trip =
+          trip_fixture(user, %{
+            name: "Ranking trip #{index}",
+            status: Trip.finished(),
+            start_date: date,
+            end_date: Date.add(date, 1)
+          })
+
+        {:ok, _} =
+          Planning.create_destination(trip, %{city_id: city.id, start_day: 0, end_day: 1})
+
+        {:ok, _} =
+          Planning.create_accommodation(trip, %{
+            name: "Ranking hotel #{index}",
+            start_day: 0,
+            end_day: 0,
+            expense: %{price: Money.new(:EUR, index * 30), trip_id: trip.id}
+          })
+
+        {:ok, _} =
+          Planning.create_activity(trip, %{
+            name: "Ranking activity #{index}",
+            day_index: 0,
+            priority: 2,
+            expense: %{price: Money.new(:EUR, index * 100), trip_id: trip.id}
+          })
+      end)
+
+      sections = %{
+        "profile-place-rankings" => ["profile-top-countries", "profile-top-cities"],
+        "profile-trip-budgets" => [
+          "profile-budget-most_expensive",
+          "profile-budget-most_expensive_per_day"
+        ],
+        "profile-item-costs" => ["profile-top-hotels", "profile-top-activities"]
+      }
+
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/profile")
+
+      assert length(
+               view
+               |> render()
+               |> Floki.parse_fragment!()
+               |> Floki.find("button[phx-click=toggle_ranking]")
+             ) == 3
+
+      for {section, rankings} <- sections do
+        initial = Map.new(rankings, &{&1, ranking_rows(view, &1)})
+        assert Enum.all?(initial, fn {_id, rows} -> length(rows) == 5 end)
+
+        assert has_element?(
+                 view,
+                 "##{section}-heading + button[aria-expanded=false]",
+                 "Show top 30"
+               )
+
+        view |> element("##{section}-toggle") |> render_click()
+
+        for id <- rankings do
+          expanded = ranking_rows(view, id)
+          assert length(expanded) == 30
+          assert Enum.take(expanded, 5) == initial[id]
+        end
+
+        assert has_element?(view, "##{section}-toggle[aria-expanded=true]", "Show top 5")
+
+        for {_other_section, other_rankings} <- Map.delete(sections, section),
+            id <- other_rankings,
+            do: assert(length(ranking_rows(view, id)) == 5)
+
+        view |> element("##{section}-toggle") |> render_click()
+        for id <- rankings, do: assert(ranking_rows(view, id) == initial[id])
+      end
+
+      viewer = user_fixture()
+      {:ok, visitor_view, _} = live(log_in_user(conn, viewer), ~p"/profiles/#{user.id}")
+      visitor_view |> element("#profile-place-rankings-toggle") |> render_click()
+
+      for id <- sections["profile-place-rankings"] do
+        assert length(ranking_rows(visitor_view, id)) == 30
+      end
+
+      render_click(visitor_view, "toggle_ranking", %{"ranking" => "profile-item-costs"})
+      refute has_element?(visitor_view, "#profile-item-costs")
+      refute has_element?(visitor_view, "#profile-trip-budgets")
+    end
+
+    test "shows the section toggle when only one ranking has more than five entries", %{
+      conn: conn
+    } do
+      geonames_fixture()
+      user = user_fixture()
+      country = country_fixture()
+      region = region_fixture(country)
+      trip = trip_fixture(user, %{status: Trip.finished()})
+
+      for index <- 1..6 do
+        city =
+          city_fixture(country, region, %{geonames_id: "city-#{index}", name: "City #{index}"})
+
+        {:ok, _} =
+          Planning.create_destination(trip, %{city_id: city.id, start_day: 0, end_day: 0})
+      end
+
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/profile")
+      assert length(ranking_rows(view, "profile-top-countries")) == 1
+      assert length(ranking_rows(view, "profile-top-cities")) == 5
+
+      view |> element("#profile-place-rankings-toggle") |> render_click()
+
+      assert length(ranking_rows(view, "profile-top-countries")) == 1
+      assert length(ranking_rows(view, "profile-top-cities")) == 6
+      assert has_element?(view, "#profile-place-rankings-toggle", "Show top 5")
+    end
+
     test "shows a budget empty state when completed trips have no costs", %{conn: conn} do
       user = user_fixture()
       trip_fixture(user, %{status: Trip.finished()})
@@ -385,6 +521,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
              )
 
       refute has_element?(view, "#profile-trip-budgets ol")
+      refute has_element?(view, "button[phx-click=toggle_ranking]")
     end
 
     test "marks spending as incomplete when an expense cannot be converted", %{conn: conn} do
@@ -665,6 +802,14 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
     |> Floki.attribute("data-chart")
     |> hd()
     |> Jason.decode!()
+  end
+
+  defp ranking_rows(view, id) do
+    view
+    |> element("##{id} ol")
+    |> render()
+    |> Floki.parse_fragment!()
+    |> Floki.find("li")
   end
 
   defp stats_map(html) do

@@ -3,18 +3,25 @@ defmodule HamsterTravelWeb.Accounts.ProfileCosts do
 
   use HamsterTravelWeb, :html
 
+  import HamsterTravelWeb.Accounts.ProfileRankings
+
   attr :rankings, :map, required: true
   attr :currency, :string, required: true
+  attr :expanded_rankings, :any, required: true
 
   def cost_highlights(assigns) do
     ~H"""
     <section
       id="profile-item-costs"
+      aria-labelledby="profile-item-costs-heading"
       class="mt-8 rounded-2xl bg-white p-4 shadow-xs sm:p-6 md:p-8 dark:bg-zinc-900"
     >
-      <h2 class="text-xl font-semibold text-zinc-900 md:text-2xl dark:text-white">
-        {gettext("Hotels and activities")}
-      </h2>
+      <.ranking_header
+        id="profile-item-costs"
+        title={gettext("Hotels and activities")}
+        rankings={@rankings}
+        expanded_rankings={@expanded_rankings}
+      />
       <% groups = [
         %{
           key: :hotels,
@@ -27,7 +34,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileCosts do
           empty: gettext("No comparable activity costs.")
         }
       ] %>
-      <div class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
+      <div id="profile-item-costs-lists" class="mt-6 grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
         <section :for={group <- groups} id={"profile-top-#{group.key}"} class="min-w-0">
           <h3 class="text-sm font-medium text-zinc-900 dark:text-white">{group.title}</h3>
           <p :if={@rankings[group.key] == []} class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
@@ -35,15 +42,26 @@ defmodule HamsterTravelWeb.Accounts.ProfileCosts do
           </p>
           <ol
             :if={@rankings[group.key] != []}
+            id={"profile-top-#{group.key}-list"}
             class="mt-3 divide-y divide-zinc-100 dark:divide-zinc-800"
           >
             <li
-              :for={{item, rank} <- Enum.with_index(@rankings[group.key], 1)}
+              :for={
+                {item, rank} <-
+                  Enum.with_index(
+                    visible_entries(
+                      @rankings[group.key],
+                      @expanded_rankings,
+                      "profile-item-costs"
+                    ),
+                    1
+                  )
+              }
               class="flex items-start gap-3 py-3"
               data-cost-id={item.id}
             >
               <span
-                class="w-3 shrink-0 pt-0.5 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
+                class="w-5 shrink-0 pt-0.5 text-xs tabular-nums text-zinc-400 dark:text-zinc-500"
                 aria-hidden="true"
               >{rank}</span>
               <div class="min-w-0 flex-1">

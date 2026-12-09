@@ -8,6 +8,7 @@ defmodule HamsterTravelWeb.Accounts.Profile do
 
   import HamsterTravelWeb.Accounts.ProfileCosts, only: [cost_highlights: 1]
   import HamsterTravelWeb.Accounts.ProfileHistory, only: [yearly_statistics: 1]
+  import HamsterTravelWeb.Accounts.ProfileRankings
 
   alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.{User, VisitedCity}
@@ -35,13 +36,34 @@ defmodule HamsterTravelWeb.Accounts.Profile do
         mapbox_style_url: mapbox_style_url,
         avatar_upload_errors: [],
         cover_upload_errors: [],
-        show_visited_cities_modal: false
+        show_visited_cities_modal: false,
+        expanded_rankings: MapSet.new()
       )
       |> assign_profile_data()
 
     socket = if own_profile?, do: allow_profile_uploads(socket), else: socket
 
     {:ok, socket}
+  end
+
+  @impl true
+  def handle_event("toggle_ranking", %{"ranking" => ranking}, socket) do
+    public_rankings = ["profile-place-rankings"]
+
+    private_rankings = ["profile-trip-budgets", "profile-item-costs"]
+
+    if ranking in public_rankings or (socket.assigns.own_profile? and ranking in private_rankings) do
+      expanded = socket.assigns.expanded_rankings
+
+      expanded =
+        if MapSet.member?(expanded, ranking),
+          do: MapSet.delete(expanded, ranking),
+          else: MapSet.put(expanded, ranking)
+
+      {:noreply, assign(socket, :expanded_rankings, expanded)}
+    else
+      {:noreply, socket}
+    end
   end
 
   @impl true
@@ -303,7 +325,11 @@ defmodule HamsterTravelWeb.Accounts.Profile do
 
   defp assign_profile_data(socket) do
     user = socket.assigns.profile_user
-    profile_stats = Planning.profile_stats(%{user | locale: socket.assigns.current_user.locale})
+
+    profile_stats =
+      Planning.profile_stats(%{user | locale: socket.assigns.current_user.locale},
+        ranking_limit: 30
+      )
 
     visited_country_iso3_codes =
       profile_stats.visited_countries

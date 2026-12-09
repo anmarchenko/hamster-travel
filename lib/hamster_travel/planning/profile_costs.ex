@@ -33,12 +33,12 @@ defmodule HamsterTravel.Planning.ProfileCosts do
   prices or failed currency conversions. Booking.com country codes take priority
   over unambiguous itinerary matches when locating a hotel.
   """
-  @spec build([Trip.t()], atom() | String.t(), String.t()) :: rankings()
-  def build(trips, currency, locale) do
+  @spec build([Trip.t()], atom() | String.t(), String.t(), pos_integer()) :: rankings()
+  def build(trips, currency, locale, limit \\ 5) do
     entries =
       Enum.reduce(trips, %{hotels: [], activities: []}, &trip_entries(&1, &2, currency, locale))
 
-    %{hotels: rank(entries.hotels), activities: rank(entries.activities)}
+    %{hotels: rank(entries.hotels, limit), activities: rank(entries.activities, limit)}
   end
 
   defp trip_entries(trip, entries, currency, locale) do
@@ -186,10 +186,10 @@ defmodule HamsterTravel.Planning.ProfileCosts do
     %{trip_name: trip.name, trip_slug: trip.slug, year: trip.start_date && trip.start_date.year}
   end
 
-  defp rank(entries) do
+  defp rank(entries, limit) do
     entries
     |> Enum.sort_by(&{&1.trip_slug, &1.id})
     |> Enum.sort_by(& &1.amount.amount, {:desc, Decimal})
-    |> Enum.take(5)
+    |> Enum.take(limit)
   end
 end

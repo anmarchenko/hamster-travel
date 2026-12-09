@@ -2060,3 +2060,13 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "per night"
 msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_rankings.ex
+#, elixir-autogen, elixir-format
+msgid "Show top 30"
+msgstr ""
+
+#: lib/hamster_travel_web/live/accounts_live/profile_rankings.ex
+#, elixir-autogen, elixir-format
+msgid "Show top 5"
+msgstr ""

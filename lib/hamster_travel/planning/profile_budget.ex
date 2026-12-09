@@ -24,14 +24,14 @@ defmodule HamsterTravel.Planning.ProfileBudget do
           trips: [map()]
         }
 
-  @spec build([Trip.t()], atom() | String.t()) :: %{
+  @spec build([Trip.t()], atom() | String.t(), pos_integer()) :: %{
           total: Money.t() | nil,
           unavailable_expenses: non_neg_integer(),
           excluded_trips: non_neg_integer(),
           yearly_spending: [spending_year()],
           rankings: rankings()
         }
-  def build(trips, currency) do
+  def build(trips, currency, limit \\ 5) do
     summaries = Enum.map(trips, &summarize(&1, currency))
     unavailable = Enum.sum(Enum.map(summaries, & &1.unavailable))
     available = Enum.sum(Enum.map(summaries, & &1.available))
@@ -44,8 +44,8 @@ defmodule HamsterTravel.Planning.ProfileBudget do
       excluded_trips: length(trips) - length(entries),
       yearly_spending: yearly_spending(summaries, currency),
       rankings: %{
-        most_expensive: rank(entries, :total),
-        most_expensive_per_day: rank(entries, :per_day)
+        most_expensive: rank(entries, :total, limit),
+        most_expensive_per_day: rank(entries, :per_day, limit)
       }
     }
   end
@@ -114,11 +114,11 @@ defmodule HamsterTravel.Planning.ProfileBudget do
       Decimal.positive?(entry.total.amount)
   end
 
-  defp rank(entries, key) do
+  defp rank(entries, key, limit) do
     entries
     |> Enum.sort_by(&{&1.start_date && Date.to_iso8601(&1.start_date), &1.id})
     |> Enum.sort_by(&Map.fetch!(&1, key).amount, {:desc, Decimal})
-    |> Enum.take(5)
+    |> Enum.take(limit)
     |> Enum.map(&Map.drop(&1, [:available, :unavailable]))
   end
 end

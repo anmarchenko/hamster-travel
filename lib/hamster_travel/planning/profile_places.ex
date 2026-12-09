@@ -20,13 +20,13 @@ defmodule HamsterTravel.Planning.ProfilePlaces do
   Counts inclusive day ranges within each trip's duration, merging overlaps
   across destinations and trips. Manually visited places have no recorded days.
   """
-  @spec build([Trip.t()], String.t()) :: rankings()
-  def build(trips, locale) do
+  @spec build([Trip.t()], String.t(), pos_integer()) :: rankings()
+  def build(trips, locale, limit \\ 5) do
     places = Enum.reduce(trips, %{countries: %{}, cities: %{}}, &accumulate_trip/2)
 
     %{
-      countries: top_countries(places.countries, locale),
-      cities: top_cities(places.cities, locale)
+      countries: top_countries(places.countries, locale, limit),
+      cities: top_cities(places.cities, locale, limit)
     }
   end
 
@@ -80,17 +80,17 @@ defmodule HamsterTravel.Planning.ProfilePlaces do
     end)
   end
 
-  defp top_countries(countries, locale) do
+  defp top_countries(countries, locale, limit) do
     countries
     |> Map.values()
     |> Enum.map(fn %{place: country, days: days} ->
       %{iso: country.iso, name: Geo.country_name(country, locale), days: MapSet.size(days)}
     end)
     |> Enum.sort_by(&{-&1.days, String.downcase(&1.name), &1.iso})
-    |> Enum.take(5)
+    |> Enum.take(limit)
   end
 
-  defp top_cities(cities, locale) do
+  defp top_cities(cities, locale, limit) do
     cities
     |> Map.values()
     |> Enum.map(fn %{place: city, days: days} ->
@@ -103,6 +103,6 @@ defmodule HamsterTravel.Planning.ProfilePlaces do
       }
     end)
     |> Enum.sort_by(&{-&1.days, String.downcase(&1.name), &1.country_iso, &1.id})
-    |> Enum.take(5)
+    |> Enum.take(limit)
   end
 end
