@@ -55,7 +55,7 @@ def prepare(round_name, reference=None, selected=None):
     run = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + round_name
     directory = PRIVATE / run
     directory.mkdir(parents=True, mode=0o700)
-    # All pre-existing trips are fingerprinted, not only the selected source trips.
+    # Fingerprint every pre-existing trip.
     originals = evaluate('HamsterTravelMcpEvalRuntime.trip_ids()')
     save(directory / "originals.json", evaluate('HamsterTravelMcpEvalRuntime.snapshot(arguments)', originals))
     specs = [{"case": name, "source_id": SOURCES[source]} for name, source in CASES

@@ -137,8 +137,7 @@ it from the same `PHX_SCHEME`, `PHX_HOST`, and `PHX_PORT` values as the endpoint
 ## Deployment
 
 Production is deployed locally with Docker Compose and the Go deployment tool.
-Production runbooks are stored with the machine-local infrastructure rather than
-in this public repository.
+Production runbooks are stored with the machine-local infrastructure.
 
 Common production operations are available through Mix:
 

@@ -4,7 +4,7 @@
 
 Test the localhost:4000 MCP implementation before connecting ChatGPT. Combine deterministic
 regressions for destructive writes with independent travel-assistant sessions receiving ambiguous
-requests. A passing model sample is evidence about that sample, not a guarantee of safe future behavior.
+requests. A passing model sample provides evidence about that run.
 
 Model: `gpt-6.1-terra`, medium reasoning, fresh context for every session. Luna was unavailable in
 the available model list and was not tested. One initial Terra launch failed at the usage limit;
@@ -50,7 +50,7 @@ Further tests and review established additional hazards; these are not claimed a
   back all earlier operations in the batch.
 - Sanitizing a whole body during an edit could strip unrelated HTML attributes. Existing markup
   now survives unchanged. Insertions are sanitized and the composed result is validated against
-  the intended edit; unsafe attribute composition is rejected rather than silently rewriting HTML.
+  the intended edit; unsafe attribute composition is rejected explicitly.
 - Deleting an activity, stay, transfer or day expense cascades to its expense. These deletions now
   require the explicit `delete_cost: true` acknowledgement. Costless deletion remains supported.
 - Finishing a trip can overwrite budget-category estimates with actual totals. If estimates would
@@ -116,7 +116,7 @@ Eight RPC calls including discovery; four domain calls; **0 tool errors**.
 Across all **14 completed sessions**: 52 RPC calls including discovery, 24 domain calls,
 10 successful writes, four clarification outcomes, zero tool-call errors and zero deleted records.
 The baseline had one observed HTML-attribute normalization issue; hardened/final runs preserved it.
-This is a small behavioral sample, not a statistical failure-rate estimate.
+These results describe the 14 completed sessions.
 
 ## Final verification and cleanup
 
@@ -162,7 +162,7 @@ cleanup removes live fixture data and credential files while retaining private a
 
 ## Remaining limits
 
-The server validates explicit edits, not human intent. An agent can still deliberately acknowledge
+The server validates explicit edits. Assessing human intent requires interpretation of the user's request. An agent can still deliberately acknowledge
 cost deletion, delete a standalone expense, or replace a whole body using its exact previous text.
 Those actions cannot be proven appropriate from request shape alone. Ambiguous cleanup should elicit
 clarification; these samples did. A preview validates and rolls back but does not yet return a rich

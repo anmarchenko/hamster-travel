@@ -122,7 +122,7 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     assert unknown["error"]["code"] == -32_601
   end
 
-  test "tool validation errors use isError instead of crashing transport", %{tokens: tokens} do
+  test "tool validation errors return isError", %{tokens: tokens} do
     response =
       rpc(tokens, "tools/call", %{"name" => "get_trip", "arguments" => %{"unexpected" => true}})
       |> json_response(200)

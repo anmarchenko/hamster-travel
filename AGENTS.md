@@ -2,6 +2,13 @@
 
 Guidance for coding agents working in this repository.
 
+## Writing Style
+
+- State the point directly and affirmatively in chat, documentation, UI copy, and comments.
+- Never use contrastive constructions such as "this is X, not Y" or "this isn't Y; it's X".
+  Write "X". Apply the same rule to equivalent wording in other languages.
+- Express technical constraints directly and preserve their meaning when editing prose.
+
 ## Project Overview
 - Phoenix LiveView app for family travel planning.
 - Context-driven design with domain boundaries for accounts, planning, packing, geo, social.
@@ -76,7 +83,7 @@ export PWCLI="$CODEX_HOME/skills/playwright/scripts/playwright_cli.sh"
 "$PWCLI" click e27
 "$PWCLI" snapshot
 
-# Trips list is shown on /plans (not /trips)
+# Trips list is shown on /plans
 "$PWCLI" open http://localhost:4000/plans
 "$PWCLI" snapshot
 

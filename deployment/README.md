@@ -31,8 +31,7 @@ sudo install --owner=root --group=root --mode=0755 \
 ```
 
 The full installation, routine operation, rollback, and recovery instructions
-are stored with the machine-local production infrastructure rather than in this
-public repository.
+are stored with the machine-local production infrastructure.
 
 On the production host, the deployer resolves the default app and database
 inputs from 1Password through a root-owned helper into temporary files under `/run`.

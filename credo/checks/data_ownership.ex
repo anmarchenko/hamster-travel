@@ -6,8 +6,8 @@ defmodule HamsterTravelChecks.DataOwnership do
       check: """
       Build queries and persist schemas only in their owning context. Pass data
       between contexts through public APIs. This complements Boundary's module
-      checks; it detects static schema references and local bindings, not arbitrary
-      runtime data flow. Raw SQL and string table sources bypass schema ownership
+      checks by detecting static schema references and local bindings. Dynamic
+      runtime data flow requires manual review. Raw SQL and string table sources bypass schema ownership
       and are prohibited in domain contexts.
       """
     ]

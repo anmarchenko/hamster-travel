@@ -20,7 +20,7 @@ defmodule HamsterTravelWeb.Planning.ShowTripTest do
   end
 
   describe "Show trip page" do
-    test "shows typical hotel night instead of the item count and refreshes it after expense edits",
+    test "shows typical hotel night and refreshes it after expense edits",
          %{conn: conn} do
       user = user_fixture(%{default_currency: "EUR"})
       trip = trip_fixture(user, %{currency: "EUR"})

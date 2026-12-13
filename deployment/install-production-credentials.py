@@ -73,8 +73,7 @@ def main():
     elif sys.argv[1:] == ['--check'] and os.geteuid() != 0:
         payload = collect()
         installed = json.loads((STORE / 'op.json').read_text())
-        # References may use either field labels or field IDs. Resolve both
-        # rather than requiring identical text for equivalent references.
+        # Compare resolved values for references that use field labels or field IDs.
         with tempfile.TemporaryDirectory(prefix='hamster-op-check-', dir=os.environ.get('XDG_RUNTIME_DIR', '/run/user/1000')) as temporary:
             for scope, references in payload['references'].items():
                 token = payload['tokens']['deploy' if scope == 'deploy' else 'backup']

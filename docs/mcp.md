@@ -39,9 +39,8 @@ notifications are suppressed during the batch; failed writes, previews, and rece
 
 `Mcp.Markdown` converts stored editor HTML to Markdown for MCP reads and uses MDEx to parse incoming
 Markdown. Floki, already used in tests, is now a runtime HTML parser. The small HTML-to-Markdown
-adapter targets the app's editor vocabulary rather than a web-page extractor that might discard
-note content. Storage remains HTML; ordinary website context APIs are unchanged. Revisions continue
-to hash original stored HTML, including formatting attributes, rather than a lossy Markdown projection.
+adapter targets the app's editor vocabulary and preserves note content. Storage remains HTML; ordinary website context APIs are unchanged. Revisions continue
+to hash original stored HTML, including formatting attributes.
 
 Use the existing Phoenix, Plug, Jason, Ecto, and crypto stack. No additional MCP library is added.
 V1 needs stateless JSON responses, discovery, and six tools; a client stack, SSE processes, resource
@@ -111,7 +110,7 @@ Client ID Metadata Document fetching in v1.
 | `POST /oauth/revoke` | Revoke the connection's token family |
 
 Canonical issuer: the configured Phoenix endpoint URL. Canonical resource: that URL plus `/mcp`.
-Values come from trusted application configuration, not the incoming Host header. Authorization
+Trusted application configuration supplies these values. Authorization
 and token requests must send the exact `resource`. Code exchange also requires the same client ID,
 redirect URI, and original PKCE verifier. `iss` is returned on success and denial redirects, along
 with the original `state`. Invalid client/redirect requests fail locally without redirecting.
@@ -144,7 +143,7 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
 - Dates use `YYYY-MM-DD`. Supplying `start_date` selects known-date mode; send both dates when
   changing an unknown-date trip. Known-date duration is derived from the inclusive date range.
 - `status` is `draft`, `planned`, or `finished`; internal database prefixes are not exposed.
-- Costs use `{ "amount": "12.50", "currency": "EUR" }`, in major currency units, not cents.
+- Costs use `{ "amount": "12.50", "currency": "EUR" }`, in major currency units.
   Currency defaults to the existing expense currency on updates, otherwise the trip's currency.
   Amounts are nonnegative decimal strings with at most
   12 integer digits and 4 fractional digits; supported currency validation is delegated to Money.
@@ -155,7 +154,7 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
 - Priority: 1 high, 2 normal, 3 optional; default for new activities is 2.
 - `position` is a zero-based ordered-list insertion position, 0–100; omitted means append for new
   items and for day moves. For ordinary patches without a day change, omitted position preserves order.
-  `rank` in reads is an opaque ordering value, not an accepted write field.
+  `rank` is a read-only, opaque ordering value.
 - All prose (`text`, `description`, `note`) crosses MCP as **Markdown**, including full-detail reads,
   new content and `text_edits.find`/`replace`. Markdown is parsed and sanitized into the existing
   editor-compatible HTML. Titles, names and addresses remain plain strings. Links must use HTTP or HTTPS.
@@ -168,7 +167,7 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
 - Most text fields allow 8,000 characters; trip names, activity/stay names and note titles allow 200;
   activity/stay links allow 2,000 and their addresses 500. Exact bounds are in the JSON schema.
 - Write item batches contain at most 100 operations; execution is sequential and atomic.
-- An operation's optional `ref` (up to 80 characters) is an echoed client label, not a foreign-key reference.
+- An operation's optional `ref` (up to 80 characters) is echoed back as a client label.
 
 ## Tool 1: search_trips
 
@@ -183,7 +182,7 @@ Scope: `travel:read`. Read-only, idempotent, closed-world.
 
 Returns `{trips: [TripSummary], next_offset: integer|null}`. No itineraries or prose. Stable ordering
 uses newest insertion first and UUID as a tiebreaker. SQL wildcard characters in queries are treated
-as separators rather than unbounded wildcard expressions. `TripSummary` contains `id`, `name`,
+as separators. `TripSummary` contains `id`, `name`,
 `slug`, `status`, `dates_unknown`, `duration`, `currency`, `people_count`, `private`, and known dates.
 Null and empty summary values are omitted.
 
@@ -224,7 +223,7 @@ Uses the existing local Geo search, including Russian-name prefix matching; up t
 per query. No web requests or attraction discovery.
 
 Returns `{results: [{query, cities: [{id,name,name_ru,country,region,lat,lon}]}]}`. Nullable translated
-or regional values may be null. Pick the appropriate country/region instead of inventing an ID.
+or regional values may be null. Choose an existing ID from the appropriate country/region.
 
 ## Tool 4: create_trip
 
@@ -319,8 +318,7 @@ All types additionally accept an optional client `ref` outside `data`. Only upda
 Transfer transport modes: flight, train, bus, car, taxi, boat. Times accept `HH:MM`, `HH:MM:SS`, or
 ISO UTC datetimes. The underlying application anchors clock-only times; v1 does not infer time zones.
 Use explicit UTC datetimes when an overnight arrival must be represented. End day cannot precede
-start day. All city IDs must exist. Costs update the parent's existing expense instead of creating
-a second one. Standalone expense operations cannot target a linked expense or category expense;
+start day. All city IDs must exist. Costs update the parent's existing expense. Standalone expense operations cannot target a linked expense or category expense;
 edit the parent cost instead. Category budgets, actual-spending management, and food settings are
 outside v1's write surface.
 
@@ -357,7 +355,7 @@ The revision hashes the full serialized trip metadata, supported itinerary recor
 metadata and food settings, independent of read projections. Existing participant authorization is checked separately. MCP writes lock the
 user for retry serialization and the target trip for the revision check and mutation. This serializes
 competing MCP writers; browser writers retain existing locking behavior, so the revision is a
-precondition rather than a global collaboration lock across every legacy writer.
+precondition scoped to MCP writes.
 
 `dry_run: true` runs the same transaction, then rolls it back and suppresses notifications. It returns
 the same receipt shape plus `dry_run: true`; its item/trip IDs and revision are temporary and must not
@@ -386,7 +384,7 @@ Safety regressions and live model evaluation results are recorded in
 ## Example: create a whole itinerary
 
 First resolve all required cities with `search_cities({"queries":["Kyoto"]})`. Use the real returned
-ID instead of the illustrative ID below.
+ID for the request below.
 
 ```json
 {
@@ -442,7 +440,7 @@ trip copying, cover uploads, category budget writes, exchange-rate aggregation, 
 Research quality and live facts depend on the host's available browsing tools. A 100-item batch may
 be extended with subsequent updates using each returned revision. Upgrade MCP versions only after
 client interoperability testing. Add a dedicated AI helper when an actual workflow needs generation
-outside the ChatGPT conversation, rather than wrapping a second model call in a misleading MCP tool.
+outside the ChatGPT conversation.
 
 ## Primary references consulted
 

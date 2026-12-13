@@ -113,7 +113,7 @@ defmodule HamsterTravelChecks.DataOwnershipTest do
            """) == []
   end
 
-  test "treats public context API results as opaque rather than carrying argument schemas into results" do
+  test "treats public context API results as opaque" do
     assert issues("""
            alias HamsterTravel.Accounts.User
            alias HamsterTravel.Mcp.Receipt
