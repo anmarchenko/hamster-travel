@@ -17,6 +17,7 @@ defmodule HamsterTravel.Application do
       [
         # Start the Ecto repository
         HamsterTravel.Repo,
+        HamsterTravel.Places.RequestLimiter,
         Money.ExchangeRates.Retriever,
         {ChromicPDF, chromic_pdf_opts},
         # Start the Telemetry supervisor

@@ -2073,3 +2073,280 @@ msgstr "Показать топ-30"
 #, elixir-autogen, elixir-format
 msgid "Show top 5"
 msgstr "Показать топ-5"
+
+#: lib/hamster_travel_web/components/location_input.ex:54
+#, elixir-autogen, elixir-format
+msgid "Location suggestions"
+msgstr "Подсказки мест"
+
+#: lib/hamster_travel_web/components/location_input.ex:96
+#, elixir-autogen, elixir-format
+msgid "Search is unavailable. You can still enter text."
+msgstr "Поиск недоступен. Вы можете ввести текст вручную."
+
+#: lib/hamster_travel_web/components/location_input.ex:296
+#, elixir-autogen, elixir-format
+msgid "Accommodation"
+msgstr "Жильё"
+
+#: lib/hamster_travel_web/components/location_input.ex:287
+#, elixir-autogen, elixir-format
+msgid "Artwork"
+msgstr "Произведение искусства"
+
+#: lib/hamster_travel_web/components/location_input.ex:299
+#, elixir-autogen, elixir-format
+msgid "Attraction"
+msgstr "Достопримечательность"
+
+#: lib/hamster_travel_web/components/location_input.ex:295
+#, elixir-autogen, elixir-format
+msgid "Café"
+msgstr "Кафе"
+
+#: lib/hamster_travel_web/components/location_input.ex:289
+#, elixir-autogen, elixir-format
+msgid "Monument"
+msgstr "Памятник"
+
+#: lib/hamster_travel_web/components/location_input.ex:283
+#, elixir-autogen, elixir-format
+msgid "Museum"
+msgstr "Музей"
+
+#: lib/hamster_travel_web/components/location_input.ex:77
+#, elixir-autogen, elixir-format
+msgid "No places found."
+msgstr "Места не найдены."
+
+#: lib/hamster_travel_web/components/location_input.ex:284
+#, elixir-autogen, elixir-format
+msgid "Palace / castle"
+msgstr "Дворец / замок"
+
+#: lib/hamster_travel_web/components/location_input.ex:297
+#, elixir-autogen, elixir-format
+msgid "Park"
+msgstr "Парк"
+
+#: lib/hamster_travel_web/components/location_input.ex:291
+#: lib/hamster_travel_web/components/location_input.ex:292
+#, elixir-autogen, elixir-format
+msgid "Pharmacy"
+msgstr "Аптека"
+
+#: lib/hamster_travel_web/components/location_input.ex:288
+#, elixir-autogen, elixir-format
+msgid "Place of worship"
+msgstr "Храм"
+
+#: lib/hamster_travel_web/components/location_input.ex:298
+#, elixir-autogen, elixir-format
+msgid "Playground"
+msgstr "Детская площадка"
+
+#: lib/hamster_travel_web/components/location_input.ex:294
+#, elixir-autogen, elixir-format
+msgid "Restaurant"
+msgstr "Ресторан"
+
+#: lib/hamster_travel_web/components/location_input.ex:87
+#, elixir-autogen, elixir-format
+msgid "Search trip destinations"
+msgstr "Искать по маршруту поездки"
+
+#: lib/hamster_travel_web/components/location_input.ex:87
+#, elixir-autogen, elixir-format
+msgid "Search worldwide"
+msgstr "Искать по всему миру"
+
+#: lib/hamster_travel_web/components/location_input.ex:300
+#, elixir-autogen, elixir-format
+msgid "Shop"
+msgstr "Магазин"
+
+#: lib/hamster_travel_web/components/location_input.ex:293
+#, elixir-autogen, elixir-format
+msgid "Shopping centre"
+msgstr "Торговый центр"
+
+#: lib/hamster_travel_web/components/location_input.ex:290
+#, elixir-autogen, elixir-format
+msgid "Tourist information"
+msgstr "Туристическое бюро"
+
+#: lib/hamster_travel_web/components/location_input.ex:285
+#, elixir-autogen, elixir-format
+msgid "Tower"
+msgstr "Башня"
+
+#: lib/hamster_travel_web/components/location_input.ex:286
+#, elixir-autogen, elixir-format
+msgid "Viewpoint"
+msgstr "Смотровая площадка"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:68
+#, elixir-autogen, elixir-format
+msgid "Apr"
+msgstr "апр"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:72
+#, elixir-autogen, elixir-format
+msgid "Aug"
+msgstr "авг"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:76
+#, elixir-autogen, elixir-format
+msgid "Dec"
+msgstr "дек"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:78
+#, elixir-autogen, elixir-format
+msgid "Easter"
+msgstr "Пасха"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:66
+#, elixir-autogen, elixir-format
+msgid "Feb"
+msgstr "фев"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:53
+#, elixir-autogen, elixir-format
+msgid "Fri"
+msgstr "пт"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:65
+#, elixir-autogen, elixir-format
+msgid "Jan"
+msgstr "янв"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:71
+#, elixir-autogen, elixir-format
+msgid "Jul"
+msgstr "июл"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:70
+#, elixir-autogen, elixir-format
+msgid "Jun"
+msgstr "июн"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_form.ex:129
+#, elixir-autogen, elixir-format
+msgid "Loading place details…"
+msgstr "Загружаем информацию о месте…"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:67
+#, elixir-autogen, elixir-format
+msgid "Mar"
+msgstr "мар"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:69
+#, elixir-autogen, elixir-format
+msgid "May"
+msgstr "май"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:49
+#, elixir-autogen, elixir-format
+msgid "Mon"
+msgstr "пн"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:75
+#, elixir-autogen, elixir-format
+msgid "Nov"
+msgstr "ноя"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:74
+#, elixir-autogen, elixir-format
+msgid "Oct"
+msgstr "окт"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:36
+#, elixir-autogen, elixir-format
+msgid "Open 24 hours"
+msgstr "Круглосуточно"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:29
+#, elixir-autogen, elixir-format
+msgid "Opening hours"
+msgstr "Часы работы"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:54
+#, elixir-autogen, elixir-format
+msgid "Sat"
+msgstr "сб"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:73
+#, elixir-autogen, elixir-format
+msgid "Sep"
+msgstr "сен"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:55
+#, elixir-autogen, elixir-format
+msgid "Sun"
+msgstr "вс"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:52
+#, elixir-autogen, elixir-format
+msgid "Thu"
+msgstr "чт"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:50
+#, elixir-autogen, elixir-format
+msgid "Tue"
+msgstr "вт"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:51
+#, elixir-autogen, elixir-format
+msgid "Wed"
+msgstr "ср"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:23
+#, elixir-autogen, elixir-format
+msgid "Wikipedia"
+msgstr "Википедия"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:58
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:59
+#, elixir-autogen, elixir-format
+msgid "closed"
+msgstr "закрыто"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:63
+#, elixir-autogen, elixir-format
+msgid "dawn"
+msgstr "рассвет"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:64
+#, elixir-autogen, elixir-format
+msgid "dusk"
+msgstr "сумерки"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:60
+#, elixir-autogen, elixir-format
+msgid "open"
+msgstr "открыто"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:56
+#, elixir-autogen, elixir-format
+msgid "public holidays"
+msgstr "праздничные дни"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:57
+#, elixir-autogen, elixir-format
+msgid "school holidays"
+msgstr "школьные каникулы"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:61
+#, elixir-autogen, elixir-format
+msgid "sunrise"
+msgstr "восход"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:62
+#, elixir-autogen, elixir-format
+msgid "sunset"
+msgstr "закат"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:77
+#, elixir-autogen, elixir-format
+msgid "week"
+msgstr "неделя"

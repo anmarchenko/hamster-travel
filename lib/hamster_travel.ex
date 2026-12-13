@@ -15,6 +15,7 @@ defmodule HamsterTravel do
       {Mcp, :all},
       {Packing, :all},
       {Planning, :all},
+      {Places, :all},
       {Social, :all},
       {Utilities, :all},
       Health

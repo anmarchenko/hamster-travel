@@ -123,6 +123,14 @@ const FormattedTextArea = {
       },
     });
 
+    this.fillDescription = event => {
+      event.preventDefault();
+      if (event.detail && this.editor.isEmpty) {
+        this.editor.commands.setContent(event.detail);
+      }
+    };
+    this.el.addEventListener('hamster:fill-description', this.fillDescription);
+
     // Add placeholder text if content is empty
     if (
       !hiddenInput.value ||
@@ -371,6 +379,7 @@ const FormattedTextArea = {
   },
 
   destroyed() {
+    this.el.removeEventListener('hamster:fill-description', this.fillDescription);
     if (this.editor) {
       this.editor.destroy();
     }

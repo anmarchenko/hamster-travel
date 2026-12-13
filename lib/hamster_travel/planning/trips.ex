@@ -770,6 +770,11 @@ defmodule HamsterTravel.Planning.Trips do
         priority: activity.priority,
         link: activity.link,
         address: activity.address,
+        lat: activity.lat,
+        lon: activity.lon,
+        location_source: activity.location_source,
+        location_provider_id: activity.location_provider_id,
+        location_attribution: activity.location_attribution,
         description: activity.description,
         rank: activity.rank
       }

@@ -70,7 +70,7 @@
           # Application architecture
           {HamsterTravelChecks.DataOwnership, []},
           {HamsterTravelChecks.ModulePlacement,
-           contexts: ~w(Accounts Geo Mcp Packing Planning Social),
+           contexts: ~w(Accounts Geo Mcp Packing Places Planning Social),
            infrastructure: ~w(Application Health Release Repo Utilities)},
 
           #

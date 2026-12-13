@@ -24,6 +24,8 @@ config :hamster_travel,
          }
        )
 
+config :hamster_travel, :places, api_key: System.get_env("GEOAPIFY_API_KEY")
+
 config :hamster_travel, :mapbox,
   access_token: System.get_env("MAPBOX_ACCESS_TOKEN"),
   style_url: System.get_env("MAPBOX_STYLE_URL")

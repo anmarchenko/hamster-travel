@@ -109,6 +109,9 @@ config :hamster_travel, :trip_pdf_renderer, HamsterTravelWeb.TripPdf.ChromicRend
 
 config :live_stash, adapters: [LiveStash.Adapters.BrowserMemory]
 
+# Keep autocomplete inside the Geoapify free plan unless explicitly configured otherwise.
+config :hamster_travel, :places, requests_per_second: 5, daily_budget: 2_500
+
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"

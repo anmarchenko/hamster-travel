@@ -39,7 +39,8 @@ defmodule HamsterTravel.Mcp.Records do
       vessel_number carrier departure_station arrival_station)a
 
   def section_fields(:activities),
-    do: ~w(id name day_index priority link address description rank)a
+    do:
+      ~w(id name day_index priority link address description rank lat lon location_source location_provider_id location_attribution)a
 
   def section_fields(:notes), do: ~w(id title text rank)a
   def section_fields(:day_expenses), do: ~w(id name link day_index rank)a

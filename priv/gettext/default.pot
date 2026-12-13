@@ -2078,3 +2078,280 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Show top 5"
 msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:54
+#, elixir-autogen, elixir-format
+msgid "Location suggestions"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:96
+#, elixir-autogen, elixir-format
+msgid "Search is unavailable. You can still enter text."
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:296
+#, elixir-autogen, elixir-format
+msgid "Accommodation"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:287
+#, elixir-autogen, elixir-format
+msgid "Artwork"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:299
+#, elixir-autogen, elixir-format
+msgid "Attraction"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:295
+#, elixir-autogen, elixir-format
+msgid "Café"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:289
+#, elixir-autogen, elixir-format
+msgid "Monument"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:283
+#, elixir-autogen, elixir-format
+msgid "Museum"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:77
+#, elixir-autogen, elixir-format
+msgid "No places found."
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:284
+#, elixir-autogen, elixir-format
+msgid "Palace / castle"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:297
+#, elixir-autogen, elixir-format
+msgid "Park"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:291
+#: lib/hamster_travel_web/components/location_input.ex:292
+#, elixir-autogen, elixir-format
+msgid "Pharmacy"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:288
+#, elixir-autogen, elixir-format
+msgid "Place of worship"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:298
+#, elixir-autogen, elixir-format
+msgid "Playground"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:294
+#, elixir-autogen, elixir-format
+msgid "Restaurant"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:87
+#, elixir-autogen, elixir-format
+msgid "Search trip destinations"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:87
+#, elixir-autogen, elixir-format
+msgid "Search worldwide"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:300
+#, elixir-autogen, elixir-format
+msgid "Shop"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:293
+#, elixir-autogen, elixir-format
+msgid "Shopping centre"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:290
+#, elixir-autogen, elixir-format
+msgid "Tourist information"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:285
+#, elixir-autogen, elixir-format
+msgid "Tower"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex:286
+#, elixir-autogen, elixir-format
+msgid "Viewpoint"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:68
+#, elixir-autogen, elixir-format
+msgid "Apr"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:72
+#, elixir-autogen, elixir-format
+msgid "Aug"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:76
+#, elixir-autogen, elixir-format
+msgid "Dec"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:78
+#, elixir-autogen, elixir-format
+msgid "Easter"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:66
+#, elixir-autogen, elixir-format
+msgid "Feb"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:53
+#, elixir-autogen, elixir-format
+msgid "Fri"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:65
+#, elixir-autogen, elixir-format
+msgid "Jan"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:71
+#, elixir-autogen, elixir-format
+msgid "Jul"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:70
+#, elixir-autogen, elixir-format
+msgid "Jun"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_form.ex:129
+#, elixir-autogen, elixir-format
+msgid "Loading place details…"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:67
+#, elixir-autogen, elixir-format
+msgid "Mar"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:69
+#, elixir-autogen, elixir-format
+msgid "May"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:49
+#, elixir-autogen, elixir-format
+msgid "Mon"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:75
+#, elixir-autogen, elixir-format
+msgid "Nov"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:74
+#, elixir-autogen, elixir-format
+msgid "Oct"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:36
+#, elixir-autogen, elixir-format
+msgid "Open 24 hours"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:29
+#, elixir-autogen, elixir-format
+msgid "Opening hours"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:54
+#, elixir-autogen, elixir-format
+msgid "Sat"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:73
+#, elixir-autogen, elixir-format
+msgid "Sep"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:55
+#, elixir-autogen, elixir-format
+msgid "Sun"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:52
+#, elixir-autogen, elixir-format
+msgid "Thu"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:50
+#, elixir-autogen, elixir-format
+msgid "Tue"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:51
+#, elixir-autogen, elixir-format
+msgid "Wed"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:23
+#, elixir-autogen, elixir-format
+msgid "Wikipedia"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:58
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:59
+#, elixir-autogen, elixir-format
+msgid "closed"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:63
+#, elixir-autogen, elixir-format
+msgid "dawn"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:64
+#, elixir-autogen, elixir-format
+msgid "dusk"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:60
+#, elixir-autogen, elixir-format
+msgid "open"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:56
+#, elixir-autogen, elixir-format
+msgid "public holidays"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:57
+#, elixir-autogen, elixir-format
+msgid "school holidays"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:61
+#, elixir-autogen, elixir-format
+msgid "sunrise"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:62
+#, elixir-autogen, elixir-format
+msgid "sunset"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:77
+#, elixir-autogen, elixir-format
+msgid "week"
+msgstr ""

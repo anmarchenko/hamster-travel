@@ -3,6 +3,7 @@ defmodule HamsterTravelWeb.BrowserTest do
 
   import HamsterTravel.AccountsFixtures
   import HamsterTravel.PlanningFixtures
+  import HamsterTravel.GeoFixtures
 
   alias HamsterTravel.Planning
   alias HamsterTravelWeb.Endpoint
@@ -26,6 +27,116 @@ defmodule HamsterTravelWeb.BrowserTest do
         conn -> Endpoint.call(conn, [])
       end
     end
+  end
+
+  defmodule PlaceSearch do
+    @behaviour HamsterTravel.Places.PlaceSearch
+
+    def available?, do: true
+
+    def place_details("browser-japan", _) do
+      {:ok,
+       %HamsterTravel.Places.PlaceDetails{
+         name: "Universal Studios Japan",
+         website: "https://www.usj.co.jp/"
+       }}
+    end
+
+    def place_details(_, _) do
+      Process.sleep(350)
+
+      {:ok,
+       %HamsterTravel.Places.PlaceDetails{
+         website: "https://www.louvre.fr/",
+         opening_hours: "Mo,We-Su 09:00-18:00; Tu off",
+         introduction: "The Louvre is a museum in Paris.",
+         wikipedia_url: "https://en.wikipedia.org/wiki/Louvre"
+       }}
+    end
+
+    def search_places("Reorder", _),
+      do: {:ok, [%{place() | name: "Popular place", provider_id: "popular", importance: 1.0}]}
+
+    def search_places(query, options), do: suggest_places(query, options)
+
+    def suggest_places("Elsewhere", options) do
+      if options[:country_codes] == [],
+        do: {:ok, [%{place() | name: "Elsewhere Museum", provider_id: "elsewhere"}]},
+        else: {:ok, []}
+    end
+
+    def suggest_places("error", _), do: {:error, :provider_error}
+
+    def suggest_places("Universal Studios Japan", _),
+      do: {:ok, [%{place() | name: "ユニバーサル・スタジオ・ジャパン", provider_id: "browser-japan"}]}
+
+    def suggest_places("Multiple", _) do
+      {:ok,
+       [
+         place(),
+         %{place() | name: "Second place", provider_id: "second"},
+         %{place() | name: "Third place", provider_id: "third"}
+       ]}
+    end
+
+    def suggest_places(_, _), do: {:ok, [place()]}
+    def suggest_addresses(_, _), do: {:ok, [%{place() | kind: "building"}]}
+
+    defp place do
+      %HamsterTravel.Places.PlaceSuggestion{
+        name: "Louvre Museum",
+        address: "5 Rue de Rivoli, Paris",
+        lat: 48.86,
+        lon: 2.33,
+        kind: "amenity",
+        provider_id: "browser-museum",
+        category: "entertainment.museum",
+        address_details: "Paris, France"
+      }
+    end
+  end
+
+  test "Chromium place and address inputs with a mocked provider" do
+    user = user_fixture()
+    trip = trip_fixture(user, %{name: "Places E2E"})
+    geonames_fixture()
+    country = country_fixture()
+    region = region_fixture(country)
+    city = city_fixture(country, region)
+    {:ok, _} = Planning.create_destination(trip, %{city_id: city.id, start_day: 0, end_day: 2})
+    places = Application.get_env(:hamster_travel, :places)
+    put_test_env(:hamster_travel, :places, Keyword.put(places, :provider, PlaceSearch))
+    base_url = start_browser_server!()
+
+    {output, status} =
+      System.cmd("npm", ["test", "--", "places.spec.cjs"],
+        cd: __DIR__,
+        stderr_to_stdout: true,
+        env: [
+          {"E2E_BASE_URL", base_url},
+          {"E2E_EMAIL", user.email},
+          {"E2E_PASSWORD", valid_user_password()},
+          {"E2E_PLACES_TRIP", trip.slug}
+        ]
+      )
+
+    assert status == 0, output
+    IO.write(output)
+    activities = Planning.list_activities(trip)
+    enriched = Enum.find(activities, &(&1.name == "Enriched visit"))
+    assert enriched.description =~ "The Louvre is a museum in Paris."
+    assert enriched.description =~ "Opening hours"
+    assert enriched.link == "https://www.louvre.fr/"
+    [place, address, free_text] = Enum.reject(activities, &(&1.id == enriched.id))
+    assert place.name == "Museum with kids"
+    assert place.location_source == :geoapify_place
+    assert place.lat == 48.86
+    assert place.description =~ "Keep my notes"
+    assert place.expense.price == Money.new(:EUR, "45")
+    assert address.name == "Picnic"
+    assert address.location_source == :geoapify_address
+    assert free_text.name == "Beach afternoon"
+    assert is_nil(free_text.lat)
   end
 
   test "Chromium trip workflows" do

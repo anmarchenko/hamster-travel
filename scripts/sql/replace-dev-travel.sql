@@ -103,6 +103,7 @@ FROM unnest(ARRAY['accommodations', 'activities', 'day_expenses', 'notes', 'budg
 ORDER BY load_order
 \gexec
 
+-- Activity location/provenance fields are included by jsonb_populate_recordset above.
 -- Preserve copied IDs and leave sequences ready for the next dev insert.
 DO $$
 DECLARE

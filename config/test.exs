@@ -48,3 +48,5 @@ config :waffle,
   asset_host: "http://localhost"
 
 config :hamster_travel, :waffle_skip_processing, true
+
+config :hamster_travel, :places, requests_per_second: 10_000, daily_budget: 100_000

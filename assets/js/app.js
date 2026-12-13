@@ -20,6 +20,8 @@ import PetalComponents from '../../deps/petal_components/assets/js/petal_compone
 import DayRangeSelect from './day_range_select';
 import DateRangePicker from './date_range_picker';
 import MoneyInput from './money_input';
+import LocationInput from './location_input';
+import ActivityPlaceDetails from './activity_place_details';
 import TransferDragDrop from './transfer_drag_drop';
 import ActivityDragDrop from './activity_drag_drop';
 import PackingDragDrop from './packing_drag_drop';
@@ -55,6 +57,8 @@ let hooks = {
   ...DayRangeSelect,
   ...DateRangePicker,
   ...MoneyInput,
+  ...LocationInput,
+  ...ActivityPlaceDetails,
   ...TransferDragDrop,
   ...ActivityDragDrop,
   ...PackingDragDrop,
