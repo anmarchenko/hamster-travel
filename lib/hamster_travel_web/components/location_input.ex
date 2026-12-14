@@ -77,9 +77,7 @@ defmodule HamsterTravelWeb.LocationInput do
               aria-hidden="true"
             />
             <span class="min-w-0 break-words">
-              <span class="block font-medium text-zinc-900 dark:text-zinc-100">{suggestion_name(
-                suggestion
-              )}</span>
+              <span class="block font-medium text-zinc-900 dark:text-zinc-100">{suggestion.name}</span>
               <span class="block text-xs text-zinc-500 dark:text-zinc-400">{suggestion_detail(
                 suggestion,
                 @mode
@@ -335,16 +333,6 @@ defmodule HamsterTravelWeb.LocationInput do
     [type, address]
     |> Enum.reject(&(&1 in [nil, ""]))
     |> Enum.join(" · ")
-  end
-
-  defp suggestion_name(suggestion) do
-    language = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
-
-    if PlaceSuggestion.needs_name_fallback?(suggestion.name, language) do
-      "#{place_type(suggestion.category) || gettext("Place")} · #{gettext("Name translation unavailable")}"
-    else
-      suggestion.name
-    end
   end
 
   defp suggestion_icon(_suggestion, :address), do: "hero-map-pin"

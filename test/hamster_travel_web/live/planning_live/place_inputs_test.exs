@@ -214,8 +214,8 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     refute has_element?(view, "[role=option]", "北辰橋筋")
 
     suggest(view, "name", "Universal Studios Japan", 2)
-    assert has_element?(view, "[role=option]", "Name translation unavailable")
-    refute has_element?(view, "[role=option]", "ユニバーサル")
+    assert has_element?(view, "[role=option]", "ユニバーサル・スタジオ・ジャパン")
+    refute has_element?(view, "[role=option]", "Name translation unavailable")
   end
 
   test "an input reuses an observed English fallback for later queries", %{conn: conn} do

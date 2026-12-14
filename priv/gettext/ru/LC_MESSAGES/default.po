@@ -2353,16 +2353,6 @@ msgstr "неделя"
 
 #: lib/hamster_travel_web/components/location_input.ex
 #, elixir-autogen, elixir-format
-msgid "Place"
-msgstr "Место"
-
-#: lib/hamster_travel_web/components/location_input.ex
-#, elixir-autogen, elixir-format
-msgid "Name translation unavailable"
-msgstr "Нет перевода названия"
-
-#: lib/hamster_travel_web/components/location_input.ex
-#, elixir-autogen, elixir-format
 msgid "No address matches. You can enter the address manually."
 msgstr "Адрес не найден. Вы можете ввести его вручную."
 

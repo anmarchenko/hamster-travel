@@ -2350,16 +2350,6 @@ msgstr "week"
 
 #: lib/hamster_travel_web/components/location_input.ex
 #, elixir-autogen, elixir-format
-msgid "Place"
-msgstr "Place"
-
-#: lib/hamster_travel_web/components/location_input.ex
-#, elixir-autogen, elixir-format
-msgid "Name translation unavailable"
-msgstr "Name translation unavailable"
-
-#: lib/hamster_travel_web/components/location_input.ex
-#, elixir-autogen, elixir-format
 msgid "No address matches. You can enter the address manually."
 msgstr "No address matches. You can enter the address manually."
 

@@ -67,6 +67,9 @@ defmodule HamsterTravelWeb.BrowserTest do
 
     def suggest_places("error", _), do: {:error, :provider_error}
 
+    def suggest_places("Original name", _),
+      do: {:ok, [%{place() | name: "ユニバーサル・スタジオ・ジャパン", provider_id: "browser-original"}]}
+
     def suggest_places("Filtered places", _) do
       excluded =
         Enum.map(~w(accommodation.hotel public_transport.train airport.terminal), fn category ->
