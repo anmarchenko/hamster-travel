@@ -91,7 +91,7 @@ const LocationInput = {
     const current = this.el.dataset.query === this.input.value &&
       Number(this.el.dataset.revision) === this.revision;
     results.hidden = !current;
-    this.input.setAttribute('aria-expanded', String(current));
+    this.input.setAttribute('aria-expanded', String(current && this.options().length > 0));
     this.active = this.activeKey ? this.options().findIndex(option => option.dataset.locationKey === this.activeKey) : -1;
     if (this.active >= 0) this.highlight();
     else { this.activeKey = null; this.input.removeAttribute('aria-activedescendant'); }
@@ -100,7 +100,7 @@ const LocationInput = {
   options() { return [...this.el.querySelectorAll('[data-location-option]')]; },
   close() {
     const results = this.results();
-    if (results) results.hidden = true;
+    if (results) results.hidden = results.dataset.locationEmpty !== 'true';
     this.input.setAttribute('aria-expanded', 'false');
     this.input.removeAttribute('aria-activedescendant');
     this.active = -1;

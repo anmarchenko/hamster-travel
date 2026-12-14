@@ -39,6 +39,7 @@ defmodule HamsterTravel.PlacesTest do
             "lat" => 48.86,
             "lon" => 2.33,
             "place_id" => "museum-1",
+            "category" => "entertainment.museum",
             "result_type" => "amenity"
           },
           %{"formatted" => nil}
@@ -72,6 +73,69 @@ defmodule HamsterTravel.PlacesTest do
     assert %{"lat" => nil, "lon" => nil} = PlaceSuggestion.location_attrs(result, :address)
   end
 
+  test "activity name searches exclude lodging, rail stations and airports before limiting results" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      rows =
+        Enum.map(
+          ~w(accommodation.hotel accommodation.hostel airport airport.terminal public_transport.train
+            public_transport.subway.entrance public_transport.light_rail public_transport.monorail),
+          &%{"name" => "Excluded", "formatted" => "Tokyo", "category" => &1}
+        )
+
+      Req.Test.json(conn, %{
+        "results" => rows ++ [%{"name" => "Pokemon Cafe", "formatted" => "Nihonbashi, Tokyo"}]
+      })
+    end)
+
+    assert {:ok, [%{name: "Pokemon Cafe"}]} = Places.suggest_places("Pokemon")
+    assert {:ok, [%{name: "Pokemon Cafe"}]} = Places.search_places("Pokemon")
+    assert {:ok, [%{name: "Excluded"} | _]} = Places.suggest_addresses("Pokemon")
+  end
+
+  test "uncategorized lodging and transport names are excluded while categorized attractions survive" do
+    for name <- [
+          "Hilton Hotel",
+          "Haneda Airport Terminal 3",
+          "Tokyo Station",
+          "Tokyo Station;Exit M12",
+          "Аэропорт Ханеда",
+          "Казанский вокзал",
+          "Отель Хилтон",
+          "Станция метро Тверская"
+        ] do
+      refute PlaceSuggestion.activity_place?(%PlaceSuggestion{name: name, address: "Address"})
+    end
+
+    for {name, category} <- [
+          {"Hotel des Invalides", "entertainment.museum"},
+          {"Airport Museum", "entertainment.museum"},
+          {"Station Café", "catering.cafe"},
+          {"Stationery shop", "commercial"},
+          {"Shibuya Crossing", nil},
+          {"Unknown place", nil}
+        ] do
+      assert PlaceSuggestion.activity_place?(%PlaceSuggestion{
+               name: name,
+               address: "Address",
+               category: category
+             })
+    end
+  end
+
+  test "excluded categories match complete category paths and any semicolon-separated category" do
+    refute PlaceSuggestion.activity_place?(%PlaceSuggestion{
+             name: "Place",
+             address: "Address",
+             category: " tourism.sights;ACCOMMODATION.HOTEL "
+           })
+
+    assert PlaceSuggestion.activity_place?(%PlaceSuggestion{
+             name: "Place",
+             address: "Address",
+             category: "airport_museum"
+           })
+  end
+
   test "no credentials, short queries, and invalid input never require a provider request" do
     config = Keyword.put(Application.get_env(:hamster_travel, :places), :api_key, nil)
     Application.put_env(:hamster_travel, :places, config)
@@ -80,6 +144,60 @@ defmodule HamsterTravel.PlacesTest do
     assert Places.suggest_places(" a ") == {:ok, []}
     assert Places.suggest_addresses(nil) == {:error, :invalid_query}
     assert Places.suggest_addresses(String.duplicate("x", 257)) == {:error, :invalid_query}
+  end
+
+  test "uncategorized candidates use cached details to exclude hotel brands and retain landmarks" do
+    owner = self()
+    hotel_id = "cabin-#{System.unique_integer([:positive])}"
+    landmark_id = "crossing-#{System.unique_integer([:positive])}"
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      if conn.request_path == "/v2/place-details" do
+        id = conn.query_params["id"]
+        send(owner, {:classification, id})
+        category = if id == hotel_id, do: "accommodation.hotel", else: "tourism.attraction"
+
+        Req.Test.json(conn, %{
+          "features" => [
+            %{"properties" => %{"feature_type" => "details", "categories" => [category]}}
+          ]
+        })
+      else
+        Req.Test.json(conn, %{
+          "results" => [
+            %{"name" => "First Cabin Haneda", "formatted" => "Tokyo", "place_id" => hotel_id},
+            %{"name" => "Shibuya Crossing", "formatted" => "Tokyo", "place_id" => landmark_id}
+          ]
+        })
+      end
+    end)
+
+    assert {:ok, [%{name: "Shibuya Crossing"}]} = Places.suggest_places("Tokyo")
+    assert_receive {:classification, ^hotel_id}
+    assert_receive {:classification, ^landmark_id}
+    assert {:ok, [%{name: "Shibuya Crossing"}]} = Places.search_places("Tokyo")
+    refute_receive {:classification, _}
+    assert {:ok, [%{name: "First Cabin Haneda"}, _]} = Places.suggest_addresses("Tokyo")
+    refute_receive {:classification, _}
+  end
+
+  test "failed classification preserves categorized results and leaves unverified candidates out" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      if conn.request_path == "/v2/place-details" do
+        Plug.Conn.send_resp(conn, 503, "Unavailable")
+      else
+        Req.Test.json(conn, %{
+          "results" => [
+            %{"name" => "Unknown", "formatted" => "Tokyo", "place_id" => "failed-classification"},
+            %{"name" => "Pokemon Cafe", "formatted" => "Tokyo", "category" => "catering.cafe"}
+          ]
+        })
+      end
+    end)
+
+    assert {:ok, [%{name: "Pokemon Cafe"}]} = Places.suggest_places("Tokyo")
   end
 
   test "quota, authorization, malformed results, and HTTP failures return safe errors" do
@@ -177,13 +295,284 @@ defmodule HamsterTravel.PlacesTest do
 
     distant = %{museum | provider_id: "abroad", importance: 1.0, distance: 500_000}
 
-    assert [^museum, ^palace, ^pharmacy, ^restaurant, ^distant] =
+    assert [^museum, ^palace, ^restaurant, ^pharmacy, ^distant] =
              PlaceSuggestion.merge([museum, palace, restaurant], [pharmacy, museum, distant])
 
     assert PlaceSuggestion.key(museum) != PlaceSuggestion.key(palace)
 
     assert PlaceSuggestion.key(museum) ==
              PlaceSuggestion.key(%{museum | address: "New display address"})
+  end
+
+  test "city-qualified refinement preserves the original exact query" do
+    owner = self()
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      send(owner, {:request, conn.request_path, conn.query_params["text"]})
+      name = if conn.query_params["lang"] == "en", do: "Don Quijote", else: "ドン・キホーテ"
+      Req.Test.json(conn, %{"results" => [%{"name" => name, "formatted" => "Osaka, Japan"}]})
+    end)
+
+    assert {:ok, [%PlaceSuggestion{name: "Don Quijote"}]} =
+             Places.search_places("Don Quijote Dotonbori",
+               language: "ru",
+               country_codes: ["JP"],
+               city: "Osaka"
+             )
+
+    assert_receive {:request, "/v1/geocode/search", "Don Quijote Dotonbori"}
+    assert_receive {:request, "/v1/geocode/autocomplete", "Don Quijote Dotonbori, Osaka"}
+  end
+
+  test "unreadable results retry in English without joining different place identities" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      name =
+        if conn.query_params["lang"] == "en",
+          do: "Universal Studios Japan",
+          else: "ユニバーサル・スタジオ・ジャパン"
+
+      id = if conn.query_params["lang"] == "en", do: "english-id", else: "native-id"
+
+      Req.Test.json(conn, %{
+        "results" => [
+          %{
+            "country_code" => "jp",
+            "name" => name,
+            "place_id" => id,
+            "category" => "entertainment.theme_park",
+            "formatted" => "Osaka, Japan"
+          }
+        ]
+      })
+    end)
+
+    assert {:ok, [%{name: "Universal Studios Japan", provider_id: "english-id"}]} =
+             Places.suggest_places("Universal Studios Japan", language: "ru")
+  end
+
+  test "empty exact matches try city-qualified full search" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      rows =
+        if conn.request_path == "/v1/geocode/search" &&
+             conn.query_params["text"] == "Museum, City" do
+          [%{"name" => "Museum", "formatted" => "City", "rank" => %{"confidence" => 1}}]
+        else
+          []
+        end
+
+      Req.Test.json(conn, %{"results" => rows})
+    end)
+
+    assert {:ok, [%{name: "Museum"}]} = Places.search_places("Museum", city: "City")
+  end
+
+  test "a landmark sharing an administrative name gets city-qualified full search" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      assert conn.request_path == "/v1/geocode/search"
+
+      kind = if conn.query_params["text"] == "Burj Khalifa", do: "suburb", else: "amenity"
+
+      Req.Test.json(conn, %{
+        "results" => [
+          %{
+            "name" => "Burj Khalifa",
+            "formatted" => "Burj Khalifa, Dubai",
+            "result_type" => kind,
+            "rank" => %{"confidence" => 1}
+          }
+        ]
+      })
+    end)
+
+    assert {:ok, [%{name: "Burj Khalifa", kind: "amenity"}]} =
+             Places.search_places("Burj Khalifa", city: "Dubai", country_codes: ["AE"])
+  end
+
+  test "a failed English fallback retains the usable original response" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      if conn.query_params["lang"] == "en" do
+        Plug.Conn.send_resp(conn, 503, "Unavailable")
+      else
+        Req.Test.json(conn, %{
+          "results" => [
+            %{"name" => "Tokyo Tower", "formatted" => "東京, Japan"}
+          ]
+        })
+      end
+    end)
+
+    assert {:ok, [%{name: "Tokyo Tower"}]} = Places.suggest_places("Tokyo Tower", language: "ru")
+  end
+
+  test "full place search includes named street landmarks and excludes administrative areas" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      refute conn.query_params["type"]
+
+      Req.Test.json(conn, %{
+        "results" => [
+          %{"name" => "Shibuya", "formatted" => "Tokyo", "result_type" => "city"},
+          %{
+            "address_line1" => "Shibuya Crossing",
+            "formatted" => "Shibuya Crossing, Tokyo",
+            "result_type" => "street"
+          }
+        ]
+      })
+    end)
+
+    assert {:ok, [%{name: "Shibuya Crossing", kind: "street"}]} =
+             Places.search_places("Shibuya Crossing")
+  end
+
+  test "a weaker full-query result cannot replace a confident prefix match" do
+    correct = %PlaceSuggestion{
+      name: "Don Quijote",
+      address: "Tonbori River Walk",
+      provider_id: "correct",
+      confidence: 1.0,
+      importance: 0.000057
+    }
+
+    other_branch = %{correct | address: "Kita Ward", provider_id: "other", importance: 0.000061}
+    weak_duplicate = %{correct | confidence: 0.0}
+
+    irrelevant = %{
+      correct
+      | name: "DON",
+        provider_id: "irrelevant",
+        confidence: 0.0,
+        importance: 0.00006
+    }
+
+    assert [^correct, ^other_branch, ^irrelevant] =
+             PlaceSuggestion.merge([irrelevant, weak_duplicate], [correct, other_branch])
+  end
+
+  test "address suggestions reject conflicting parsed postcodes and house numbers" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      assert conn.query_params["lang"] == "ru"
+      assert conn.query_params["text"] == "7-13 Souemoncho, Osaka, 542-0084, Япония"
+
+      Req.Test.json(conn, %{
+        "query" => %{"parsed" => %{"postcode" => "542-0084"}},
+        "results" => [
+          %{"formatted" => "Wrong postcode", "housenumber" => "7-13", "postcode" => "541-0053"},
+          %{"formatted" => "Wrong house", "housenumber" => "2-13-3", "postcode" => "542-0084"},
+          %{"formatted" => "Different block", "housenumber" => "71-3", "postcode" => "542-0084"},
+          %{"formatted" => "Unconfirmed house", "postcode" => "542-0084"},
+          %{
+            "formatted" => "7-13 Soemoncho, Osaka, Japan",
+            "housenumber" => "7-13",
+            "postcode" => "542-0084"
+          }
+        ]
+      })
+    end)
+
+    assert {:ok, [%{address: "7-13 Soemoncho, Osaka, Japan"}]} =
+             Places.suggest_addresses("7-13 Souemoncho, Osaka, 542-0084, Япония",
+               language: "ru",
+               country_codes: ["JP"],
+               city: "Osaka"
+             )
+  end
+
+  test "dropdown addresses retain readable components while preserving the original value" do
+    address = "北辰橋筋, Kita Ward, Osaka, 530-0034, Japan"
+    assert PlaceSuggestion.readable_address(address, "ru") == "Kita Ward, Osaka, 530-0034, Japan"
+    assert PlaceSuggestion.readable_address("Париж, Франция", "ru") == "Париж, Франция"
+
+    assert PlaceSuggestion.readable_address("Đường Lê Lợi, Quận 1, Hồ Chí Minh, Việt Nam", "ru") ==
+             "Đường Lê Lợi, Quận 1, Hồ Chí Minh, Việt Nam"
+  end
+
+  test "a landmark remains ahead of confident matches for nearby businesses" do
+    landmark = %PlaceSuggestion{
+      name: "Burj Khalifa",
+      address: "Dubai",
+      provider_id: "tower",
+      importance: 0.65,
+      confidence: 0.0
+    }
+
+    business = %{
+      landmark
+      | name: "CÉ LA VI Dubai",
+        provider_id: "cafe",
+        importance: 0.000074,
+        confidence: 1.0
+    }
+
+    assert [^landmark, ^business] = PlaceSuggestion.merge([business], [landmark])
+  end
+
+  test "English fallback depends on returned text across scripts and countries" do
+    for {native, translated, city, country} <- [
+          {"东方明珠", "Oriental Pearl Tower", "Shanghai", "CN"},
+          {"พระบรมมหาราชวัง", "Grand Palace", "Bangkok", "TH"},
+          {"برج خليفة", "Burj Khalifa", "Dubai", "AE"}
+        ] do
+      Req.Test.stub(__MODULE__, fn conn ->
+        conn = Plug.Conn.fetch_query_params(conn)
+        name = if conn.query_params["lang"] == "en", do: translated, else: native
+        assert conn.query_params["text"] == translated
+
+        Req.Test.json(conn, %{
+          "results" => [%{"name" => name, "formatted" => "#{city}, #{country}"}]
+        })
+      end)
+
+      assert {:ok, [%{name: ^translated, language: "en"}]} =
+               Places.suggest_places(translated,
+                 language: "ru",
+                 city: city,
+                 country_codes: [country]
+               )
+    end
+  end
+
+  test "readable Vietnamese names retain their accents without an extra language lookup" do
+    Req.Test.expect(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      assert conn.query_params["lang"] == "ru"
+
+      Req.Test.json(conn, %{
+        "results" => [%{"name" => "Chợ Bến Thành", "formatted" => "Hồ Chí Minh, Việt Nam"}]
+      })
+    end)
+
+    assert {:ok, [%{name: "Chợ Bến Thành", language: "ru"}]} =
+             Places.suggest_places("Ben Thanh Market",
+               language: "ru",
+               city: "Ho Chi Minh City",
+               country_codes: ["VN"]
+             )
+  end
+
+  test "duplicate names at an identical point are collapsed and nearby places stay distinct" do
+    park = %PlaceSuggestion{
+      name: "Universal Studios Japan",
+      address: "Osaka",
+      provider_id: "node",
+      lat: 34.66,
+      lon: 135.43,
+      kind: "amenity",
+      confidence: 1.0
+    }
+
+    duplicate = %{park | provider_id: "boundary"}
+    nearby = %{park | provider_id: "other", lat: 34.660001}
+    assert [^park, ^nearby] = PlaceSuggestion.merge([park, duplicate, nearby], [])
   end
 
   test "missing or malformed optional rank data does not break search" do
@@ -202,7 +591,12 @@ defmodule HamsterTravel.PlacesTest do
       __MODULE__,
       &Req.Test.json(&1, %{
         "results" => [
-          %{"name" => "Garden", "formatted" => "Garden, Paris", "place_id" => "garden"},
+          %{
+            "name" => "Garden",
+            "formatted" => "Garden, Paris",
+            "place_id" => "garden",
+            "category" => "leisure.park"
+          },
           %{
             "address_line1" => "1 Rue Luxembourg",
             "formatted" => "1 Rue Luxembourg, France",

@@ -2,36 +2,82 @@ defmodule HamsterTravel.Places.GeoapifySearch do
   @moduledoc false
   @behaviour HamsterTravel.Places.PlaceSearch
 
-  alias HamsterTravel.Places.{PlaceDetails, PlaceSuggestion}
+  alias HamsterTravel.Places.{CategoryCache, PlaceDetails, PlaceSuggestion, RequestLimiter}
 
   @impl true
   def available?, do: is_binary(api_key()) && String.trim(api_key()) != ""
 
   @impl true
   def suggest_places(query, options),
-    do: suggest("autocomplete", query, Keyword.put(options, :type, "amenity"))
+    do: suggest("autocomplete", query, Keyword.put(options, :mode, :place))
 
   @impl true
-  def search_places(query, options),
-    do: suggest("search", query, Keyword.put(options, :type, "amenity"))
+  def search_places(query, options) do
+    options = Keyword.put(options, :mode, :place)
+    primary = suggest("search", query, options)
+    qualified = contextual_query(query, options)
+
+    if qualified != query && RequestLimiter.allow?() do
+      options = prefer_response_language(options, primary)
+      endpoint = if primary == {:ok, []}, do: "search", else: "autocomplete"
+      combined = suggest(endpoint, qualified, options) |> merge_searches(primary)
+
+      if endpoint == "autocomplete",
+        do: refine_weak_search(combined, qualified, options),
+        else: combined
+    else
+      primary
+    end
+  end
+
+  defp prefer_response_language(options, {:ok, results}) do
+    if Enum.any?(results, &(&1.language == "en")),
+      do: Keyword.put(options, :language, "en"),
+      else: options
+  end
+
+  defp prefer_response_language(options, _), do: options
+
+  defp merge_searches({:ok, contextual}, {:ok, primary}),
+    do: {:ok, PlaceSuggestion.merge(contextual, primary)}
+
+  defp merge_searches({:ok, _} = contextual, _), do: contextual
+  defp merge_searches(_, primary), do: primary
+
+  defp refine_weak_search({:ok, results} = current, query, options) do
+    weak? = Enum.all?(results, &((&1.confidence || 0) <= 0))
+
+    if weak? && RequestLimiter.allow?() do
+      extra = suggest("search", query, prefer_response_language(options, current))
+      merge_searches(extra, current)
+    else
+      current
+    end
+  end
+
+  defp refine_weak_search(current, _, _), do: current
 
   @impl true
-  def suggest_addresses(query, options), do: suggest("autocomplete", query, options)
+  def suggest_addresses(query, options),
+    do: suggest("autocomplete", query, Keyword.put(options, :mode, :address))
 
   @impl true
   def place_details(id, options) do
+    id |> request_details(language(options)) |> normalize_details(language(options))
+  end
+
+  defp request_details(id, language) do
     request_options = Application.get_env(:hamster_travel, :places_req_options, [])
 
     [
       url: "https://api.geoapify.com/v2/place-details",
-      params: [id: id, features: "details", lang: language(options), apiKey: api_key()],
+      params: [id: id, features: "details", apiKey: api_key()] |> add_option(:lang, language),
       connect_options: [timeout: 2_000],
       receive_timeout: 3_000,
       retry: false
     ]
     |> Keyword.merge(request_options)
     |> Req.get()
-    |> normalize_details(language(options))
   end
 
   defp normalize_details({:ok, %{status: 200, body: %{"features" => features}}}, language)
@@ -79,53 +125,222 @@ defmodule HamsterTravel.Places.GeoapifySearch do
           text: query,
           apiKey: api_key(),
           format: "json",
-          limit: if(options[:type], do: 10, else: 5),
+          limit: if(options[:mode] == :place, do: 10, else: 5),
           lang: language(options)
         ]
-        |> add_option(:type, options[:type])
+        |> add_option(
+          :type,
+          if(endpoint == "autocomplete" && options[:mode] == :place, do: "amenity")
+        )
         |> add_bias(options[:bias])
         |> add_countries(options[:country_codes])
 
-      request_options = Application.get_env(:hamster_travel, :places_req_options, [])
+      {response, response_language} =
+        endpoint |> request(params) |> english_fallback(endpoint, params)
 
-      [
-        url: "https://api.geoapify.com/v1/geocode/#{endpoint}",
-        params: params,
-        connect_options: [timeout: 2_000],
-        receive_timeout: if(endpoint == "search", do: 5_000, else: 3_000),
-        retry: false
-      ]
-      |> Keyword.merge(request_options)
-      |> Req.get()
-      |> normalize_response(options[:type] == "amenity")
+      response
+      |> match_address(query, options)
+      |> normalize_response(options[:mode] == :place, response_language)
     else
       {:error, :unavailable}
     end
   end
 
-  defp normalize_response({:ok, %{status: 200, body: %{"results" => results}}}, named_places?)
+  defp request(endpoint, params) do
+    request_options = Application.get_env(:hamster_travel, :places_req_options, [])
+
+    [
+      url: "https://api.geoapify.com/v1/geocode/#{endpoint}",
+      params: params,
+      connect_options: [timeout: 2_000],
+      receive_timeout: if(endpoint == "search", do: 5_000, else: 3_000),
+      retry: false
+    ]
+    |> Keyword.merge(request_options)
+    |> Req.get()
+  end
+
+  defp english_fallback(
+         {:ok, %{status: 200, body: %{"results" => results}}} = response,
+         endpoint,
+         params
+       )
+       when is_list(results) do
+    needs_english? =
+      params[:lang] != "en" && Enum.any?(results, &unreadable_result?(&1, params[:lang]))
+
+    if needs_english? && RequestLimiter.allow?() do
+      case request(endpoint, Keyword.put(params, :lang, "en")) do
+        {:ok, %{status: 200, body: %{"results" => [_ | _]}}} = english -> {english, "en"}
+        _ -> {response, params[:lang]}
+      end
+    else
+      {response, params[:lang]}
+    end
+  end
+
+  defp english_fallback(response, _, params), do: {response, params[:lang]}
+
+  defp unreadable_result?(result, language) when is_map(result) do
+    Enum.any?(
+      [result["name"], result["formatted"]],
+      &PlaceSuggestion.needs_name_fallback?(&1, language)
+    )
+  end
+
+  defp unreadable_result?(_, _), do: false
+
+  defp match_address(
+         {:ok, %{status: 200, body: %{"results" => rows} = body} = response},
+         query,
+         options
+       )
+       when is_list(rows) do
+    postcode = parsed_postcode(body)
+
+    if options[:mode] == :address && postcode do
+      house =
+        case Regex.run(~r/^\s*(\d+(?:[-\/]\d+)*[A-Za-z]?)\s+\p{L}/u, query) do
+          [_, value] -> value
+          _ -> nil
+        end
+
+      rows = Enum.filter(rows, &address_matches?(&1, postcode, house))
+      {:ok, %{response | body: Map.put(body, "results", rows)}}
+    else
+      {:ok, response}
+    end
+  end
+
+  defp match_address(response, _, _), do: response
+
+  defp parsed_postcode(%{"query" => %{"parsed" => %{"postcode" => value}}}) when is_binary(value),
+    do: if(String.trim(value) != "", do: value)
+
+  defp parsed_postcode(_), do: nil
+
+  defp address_matches?(row, postcode, house) do
+    compact(row["postcode"]) == compact(postcode) &&
+      (is_nil(house) || house_number(row["housenumber"]) == house_number(house))
+  end
+
+  defp house_number(value) when is_binary(value), do: String.replace(value, ~r/\s/u, "")
+  defp house_number(_), do: nil
+
+  defp compact(value) when is_binary(value),
+    do: value |> String.downcase() |> String.replace(~r/[\s-]/u, "")
+
+  defp compact(_), do: nil
+
+  defp contextual_query(query, options) do
+    city = options[:city]
+
+    if options[:mode] == :place && is_binary(city) &&
+         String.trim(city) != "" &&
+         !String.contains?(String.downcase(query), String.downcase(city)) do
+      qualified = "#{query}, #{String.trim(city)}"
+      if String.length(qualified) <= 256, do: qualified, else: query
+    else
+      query
+    end
+  end
+
+  defp normalize_response(
+         {:ok, %{status: 200, body: %{"results" => results}}},
+         named_places?,
+         language
+       )
        when is_list(results) do
     suggestions =
       results
       |> Enum.take(10)
       |> Enum.filter(&(!named_places? || named?(&1)))
-      |> Enum.map(&normalize/1)
+      |> Enum.map(&normalize(&1, language))
       |> Enum.reject(&is_nil/1)
+      |> Enum.filter(&(!named_places? || PlaceSuggestion.activity_place?(&1)))
+      |> classify_unknown_places(named_places?)
 
     {:ok, suggestions}
   end
 
-  defp normalize_response({:ok, %{status: 429}}, _), do: {:error, :rate_limited}
+  defp normalize_response({:ok, %{status: 429}}, _, _), do: {:error, :rate_limited}
 
-  defp normalize_response({:ok, %{status: status}}, _) when status in [401, 403],
+  defp normalize_response({:ok, %{status: status}}, _, _) when status in [401, 403],
     do: {:error, :unavailable}
 
-  defp normalize_response(_, _), do: {:error, :provider_error}
+  defp normalize_response(_, _, _), do: {:error, :provider_error}
+
+  defp classify_unknown_places(suggestions, false), do: suggestions
+
+  defp classify_unknown_places(suggestions, true) do
+    Enum.flat_map(suggestions, fn suggestion ->
+      if suggestion.category in [nil, "", "building", "building.transportation"] &&
+           is_binary(suggestion.provider_id) do
+        case place_category(suggestion.provider_id) do
+          {:ok, category} ->
+            classified = %{suggestion | category: category}
+            if PlaceSuggestion.activity_place?(classified), do: [classified], else: []
+
+          _ ->
+            []
+        end
+      else
+        [suggestion]
+      end
+    end)
+  end
+
+  defp place_category(id) do
+    case CategoryCache.get(id) do
+      {:ok, _} = cached -> cached
+      :miss -> fetch_place_category(id)
+    end
+  end
+
+  defp fetch_place_category(id) do
+    if RequestLimiter.allow?() do
+      case request_details(id, nil) do
+        {:ok, %{status: 200, body: %{"features" => features}}} when is_list(features) ->
+          properties =
+            Enum.find_value(features, fn
+              %{"properties" => %{"feature_type" => "details"} = properties} -> properties
+              _ -> nil
+            end)
+
+          if properties do
+            category = details_category(properties)
+            CategoryCache.put(id, category)
+            {:ok, category}
+          else
+            {:error, :provider_error}
+          end
+
+        _ ->
+          {:error, :provider_error}
+      end
+    else
+      {:error, :rate_limited}
+    end
+  end
+
+  defp details_category(%{"categories" => categories}) when is_list(categories),
+    do: categories |> Enum.filter(&is_binary/1) |> Enum.join(";")
+
+  defp details_category(properties), do: string(properties["category"])
+
+  defp named?(%{"result_type" => kind})
+       when kind in ["country", "state", "county", "city", "suburb", "district", "postcode"],
+       do: false
 
   defp named?(%{"name" => name}) when is_binary(name), do: String.trim(name) != ""
+
+  defp named?(%{"result_type" => "street", "address_line1" => name}) when is_binary(name),
+    do: String.trim(name) != ""
+
   defp named?(_), do: false
 
-  defp normalize(%{"formatted" => address} = result) when is_binary(address) and address != "" do
+  defp normalize(%{"formatted" => address} = result, language)
+       when is_binary(address) and address != "" do
     name = result["name"] || result["address_line1"] || address
 
     if is_binary(name) do
@@ -135,6 +350,8 @@ defmodule HamsterTravel.Places.GeoapifySearch do
         address_details: string(result["address_line2"]),
         category: string(result["category"]),
         importance: importance(result),
+        confidence: confidence(result),
+        language: language,
         distance: number(result["distance"]),
         lat: number(result["lat"]),
         lon: number(result["lon"]),
@@ -144,9 +361,11 @@ defmodule HamsterTravel.Places.GeoapifySearch do
     end
   end
 
-  defp normalize(_), do: nil
+  defp normalize(_, _), do: nil
   defp importance(%{"rank" => %{"importance" => value}}), do: number(value)
   defp importance(_), do: nil
+  defp confidence(%{"rank" => %{"confidence" => value}}), do: number(value)
+  defp confidence(_), do: nil
   defp number(value) when is_number(value), do: value / 1
   defp number(_), do: nil
   defp string(value) when is_binary(value), do: value

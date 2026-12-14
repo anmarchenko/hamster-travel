@@ -8,6 +8,8 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
     :address_details,
     :category,
     :importance,
+    :confidence,
+    :language,
     :distance,
     :lat,
     :lon,
@@ -22,6 +24,8 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
           address_details: String.t() | nil,
           category: String.t() | nil,
           importance: float() | nil,
+          confidence: float() | nil,
+          language: String.t() | nil,
           distance: float() | nil,
           lat: float() | nil,
           lon: float() | nil,
@@ -45,16 +49,65 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
   @spec merge([t()], [t()]) :: [t()]
   def merge(full, prefix) do
     (full ++ prefix)
-    |> Enum.uniq_by(&key/1)
     |> Enum.with_index()
     |> Enum.sort_by(fn {suggestion, index} ->
-      {distant?(suggestion.distance), -(suggestion.importance || 0), index}
+      # Preserve provider relevance between places with similarly small importance scores.
+      {distant?(suggestion.distance), -Float.round((suggestion.importance || 0) / 1, 2),
+       -confidence_rank(suggestion.confidence), index}
     end)
+    |> Enum.uniq_by(fn {suggestion, _index} -> key(suggestion) end)
+    |> Enum.uniq_by(fn {suggestion, _index} -> display_key(suggestion) end)
     |> Enum.take(5)
     |> Enum.map(&elem(&1, 0))
   end
 
   defp distant?(distance), do: is_number(distance) && distance > 50_000
+  defp confidence_rank(value) when is_number(value) and value > 0, do: 1
+  defp confidence_rank(_), do: 0
+
+  defp display_key(suggestion) do
+    if valid_point?(suggestion) do
+      {suggestion.provider, String.downcase(suggestion.name), suggestion.kind, suggestion.lat,
+       suggestion.lon}
+    else
+      key(suggestion)
+    end
+  end
+
+  @doc "Filters accommodation and transport locations from activity suggestions."
+  @spec activity_place?(t()) :: boolean()
+  def activity_place?(suggestion) do
+    categories =
+      (suggestion.category || "")
+      |> String.downcase()
+      |> String.split(";", trim: true)
+      |> Enum.map(&String.trim/1)
+
+    excluded = ~w(accommodation airport public_transport.train public_transport.subway
+      public_transport.light_rail public_transport.monorail public_transport.platform)
+
+    excluded_category? =
+      Enum.any?(categories, fn category ->
+        Enum.any?(excluded, &(category == &1 || String.starts_with?(category, &1 <> ".")))
+      end)
+
+    unclassified? = Enum.all?(categories, &(&1 in ["building", "building.transportation"]))
+
+    !excluded_category? && !(unclassified? && accommodation_or_station_name?(suggestion.name))
+  end
+
+  # Search responses sometimes omit categories. Use the supported display names as a fallback;
+  # an explicitly categorized museum, restaurant, or shop keeps its category's meaning.
+  defp accommodation_or_station_name?(name) do
+    patterns = [
+      ~r/\b(?:hotel|hostel|motel|airport|airfield|aerodrome)\b/iu,
+      ~r/\bstation(?:\s*$|\s*;|\s+(?:exit|entrance|platform|terminal)\b)/iu,
+      ~r/(?:^|\s)(?:аэропорт|аэродром|отель|гостиница|хостел|мотель|вокзал)(?:\s|$|[;,.])/iu,
+      ~r/(?:^|\s)станция\s+метро(?:\s|$)/iu
+    ]
+
+    Enum.any?(patterns, &Regex.match?(&1, name))
+  end
 
   @doc "Detects a provider name using a script outside the supported display languages."
   @spec needs_name_fallback?(String.t() | nil, String.t()) :: boolean()
@@ -67,6 +120,16 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
   end
 
   def needs_name_fallback?(_, _), do: false
+
+  @doc "Keeps translated address components readable in the application's display languages."
+  @spec readable_address(String.t(), String.t()) :: String.t()
+  def readable_address(address, language) do
+    address
+    |> String.split(",")
+    |> Enum.map(&String.trim/1)
+    |> Enum.reject(&(needs_name_fallback?(&1, language) || &1 == ""))
+    |> Enum.join(", ")
+  end
 
   @spec location_attrs(t(), :place | :address) :: map()
   def location_attrs(%__MODULE__{} = suggestion, mode) do

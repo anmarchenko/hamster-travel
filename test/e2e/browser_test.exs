@@ -67,8 +67,49 @@ defmodule HamsterTravelWeb.BrowserTest do
 
     def suggest_places("error", _), do: {:error, :provider_error}
 
+    def suggest_places("Filtered places", _) do
+      excluded =
+        Enum.map(~w(accommodation.hotel public_transport.train airport.terminal), fn category ->
+          %{
+            place()
+            | name: "Excluded #{category}",
+              category: category,
+              provider_id: category,
+              importance: 1.0
+          }
+        end)
+
+      {:ok, excluded ++ [place()]}
+    end
+
+    def suggest_places("Only hotels", _),
+      do: {:ok, [%{place() | name: "Hilton Tokyo", category: "accommodation.hotel"}]}
+
     def suggest_places("Universal Studios Japan", _),
-      do: {:ok, [%{place() | name: "ユニバーサル・スタジオ・ジャパン", provider_id: "browser-japan"}]}
+      do:
+        {:ok,
+         [
+           %{
+             place()
+             | name: "Universal Studios Japan",
+               provider_id: "browser-japan",
+               category: "entertainment.theme_park",
+               address_details: "此花区第2013-01号線, Konohana Ward, Osaka, Japan"
+           }
+         ]}
+
+    def suggest_places("Don Quijote Dotonbori", _),
+      do:
+        {:ok,
+         [
+           %{
+             place()
+             | name: "Don Quijote",
+               provider_id: "browser-donki",
+               category: "commercial.discount_store",
+               address_details: "北辰橋筋, Chūō Ward, Osaka, Japan"
+           }
+         ]}
 
     def suggest_places("Multiple", _) do
       {:ok,
@@ -80,6 +121,7 @@ defmodule HamsterTravelWeb.BrowserTest do
     end
 
     def suggest_places(_, _), do: {:ok, [place()]}
+    def suggest_addresses("missing address", _), do: {:ok, []}
     def suggest_addresses(_, _), do: {:ok, [%{place() | kind: "building"}]}
 
     defp place do

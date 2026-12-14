@@ -2355,3 +2355,28 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "week"
 msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex
+#, elixir-autogen, elixir-format
+msgid "Place"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex
+#, elixir-autogen, elixir-format
+msgid "Name translation unavailable"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex
+#, elixir-autogen, elixir-format
+msgid "No address matches. You can enter the address manually."
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex
+#, elixir-autogen, elixir-format
+msgid "Searching…"
+msgstr ""
+
+#: lib/hamster_travel_web/components/location_input.ex
+#, elixir-autogen, elixir-format
+msgid "Theme park"
+msgstr ""

@@ -3,7 +3,7 @@ defmodule HamsterTravel.Places do
 
   use Boundary,
     deps: [],
-    exports: [PlaceDetails, PlaceSuggestion, RequestLimiter]
+    exports: [CategoryCache, PlaceDetails, PlaceSuggestion, RequestLimiter]
 
   alias HamsterTravel.Places.{
     GeoapifySearch,
@@ -59,11 +59,20 @@ defmodule HamsterTravel.Places do
     query = String.trim(query)
 
     cond do
-      String.length(query) < 3 -> {:ok, []}
-      String.length(query) > 256 -> {:error, :invalid_query}
-      !available?() -> {:error, :unavailable}
-      !RequestLimiter.allow?() -> {:error, :rate_limited}
-      true -> search(operation, query, Keyword.take(options, [:language, :bias, :country_codes]))
+      String.length(query) < 3 ->
+        {:ok, []}
+
+      String.length(query) > 256 ->
+        {:error, :invalid_query}
+
+      !available?() ->
+        {:error, :unavailable}
+
+      !RequestLimiter.allow?() ->
+        {:error, :rate_limited}
+
+      true ->
+        search(operation, query, Keyword.take(options, [:language, :bias, :country_codes, :city]))
     end
   end
 
@@ -72,7 +81,10 @@ defmodule HamsterTravel.Places do
   defp search(operation, query, options) do
     case apply(provider(), operation, [query, options]) do
       {:ok, suggestions} when operation != :suggest_addresses ->
-        {:ok, PlaceSuggestion.merge(suggestions, [])}
+        {:ok,
+         suggestions
+         |> Enum.filter(&PlaceSuggestion.activity_place?/1)
+         |> PlaceSuggestion.merge([])}
 
       {:ok, suggestions} ->
         {:ok, Enum.take(suggestions, 5)}

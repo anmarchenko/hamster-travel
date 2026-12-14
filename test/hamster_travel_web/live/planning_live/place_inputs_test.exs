@@ -52,11 +52,24 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     def suggest_places("Universal Studios Japan", _),
       do: {:ok, [%{suggestion() | name: "ユニバーサル・スタジオ・ジャパン"}]}
 
+    def suggest_places("Don Quijote Dotonbori", _) do
+      {:ok,
+       [
+         %{
+           suggestion()
+           | name: "Don Quijote",
+             address_details: "北辰橋筋, Chūō Ward, Osaka, Japan",
+             category: "commercial.department_store"
+         }
+       ]}
+    end
+
     def suggest_places(query, options) do
       if owner = Application.get_env(:hamster_travel, :places)[:observer],
         do: send(owner, {:lookup, query, options})
 
-      {:ok, [suggestion()]}
+      language = if query == "English fallback", do: "en"
+      {:ok, [%{suggestion() | language: language}]}
     end
 
     def suggest_addresses(_query, _),
@@ -191,6 +204,34 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     refute has_element?(view, "[role=status]", "Loading place details")
     refute has_element?(view, "input[data-editor-input][value*='Opening hours']")
     assert has_element?(view, "input[name='activity[link]'][value='https://my-tickets.example']")
+  end
+
+  test "dropdowns show readable names and address components before selection", %{view: view} do
+    suggest(view, "name", "Don Quijote Dotonbori")
+    assert has_element?(view, "[role=option]", "Don Quijote")
+    assert has_element?(view, "[role=option]", "Shop · Chūō Ward, Osaka, Japan")
+    assert has_element?(view, "[role=option] .hero-shopping-bag[aria-hidden=true]")
+    refute has_element?(view, "[role=option]", "北辰橋筋")
+
+    suggest(view, "name", "Universal Studios Japan", 2)
+    assert has_element?(view, "[role=option]", "Name translation unavailable")
+    refute has_element?(view, "[role=option]", "ユニバーサル")
+  end
+
+  test "an input reuses an observed English fallback for later queries", %{conn: conn} do
+    user = user_fixture()
+    {:ok, user} = HamsterTravel.Accounts.update_user_locale(user, "ru")
+    trip = trip_fixture(user, %{})
+    config = Application.get_env(:hamster_travel, :places)
+    Application.put_env(:hamster_travel, :places, Keyword.put(config, :observer, self()))
+    {:ok, view, _} = live(log_in_user(conn, user), ~p"/trips/#{trip.slug}?tab=activities")
+    view |> element("#activity-new-0 [phx-click='add_activity']") |> render_click()
+    suggest(view, "name", "English fallback")
+    assert_receive {:lookup, "English fallback", original}
+    assert original[:language] == "ru"
+    suggest(view, "name", "More text", 2)
+    assert_receive {:lookup, "More text", subsequent}
+    assert subsequent[:language] == "en"
   end
 
   test "selection uses an English fallback name while keeping filled notes and link", %{
@@ -490,12 +531,14 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     assert_receive {:lookup, "Louvre", options}
     assert options[:country_codes] == ["FR"]
     assert options[:bias] == {48.8566, 2.3522}
+    assert options[:city] == city.name
     assert has_element?(view, "[data-location-option]", "Museum · Paris, France")
     view |> element("#{input_selector("name")} [data-location-scope]") |> render_click()
     suggest(view, "name", "Louvre", 2)
     assert_receive {:lookup, "Louvre", worldwide}
     assert worldwide[:country_codes] == []
     assert worldwide[:bias] == nil
+    assert worldwide[:city] == nil
     assert has_element?(view, "[data-location-scope]", "Search trip destinations")
 
     view |> form(form_selector()) |> render_change(activity: params("Berlin"))
@@ -552,5 +595,6 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     assert_receive {:lookup, "Museum", options}
     assert Enum.sort(options[:country_codes]) == ["DE", "FR"]
     assert options[:bias] == nil
+    assert options[:city] == nil
   end
 end

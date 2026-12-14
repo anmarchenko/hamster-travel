@@ -59,6 +59,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
                   mode={:place}
                   bias={@location_bias}
                   country_codes={@location_country_codes}
+                  city={@location_city}
                   search_enabled={@can_edit}
                   on_select={fn selection -> send_update(@myself, location_selected: selection) end}
                   label={gettext("Activity Name")}
@@ -97,6 +98,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
               mode={:address}
               bias={@location_bias}
               country_codes={@location_country_codes}
+              city={@location_city}
               search_enabled={@can_edit}
               required={false}
               on_select={fn selection -> send_update(@myself, location_selected: selection) end}
@@ -180,7 +182,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   def update(assigns, socket) do
     identity = {assigns.action, assigns[:activity] && assigns.activity.id, assigns.id}
-    {bias, countries} = location_context(assigns.trip, assigns.day_index)
+    {bias, countries, city} = location_context(assigns.trip, assigns.day_index)
     initialize? = socket.assigns[:form_identity] != identity
 
     socket =
@@ -189,6 +191,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
       |> assign(:form_identity, identity)
       |> assign(:location_bias, bias)
       |> assign(:location_country_codes, countries)
+      |> assign(:location_city, city)
       |> assign_new(:selected_location, fn -> nil end)
       |> assign_new(:details_loading, fn -> false end)
       |> FormSubmission.init()
@@ -385,23 +388,26 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
     cities =
       scope
       |> Enum.flat_map(fn
-        %{city: %{lat: lat, lon: lon, country_code: country}} -> [{lat, lon, country}]
-        _ -> []
+        %{city: %{lat: lat, lon: lon, country_code: country, name: name}} ->
+          [{lat, lon, country, name}]
+
+        _ ->
+          []
       end)
       |> Enum.uniq()
 
     countries = cities |> Enum.map(&elem(&1, 2)) |> Enum.reject(&is_nil/1) |> Enum.uniq()
 
-    bias =
+    {bias, city} =
       case cities do
-        [{lat, lon, _}] -> {lat, lon}
-        _ -> nil
+        [{lat, lon, _, name}] -> {{lat, lon}, name}
+        _ -> {nil, nil}
       end
 
-    {bias, countries}
+    {bias, countries, city}
   end
 
-  defp location_context(_, _), do: {nil, []}
+  defp location_context(_, _), do: {nil, [], nil}
 
   defp assign_form(socket, %Ecto.Changeset{} = changeset) do
     assign(socket, :form, to_form(changeset))

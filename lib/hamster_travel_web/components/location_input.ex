@@ -12,6 +12,7 @@ defmodule HamsterTravelWeb.LocationInput do
   attr :required, :boolean, default: false
   attr :bias, :any, default: nil
   attr :country_codes, :list, default: []
+  attr :city, :string, default: nil
   attr :search_enabled, :boolean, default: true
   attr :on_select, :any, required: true
 
@@ -44,9 +45,13 @@ defmodule HamsterTravelWeb.LocationInput do
         aria-describedby={@error && "#{@id}-status"}
       />
       <div
-        :if={@suggestions != [] || (@searched && @country_codes != [])}
+        :if={@suggestions != [] || @searched || @refining}
         data-location-results
-        class="absolute inset-x-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
+        data-location-empty={to_string(@suggestions == [])}
+        class={[
+          @suggestions != [] && "absolute inset-x-0 top-full z-50 shadow-lg",
+          "mt-1 overflow-hidden rounded-md border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
+        ]}
       >
         <div
           id={"#{@id}-suggestions"}
@@ -64,17 +69,39 @@ defmodule HamsterTravelWeb.LocationInput do
             data-location-option={index}
             data-location-key={PlaceSuggestion.key(suggestion)}
             data-label={if @mode == :place, do: suggestion.name, else: suggestion.address}
-            class="block w-full px-3 py-2 text-left text-sm hover:bg-primary-50 dark:hover:bg-zinc-800"
+            class="flex w-full items-start gap-3 px-3 py-2 text-left text-sm hover:bg-primary-50 dark:hover:bg-zinc-800"
           >
-            <span class="block font-medium text-zinc-900 dark:text-zinc-100">{suggestion.name}</span>
-            <span class="block text-xs text-zinc-500 dark:text-zinc-400">{suggestion_detail(
-              suggestion,
-              @mode
-            )}</span>
+            <.icon
+              name={suggestion_icon(suggestion, @mode)}
+              class="mt-0.5 h-5 w-5 shrink-0 text-zinc-500 dark:text-zinc-400"
+              aria-hidden="true"
+            />
+            <span class="min-w-0 break-words">
+              <span class="block font-medium text-zinc-900 dark:text-zinc-100">{suggestion_name(
+                suggestion
+              )}</span>
+              <span class="block text-xs text-zinc-500 dark:text-zinc-400">{suggestion_detail(
+                suggestion,
+                @mode
+              )}</span>
+            </span>
           </button>
         </div>
-        <p :if={@suggestions == [] && !@error} role="status" class="px-3 py-2 text-sm text-zinc-500">
-          {gettext("No places found.")}
+        <p
+          :if={@refining && @suggestions == []}
+          role="status"
+          class="px-3 py-2 text-sm text-zinc-500 dark:text-zinc-400"
+        >
+          {gettext("Searching…")}
+        </p>
+        <p
+          :if={@suggestions == [] && !@error && !@refining}
+          role="status"
+          class="px-3 py-2 text-sm text-zinc-500 dark:text-zinc-400"
+        >
+          {if @mode == :address,
+            do: gettext("No address matches. You can enter the address manually."),
+            else: gettext("No places found.")}
         </p>
         <button
           :if={@country_codes != []}
@@ -102,8 +129,12 @@ defmodule HamsterTravelWeb.LocationInput do
   @impl true
   def update(assigns, socket) do
     assigns = Map.put_new(assigns, :country_codes, [])
+    assigns = Map.put_new(assigns, :city, nil)
     previous_value = socket.assigns[:field] && socket.assigns.field.value
-    previous_context = {socket.assigns[:bias], socket.assigns[:country_codes] || []}
+
+    previous_context =
+      {socket.assigns[:bias], socket.assigns[:country_codes] || [], socket.assigns[:city]}
+
     value = to_string(assigns.field.value || "")
 
     socket =
@@ -115,20 +146,25 @@ defmodule HamsterTravelWeb.LocationInput do
       |> assign_new(:prefix_results, fn -> [] end)
       |> assign_new(:full_results, fn -> [] end)
       |> assign_new(:full_done, fn -> false end)
+      |> assign_new(:refining, fn -> false end)
       |> assign_new(:searched, fn -> false end)
       |> assign_new(:active_query, fn -> false end)
       |> assign_new(:worldwide, fn -> false end)
+      |> assign_new(:preferred_language, fn -> nil end)
       |> assign_new(:error, fn -> false end)
       |> assign(:search_available, assigns.search_enabled && Places.available?())
 
     # Form validation may arrive after the lookup for the same typed value.
     changed_value? = previous_value != assigns.field.value && socket.assigns.query != value
-    changed_context? = previous_context != {assigns.bias, assigns.country_codes}
+    changed_context? = previous_context != {assigns.bias, assigns.country_codes, assigns.city}
 
     socket =
       if changed_value? || changed_context? do
         socket = socket |> reset_search() |> assign(:query, value)
-        if changed_context?, do: assign(socket, :worldwide, false), else: socket
+
+        if changed_context?,
+          do: assign(socket, worldwide: false, preferred_language: nil),
+          else: socket
       else
         socket
       end
@@ -150,7 +186,7 @@ defmodule HamsterTravelWeb.LocationInput do
 
   def handle_event("refine", %{"query" => query, "revision" => revision}, socket) do
     if socket.assigns.mode == :place && current_query?(socket, query, revision) do
-      {:noreply, start_lookup(socket, :place_search)}
+      {:noreply, socket |> assign(:refining, true) |> start_lookup(:place_search)}
     else
       {:noreply, socket}
     end
@@ -162,13 +198,18 @@ defmodule HamsterTravelWeb.LocationInput do
        socket
        |> reset_search()
        |> assign(:worldwide, !socket.assigns.worldwide)
+       |> assign(:preferred_language, nil)
        |> push_event("location_scope_changed", %{id: socket.assigns.id})}
     else
       {:noreply, socket}
     end
   end
 
-  def handle_event("dismiss", _params, socket), do: {:noreply, reset_search(socket)}
+  def handle_event("dismiss", _params, socket) do
+    empty? = socket.assigns.searched && socket.assigns.suggestions == []
+    error? = empty? && socket.assigns.error
+    {:noreply, socket |> reset_search() |> assign(searched: empty?, error: error?)}
+  end
 
   def handle_event("select_location", params, socket) do
     with true <- current_query?(socket, params["query"], params["revision"]),
@@ -197,7 +238,7 @@ defmodule HamsterTravelWeb.LocationInput do
   @impl true
   def handle_async(kind, {:ok, {query, revision, scope, result}}, socket)
       when kind in [:suggestions, :place_search] do
-    if current_query?(socket, query, revision) && scope == search_options(socket) do
+    if current_query?(socket, query, revision) && same_scope?(scope, search_options(socket)) do
       {:noreply, apply_results(socket, kind, result)}
     else
       {:noreply, socket}
@@ -205,12 +246,15 @@ defmodule HamsterTravelWeb.LocationInput do
   end
 
   def handle_async(kind, {:exit, _reason}, socket) when kind in [:suggestions, :place_search],
-    do: {:noreply, socket}
+    do: {:noreply, assign(socket, :refining, false)}
 
   defp current_query?(socket, query, revision) do
     socket.assigns.search_available && socket.assigns.active_query &&
       query == socket.assigns.query && revision == socket.assigns.revision
   end
+
+  defp same_scope?(left, right),
+    do: Keyword.drop(left, [:language]) == Keyword.drop(right, [:language])
 
   defp reset_search(socket) do
     socket
@@ -221,6 +265,7 @@ defmodule HamsterTravelWeb.LocationInput do
       prefix_results: [],
       full_results: [],
       full_done: false,
+      refining: false,
       searched: false,
       active_query: false,
       error: false
@@ -246,14 +291,23 @@ defmodule HamsterTravelWeb.LocationInput do
     [
       bias: if(socket.assigns.worldwide, do: nil, else: socket.assigns.bias),
       country_codes: if(socket.assigns.worldwide, do: [], else: socket.assigns.country_codes),
-      language: Gettext.get_locale(HamsterTravel.Utilities.Gettext)
+      city: if(socket.assigns.worldwide, do: nil, else: socket.assigns.city),
+      language:
+        socket.assigns.preferred_language || Gettext.get_locale(HamsterTravel.Utilities.Gettext)
     ]
   end
 
   defp apply_results(socket, kind, {:ok, results}) do
     field = if kind == :place_search, do: :full_results, else: :prefix_results
     socket = socket |> assign(field, results) |> assign(searched: true, error: false)
-    socket = if kind == :place_search, do: assign(socket, :full_done, true), else: socket
+
+    socket =
+      if kind == :place_search, do: assign(socket, full_done: true, refining: false), else: socket
+
+    socket =
+      if Enum.any?(results, &(&1.language == "en")),
+        do: assign(socket, :preferred_language, "en"),
+        else: socket
 
     suggestions =
       if socket.assigns.mode == :place,
@@ -264,44 +318,79 @@ defmodule HamsterTravelWeb.LocationInput do
   end
 
   defp apply_results(socket, kind, {:error, _}) do
-    socket = if kind == :place_search, do: assign(socket, :full_done, true), else: socket
+    socket =
+      if kind == :place_search, do: assign(socket, full_done: true, refining: false), else: socket
+
     assign(socket, searched: true, error: socket.assigns.suggestions == [])
   end
 
   defp suggestion_detail(suggestion, mode) do
     type = if mode == :place, do: place_type(suggestion.category)
 
-    [type, suggestion.address_details || suggestion.address]
-    |> Enum.reject(&is_nil/1)
+    language = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
+
+    address =
+      PlaceSuggestion.readable_address(suggestion.address_details || suggestion.address, language)
+
+    [type, address]
+    |> Enum.reject(&(&1 in [nil, ""]))
     |> Enum.join(" · ")
   end
 
-  defp place_type(nil), do: nil
+  defp suggestion_name(suggestion) do
+    language = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
+
+    if PlaceSuggestion.needs_name_fallback?(suggestion.name, language) do
+      "#{place_type(suggestion.category) || gettext("Place")} · #{gettext("Name translation unavailable")}"
+    else
+      suggestion.name
+    end
+  end
+
+  defp suggestion_icon(_suggestion, :address), do: "hero-map-pin"
+
+  defp suggestion_icon(suggestion, :place) do
+    case place_category(suggestion.category) do
+      {_label, icon} -> icon
+      nil -> "hero-map-pin"
+    end
+  end
 
   defp place_type(category) do
+    case place_category(category) do
+      {label, _icon} -> label
+      nil -> nil
+    end
+  end
+
+  defp place_category(nil), do: nil
+
+  defp place_category(category) do
     types = [
-      {"entertainment.museum", gettext("Museum")},
-      {"tourism.sights.castle", gettext("Palace / castle")},
-      {"tourism.sights.tower", gettext("Tower")},
-      {"tourism.attraction.viewpoint", gettext("Viewpoint")},
-      {"tourism.attraction.artwork", gettext("Artwork")},
-      {"tourism.sights.place_of_worship", gettext("Place of worship")},
-      {"tourism.sights.memorial", gettext("Monument")},
-      {"tourism.information", gettext("Tourist information")},
-      {"healthcare.pharmacy", gettext("Pharmacy")},
-      {"commercial.health_and_beauty.pharmacy", gettext("Pharmacy")},
-      {"commercial.shopping_mall", gettext("Shopping centre")},
-      {"catering.restaurant", gettext("Restaurant")},
-      {"catering.cafe", gettext("Café")},
-      {"accommodation", gettext("Accommodation")},
-      {"leisure.park", gettext("Park")},
-      {"leisure.playground", gettext("Playground")},
-      {"tourism", gettext("Attraction")},
-      {"commercial", gettext("Shop")}
+      {"entertainment.museum", gettext("Museum"), "hero-building-library"},
+      {"entertainment.theme_park", gettext("Theme park"), "hero-ticket"},
+      {"tourism.sights.castle", gettext("Palace / castle"), "hero-building-library"},
+      {"tourism.sights.tower", gettext("Tower"), "hero-building-office"},
+      {"tourism.attraction.viewpoint", gettext("Viewpoint"), "hero-eye"},
+      {"tourism.attraction.artwork", gettext("Artwork"), "hero-photo"},
+      {"tourism.sights.place_of_worship", gettext("Place of worship"), "hero-building-library"},
+      {"tourism.sights.memorial", gettext("Monument"), "hero-building-library"},
+      {"tourism.information", gettext("Tourist information"), "hero-information-circle"},
+      {"healthcare.pharmacy", gettext("Pharmacy"), "hero-plus-circle"},
+      {"commercial.health_and_beauty.pharmacy", gettext("Pharmacy"), "hero-plus-circle"},
+      {"commercial.shopping_mall", gettext("Shopping centre"), "hero-shopping-bag"},
+      {"catering.restaurant", gettext("Restaurant"), "hero-fire"},
+      {"catering.cafe", gettext("Café"), "hero-cake"},
+      {"accommodation", gettext("Accommodation"), "hero-home-modern"},
+      {"leisure.park", gettext("Park"), "hero-sun"},
+      {"leisure.playground", gettext("Playground"), "hero-puzzle-piece"},
+      {"tourism", gettext("Attraction"), "hero-camera"},
+      {"commercial", gettext("Shop"), "hero-shopping-bag"}
     ]
 
-    Enum.find_value(types, fn {prefix, label} ->
-      if Enum.any?(String.split(category, ";"), &String.starts_with?(&1, prefix)), do: label
+    Enum.find_value(types, fn {prefix, label, icon} ->
+      if Enum.any?(String.split(category, ";"), &String.starts_with?(&1, prefix)),
+        do: {label, icon}
     end)
   end
 
