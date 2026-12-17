@@ -35,15 +35,16 @@ defmodule HamsterTravel.Planning.Accommodations do
     %Accommodation{trip_id: trip.id}
     |> Accommodation.changeset(attrs)
     |> Repo.insert()
-    |> Common.preload_after_db_call(&Repo.preload(&1, [:expense]))
+    |> Common.preload_after_db_call(&preloading/1)
     |> PubSub.broadcast([:accommodation, :created], trip.id)
   end
 
   def update_accommodation(%Accommodation{} = accommodation, attrs) do
     accommodation
+    |> preloading()
     |> Accommodation.changeset(attrs)
     |> Repo.update()
-    |> Common.preload_after_db_call(&Repo.preload(&1, [:expense]))
+    |> Common.preload_after_db_call(&preloading/1)
     |> PubSub.broadcast([:accommodation, :updated], accommodation.trip_id)
   end
 
@@ -65,7 +66,7 @@ defmodule HamsterTravel.Planning.Accommodations do
   end
 
   def change_accommodation(%Accommodation{} = accommodation, attrs \\ %{}) do
-    Accommodation.changeset(accommodation, attrs)
+    accommodation |> preloading() |> Accommodation.changeset(attrs)
   end
 
   def delete_accommodation(%Accommodation{} = accommodation) do
@@ -90,6 +91,6 @@ defmodule HamsterTravel.Planning.Accommodations do
 
   defp preloading(query) do
     query
-    |> Repo.preload([:expense])
+    |> Repo.preload([:expense, :location])
   end
 end

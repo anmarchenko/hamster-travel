@@ -4,6 +4,7 @@ test('place keyboard selection, address click selection, and free text remain us
   test.skip(!process.env.E2E_PLACES_TRIP, 'Uses the dedicated mocked Places server');
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   await page.goto('/users/log_in');
   const csrf = await page.locator('#login-form input[name="_csrf_token"]').getAttribute('value');
   await page.request.post('/users/log_in', {
@@ -15,7 +16,7 @@ test('place keyboard selection, address click selection, and free text remain us
   const add = page.locator('#activity-new-0 [phx-click="add_activity"]');
   const form = page.locator('form[id^="activity-form-"]');
   const name = form.locator('input[name="activity[name]"]');
-  const address = form.locator('input[name="activity[address]"]');
+  const address = form.locator('input[name="activity[location][address]"]');
   const save = form.getByRole('button', { name: 'Save', exact: true }).filter({ visible: true });
   await add.click();
   await name.fill('Filtered places');
@@ -105,8 +106,11 @@ test('place keyboard selection, address click selection, and free text remain us
   await name.fill('Enriched visit');
   await save.click();
   await expect(form).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[data-phx-main].phx-connected')).toBeAttached();
   const enriched = page.locator('[data-activity-id]').filter({ hasText: 'Enriched visit' });
   await enriched.locator('[phx-click="edit"]').click();
+  await expect(address).toHaveValue('5 Rue de Rivoli, Paris');
   await form.locator('.tiptap').fill('');
   await form.locator('input[name="activity[link]"]').fill('');
   await save.click();
@@ -145,6 +149,19 @@ test('place keyboard selection, address click selection, and free text remain us
   await expect(form).toHaveCount(0);
   await expect(page.getByRole('tabpanel', { name: 'Activities', exact: true })
     .getByText('Museum with kids', { exact: true })).toBeVisible();
+  const savedVisit = page.locator('[data-activity-id]').filter({ hasText: 'Museum with kids' });
+  await savedVisit.locator('[phx-click="edit"]').click();
+  await expect(address).toHaveValue('5 Rue de Rivoli, Paris');
+  await name.fill('Family museum visit');
+  await form.locator('input[name="activity[expense][price][amount]"]').fill('55');
+  await form.locator('.tiptap').fill('Tickets booked for the morning.');
+  await save.click();
+  await expect(form).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('[data-phx-main].phx-connected')).toBeAttached();
+  const editedVisit = page.locator('[data-activity-id]').filter({ hasText: 'Family museum visit' });
+  await expect(editedVisit).toContainText('5 Rue de Rivoli, Paris');
+  await expect(editedVisit).toContainText('Tickets booked for the morning.');
 
   await add.click();
   await name.fill('Picnic');
@@ -162,6 +179,12 @@ test('place keyboard selection, address click selection, and free text remain us
   await name.fill('error');
   await expect(form.getByRole('status')).toContainText('You can still enter text');
   await name.fill('Beach afternoon');
+  await save.click();
+  await expect(form).toHaveCount(0);
+
+  await add.click();
+  await name.fill('Family walk');
+  await address.fill('Meet at the main entrance');
   await save.click();
   await expect(form).toHaveCount(0);
 
@@ -184,24 +207,45 @@ test('place keyboard selection, address click selection, and free text remain us
   await form.getByRole('button', { name: 'Cancel', exact: true }).filter({ visible: true }).click();
   await expect(form).toHaveCount(0);
   await add.click();
-  await name.fill('Reorder');
   const nameRoot = form.locator('[id^="activity-name-location-"][phx-hook]');
-  await expect(nameRoot.locator('[data-location-option]').first()).toContainText('Louvre Museum');
-  await name.press('ArrowDown');
+  await nameRoot.evaluate(root => {
+    window.locationSuggestionSnapshots = [];
+    window.locationSuggestionObserver = new MutationObserver(() => {
+      const labels = [...root.querySelectorAll('[data-location-option]')].map(option => option.dataset.label);
+      if (labels.length) window.locationSuggestionSnapshots.push(labels);
+    });
+    window.locationSuggestionObserver.observe(root, { childList: true, subtree: true });
+  });
+  await name.fill('Reorder');
+  await expect(nameRoot.getByRole('status')).toContainText('Searching');
+  await expect(name).toHaveAttribute('aria-busy', 'true');
+  await expect(nameRoot.getByRole('option')).toHaveCount(0);
+  const nextFieldTop = await form.locator('input[name="activity[link]"]').evaluate(input => input.getBoundingClientRect().top + window.scrollY);
+  await nameRoot.locator('[data-location-results]').screenshot({ path: '/tmp/hamster-place-search-loading.png' });
   await expect(nameRoot).toHaveAttribute('data-search-phase', 'full');
-  await expect(nameRoot.locator('[data-location-option]').first()).toContainText('Popular place');
+  await expect(nameRoot.getByRole('option')).toHaveCount(2);
+  await expect(nameRoot.getByRole('option').first()).toContainText('Popular place');
+  const snapshots = await page.evaluate(() => {
+    window.locationSuggestionObserver.disconnect();
+    return window.locationSuggestionSnapshots;
+  });
+  expect(snapshots.length).toBeGreaterThan(0);
+  for (const labels of snapshots) expect(labels).toEqual(['Popular place', 'Louvre Museum']);
+  expect(await form.locator('input[name="activity[link]"]').evaluate(input => input.getBoundingClientRect().top + window.scrollY)).toBe(nextFieldTop);
+  await nameRoot.locator('[data-location-results]').screenshot({ path: '/tmp/hamster-place-search-final.png' });
+  await name.press('ArrowDown');
   await name.press('Enter');
-  await expect(name).toHaveValue('Louvre Museum');
+  await expect(name).toHaveValue('Popular place');
   await form.getByRole('button', { name: 'Cancel', exact: true }).filter({ visible: true }).click();
 
   await add.click();
-  await name.fill('Reorder');
-  await expect(nameRoot.locator('[data-location-option]').first()).toContainText('Louvre Museum');
-  const box = await nameRoot.locator('[data-location-option]').first().boundingBox();
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-  await page.mouse.down();
+  await name.fill('Late prefix');
+  await expect(nameRoot.getByRole('status')).toContainText('Searching');
+  await expect(nameRoot.getByRole('option')).toHaveCount(0);
   await expect(nameRoot).toHaveAttribute('data-search-phase', 'full');
-  await page.mouse.up();
+  await expect(nameRoot.getByRole('option')).toHaveCount(2);
+  await expect(nameRoot.getByRole('option').first()).toContainText('Full match');
+  await nameRoot.getByRole('option').last().click();
   await expect(name).toHaveValue('Louvre Museum');
   await form.getByRole('button', { name: 'Cancel', exact: true }).filter({ visible: true }).click();
 

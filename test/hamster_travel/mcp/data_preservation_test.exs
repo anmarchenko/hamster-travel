@@ -80,8 +80,9 @@ defmodule HamsterTravel.Mcp.DataPreservationTest do
     saved = Enum.find(trip.activities, &(&1.id == activity.id))
     assert {saved.name, saved.priority, saved.day_index} == {"Gallery", 3, 1}
 
-    assert {saved.description, saved.address, saved.link} ==
-             {original_activity.description, original_activity.address, original_activity.link}
+    assert {saved.description, saved.location.address, saved.link} ==
+             {original_activity.description, original_activity.location.address,
+              original_activity.link}
 
     assert saved.expense.id == original_activity.expense.id
     assert Money.equal?(saved.expense.price, original_activity.expense.price)
@@ -152,7 +153,7 @@ defmodule HamsterTravel.Mcp.DataPreservationTest do
 
       for field <-
             (case section do
-               :accommodations -> [:note, :address, :link]
+               :accommodations -> [:note, :location, :link]
                :transfers -> [:note]
                :day_expenses -> [:link]
              end),

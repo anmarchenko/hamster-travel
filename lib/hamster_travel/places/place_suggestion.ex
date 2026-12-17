@@ -46,20 +46,27 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
   end
 
   @doc "Merge exact-query and prefix candidates without merging different nearby entities."
-  @spec merge([t()], [t()]) :: [t()]
-  def merge(full, prefix) do
+  @spec merge([t()], [t()], :activity | :accommodation) :: [t()]
+  def merge(full, prefix, purpose \\ :activity) do
     (full ++ prefix)
     |> Enum.with_index()
     |> Enum.sort_by(fn {suggestion, index} ->
       # Preserve provider relevance between places with similarly small importance scores.
-      {distant?(suggestion.distance), -Float.round((suggestion.importance || 0) / 1, 2),
-       -confidence_rank(suggestion.confidence), index}
+      {category_priority(suggestion, purpose), distant?(suggestion.distance),
+       -Float.round((suggestion.importance || 0) / 1, 2), -confidence_rank(suggestion.confidence),
+       index}
     end)
     |> Enum.uniq_by(fn {suggestion, _index} -> key(suggestion) end)
     |> Enum.uniq_by(fn {suggestion, _index} -> display_key(suggestion) end)
     |> Enum.take(5)
     |> Enum.map(&elem(&1, 0))
   end
+
+  defp category_priority(suggestion, :accommodation) do
+    if String.starts_with?(suggestion.category || "", "accommodation"), do: 0, else: 1
+  end
+
+  defp category_priority(_, _), do: 0
 
   defp distant?(distance), do: is_number(distance) && distance > 50_000
   defp confidence_rank(value) when is_number(value) and value > 0, do: 1
@@ -94,6 +101,23 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
     unclassified? = Enum.all?(categories, &(&1 in ["building", "building.transportation"]))
 
     !excluded_category? && !(unclassified? && accommodation_or_station_name?(suggestion.name))
+  end
+
+  @doc "Selects place categories appropriate to the form's search purpose."
+  @spec allowed_for?(t(), :activity | :accommodation | :address) :: boolean()
+  def allowed_for?(_suggestion, :address), do: true
+  def allowed_for?(suggestion, :activity), do: activity_place?(suggestion)
+
+  def allowed_for?(suggestion, :accommodation) do
+    categories = String.split(suggestion.category || "", ";", trim: true)
+
+    categories == [] ||
+      Enum.any?(categories, fn category ->
+        category = String.trim(category)
+
+        category in ["building", "building.accommodation", "accommodation"] ||
+          String.starts_with?(category, "accommodation.")
+      end)
   end
 
   # Search responses sometimes omit categories. Use the supported display names as a fallback;

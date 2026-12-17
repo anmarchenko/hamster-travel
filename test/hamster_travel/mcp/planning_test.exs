@@ -208,8 +208,9 @@ defmodule HamsterTravel.Mcp.PlanningTest do
       )
 
     trip = Planning.get_trip!(first.trip_id)
-    assert Enum.map(trip.activities, & &1.id) == [park.id, museum.id]
-    assert List.last(trip.activities).day_index == 1
+    activities = Planning.list_activities(trip)
+    assert Enum.map(activities, & &1.id) == [park.id, museum.id]
+    assert List.last(activities).day_index == 1
     assert updated.revision != first.revision
 
     assert {:error, %{code: "revision_conflict"}} =

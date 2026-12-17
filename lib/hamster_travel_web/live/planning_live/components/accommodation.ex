@@ -72,10 +72,13 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
           <.external_link link={@accommodation.link} />
         </div>
 
-        <div :if={@accommodation.address} class="flex items-start gap-2">
+        <div
+          :if={@accommodation.location && @accommodation.location.address}
+          class="flex items-start gap-2"
+        >
           <.icon name="hero-map-pin" class="w-4 h-4 mt-0.5 text-slate-400" />
           <span class="leading-snug">
-            {@accommodation.address}
+            {@accommodation.location.address}
           </span>
         </div>
       </div>

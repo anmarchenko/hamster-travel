@@ -21,7 +21,7 @@ import DayRangeSelect from './day_range_select';
 import DateRangePicker from './date_range_picker';
 import MoneyInput from './money_input';
 import LocationInput from './location_input';
-import ActivityPlaceDetails from './activity_place_details';
+import PlaceDetails from './place_details';
 import TransferDragDrop from './transfer_drag_drop';
 import ActivityDragDrop from './activity_drag_drop';
 import PackingDragDrop from './packing_drag_drop';
@@ -58,7 +58,7 @@ let hooks = {
   ...DateRangePicker,
   ...MoneyInput,
   ...LocationInput,
-  ...ActivityPlaceDetails,
+  ...PlaceDetails,
   ...TransferDragDrop,
   ...ActivityDragDrop,
   ...PackingDragDrop,

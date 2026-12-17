@@ -15,6 +15,7 @@ defmodule HamsterTravel.Planning do
       DayExpense,
       Destination,
       Expense,
+      Location,
       Note,
       Transfer,
       Trip,

@@ -13,14 +13,16 @@ defmodule HamsterTravel.Places.GeoapifySearch do
 
   @impl true
   def search_places(query, options) do
-    options = Keyword.put(options, :mode, :place)
+    options = options |> Keyword.put(:mode, :place) |> Keyword.put_new(:purpose, :activity)
     primary = suggest("search", query, options)
     qualified = contextual_query(query, options)
 
     if qualified != query && RequestLimiter.allow?() do
       options = prefer_response_language(options, primary)
       endpoint = if primary == {:ok, []}, do: "search", else: "autocomplete"
-      combined = suggest(endpoint, qualified, options) |> merge_searches(primary)
+
+      combined =
+        suggest(endpoint, qualified, options) |> merge_searches(primary, options[:purpose])
 
       if endpoint == "autocomplete",
         do: refine_weak_search(combined, qualified, options),
@@ -38,18 +40,18 @@ defmodule HamsterTravel.Places.GeoapifySearch do
 
   defp prefer_response_language(options, _), do: options
 
-  defp merge_searches({:ok, contextual}, {:ok, primary}),
-    do: {:ok, PlaceSuggestion.merge(contextual, primary)}
+  defp merge_searches({:ok, contextual}, {:ok, primary}, purpose),
+    do: {:ok, PlaceSuggestion.merge(contextual, primary, purpose)}
 
-  defp merge_searches({:ok, _} = contextual, _), do: contextual
-  defp merge_searches(_, primary), do: primary
+  defp merge_searches({:ok, _} = contextual, _, _), do: contextual
+  defp merge_searches(_, primary, _), do: primary
 
   defp refine_weak_search({:ok, results} = current, query, options) do
     weak? = Enum.all?(results, &((&1.confidence || 0) <= 0))
 
     if weak? && RequestLimiter.allow?() do
       extra = suggest("search", query, prefer_response_language(options, current))
-      merge_searches(extra, current)
+      merge_searches(extra, current, options[:purpose])
     else
       current
     end
@@ -140,7 +142,10 @@ defmodule HamsterTravel.Places.GeoapifySearch do
 
       response
       |> match_address(query, options)
-      |> normalize_response(options[:mode] == :place, response_language)
+      |> normalize_response(
+        if(options[:mode] == :address, do: :address, else: options[:purpose] || :activity),
+        response_language
+      )
     else
       {:error, :unavailable}
     end
@@ -247,18 +252,18 @@ defmodule HamsterTravel.Places.GeoapifySearch do
 
   defp normalize_response(
          {:ok, %{status: 200, body: %{"results" => results}}},
-         named_places?,
+         purpose,
          language
        )
        when is_list(results) do
     suggestions =
       results
       |> Enum.take(10)
-      |> Enum.filter(&(!named_places? || named?(&1)))
+      |> Enum.filter(&(purpose == :address || named?(&1)))
       |> Enum.map(&normalize(&1, language))
       |> Enum.reject(&is_nil/1)
-      |> Enum.filter(&(!named_places? || PlaceSuggestion.activity_place?(&1)))
-      |> classify_unknown_places(named_places?)
+      |> Enum.filter(&PlaceSuggestion.allowed_for?(&1, purpose))
+      |> classify_unknown_places(purpose)
 
     {:ok, suggestions}
   end
@@ -270,16 +275,16 @@ defmodule HamsterTravel.Places.GeoapifySearch do
 
   defp normalize_response(_, _, _), do: {:error, :provider_error}
 
-  defp classify_unknown_places(suggestions, false), do: suggestions
+  defp classify_unknown_places(suggestions, :address), do: suggestions
 
-  defp classify_unknown_places(suggestions, true) do
+  defp classify_unknown_places(suggestions, purpose) do
     Enum.flat_map(suggestions, fn suggestion ->
       if suggestion.category in [nil, "", "building", "building.transportation"] &&
            is_binary(suggestion.provider_id) do
         case place_category(suggestion.provider_id) do
           {:ok, category} ->
             classified = %{suggestion | category: category}
-            if PlaceSuggestion.activity_place?(classified), do: [classified], else: []
+            if PlaceSuggestion.allowed_for?(classified, purpose), do: [classified], else: []
 
           _ ->
             []

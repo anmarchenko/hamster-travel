@@ -72,7 +72,11 @@ defmodule HamsterTravel.Places do
         {:error, :rate_limited}
 
       true ->
-        search(operation, query, Keyword.take(options, [:language, :bias, :country_codes, :city]))
+        search(
+          operation,
+          query,
+          Keyword.take(options, [:language, :bias, :country_codes, :city, :purpose])
+        )
     end
   end
 
@@ -83,8 +87,8 @@ defmodule HamsterTravel.Places do
       {:ok, suggestions} when operation != :suggest_addresses ->
         {:ok,
          suggestions
-         |> Enum.filter(&PlaceSuggestion.activity_place?/1)
-         |> PlaceSuggestion.merge([])}
+         |> Enum.filter(&PlaceSuggestion.allowed_for?(&1, options[:purpose] || :activity))
+         |> PlaceSuggestion.merge([], options[:purpose] || :activity)}
 
       {:ok, suggestions} ->
         {:ok, Enum.take(suggestions, 5)}

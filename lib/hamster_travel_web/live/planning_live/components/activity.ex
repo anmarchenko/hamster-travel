@@ -127,7 +127,10 @@ defmodule HamsterTravelWeb.Planning.Activity do
           <.icon name="hero-link" class="h-4 w-4 mt-1 text-zinc-400" />
           <.external_link link={@activity.link} />
         </.secondary>
-        <.activity_feature icon="hero-map-pin" value={@activity.address} />
+        <.activity_feature
+          icon="hero-map-pin"
+          value={@activity.location && @activity.location.address}
+        />
         <.formatted_text :if={@activity.description} text={@activity.description} class="mt-3" />
       </div>
       <.modal

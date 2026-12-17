@@ -19,6 +19,7 @@ defmodule HamsterTravel.Planning.Trips do
     DayExpenses,
     Destinations,
     Graveyard,
+    Location,
     Note,
     Notes,
     Policy,
@@ -160,12 +161,12 @@ defmodule HamsterTravel.Planning.Trips do
     )
     |> Repo.all()
     |> Repo.preload([
-      :accommodations,
-      :activities,
       :countries,
       :cities,
       :expenses,
-      destinations: [city: :country]
+      destinations: [city: :country],
+      accommodations: :location,
+      activities: :location
     ])
   end
 
@@ -458,7 +459,7 @@ defmodule HamsterTravel.Planning.Trips do
       :expenses,
       budget_categories: BudgetCategories.trip_preloading_query(),
       trip_participants: :user,
-      accommodations: :expense,
+      accommodations: [:expense, :location],
       day_expenses: DayExpenses.preloading_query(),
       activities: Activities.preloading_query(),
       notes: Notes.preloading_query(),
@@ -709,8 +710,8 @@ defmodule HamsterTravel.Planning.Trips do
       %Accommodation{
         trip_id: trip.id,
         name: accommodation.name,
+        location: Location.copy(accommodation.location),
         link: accommodation.link,
-        address: accommodation.address,
         note: accommodation.note,
         start_day: accommodation.start_day,
         end_day: accommodation.end_day
@@ -766,15 +767,10 @@ defmodule HamsterTravel.Planning.Trips do
       %Activity{
         trip_id: trip.id,
         name: activity.name,
+        location: Location.copy(activity.location),
         day_index: activity.day_index,
         priority: activity.priority,
         link: activity.link,
-        address: activity.address,
-        lat: activity.lat,
-        lon: activity.lon,
-        location_source: activity.location_source,
-        location_provider_id: activity.location_provider_id,
-        location_attribution: activity.location_attribution,
         description: activity.description,
         rank: activity.rank
       }
@@ -952,9 +948,12 @@ defmodule HamsterTravel.Planning.Trips do
   def preload_itinerary_record(:destination, entity),
     do: Repo.preload(entity, city: Geo.city_preloading_query())
 
-  def preload_itinerary_record(:accommodation, entity), do: Repo.preload(entity, [:expense])
+  def preload_itinerary_record(:accommodation, entity),
+    do: Repo.preload(entity, [:expense, :location])
 
-  def preload_itinerary_record(:activity, entity), do: Repo.preload(entity, [:expense])
+  def preload_itinerary_record(:activity, entity),
+    do: Repo.preload(entity, [:expense, :location])
+
   def preload_itinerary_record(:day_expense, entity), do: Repo.preload(entity, [:expense])
 
   def preload_itinerary_record(:transfer, entity),

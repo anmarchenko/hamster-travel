@@ -12,6 +12,7 @@ defmodule HamsterTravel.Planning.Graveyard do
     DayExpense,
     Destination,
     Expense,
+    Location,
     Note,
     Transfer,
     Trip,
@@ -111,7 +112,7 @@ defmodule HamsterTravel.Planning.Graveyard do
     %{
       "name" => accommodation.name,
       "link" => accommodation.link,
-      "address" => accommodation.address,
+      "location" => location_payload(accommodation.location),
       "note" => accommodation.note,
       "start_day" => accommodation.start_day,
       "end_day" => accommodation.end_day,
@@ -146,13 +147,37 @@ defmodule HamsterTravel.Planning.Graveyard do
       "day_index" => activity.day_index,
       "priority" => activity.priority,
       "link" => activity.link,
-      "address" => activity.address,
+      "location" => location_payload(activity.location),
       "description" => activity.description,
       "rank" => activity.rank,
       "expense" => expense_payload(activity.expense),
       "inserted_at" => datetime_to_iso(activity.inserted_at),
       "updated_at" => datetime_to_iso(activity.updated_at)
     }
+  end
+
+  defp location_payload(nil), do: nil
+
+  defp location_payload(%Location{} = location) do
+    location
+    |> Map.take(Location.fields())
+    |> Map.new(fn {key, value} -> {Atom.to_string(key), value} end)
+  end
+
+  defp restore_location(%{"location" => nil}), do: nil
+
+  defp restore_location(%{"location" => attrs}) do
+    %Location{}
+    |> Ecto.Changeset.cast(attrs, Location.fields())
+    |> Ecto.Changeset.apply_changes()
+  end
+
+  # Older tombstones saved only a free-text address.
+  defp restore_location(payload) do
+    case payload["address"] do
+      address when is_binary(address) and address != "" -> %Location{address: address}
+      _ -> nil
+    end
   end
 
   defp day_expense_payload(%DayExpense{} = day_expense) do
@@ -274,7 +299,7 @@ defmodule HamsterTravel.Planning.Graveyard do
           trip_id: trip.id,
           name: Map.get(accommodation, "name"),
           link: Map.get(accommodation, "link"),
-          address: Map.get(accommodation, "address"),
+          location: restore_location(accommodation),
           note: Map.get(accommodation, "note"),
           start_day: Map.get(accommodation, "start_day"),
           end_day: Map.get(accommodation, "end_day")
@@ -317,7 +342,7 @@ defmodule HamsterTravel.Planning.Graveyard do
           day_index: Map.get(activity, "day_index"),
           priority: Map.get(activity, "priority"),
           link: Map.get(activity, "link"),
-          address: Map.get(activity, "address"),
+          location: restore_location(activity),
           description: Map.get(activity, "description"),
           rank: Map.get(activity, "rank")
         }

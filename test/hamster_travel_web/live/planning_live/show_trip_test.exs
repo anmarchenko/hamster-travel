@@ -1596,7 +1596,7 @@ defmodule HamsterTravelWeb.Planning.ShowTripTest do
           trip_id: trip.id,
           name: "Grand Hotel Vienna",
           link: "https://example.com/hotel",
-          address: "123 Main Street, Vienna",
+          location: %{address: "123 Main Street, Vienna"},
           note: "Great location near the city center",
           start_day: 0,
           end_day: 2,

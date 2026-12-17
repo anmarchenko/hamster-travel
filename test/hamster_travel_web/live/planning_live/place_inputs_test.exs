@@ -33,26 +33,40 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
       end
     end
 
+    def suggest_places(query, options) do
+      if owner = Application.get_env(:hamster_travel, :places)[:observer],
+        do: send(owner, {:lookup, query, options})
+
+      prefix_result(query, options)
+    end
+
     def search_places("slow", _),
       do: {:ok, [%{suggestion() | name: "Full match", provider_id: "full", importance: 1.0}]}
 
-    def search_places("refine", _),
-      do: {:ok, [%{suggestion() | name: "Louvre Palace", provider_id: "palace", importance: 1.0}]}
+    def search_places("refine", _) do
+      owner = Application.fetch_env!(:hamster_travel, :places)[:observer]
+      send(owner, {:refinement_started, self()})
+
+      receive do
+        :finish_refinement ->
+          {:ok, [%{suggestion() | name: "Louvre Palace", provider_id: "palace", importance: 1.0}]}
+      end
+    end
 
     def search_places("full error", _), do: {:error, :provider_error}
-    def search_places(query, options), do: suggest_places(query, options)
+    def search_places(query, options), do: prefix_result(query, options)
 
-    def suggest_places("slow", _) do
+    defp prefix_result("slow", _) do
       Process.sleep(75)
       {:ok, [suggestion()]}
     end
 
-    def suggest_places("error", _), do: {:error, :provider_error}
+    defp prefix_result("error", _), do: {:error, :provider_error}
 
-    def suggest_places("Universal Studios Japan", _),
+    defp prefix_result("Universal Studios Japan", _),
       do: {:ok, [%{suggestion() | name: "ユニバーサル・スタジオ・ジャパン"}]}
 
-    def suggest_places("Don Quijote Dotonbori", _) do
+    defp prefix_result("Don Quijote Dotonbori", _) do
       {:ok,
        [
          %{
@@ -64,10 +78,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
        ]}
     end
 
-    def suggest_places(query, options) do
-      if owner = Application.get_env(:hamster_travel, :places)[:observer],
-        do: send(owner, {:lookup, query, options})
-
+    defp prefix_result(query, _options) do
       language = if query == "English fallback", do: "en"
       {:ok, [%{suggestion() | language: language}]}
     end
@@ -145,7 +156,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
   defp params(name \\ "Louv") do
     %{
       "name" => name,
-      "address" => "",
+      "location" => %{"address" => ""},
       "description" => "<p>Keep my notes</p>",
       "priority" => "3",
       "day_index" => "0",
@@ -176,7 +187,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     select(view, "name", "Louv", Map.put(params(), "description", "<p><br></p>"))
     render_async(view)
     assert has_element?(view, "input[name='activity[link]'][value='https://www.louvre.fr/']")
-    assert_push_event(view, "activity_place_details", %{description: description})
+    assert_push_event(view, "place_details", %{description: description})
     assert description =~ "The Louvre is a museum in Paris."
     assert description =~ "Opening hours"
     assert description =~ "Tue closed"
@@ -185,7 +196,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
 
     saved =
       Map.merge(params("Louvre Museum"), %{
-        "address" => "5 Rue de Rivoli, Paris",
+        "location" => %{"address" => "5 Rue de Rivoli, Paris"},
         "description" => description <> "<p>Our notes</p>",
         "link" => "https://www.louvre.fr/en/tickets"
       })
@@ -251,7 +262,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     assert has_element?(view, "input[name='activity[name]'][value='Universal Studios Japan']")
     assert has_element?(view, "input[name='activity[link]'][value='https://my-tickets.example']")
 
-    assert_push_event(view, "activity_place_details", %{
+    assert_push_event(view, "place_details", %{
       replacement_name: "Universal Studios Japan",
       description: "",
       website: nil
@@ -264,13 +275,15 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     {:ok, activity} =
       Planning.create_activity(trip, %{
         name: "家族でルーヴル",
-        address: "5 Rue de Rivoli, Paris",
+        location: %{
+          address: "5 Rue de Rivoli, Paris",
+          lat: 48.86,
+          lon: 2.33,
+          location_source: "geoapify_place",
+          location_provider_id: "museum-1"
+        },
         day_index: 0,
-        priority: 3,
-        lat: 48.86,
-        lon: 2.33,
-        location_source: "geoapify_place",
-        location_provider_id: "museum-1"
+        priority: 3
       })
 
     {:ok, edit_view, _} = live(conn, ~p"/trips/#{trip.slug}?tab=activities")
@@ -278,7 +291,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     render_async(edit_view)
     assert has_element?(edit_view, "input[name='activity[name]'][value='家族でルーヴル']")
     assert has_element?(edit_view, "input[name='activity[link]'][value='https://www.louvre.fr/']")
-    assert_push_event(edit_view, "activity_place_details", %{description: description})
+    assert_push_event(edit_view, "place_details", %{description: description})
     assert description =~ "The Louvre is a museum in Paris."
     assert Planning.get_activity!(activity.id).description == nil
   end
@@ -292,7 +305,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
 
     changed =
       Map.merge(params("Louvre Museum"), %{
-        "address" => "5 Rue de Rivoli, Paris",
+        "location" => %{"address" => "5 Rue de Rivoli, Paris"},
         "description" => "<p>Just typed</p>",
         "link" => "https://my-tickets.example"
       })
@@ -300,7 +313,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     view |> form(form_selector()) |> render_change(activity: changed)
     send(task, {:complete, {:ok, details()}})
     render_async(view)
-    assert_push_event(view, "activity_place_details", %{description: "", website: nil})
+    assert_push_event(view, "place_details", %{description: "", website: nil})
     assert has_element?(view, "input[name='activity[link]'][value='https://my-tickets.example']")
   end
 
@@ -326,7 +339,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     view
     |> form(form_selector())
     |> render_submit(
-      activity: Map.put(params("Louvre Museum"), "address", "5 Rue de Rivoli, Paris")
+      activity: put_in(params("Louvre Museum"), ["location", "address"], "5 Rue de Rivoli, Paris")
     )
 
     assert [%{name: "Louvre Museum"}] = Planning.list_activities(trip)
@@ -340,18 +353,26 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     assert has_element?(view, "[role=option]", "Louvre Museum")
     select(view, "name", "Louv", params())
     assert has_element?(view, "input[name='activity[name]'][value='Louvre Museum']")
-    assert has_element?(view, "input[name='activity[address]'][value='5 Rue de Rivoli, Paris']")
+
+    assert has_element?(
+             view,
+             "input[name='activity[location][address]'][value='5 Rue de Rivoli, Paris']"
+           )
+
     assert has_element?(view, "input[name='activity[expense][price][amount]'][value='45']")
     assert Planning.list_activities(trip) == []
 
     saved =
-      Map.merge(params(), %{"name" => "Louvre with kids", "address" => "5 Rue de Rivoli, Paris"})
+      Map.merge(params(), %{
+        "name" => "Louvre with kids",
+        "location" => %{"address" => "5 Rue de Rivoli, Paris"}
+      })
 
     view |> form(form_selector()) |> render_submit(activity: saved)
     [activity] = Planning.list_activities(trip)
     assert activity.name == "Louvre with kids"
-    assert activity.lat == 48.86
-    assert activity.location_source == :geoapify_place
+    assert activity.location.lat == 48.86
+    assert activity.location.location_source == :geoapify_place
     assert activity.description == "<p>Keep my notes</p>"
     assert Money.equal?(activity.expense.price, Money.new(:EUR, 45))
   end
@@ -361,7 +382,12 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     trip: trip
   } do
     suggest(view, "address", "5 Rue")
-    select(view, "address", "5 Rue", %{params("Picnic with family") | "address" => "5 Rue"})
+
+    select(view, "address", "5 Rue", %{
+      params("Picnic with family")
+      | "location" => %{"address" => "5 Rue"}
+    })
+
     assert has_element?(view, "input[name='activity[name]'][value='Picnic with family']")
     view |> element("#{form_selector()} .hidden button[phx-click=cancel]") |> render_click()
     assert Planning.list_activities(trip) == []
@@ -372,13 +398,14 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
       suggest(view, mode, query)
       assert has_element?(view, "#{input_selector(mode)} [data-location-option]")
 
-      attrs = Map.put(params(), field, query)
+      path = if field == "address", do: ["location", "address"], else: [field]
+      attrs = put_in(params(), path, query)
       view |> form(form_selector()) |> render_change(activity: attrs)
       assert has_element?(view, "#{input_selector(mode)} [data-location-option]")
 
       view
       |> form(form_selector())
-      |> render_change(activity: Map.put(attrs, field, "Different text"))
+      |> render_change(activity: put_in(attrs, path, "Different text"))
 
       refute has_element?(view, "#{input_selector(mode)} [data-location-option]")
     end
@@ -394,17 +421,20 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     view |> form(form_selector()) |> render_submit(activity: params("Beach afternoon"))
     [activity] = Planning.list_activities(trip)
     assert activity.name == "Beach afternoon"
-    assert is_nil(activity.lat)
+    assert is_nil(activity.location)
   end
 
   test "editing selected address text drops the selected point", %{view: view, trip: trip} do
     suggest(view, "name", "Louv")
     select(view, "name", "Louv", params())
-    saved = Map.merge(params("Different place"), %{"address" => "Somewhere else"})
+
+    saved =
+      Map.merge(params("Different place"), %{"location" => %{"address" => "Somewhere else"}})
+
     view |> form(form_selector()) |> render_submit(activity: saved)
     [activity] = Planning.list_activities(trip)
-    assert is_nil(activity.lat)
-    assert is_nil(activity.location_source)
+    assert is_nil(activity.location.lat)
+    assert is_nil(activity.location.location_source)
   end
 
   test "unconfigured search quietly leaves ordinary activity entry available", %{
@@ -424,7 +454,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     assert has_element?(view, "#{input_selector("name")}[data-search-enabled=false]")
     refute has_element?(view, "#{input_selector("name")} [role=status]")
     view |> form(form_selector()) |> render_submit(activity: params("Picnic"))
-    assert [%{name: "Picnic", lat: nil}] = Planning.list_activities(trip)
+    assert [%{name: "Picnic", location: nil}] = Planning.list_activities(trip)
   end
 
   test "submitted location metadata cannot replace a server-confirmed selection", %{
@@ -433,36 +463,37 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
   } do
     forged =
       Map.merge(params("Picnic"), %{
-        "lat" => "10",
-        "lon" => "20",
-        "location_source" => "geoapify_place",
-        "location_provider_id" => "forged"
+        "location" => %{
+          "lat" => "10",
+          "lon" => "20",
+          "location_source" => "geoapify_place",
+          "location_provider_id" => "forged"
+        }
       })
 
     view |> form(form_selector()) |> render_submit(activity: forged)
 
-    assert [%{name: "Picnic", lat: nil, location_provider_id: nil}] =
+    assert [%{name: "Picnic", location: nil}] =
              Planning.list_activities(trip)
   end
 
-  test "refinement keeps the clicked candidate identity when results reorder", %{
+  test "suggestions appear after refinement completes and can be selected", %{
     view: view,
     trip: trip
   } do
-    suggest(view, "name", "refine")
-
-    key =
-      view
-      |> render()
-      |> Floki.parse_document!()
-      |> Floki.find("#{input_selector("name")} [data-location-option]")
-      |> Floki.attribute("data-location-key")
-      |> hd()
+    config = Application.get_env(:hamster_travel, :places)
+    Application.put_env(:hamster_travel, :places, Keyword.put(config, :observer, self()))
 
     view
     |> element(input_selector("name"))
-    |> render_hook("refine", %{query: "refine", revision: 1})
+    |> render_hook("suggest", %{query: "refine", revision: 1})
 
+    assert_receive {:refinement_started, task}
+    assert has_element?(view, "#{input_selector("name")} [role=status]", "Searching")
+    assert has_element?(view, "#{input_selector("name")} input[aria-busy=true]")
+    refute has_element?(view, "[data-location-option]")
+
+    send(task, :finish_refinement)
     render_async(view)
 
     assert has_element?(
@@ -471,44 +502,46 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
              "Louvre Palace"
            )
 
-    encoded = Plug.Conn.Query.encode(%{"activity" => params()})
+    assert has_element?(
+             view,
+             "#{input_selector("name")} [data-location-option='1']",
+             "Louvre Museum"
+           )
 
-    view
-    |> element(input_selector("name"))
-    |> render_hook("select_location", %{key: key, query: "refine", revision: 1, form: encoded})
+    refute has_element?(view, "#{input_selector("name")} input[aria-busy=true]")
 
-    render(view)
-    assert has_element?(view, "input[name='activity[name]'][value='Louvre Museum']")
+    select(view, "name", "refine", params())
 
     view
     |> form(form_selector())
     |> render_submit(
-      activity: Map.merge(params(), %{"name" => "Museum", "address" => "5 Rue de Rivoli, Paris"})
+      activity:
+        Map.merge(params("Museum"), %{"location" => %{"address" => "5 Rue de Rivoli, Paris"}})
     )
 
-    assert [%{location_provider_id: "museum-1"}] = Planning.list_activities(trip)
+    assert [%{location: %{location_provider_id: "palace"}}] = Planning.list_activities(trip)
   end
 
-  test "a failed refinement retains useful prefix results and stale refinement is ignored", %{
-    view: view
-  } do
+  test "failed refinement publishes useful autocomplete results", %{view: view} do
     suggest(view, "name", "full error")
-
-    view
-    |> element(input_selector("name"))
-    |> render_hook("refine", %{query: "full error", revision: 1})
-
-    render_async(view)
     assert has_element?(view, "[data-location-option]", "Louvre Museum")
     refute has_element?(view, "#{input_selector("name")} [role=status]", "unavailable")
-    view |> element(input_selector("name")) |> render_hook("dismiss", %{})
+  end
+
+  test "dismissed refinement cannot replace a later query", %{view: view} do
+    config = Application.get_env(:hamster_travel, :places)
+    Application.put_env(:hamster_travel, :places, Keyword.put(config, :observer, self()))
 
     view
     |> element(input_selector("name"))
-    |> render_hook("refine", %{query: "full error", revision: 1})
+    |> render_hook("suggest", %{query: "refine", revision: 1})
 
-    render_async(view)
-    refute has_element?(view, "[data-location-option]")
+    assert_receive {:refinement_started, task}
+    view |> element(input_selector("name")) |> render_hook("dismiss", %{})
+    suggest(view, "name", "Fresh query", 2)
+    send(task, :finish_refinement)
+    assert has_element?(view, "[data-location-option]", "Louvre Museum")
+    refute has_element?(view, "[data-location-option]", "Louvre Palace")
   end
 
   test "trip destinations scope name search and worldwide search can be toggled", %{
@@ -548,14 +581,10 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     assert edited[:bias] == nil
   end
 
-  test "late prefix results cannot overwrite an already completed refinement", %{view: view} do
+  test "a completed refinement waits for late autocomplete results", %{view: view} do
     view
     |> element(input_selector("name"))
     |> render_hook("suggest", %{query: "slow", revision: 1})
-
-    view
-    |> element(input_selector("name"))
-    |> render_hook("refine", %{query: "slow", revision: 1})
 
     render_async(view)
 

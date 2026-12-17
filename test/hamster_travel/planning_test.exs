@@ -567,7 +567,7 @@ defmodule HamsterTravel.PlanningTest do
         Planning.create_accommodation(trip, %{
           name: "City Hotel",
           link: "https://example.com/hotel",
-          address: "Main Street 1",
+          location: %{address: "Main Street 1"},
           note: "Near center",
           start_day: 0,
           end_day: 1,
@@ -604,7 +604,7 @@ defmodule HamsterTravel.PlanningTest do
           day_index: 0,
           priority: 2,
           link: "https://example.com/museum",
-          address: "Museum Street 1",
+          location: %{address: "Museum Street 1"},
           description: "Nice museum",
           expense: %{
             price: Money.new(:EUR, 2_000),
@@ -677,7 +677,7 @@ defmodule HamsterTravel.PlanningTest do
       assert [new_accommodation] = new_trip.accommodations
       assert new_accommodation.name == accommodation.name
       assert new_accommodation.link == accommodation.link
-      assert new_accommodation.address == accommodation.address
+      assert new_accommodation.location.address == accommodation.location.address
       assert new_accommodation.note == accommodation.note
       assert new_accommodation.start_day == accommodation.start_day
       assert new_accommodation.end_day == accommodation.end_day
@@ -705,7 +705,7 @@ defmodule HamsterTravel.PlanningTest do
       assert new_activity.day_index == activity.day_index
       assert new_activity.priority == activity.priority
       assert new_activity.link == activity.link
-      assert new_activity.address == activity.address
+      assert new_activity.location.address == activity.location.address
       assert new_activity.description == activity.description
       assert new_activity.rank == activity.rank
       assert new_activity.expense.price == activity.expense.price
@@ -3280,7 +3280,7 @@ defmodule HamsterTravel.PlanningTest do
       valid_attrs = %{
         name: "Luxury Hotel",
         link: "https://example.com/hotel",
-        address: "456 Hotel Street, Vienna",
+        location: %{address: "456 Hotel Street, Vienna"},
         note: "Beautiful hotel with great views",
         start_day: 0,
         end_day: 2,
@@ -3296,7 +3296,7 @@ defmodule HamsterTravel.PlanningTest do
 
       assert accommodation.name == "Luxury Hotel"
       assert accommodation.link == "https://example.com/hotel"
-      assert accommodation.address == "456 Hotel Street, Vienna"
+      assert accommodation.location.address == "456 Hotel Street, Vienna"
       assert accommodation.note == "Beautiful hotel with great views"
       assert accommodation.start_day == 0
       assert accommodation.end_day == 2
@@ -4403,7 +4403,7 @@ defmodule HamsterTravel.PlanningTest do
         day_index: 0,
         priority: 2,
         link: "https://example.com/sightseeing",
-        address: "City Center",
+        location: %{address: "City Center"},
         description: "Walking tour",
         expense: %{
           price: Money.new(:EUR, 0),
@@ -4417,7 +4417,7 @@ defmodule HamsterTravel.PlanningTest do
       assert activity.day_index == 0
       assert activity.priority == 2
       assert activity.link == "https://example.com/sightseeing"
-      assert activity.address == "City Center"
+      assert activity.location.address == "City Center"
       assert activity.description == "Walking tour"
       assert activity.trip_id == trip.id
       assert activity.expense.price == Money.new(:EUR, 0)

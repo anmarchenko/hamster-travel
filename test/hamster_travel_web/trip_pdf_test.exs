@@ -274,7 +274,7 @@ defmodule HamsterTravelWeb.TripPdfTest do
       {:ok, _alpha} =
         Planning.create_accommodation(trip, %{
           name: "Hotel Alpha",
-          address: "Alpha street 1",
+          location: %{address: "Alpha street 1"},
           note: "<p>#{alpha_note_token}</p>",
           start_day: 0,
           end_day: 2
@@ -283,7 +283,7 @@ defmodule HamsterTravelWeb.TripPdfTest do
       {:ok, _bravo} =
         Planning.create_accommodation(trip, %{
           name: "Hotel Bravo",
-          address: "Bravo street 2",
+          location: %{address: "Bravo street 2"},
           note: "<p>#{bravo_note_token}</p>",
           start_day: 1,
           end_day: 3

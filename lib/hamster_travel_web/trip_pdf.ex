@@ -709,7 +709,7 @@ defmodule HamsterTravelWeb.TripPdf do
       |> Enum.with_index(1)
       |> Enum.map_join("", fn {activity, index} ->
         address_html =
-          case activity.address do
+          case activity.location && activity.location.address do
             nil -> ""
             "" -> ""
             address -> "<div class=\"card-meta\">#{escape_with_breaks(address)}</div>"
@@ -993,7 +993,7 @@ defmodule HamsterTravelWeb.TripPdf do
     price_text = accommodation_price_line(nightly_cost, total_cost, display_currency)
 
     meta_html =
-      [accommodation.address]
+      [accommodation.location && accommodation.location.address]
       |> Enum.reject(&blank?/1)
       |> Enum.map_join("", fn line ->
         "<div class=\"card-meta\">#{escape_with_breaks(line)}</div>"
@@ -1024,7 +1024,7 @@ defmodule HamsterTravelWeb.TripPdf do
     {
       :attrs,
       normalized_string(accommodation.name),
-      normalized_string(accommodation.address)
+      normalized_string(accommodation.location && accommodation.location.address)
     }
   end
 

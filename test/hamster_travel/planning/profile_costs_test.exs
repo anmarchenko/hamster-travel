@@ -79,7 +79,7 @@ defmodule HamsterTravel.Planning.ProfileCostsTest do
       %{
         hotel(1, 0, 1)
         | name: "Hotel A & B",
-          address: "Main Street",
+          location: %HamsterTravel.Planning.Location{address: "Main Street"},
           link: "https://example.com/hotel"
       },
       hotel(2, 2, 3),

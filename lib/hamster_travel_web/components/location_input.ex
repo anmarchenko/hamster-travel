@@ -6,6 +6,8 @@ defmodule HamsterTravelWeb.LocationInput do
   alias HamsterTravel.Places.PlaceSuggestion
 
   attr :field, Phoenix.HTML.FormField, required: true
+  attr :form_name, :string, values: ["activity", "accommodation", "transfer"], default: "activity"
+  attr :purpose, :atom, values: [:activity, :accommodation], default: :activity
   attr :mode, :atom, values: [:place, :address], required: true
   attr :label, :string, required: true
   attr :placeholder, :string, default: ""
@@ -25,10 +27,9 @@ defmodule HamsterTravelWeb.LocationInput do
       phx-target={@myself}
       class="relative"
       data-search-enabled={to_string(@search_available)}
-      data-refine-enabled={to_string(@mode == :place)}
       data-query={@query}
       data-revision={@revision}
-      data-search-phase={if @full_done, do: "full", else: "prefix"}
+      data-search-phase={if @refining, do: "loading", else: if(@searched, do: "full", else: "idle")}
     >
       <.field
         field={@field}
@@ -41,6 +42,7 @@ defmodule HamsterTravelWeb.LocationInput do
         role="combobox"
         aria-autocomplete="list"
         aria-expanded="false"
+        aria-busy={to_string(@refining)}
         aria-controls={"#{@id}-suggestions"}
         aria-describedby={@error && "#{@id}-status"}
       />
@@ -48,10 +50,7 @@ defmodule HamsterTravelWeb.LocationInput do
         :if={@suggestions != [] || @searched || @refining}
         data-location-results
         data-location-empty={to_string(@suggestions == [])}
-        class={[
-          @suggestions != [] && "absolute inset-x-0 top-full z-50 shadow-lg",
-          "mt-1 overflow-hidden rounded-md border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-900"
-        ]}
+        class="absolute inset-x-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-zinc-200 bg-white shadow-lg dark:border-zinc-700 dark:bg-zinc-900"
       >
         <div
           id={"#{@id}-suggestions"}
@@ -126,12 +125,14 @@ defmodule HamsterTravelWeb.LocationInput do
 
   @impl true
   def update(assigns, socket) do
+    assigns = assigns |> Map.put_new(:form_name, "activity") |> Map.put_new(:purpose, :activity)
     assigns = Map.put_new(assigns, :country_codes, [])
     assigns = Map.put_new(assigns, :city, nil)
     previous_value = socket.assigns[:field] && socket.assigns.field.value
 
     previous_context =
-      {socket.assigns[:bias], socket.assigns[:country_codes] || [], socket.assigns[:city]}
+      {socket.assigns[:bias], socket.assigns[:country_codes] || [], socket.assigns[:city],
+       socket.assigns[:purpose]}
 
     value = to_string(assigns.field.value || "")
 
@@ -143,7 +144,8 @@ defmodule HamsterTravelWeb.LocationInput do
       |> assign_new(:suggestions, fn -> [] end)
       |> assign_new(:prefix_results, fn -> [] end)
       |> assign_new(:full_results, fn -> [] end)
-      |> assign_new(:full_done, fn -> false end)
+      |> assign_new(:pending_lookups, fn -> [] end)
+      |> assign_new(:lookup_failed, fn -> false end)
       |> assign_new(:refining, fn -> false end)
       |> assign_new(:searched, fn -> false end)
       |> assign_new(:active_query, fn -> false end)
@@ -154,7 +156,9 @@ defmodule HamsterTravelWeb.LocationInput do
 
     # Form validation may arrive after the lookup for the same typed value.
     changed_value? = previous_value != assigns.field.value && socket.assigns.query != value
-    changed_context? = previous_context != {assigns.bias, assigns.country_codes, assigns.city}
+
+    changed_context? =
+      previous_context != {assigns.bias, assigns.country_codes, assigns.city, assigns.purpose}
 
     socket =
       if changed_value? || changed_context? do
@@ -176,15 +180,11 @@ defmodule HamsterTravelWeb.LocationInput do
     socket = socket |> reset_search() |> assign(query: query, revision: revision)
 
     if socket.assigns.search_available && String.length(query) in 3..256 do
-      {:noreply, socket |> assign(:active_query, true) |> start_lookup(:suggestions)}
-    else
-      {:noreply, socket}
-    end
-  end
+      lookups =
+        if socket.assigns.mode == :place, do: [:suggestions, :place_search], else: [:suggestions]
 
-  def handle_event("refine", %{"query" => query, "revision" => revision}, socket) do
-    if socket.assigns.mode == :place && current_query?(socket, query, revision) do
-      {:noreply, socket |> assign(:refining, true) |> start_lookup(:place_search)}
+      socket = assign(socket, active_query: true, refining: true, pending_lookups: lookups)
+      {:noreply, Enum.reduce(lookups, socket, &start_lookup(&2, &1))}
     else
       {:noreply, socket}
     end
@@ -214,7 +214,7 @@ defmodule HamsterTravelWeb.LocationInput do
          key when is_binary(key) <- params["key"],
          suggestion when not is_nil(suggestion) <-
            Enum.find(socket.assigns.suggestions, &(PlaceSuggestion.key(&1) == key)),
-         {:ok, form_params} <- decode_form(params["form"]) do
+         {:ok, form_params} <- decode_form(params["form"], socket.assigns.form_name) do
       socket.assigns.on_select.(%{
         suggestion: suggestion,
         mode: socket.assigns.mode,
@@ -243,8 +243,11 @@ defmodule HamsterTravelWeb.LocationInput do
     end
   end
 
-  def handle_async(kind, {:exit, _reason}, socket) when kind in [:suggestions, :place_search],
-    do: {:noreply, assign(socket, :refining, false)}
+  def handle_async(kind, {:exit, _reason}, socket) when kind in [:suggestions, :place_search] do
+    if kind in socket.assigns.pending_lookups,
+      do: {:noreply, apply_results(socket, kind, {:error, :provider_error})},
+      else: {:noreply, socket}
+  end
 
   defp current_query?(socket, query, revision) do
     socket.assigns.search_available && socket.assigns.active_query &&
@@ -262,7 +265,8 @@ defmodule HamsterTravelWeb.LocationInput do
       suggestions: [],
       prefix_results: [],
       full_results: [],
-      full_done: false,
+      pending_lookups: [],
+      lookup_failed: false,
       refining: false,
       searched: false,
       active_query: false,
@@ -287,6 +291,7 @@ defmodule HamsterTravelWeb.LocationInput do
 
   defp search_options(socket) do
     [
+      purpose: socket.assigns.purpose,
       bias: if(socket.assigns.worldwide, do: nil, else: socket.assigns.bias),
       country_codes: if(socket.assigns.worldwide, do: [], else: socket.assigns.country_codes),
       city: if(socket.assigns.worldwide, do: nil, else: socket.assigns.city),
@@ -297,29 +302,44 @@ defmodule HamsterTravelWeb.LocationInput do
 
   defp apply_results(socket, kind, {:ok, results}) do
     field = if kind == :place_search, do: :full_results, else: :prefix_results
-    socket = socket |> assign(field, results) |> assign(searched: true, error: false)
-
-    socket =
-      if kind == :place_search, do: assign(socket, full_done: true, refining: false), else: socket
+    socket = assign(socket, field, results)
 
     socket =
       if Enum.any?(results, &(&1.language == "en")),
         do: assign(socket, :preferred_language, "en"),
         else: socket
 
-    suggestions =
-      if socket.assigns.mode == :place,
-        do: PlaceSuggestion.merge(socket.assigns.full_results, socket.assigns.prefix_results),
-        else: results
-
-    assign(socket, :suggestions, suggestions)
+    complete_lookup(socket, kind)
   end
 
   defp apply_results(socket, kind, {:error, _}) do
-    socket =
-      if kind == :place_search, do: assign(socket, full_done: true, refining: false), else: socket
+    socket |> assign(:lookup_failed, true) |> complete_lookup(kind)
+  end
 
-    assign(socket, searched: true, error: socket.assigns.suggestions == [])
+  defp complete_lookup(socket, kind) do
+    pending = List.delete(socket.assigns.pending_lookups, kind)
+    socket = assign(socket, :pending_lookups, pending)
+
+    if pending == [] do
+      suggestions =
+        if socket.assigns.mode == :place,
+          do:
+            PlaceSuggestion.merge(
+              socket.assigns.full_results,
+              socket.assigns.prefix_results,
+              socket.assigns.purpose
+            ),
+          else: socket.assigns.prefix_results
+
+      assign(socket,
+        suggestions: suggestions,
+        refining: false,
+        searched: true,
+        error: socket.assigns.lookup_failed && suggestions == []
+      )
+    else
+      socket
+    end
   end
 
   defp suggestion_detail(suggestion, mode) do
@@ -382,14 +402,15 @@ defmodule HamsterTravelWeb.LocationInput do
     end)
   end
 
-  defp decode_form(encoded) when is_binary(encoded) and byte_size(encoded) <= 500_000 do
+  defp decode_form(encoded, form_name)
+       when is_binary(encoded) and byte_size(encoded) <= 500_000 do
     case Plug.Conn.Query.decode(encoded) do
-      %{"activity" => params} when is_map(params) -> {:ok, params}
+      %{^form_name => params} when is_map(params) -> {:ok, params}
       _ -> {:error, :invalid_form}
     end
   rescue
     Plug.Conn.InvalidQueryError -> {:error, :invalid_form}
   end
 
-  defp decode_form(_), do: {:error, :invalid_form}
+  defp decode_form(_, _), do: {:error, :invalid_form}
 end

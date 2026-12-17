@@ -40,7 +40,7 @@ WHERE payload ?& ARRAY['trips', 'backpacks']
 -- so a new foreign key halts the refresh for dependency review.
 -- Reset MCP write receipts with the travel data they describe; keep local OAuth credentials.
 TRUNCATE mcp_receipts, trips_tombstones, trip_participants, expenses, budget_category_food_settings,
-  budget_categories, notes, day_expenses, activities, transfers, accommodations, destinations,
+  budget_categories, notes, day_expenses, locations, activities, transfers, accommodations, destinations,
   trips, backpack_items, backpack_lists, backpacks RESTART IDENTITY;
 
 -- Geo IDs differ between installations. Keep existing reference rows and add missing ones.
@@ -97,20 +97,19 @@ SELECT format(
      jsonb_populate_recordset(NULL::%1$I, payload->%1$L) item',
   table_name
 )
-FROM unnest(ARRAY['accommodations', 'activities', 'day_expenses', 'notes', 'budget_categories',
+FROM unnest(ARRAY['accommodations', 'activities', 'locations', 'day_expenses', 'notes', 'budget_categories',
                   'budget_category_food_settings', 'expenses', 'backpack_lists', 'backpack_items'])
      WITH ORDINALITY AS tables(table_name, load_order)
 ORDER BY load_order
 \gexec
 
--- Activity location/provenance fields are included by jsonb_populate_recordset above.
 -- Preserve copied IDs and leave sequences ready for the next dev insert.
 DO $$
 DECLARE
   table_name text;
   next_id bigint;
 BEGIN
-  FOREACH table_name IN ARRAY ARRAY['destinations', 'accommodations', 'transfers', 'activities',
+  FOREACH table_name IN ARRAY ARRAY['destinations', 'accommodations', 'transfers', 'activities', 'locations',
                                    'day_expenses', 'notes', 'budget_categories',
                                    'budget_category_food_settings', 'expenses']
   LOOP

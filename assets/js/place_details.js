@@ -1,16 +1,18 @@
 export default {
-  ActivityPlaceDetails: {
+  PlaceDetails: {
     mounted() {
-      this.handleEvent('activity_place_details', details => {
+      this.handleEvent('place_details', details => {
         if (details.id !== this.el.id) return;
         const form = this.el.querySelector('form');
-        const field = name => form.elements.namedItem(`activity[${name}]`);
-        if (field('name').value !== details.name || field('address').value !== details.address) return;
+        const formName = this.el.dataset.placeForm || 'activity';
+        const field = name => form.elements.namedItem(`${formName}[${name}]`);
+        const address = form.elements.namedItem(`${formName}[location][address]`);
+        if (field('name').value !== details.name || address.value !== details.address) return;
         if (details.replacement_name) field('name').value = details.replacement_name;
         const link = field('link');
         if (details.website && !link.value.trim()) link.value = details.website;
         const editor = this.el.querySelector('[phx-hook="FormattedTextArea"]');
-        const pending = editor.dispatchEvent(new CustomEvent('hamster:fill-description', {
+        const pending = editor?.dispatchEvent(new CustomEvent('hamster:fill-description', {
           detail: details.description, cancelable: true,
         }));
         if (pending && details.description) {

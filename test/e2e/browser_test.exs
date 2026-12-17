@@ -34,6 +34,16 @@ defmodule HamsterTravelWeb.BrowserTest do
 
     def available?, do: true
 
+    def place_details("browser-hotel", _) do
+      Process.sleep(350)
+
+      {:ok,
+       %HamsterTravel.Places.PlaceDetails{
+         website: "https://hotel.example.com/",
+         opening_hours: "24/7"
+       }}
+    end
+
     def place_details("browser-japan", _) do
       {:ok,
        %HamsterTravel.Places.PlaceDetails{
@@ -54,15 +64,29 @@ defmodule HamsterTravelWeb.BrowserTest do
        }}
     end
 
-    def search_places("Reorder", _),
-      do: {:ok, [%{place() | name: "Popular place", provider_id: "popular", importance: 1.0}]}
+    def search_places("Reorder", _) do
+      Process.sleep(650)
+      {:ok, [%{place() | name: "Popular place", provider_id: "popular", importance: 1.0}]}
+    end
+
+    def search_places("Late prefix", _),
+      do: {:ok, [%{place() | name: "Full match", provider_id: "full", importance: 1.0}]}
 
     def search_places(query, options), do: suggest_places(query, options)
+
+    def suggest_places("Late prefix", _) do
+      Process.sleep(650)
+      {:ok, [place()]}
+    end
 
     def suggest_places("Elsewhere", options) do
       if options[:country_codes] == [],
         do: {:ok, [%{place() | name: "Elsewhere Museum", provider_id: "elsewhere"}]},
         else: {:ok, []}
+    end
+
+    def suggest_places("Hilton", _) do
+      {:ok, [hotel(), %{place() | name: "Cafe Hilton", importance: 1.0}]}
     end
 
     def suggest_places("error", _), do: {:error, :provider_error}
@@ -124,8 +148,22 @@ defmodule HamsterTravelWeb.BrowserTest do
     end
 
     def suggest_places(_, _), do: {:ok, [place()]}
+    def suggest_addresses("6-6-2", _), do: {:ok, [%{hotel() | kind: "building"}]}
     def suggest_addresses("missing address", _), do: {:ok, []}
     def suggest_addresses(_, _), do: {:ok, [%{place() | kind: "building"}]}
+
+    defp hotel do
+      %HamsterTravel.Places.PlaceSuggestion{
+        name: "Hilton Tokyo",
+        address: "6-6-2 Nishi-Shinjuku, Tokyo",
+        lat: 35.692,
+        lon: 139.691,
+        kind: "amenity",
+        provider_id: "browser-hotel",
+        category: "accommodation.hotel",
+        address_details: "Nishi-Shinjuku, Tokyo, Japan"
+      }
+    end
 
     defp place do
       %HamsterTravel.Places.PlaceSuggestion{
@@ -154,7 +192,7 @@ defmodule HamsterTravelWeb.BrowserTest do
     base_url = start_browser_server!()
 
     {output, status} =
-      System.cmd("npm", ["test", "--", "places.spec.cjs"],
+      System.cmd("npm", ["test", "--", "places.spec.cjs", "hotels.spec.cjs"],
         cd: __DIR__,
         stderr_to_stdout: true,
         env: [
@@ -167,21 +205,38 @@ defmodule HamsterTravelWeb.BrowserTest do
 
     assert status == 0, output
     IO.write(output)
+    hotels = Planning.list_accommodations(trip)
+    assert length(hotels) == 4
+    assert Enum.count(hotels, &is_nil(&1.location)) == 1
+    guesthouse = Enum.find(hotels, &(&1.name == "Free-text guesthouse"))
+    assert guesthouse.location.address == "Our host will send directions"
+    assert is_nil(guesthouse.location.lat)
+
+    assert Enum.any?(
+             hotels,
+             &(&1.name == "Our hotel room - confirmed" && &1.location.lat == 35.692 &&
+                 &1.note =~ "Late arrival: updated family room." &&
+                 &1.expense.price == Money.new(:EUR, "275"))
+           )
+
     activities = Planning.list_activities(trip)
     enriched = Enum.find(activities, &(&1.name == "Enriched visit"))
     assert enriched.description =~ "The Louvre is a museum in Paris."
     assert enriched.description =~ "Opening hours"
     assert enriched.link == "https://www.louvre.fr/"
-    [place, address, free_text] = Enum.reject(activities, &(&1.id == enriched.id))
-    assert place.name == "Museum with kids"
-    assert place.location_source == :geoapify_place
-    assert place.lat == 48.86
-    assert place.description =~ "Keep my notes"
-    assert place.expense.price == Money.new(:EUR, "45")
+    walk = Enum.find(activities, &(&1.name == "Family walk"))
+    assert walk.location.address == "Meet at the main entrance"
+    assert is_nil(walk.location.lat)
+    [place, address, free_text] = Enum.reject(activities, &(&1.id in [enriched.id, walk.id]))
+    assert place.name == "Family museum visit"
+    assert place.location.location_source == :geoapify_place
+    assert place.location.lat == 48.86
+    assert place.description =~ "Tickets booked for the morning."
+    assert place.expense.price == Money.new(:EUR, "55")
     assert address.name == "Picnic"
-    assert address.location_source == :geoapify_address
+    assert address.location.location_source == :geoapify_address
     assert free_text.name == "Beach afternoon"
-    assert is_nil(free_text.lat)
+    assert is_nil(free_text.location)
   end
 
   test "Chromium trip workflows" do

@@ -7,6 +7,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   alias HamsterTravel.{Places, Planning}
   alias HamsterTravel.Places.PlaceSuggestion
+  alias HamsterTravel.Planning.Location
   alias HamsterTravelWeb.{FormSubmission, LocationInput}
   alias HamsterTravelWeb.Planning.{ActivityPlaceDetails, ExpenseForm}
 
@@ -18,12 +19,10 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
   attr :can_edit, :boolean, default: false
   attr :position, :integer, default: nil
 
-  @location_fields ~w(lat lon location_source location_provider_id location_attribution)
-
   @impl true
   def render(assigns) do
     ~H"""
-    <div id={"activity-place-details-#{@id}"} phx-hook="ActivityPlaceDetails">
+    <div id={"activity-place-details-#{@id}"} phx-hook="PlaceDetails">
       <.form
         id={"activity-form-#{@id}"}
         for={@form}
@@ -94,7 +93,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
             <.live_component
               module={LocationInput}
               id={"activity-address-location-#{@id}"}
-              field={@form[:address]}
+              field={@location_form[:address]}
               mode={:address}
               bias={@location_bias}
               country_codes={@location_country_codes}
@@ -165,11 +164,12 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
   def update(%{location_selected: selection}, socket) do
     if socket.assigns.can_edit do
       %{suggestion: suggestion, mode: mode, params: params} = selection
-      params = Map.drop(params, @location_fields) |> Map.put("address", suggestion.address)
       params = if mode == :place, do: Map.put(params, "name", suggestion.name), else: params
 
       location =
         Map.put(PlaceSuggestion.location_attrs(suggestion, mode), "address", suggestion.address)
+
+      params = Map.put(params, "location", location)
 
       socket = socket |> cancel_async(:place_details) |> assign(:details_loading, false)
       socket = assign(socket, :selected_location, location)
@@ -182,7 +182,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   def update(assigns, socket) do
     identity = {assigns.action, assigns[:activity] && assigns.activity.id, assigns.id}
-    {bias, countries, city} = location_context(assigns.trip, assigns.day_index)
+    {bias, countries, city} = Location.context(assigns.trip, assigns.day_index)
     initialize? = socket.assigns[:form_identity] != identity
 
     socket =
@@ -242,16 +242,19 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
   defp maybe_load_existing_details(
          %{assigns: %{action: :edit, can_edit: true, activity: activity}} = socket
        ) do
-    if activity.location_source == :geoapify_place && is_binary(activity.location_provider_id) do
-      suggestion = %PlaceSuggestion{
-        name: activity.name,
-        address: activity.address,
-        provider_id: activity.location_provider_id
-      }
+    case activity.location do
+      %{location_source: :geoapify_place, location_provider_id: id} = location
+      when is_binary(id) ->
+        suggestion = %PlaceSuggestion{
+          name: activity.name,
+          address: location.address,
+          provider_id: id
+        }
 
-      maybe_load_details(socket, suggestion, :place, rename?: false)
-    else
-      socket
+        maybe_load_details(socket, suggestion, :place, rename?: false)
+
+      _ ->
+        socket
     end
   end
 
@@ -284,9 +287,10 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   defp current_details_selection?(socket, identity, suggestion) do
     form = socket.assigns.form
+    location_form = socket.assigns.location_form
 
     identity == socket.assigns.form_identity && form[:name].value == suggestion.name &&
-      form[:address].value == suggestion.address && socket.assigns.can_edit
+      location_form[:address].value == suggestion.address && socket.assigns.can_edit
   end
 
   defp apply_details(socket, suggestion, details, fill_description?, fill_link?, fill_name?) do
@@ -308,7 +312,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
     socket
     |> change_form(params)
-    |> push_event("activity_place_details", %{
+    |> push_event("place_details", %{
       id: "activity-place-details-#{socket.assigns.id}",
       name: suggestion.name,
       replacement_name: name,
@@ -351,7 +355,10 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
 
   defp change_form(socket, params) do
     location = socket.assigns.selected_location
-    location = if location && params["address"] == location["address"], do: location
+
+    location =
+      if location && get_in(params, ["location", "address"]) == location["address"], do: location
+
     socket = assign(socket, :selected_location, location)
     params = prepare_params(socket, params) |> default_blank_cost()
 
@@ -365,52 +372,28 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
   end
 
   defp prepare_params(socket, params) do
-    params =
-      params
-      |> Map.drop(@location_fields)
-      |> ExpenseForm.preserve_unknown_cost(socket.assigns[:activity])
+    params = ExpenseForm.preserve_unknown_cost(params, socket.assigns[:activity])
+    location = Map.take(params["location"] || %{}, ["address"])
 
-    case socket.assigns.selected_location do
-      %{"address" => address} = location ->
-        if address == params["address"],
-          do: Map.merge(params, Map.delete(location, "address")),
-          else: params
+    address = location["address"]
 
-      _ ->
-        params
-    end
-  end
-
-  defp location_context(%{destinations: destinations}, day) when is_list(destinations) do
-    current = Enum.filter(destinations, &(&1.start_day <= day && &1.end_day >= day))
-    scope = if current == [], do: destinations, else: current
-
-    cities =
-      scope
-      |> Enum.flat_map(fn
-        %{city: %{lat: lat, lon: lon, country_code: country, name: name}} ->
-          [{lat, lon, country, name}]
-
-        _ ->
-          []
-      end)
-      |> Enum.uniq()
-
-    countries = cities |> Enum.map(&elem(&1, 2)) |> Enum.reject(&is_nil/1) |> Enum.uniq()
-
-    {bias, city} =
-      case cities do
-        [{lat, lon, _, name}] -> {{lat, lon}, name}
-        _ -> {nil, nil}
+    location =
+      case socket.assigns.selected_location do
+        %{"address" => ^address} = selected -> selected
+        _ -> location
       end
 
-    {bias, countries, city}
+    Map.put(params, "location", location)
   end
 
-  defp location_context(_, _), do: {nil, [], nil}
-
   defp assign_form(socket, %Ecto.Changeset{} = changeset) do
-    assign(socket, :form, to_form(changeset))
+    location =
+      Ecto.Changeset.get_assoc(changeset, :location) || Location.changeset(%Location{}, %{})
+
+    assign(socket,
+      form: to_form(changeset),
+      location_form: to_form(location, as: "activity[location]")
+    )
   end
 
   defp default_blank_cost(%{"expense" => %{"price" => %{"amount" => amount}}} = params)

@@ -89,7 +89,7 @@ defmodule HamsterTravel.PlanningFixtures do
       |> Enum.into(%{
         name: "Grand Hotel Vienna",
         link: "https://example.com/hotel",
-        address: "123 Main Street, Vienna",
+        location: %{address: "123 Main Street, Vienna"},
         note: "Great location near the city center",
         start_day: 0,
         end_day: 2,
@@ -158,7 +158,7 @@ defmodule HamsterTravel.PlanningFixtures do
         day_index: 0,
         priority: 2,
         link: "https://example.com/museum",
-        address: "Museum Street 1",
+        location: %{address: "Museum Street 1"},
         description: "A very nice museum",
         expense: %{
           price: Money.new(:EUR, 2000),

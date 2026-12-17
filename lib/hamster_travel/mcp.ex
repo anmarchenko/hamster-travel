@@ -369,7 +369,13 @@ defmodule HamsterTravel.Mcp do
          else: attrs
 
     validate_city_ids(attrs)
-    attrs
+
+    if item["type"] in ~w(activity accommodation) && Map.has_key?(attrs, "address") do
+      {address, attrs} = Map.pop(attrs, "address")
+      Map.put(attrs, "location", %{"address" => address})
+    else
+      attrs
+    end
   end
 
   defp protect_text(attrs, nil), do: attrs

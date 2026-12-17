@@ -9,7 +9,6 @@ const LocationInput = {
       if (this.composing || !this.connected || this.el.dataset.searchEnabled !== 'true' ||
           document.body.hasAttribute('data-offline-readonly')) return;
       clearTimeout(this.timer);
-      clearTimeout(this.fullTimer);
       this.revision += 1;
       this.close();
       const query = this.input.value;
@@ -18,13 +17,6 @@ const LocationInput = {
       if (query.length < 3) suggest();
       else {
         this.timer = setTimeout(suggest, 300);
-        if (this.el.dataset.refineEnabled === 'true') {
-          this.fullTimer = setTimeout(() => {
-            if (this.connected && document.activeElement === this.input) {
-              this.pushEventTo(this.el, 'refine', { query, revision });
-            }
-          }, 1100);
-        }
       }
     };
     this.onKeydown = (event) => {
@@ -64,7 +56,6 @@ const LocationInput = {
     this.onCompositionStart = () => {
       this.composing = true;
       clearTimeout(this.timer);
-      clearTimeout(this.fullTimer);
     };
     this.onCompositionEnd = () => { this.composing = false; this.onInput(); };
     this.onOffline = () => this.dismiss();
@@ -108,7 +99,7 @@ const LocationInput = {
   },
   dismiss() {
     clearTimeout(this.timer);
-    clearTimeout(this.fullTimer);
+
     this.close();
     if (this.connected && this.el.dataset.searchEnabled === 'true') this.pushEventTo(this.el, 'dismiss', {});
   },
@@ -127,7 +118,7 @@ const LocationInput = {
   select(option, key = option?.dataset.locationKey) {
     if (!option || !this.connected || document.body.hasAttribute('data-offline-readonly')) return;
     clearTimeout(this.timer);
-    clearTimeout(this.fullTimer);
+
     const query = this.input.value;
     const form = new URLSearchParams(new FormData(this.input.form)).toString();
     this.pushEventTo(this.el, 'select_location', {
@@ -136,11 +127,11 @@ const LocationInput = {
     this.close();
     this.input.focus();
   },
-  disconnected() { this.connected = false; clearTimeout(this.timer); clearTimeout(this.fullTimer); this.close(); },
+  disconnected() { this.connected = false; clearTimeout(this.timer); this.close(); },
   reconnected() { this.connected = true; this.close(); },
   destroyed() {
     clearTimeout(this.timer);
-    clearTimeout(this.fullTimer);
+
     this.input.removeEventListener('input', this.onInput);
     this.input.removeEventListener('keydown', this.onKeydown);
     this.el.removeEventListener('focusout', this.onBlur);

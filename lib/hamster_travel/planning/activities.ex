@@ -44,6 +44,7 @@ defmodule HamsterTravel.Planning.Activities do
 
   def update_activity(%Activity{} = activity, attrs) do
     activity
+    |> preloading()
     |> Activity.changeset(attrs)
     |> Repo.update()
     |> Common.preload_after_db_call(&preloading(&1))
@@ -61,7 +62,7 @@ defmodule HamsterTravel.Planning.Activities do
   end
 
   def change_activity(%Activity{} = activity, attrs \\ %{}) do
-    Activity.changeset(activity, attrs)
+    activity |> preloading() |> Activity.changeset(attrs)
   end
 
   def delete_activity(%Activity{} = activity) do
@@ -97,7 +98,7 @@ defmodule HamsterTravel.Planning.Activities do
   end
 
   def preloading_query do
-    [:expense]
+    [:expense, :location]
   end
 
   defp validate_activity_belongs_to_trip(activity, %Trip{activities: activities}) do

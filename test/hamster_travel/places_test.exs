@@ -136,6 +136,37 @@ defmodule HamsterTravel.PlacesTest do
            })
   end
 
+  test "hotel search has its own category policy for prefix and full queries" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      Req.Test.json(conn, %{
+        "results" => [
+          %{
+            "name" => "Hilton Tokyo",
+            "formatted" => "Tokyo",
+            "category" => "accommodation.hotel"
+          },
+          %{
+            "name" => "Family hostel",
+            "formatted" => "Tokyo",
+            "category" => "accommodation.hostel"
+          },
+          %{
+            "name" => "Tokyo Station",
+            "formatted" => "Tokyo",
+            "category" => "public_transport.train"
+          },
+          %{"name" => "Cafe Hilton", "formatted" => "Tokyo", "category" => "catering.cafe"}
+        ]
+      })
+    end)
+
+    for operation <- [:suggest_places, :search_places] do
+      assert {:ok, hotels} = apply(Places, operation, ["Hilton", [purpose: :accommodation]])
+      assert Enum.map(hotels, & &1.name) == ["Hilton Tokyo", "Family hostel"]
+      assert {:ok, [%{name: "Cafe Hilton"}]} = apply(Places, operation, ["Hilton", []])
+    end
+  end
+
   test "no credentials, short queries, and invalid input never require a provider request" do
     config = Keyword.put(Application.get_env(:hamster_travel, :places), :api_key, nil)
     Application.put_env(:hamster_travel, :places, config)

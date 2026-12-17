@@ -70,10 +70,14 @@ COPY (
       SELECT to_jsonb(t) || jsonb_build_object('note', regexp_replace(t.note, pattern, '', 'gi'))
       FROM selected_transfers t CROSS JOIN image_tag
     ),
-    -- to_jsonb preserves optional place coordinates and attribution without a separate lookup.
     'activities', ARRAY(
       SELECT to_jsonb(a) || jsonb_build_object('description', regexp_replace(a.description, pattern, '', 'gi'))
       FROM activities a CROSS JOIN image_tag WHERE trip_id IN (SELECT id FROM visible_trips)
+    ),
+    'locations', ARRAY(
+      SELECT to_jsonb(l) FROM locations l
+      WHERE activity_id IN (SELECT id FROM activities WHERE trip_id IN (SELECT id FROM visible_trips))
+        OR accommodation_id IN (SELECT id FROM accommodations WHERE trip_id IN (SELECT id FROM visible_trips))
     ),
     'day_expenses', ARRAY(
       SELECT to_jsonb(d) FROM day_expenses d WHERE trip_id IN (SELECT id FROM visible_trips)

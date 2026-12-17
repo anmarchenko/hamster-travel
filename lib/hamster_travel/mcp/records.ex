@@ -2,6 +2,7 @@ defmodule HamsterTravel.Mcp.Records do
   @moduledoc false
   alias HamsterTravel.Mcp.Markdown
   alias HamsterTravel.Planning
+  alias HamsterTravel.Planning.Location
 
   @spec entities() :: map()
   def entities do
@@ -31,7 +32,9 @@ defmodule HamsterTravel.Mcp.Records do
 
   @spec section_fields(atom()) :: [atom()]
   def section_fields(:destinations), do: ~w(id city_id start_day end_day)a
-  def section_fields(:accommodations), do: ~w(id name link address note start_day end_day)a
+
+  def section_fields(:accommodations),
+    do: ~w(id name link note start_day end_day)a
 
   def section_fields(:transfers),
     do:
@@ -39,8 +42,7 @@ defmodule HamsterTravel.Mcp.Records do
       vessel_number carrier departure_station arrival_station)a
 
   def section_fields(:activities),
-    do:
-      ~w(id name day_index priority link address description rank lat lon location_source location_provider_id location_attribution)a
+    do: ~w(id name day_index priority link description rank)a
 
   def section_fields(:notes), do: ~w(id title text rank)a
   def section_fields(:day_expenses), do: ~w(id name link day_index rank)a
@@ -83,6 +85,7 @@ defmodule HamsterTravel.Mcp.Records do
 
     record
     |> Map.take(fields)
+    |> add_location(record)
     |> add_cost(record)
     |> add_city(record)
     |> compact()
@@ -127,6 +130,11 @@ defmodule HamsterTravel.Mcp.Records do
     |> then(&:crypto.hash(:sha256, &1))
     |> Base.encode16(case: :lower)
   end
+
+  defp add_location(result, %{location: %Location{} = location}),
+    do: Map.merge(result, Map.take(location, Location.fields()))
+
+  defp add_location(result, _record), do: result
 
   defp add_cost(result, %{price: %Money{} = price}), do: Map.put(result, :cost, money(price))
 
