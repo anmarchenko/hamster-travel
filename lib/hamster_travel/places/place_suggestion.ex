@@ -15,7 +15,9 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
     :lon,
     :provider_id,
     :kind,
-    provider: "geoapify"
+    provider: "geoapify",
+    aliases: [],
+    airport_codes: []
   ]
 
   @type t :: %__MODULE__{
@@ -31,7 +33,9 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
           lon: float() | nil,
           provider_id: String.t() | nil,
           kind: String.t() | nil,
-          provider: String.t()
+          provider: String.t(),
+          aliases: [String.t()],
+          airport_codes: [String.t()]
         }
 
   @doc "Stable candidate identity, including when a full-query result changes list order."
@@ -45,93 +49,46 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
     |> Base.url_encode64(padding: false)
   end
 
+  @doc "Prefixes selected airport names with their verified IATA code, falling back to ICAO."
+  @spec selected_name(t(), atom()) :: String.t()
+  def selected_name(suggestion, :airport) do
+    code =
+      Enum.find(suggestion.airport_codes, &(String.length(&1) == 3)) ||
+        List.first(suggestion.airport_codes)
+
+    if code && !Regex.match?(~r/^#{code}\b/i, suggestion.name),
+      do: "#{code} — #{suggestion.name}",
+      else: suggestion.name
+  end
+
+  def selected_name(suggestion, _purpose), do: suggestion.name
+
   @doc "Merge exact-query and prefix candidates without merging different nearby entities."
-  @spec merge([t()], [t()], :activity | :accommodation) :: [t()]
-  def merge(full, prefix, purpose \\ :activity) do
-    (full ++ prefix)
-    |> Enum.with_index()
-    |> Enum.sort_by(fn {suggestion, index} ->
-      # Preserve provider relevance between places with similarly small importance scores.
-      {category_priority(suggestion, purpose), distant?(suggestion.distance),
-       -Float.round((suggestion.importance || 0) / 1, 2), -confidence_rank(suggestion.confidence),
-       index}
-    end)
-    |> Enum.uniq_by(fn {suggestion, _index} -> key(suggestion) end)
-    |> Enum.uniq_by(fn {suggestion, _index} -> display_key(suggestion) end)
-    |> Enum.take(5)
-    |> Enum.map(&elem(&1, 0))
-  end
+  @spec merge([t()], [t()], atom()) :: [t()]
+  def merge(full, prefix, purpose \\ :activity),
+    do: HamsterTravel.Places.SearchRanking.merge(full, prefix, purpose)
 
-  defp category_priority(suggestion, :accommodation) do
-    if String.starts_with?(suggestion.category || "", "accommodation"), do: 0, else: 1
-  end
+  @doc "Ranks a query's combined candidates with the policy for its search purpose."
+  @spec merge([t()], [t()], atom(), keyword()) :: [t()]
+  def merge(full, prefix, purpose, options) do
+    case options[:query] do
+      query when is_binary(query) and query != "" ->
+        HamsterTravel.Places.SearchRanking.rank(full ++ prefix, purpose, options)
 
-  defp category_priority(_, _), do: 0
-
-  defp distant?(distance), do: is_number(distance) && distance > 50_000
-  defp confidence_rank(value) when is_number(value) and value > 0, do: 1
-  defp confidence_rank(_), do: 0
-
-  defp display_key(suggestion) do
-    if valid_point?(suggestion) do
-      {suggestion.provider, String.downcase(suggestion.name), suggestion.kind, suggestion.lat,
-       suggestion.lon}
-    else
-      key(suggestion)
+      _ ->
+        merge(full, prefix, purpose)
     end
   end
 
   @doc "Filters accommodation and transport locations from activity suggestions."
   @spec activity_place?(t()) :: boolean()
-  def activity_place?(suggestion) do
-    categories =
-      (suggestion.category || "")
-      |> String.downcase()
-      |> String.split(";", trim: true)
-      |> Enum.map(&String.trim/1)
-
-    excluded = ~w(accommodation airport public_transport.train public_transport.subway
-      public_transport.light_rail public_transport.monorail public_transport.platform)
-
-    excluded_category? =
-      Enum.any?(categories, fn category ->
-        Enum.any?(excluded, &(category == &1 || String.starts_with?(category, &1 <> ".")))
-      end)
-
-    unclassified? = Enum.all?(categories, &(&1 in ["building", "building.transportation"]))
-
-    !excluded_category? && !(unclassified? && accommodation_or_station_name?(suggestion.name))
-  end
+  def activity_place?(suggestion),
+    do: HamsterTravel.Places.ActivitySearch.allowed?(suggestion, :activity)
 
   @doc "Selects place categories appropriate to the form's search purpose."
-  @spec allowed_for?(t(), :activity | :accommodation | :address) :: boolean()
-  def allowed_for?(_suggestion, :address), do: true
-  def allowed_for?(suggestion, :activity), do: activity_place?(suggestion)
-
-  def allowed_for?(suggestion, :accommodation) do
-    categories = String.split(suggestion.category || "", ";", trim: true)
-
-    categories == [] ||
-      Enum.any?(categories, fn category ->
-        category = String.trim(category)
-
-        category in ["building", "building.accommodation", "accommodation"] ||
-          String.starts_with?(category, "accommodation.")
-      end)
-  end
-
-  # Search responses sometimes omit categories. Use the supported display names as a fallback;
-  # an explicitly categorized museum, restaurant, or shop keeps its category's meaning.
-  defp accommodation_or_station_name?(name) do
-    patterns = [
-      ~r/\b(?:hotel|hostel|motel|airport|airfield|aerodrome)\b/iu,
-      ~r/\bstation(?:\s*$|\s*;|\s+(?:exit|entrance|platform|terminal)\b)/iu,
-      ~r/(?:^|\s)(?:аэропорт|аэродром|отель|гостиница|хостел|мотель|вокзал)(?:\s|$|[;,.])/iu,
-      ~r/(?:^|\s)станция\s+метро(?:\s|$)/iu
-    ]
-
-    Enum.any?(patterns, &Regex.match?(&1, name))
-  end
+  @spec allowed_for?(t(), atom()) :: boolean()
+  def allowed_for?(suggestion, purpose),
+    do: HamsterTravel.Places.SearchPolicy.for_purpose(purpose).allowed?(suggestion, purpose)
 
   @doc "Detects a provider name using a script outside the supported display languages."
   @spec needs_name_fallback?(String.t() | nil, String.t()) :: boolean()
@@ -168,6 +125,8 @@ defmodule HamsterTravel.Places.PlaceSuggestion do
     }
   end
 
-  defp valid_point?(%{lat: lat, lon: lon}),
+  @doc "Checks whether both optional coordinates form a valid point."
+  @spec valid_point?(t()) :: boolean()
+  def valid_point?(%{lat: lat, lon: lon}),
     do: is_number(lat) && is_number(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180
 end

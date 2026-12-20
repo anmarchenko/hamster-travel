@@ -2,7 +2,7 @@ defmodule HamsterTravel.Planning.Transfer do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias HamsterTravel.Planning.Common
+  alias HamsterTravel.Planning.{Common, Location}
 
   @transport_modes ~w(flight train bus car taxi boat)
 
@@ -24,6 +24,13 @@ defmodule HamsterTravel.Planning.Transfer do
     belongs_to(:trip, HamsterTravel.Planning.Trip, type: :binary_id)
     belongs_to(:departure_city, HamsterTravel.Geo.City, type: :id)
     belongs_to(:arrival_city, HamsterTravel.Geo.City, type: :id)
+
+    has_one(:departure_location, Location,
+      foreign_key: :departure_transfer_id,
+      on_replace: :delete
+    )
+
+    has_one(:arrival_location, Location, foreign_key: :arrival_transfer_id, on_replace: :delete)
     has_one(:expense, HamsterTravel.Planning.Expense)
 
     timestamps()
@@ -56,6 +63,8 @@ defmodule HamsterTravel.Planning.Transfer do
       :departure_city_id,
       :arrival_city_id
     ])
+    |> cast_endpoint(:departure)
+    |> cast_endpoint(:arrival)
     |> Common.cast_expense()
     |> validate_required([
       :transport_mode,
@@ -68,6 +77,21 @@ defmodule HamsterTravel.Planning.Transfer do
     ])
     |> validate_inclusion(:transport_mode, @transport_modes)
     |> validate_number(:day_index, greater_than_or_equal_to: 0)
+  end
+
+  defp cast_endpoint(changeset, endpoint) do
+    association = :"#{endpoint}_location"
+    station = :"#{endpoint}_station"
+    city = :"#{endpoint}_city_id"
+
+    if Map.has_key?(changeset.params, Atom.to_string(association)) do
+      Location.cast_location(changeset, association)
+    else
+      if changed?(changeset, station) || changed?(changeset, city) ||
+           changed?(changeset, :transport_mode),
+         do: put_assoc(changeset, association, nil),
+         else: changeset
+    end
   end
 
   # Convert time strings to datetime with anchored date

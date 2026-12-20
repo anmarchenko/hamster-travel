@@ -10,6 +10,7 @@ defmodule HamsterTravelWeb.Planning.Transfer do
   alias HamsterTravelWeb.Cldr, as: Formatters
 
   import HamsterTravelWeb.Icons.{Airplane, Bus, Car, Ship, Taxi, Train}
+  import PetalComponents.Tooltip, only: [tooltip: 1]
 
   attr :currency_options, :list, required: true
   attr(:transfer, Transfer, required: true)
@@ -41,49 +42,60 @@ defmodule HamsterTravelWeb.Planning.Transfer do
     ~H"""
     <div
       class={[
-        "flex flex-col gap-y-1 rounded-sm p-0 transition-colors duration-200 sm:p-2",
+        "flex flex-col gap-y-1 rounded-sm p-0 transition-colors duration-200 sm:p-1",
         @can_edit &&
           "draggable-transfer cursor-grab hover:bg-gray-50 dark:hover:bg-gray-800 active:cursor-grabbing"
       ]}
       data-transfer-id={@transfer.id}
     >
-      <.inline>
-        <.transfer_icon type={@transfer.transport_mode} />
-        {@transfer.vessel_number}
-        {@transfer.carrier}
+      <div class="flex items-start gap-2 text-sm">
+        <span class="shrink-0"><.transfer_icon type={@transfer.transport_mode} /></span>
+        <div class="flex min-w-0 flex-wrap items-baseline gap-x-1.5 wrap-anywhere">
+          <span :if={@transfer.vessel_number} class="font-medium">{@transfer.vessel_number}</span>
+          <span :if={@transfer.carrier} class="text-gray-600 dark:text-gray-400">{@transfer.carrier}</span>
+        </div>
         <.money_display
           :if={@transfer.expense}
           money={@transfer.expense.price}
           display_currency={@display_currency}
+          class="ml-auto shrink-0"
         />
         <.edit_delete_buttons
           :if={@can_edit}
-          class="ml-auto"
+          class={is_nil(@transfer.expense) && "ml-auto"}
           edit_target={@myself}
           delete_target={@myself}
           delete_confirm={gettext("Are you sure you want to delete this transfer from your trip?")}
         />
-      </.inline>
-      <div class="flex flex-row text-lg mt-2">
-        <div class="flex flex-col gap-y-2 pr-6 border-r-2 font-medium">
-          <div>{Formatters.format_time(@transfer.departure_time)}</div>
-          <div>{Formatters.format_time(@transfer.arrival_time)}</div>
+      </div>
+      <div class="grid grid-cols-[auto_minmax(0,1fr)] text-base">
+        <div class="pr-3 pb-0.5 border-r border-gray-300 dark:border-gray-600 font-medium tabular-nums whitespace-nowrap">
+          {Formatters.format_time(@transfer.departure_time)}
         </div>
-        <div class="flex flex-col pl-6 gap-y-2">
-          <div>
-            {Geo.city_name(@transfer.departure_city)}
-            <.station station={@transfer.departure_station} />
-          </div>
-          <div>
-            {Geo.city_name(@transfer.arrival_city)}
-            <.station station={@transfer.arrival_station} />
-          </div>
+        <div class="pl-3 pb-0.5 min-w-0 wrap-anywhere" data-transfer-endpoint="departure">
+          <.endpoint
+            id={"transfer-#{@transfer.id}-departure-station"}
+            mode={@transfer.transport_mode}
+            city={Geo.city_name(@transfer.departure_city)}
+            station={@transfer.departure_station}
+          />
+        </div>
+        <div class="pr-3 border-r border-gray-300 dark:border-gray-600 font-medium tabular-nums whitespace-nowrap">
+          {Formatters.format_time(@transfer.arrival_time)}
+        </div>
+        <div class="pl-3 min-w-0 wrap-anywhere" data-transfer-endpoint="arrival">
+          <.endpoint
+            id={"transfer-#{@transfer.id}-arrival-station"}
+            mode={@transfer.transport_mode}
+            city={Geo.city_name(@transfer.arrival_city)}
+            station={@transfer.arrival_station}
+          />
         </div>
       </div>
 
-      <.note :if={formatted_text_present?(@transfer.note)} class="!mt-1">
-        <.formatted_text text={@transfer.note} />
-      </.note>
+      <div :if={formatted_text_present?(@transfer.note)} class="text-gray-600 dark:text-gray-400">
+        <.formatted_text text={@transfer.note} class="[&_p]:leading-snug [&_p:last-child]:mb-0" />
+      </div>
     </div>
     """
   end
@@ -157,14 +169,54 @@ defmodule HamsterTravelWeb.Planning.Transfer do
     """
   end
 
-  defp station(assigns) do
-    if assigns.station do
-      ~H"""
-      ({@station})
-      """
-    else
-      ~H"""
-      """
+  attr :id, :string, required: true
+  attr :mode, :string, required: true
+  attr :city, :string, required: true
+  attr :station, :string, default: nil
+
+  defp endpoint(%{station: station} = assigns)
+       when is_binary(station) and station != "" do
+    assigns =
+      assign(assigns, :airport_code, if(assigns.mode == "flight", do: airport_code(station)))
+
+    ~H"""
+    <.tooltip
+      id={@id}
+      label={@station}
+      class="block"
+      content_class="left-0 translate-x-0 max-w-full"
+      arrow={false}
+    >
+      <button
+        type="button"
+        aria-describedby={@id}
+        class="inline-flex max-w-full flex-wrap items-baseline gap-x-1.5 cursor-help rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+      >
+        <span data-transfer-city>
+          {@city}
+        </span>
+        <span
+          :if={@airport_code}
+          data-airport-code
+          class="text-xs text-gray-600 dark:text-gray-400"
+        >
+          {@airport_code}
+        </span>
+      </button>
+    </.tooltip>
+    """
+  end
+
+  defp endpoint(assigns) do
+    ~H"""
+    {@city}
+    """
+  end
+
+  defp airport_code(station) do
+    case Regex.run(~r/^([A-Z]{3,4}) — /, station, capture: :all_but_first) do
+      [code] -> code
+      _ -> nil
     end
   end
 end

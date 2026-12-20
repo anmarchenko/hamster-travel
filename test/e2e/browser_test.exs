@@ -64,17 +64,59 @@ defmodule HamsterTravelWeb.BrowserTest do
        }}
     end
 
-    def search_places("Reorder", _) do
+    def search_places("Louvre collection", _) do
       Process.sleep(650)
-      {:ok, [%{place() | name: "Popular place", provider_id: "popular", importance: 1.0}]}
+      {:ok, [%{place() | name: "Louvre Collection", provider_id: "popular", importance: 1.0}]}
     end
 
-    def search_places("Late prefix", _),
-      do: {:ok, [%{place() | name: "Full match", provider_id: "full", importance: 1.0}]}
+    def search_places("Louvre exhibitions", _),
+      do: {:ok, [%{place() | name: "Louvre Exhibitions", provider_id: "full", importance: 1.0}]}
 
     def search_places(query, options), do: suggest_places(query, options)
 
-    def suggest_places("Late prefix", _) do
+    def suggest_places(query, options)
+        when query in [
+               "BER",
+               "FRA",
+               "Berlin Hbf",
+               "Frankfurt Hbf",
+               "Berlin ZOB",
+               "Ferry terminal",
+               "Port terminal"
+             ] do
+      {name, category} =
+        case options[:purpose] do
+          :airport ->
+            {if(query == "BER", do: "Berlin Brandenburg Airport", else: "Frankfurt Airport"),
+             "airport.international"}
+
+          :train_station ->
+            {query <> " station", "public_transport.train"}
+
+          :bus_station ->
+            {"Berlin Central Bus Station", "public_transport.bus"}
+
+          :ferry_terminal ->
+            if query == "Port terminal",
+              do: {"City Harbour", "maritime.marina"},
+              else: {"City Ferry Terminal", "public_transport.ferry"}
+        end
+
+      {:ok,
+       [
+         %{
+           place()
+           | name: name,
+             address: "NEVER DISPLAY THIS ADDRESS",
+             category: category,
+             provider_id: query,
+             aliases: [query],
+             airport_codes: if(options[:purpose] == :airport, do: [query], else: [])
+         }
+       ]}
+    end
+
+    def suggest_places("Louvre exhibitions", _) do
       Process.sleep(650)
       {:ok, [place()]}
     end
@@ -83,6 +125,31 @@ defmodule HamsterTravelWeb.BrowserTest do
       if options[:country_codes] == [],
         do: {:ok, [%{place() | name: "Elsewhere Museum", provider_id: "elsewhere"}]},
         else: {:ok, []}
+    end
+
+    def suggest_places("Hotel Grand Bach Kyoto Select", _) do
+      correct = %HamsterTravel.Places.PlaceSuggestion{
+        name: "Hotel Grand Bach Kyoto",
+        address: "Kyoto, Japan",
+        lat: 35.00363,
+        lon: 135.76582,
+        kind: "amenity",
+        provider_id: "browser-grand-bach",
+        confidence: 0.8
+      }
+
+      alternatives =
+        for index <- 1..6 do
+          %{
+            correct
+            | name: "Other Grand Hotel #{index}",
+              category: "accommodation.hotel",
+              provider_id: "browser-other-grand-#{index}",
+              confidence: 0.0
+          }
+        end
+
+      {:ok, alternatives ++ [correct]}
     end
 
     def suggest_places("Hilton", _) do
@@ -94,7 +161,7 @@ defmodule HamsterTravelWeb.BrowserTest do
     def suggest_places("Original name", _),
       do: {:ok, [%{place() | name: "ユニバーサル・スタジオ・ジャパン", provider_id: "browser-original"}]}
 
-    def suggest_places("Filtered places", _) do
+    def suggest_places("Louvre Museum", _) do
       excluded =
         Enum.map(~w(accommodation.hotel public_transport.train airport.terminal), fn category ->
           %{
@@ -138,7 +205,7 @@ defmodule HamsterTravelWeb.BrowserTest do
            }
          ]}
 
-    def suggest_places("Multiple", _) do
+    def suggest_places("Museum", _) do
       {:ok,
        [
          place(),
@@ -192,7 +259,9 @@ defmodule HamsterTravelWeb.BrowserTest do
     base_url = start_browser_server!()
 
     {output, status} =
-      System.cmd("npm", ["test", "--", "places.spec.cjs", "hotels.spec.cjs"],
+      System.cmd(
+        "npm",
+        ["test", "--", "places.spec.cjs", "hotels.spec.cjs", "transfers.spec.cjs"],
         cd: __DIR__,
         stderr_to_stdout: true,
         env: [
@@ -218,6 +287,33 @@ defmodule HamsterTravelWeb.BrowserTest do
                  &1.note =~ "Late arrival: updated family room." &&
                  &1.expense.price == Money.new(:EUR, "275"))
            )
+
+    transfers = Planning.list_transfers(trip)
+    assert length(transfers) == 4
+    flight = Enum.find(transfers, &(&1.transport_mode == "flight"))
+    assert flight.departure_station == "BER — Berlin Brandenburg Airport"
+    assert flight.departure_location.location_provider_id == "BER"
+    assert is_nil(flight.departure_location.address)
+    assert flight.arrival_station == "Meet at terminal 2"
+    assert is_nil(flight.arrival_location)
+    assert flight.note =~ "Flight booking updated"
+    assert flight.expense.price == Money.new(:EUR, "150")
+    assert DateTime.to_date(flight.departure_time) == ~D[1970-01-02]
+    train = Enum.find(transfers, &(&1.transport_mode == "train"))
+    assert train.departure_location.location_provider_id == "Berlin Hbf"
+    assert train.arrival_location.location_provider_id == "Frankfurt Hbf"
+    bus = Enum.find(transfers, &(&1.transport_mode == "bus"))
+
+    assert bus.departure_station ==
+             "Our bus meeting point, 7-13 Souemoncho, Chuo Ward, Osaka, 542-0084, Japan"
+
+    assert bus.arrival_station == "Platform 8"
+    assert is_nil(bus.departure_location)
+    assert is_nil(bus.arrival_location)
+    ferry = Enum.find(transfers, &(&1.transport_mode == "boat"))
+    assert ferry.departure_location.location_provider_id == "Ferry terminal"
+    assert ferry.arrival_station == "West Harbour, Passenger Terminal 2, Dock 3"
+    assert is_nil(ferry.arrival_location)
 
     activities = Planning.list_activities(trip)
     enriched = Enum.find(activities, &(&1.name == "Enriched visit"))

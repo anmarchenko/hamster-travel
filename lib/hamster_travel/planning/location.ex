@@ -17,6 +17,8 @@ defmodule HamsterTravel.Planning.Location do
     field :location_provider_id, :string
     field :location_attribution, :map
     belongs_to :activity, HamsterTravel.Planning.Activity
+    belongs_to :departure_transfer, HamsterTravel.Planning.Transfer
+    belongs_to :arrival_transfer, HamsterTravel.Planning.Transfer
     belongs_to :accommodation, HamsterTravel.Planning.Accommodation
     timestamps()
   end
@@ -35,34 +37,36 @@ defmodule HamsterTravel.Planning.Location do
     |> check_constraint(:activity_id, name: :location_owner)
     |> unique_constraint(:activity_id)
     |> unique_constraint(:accommodation_id)
+    |> unique_constraint(:departure_transfer_id)
+    |> unique_constraint(:arrival_transfer_id)
   end
 
   @doc "Casts an optional owned location from nested parent parameters."
-  @spec cast_location(Ecto.Changeset.t()) :: Ecto.Changeset.t()
-  def cast_location(parent) do
-    case Map.fetch(parent.params || %{}, "location") do
+  @spec cast_location(Ecto.Changeset.t(), atom()) :: Ecto.Changeset.t()
+  def cast_location(parent, association \\ :location) do
+    case Map.fetch(parent.params || %{}, Atom.to_string(association)) do
       :error ->
         parent
 
       {:ok, nil} ->
-        put_assoc(parent, :location, nil)
+        put_assoc(parent, association, nil)
 
       {:ok, attrs} when is_map(attrs) ->
-        put_location(parent, attrs)
+        put_location(parent, association, attrs)
 
       _ ->
-        add_error(parent, :location, "is invalid")
+        add_error(parent, association, "is invalid")
     end
   end
 
-  defp put_location(parent, attrs) do
-    existing = get_field(parent, :location)
+  defp put_location(parent, association, attrs) do
+    existing = get_field(parent, association)
     location = changeset(existing || %__MODULE__{}, attrs)
 
     if location.valid? && Enum.all?(@fields, &is_nil(get_field(location, &1))) do
-      if existing, do: put_assoc(parent, :location, nil), else: parent
+      if existing, do: put_assoc(parent, association, nil), else: parent
     else
-      put_assoc(parent, :location, location)
+      put_assoc(parent, association, location)
     end
   end
 

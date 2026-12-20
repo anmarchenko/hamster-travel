@@ -23,8 +23,13 @@ test('hotel creation, optional locations and address search preserve the booking
   await form.locator('.tiptap').fill('Late arrival: keep our family room.');
   await form.locator('input[name="accommodation[expense][price][amount]"]').fill('250');
   await link.fill('https://booking.example.com/our-reservation');
-  await name.fill('Hilton');
   const root = form.locator('[id^=accommodation-name-location-][phx-hook]');
+  await name.fill('Hotel Grand Bach Kyoto Select');
+  await expect(root).toHaveAttribute('data-query', 'Hotel Grand Bach Kyoto Select');
+  await expect(root).toHaveAttribute('data-search-phase', 'full');
+  await expect(root.getByRole('option')).toHaveCount(1);
+  await expect(root.getByRole('option').first()).toContainText('Hotel Grand Bach Kyoto');
+  await name.fill('Hilton');
   await expect(root).toHaveAttribute('data-search-phase', 'full');
   await expect(root.getByRole('option')).toHaveCount(1);
   await expect(root.getByRole('option')).toContainText('Hilton Tokyo');

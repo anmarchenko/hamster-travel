@@ -10,6 +10,7 @@ defmodule HamsterTravel.Utilities do
       Gettext,
       HtmlScrubber,
       PhotoUpload,
+      RequestLimiter,
       Result
     ]
 

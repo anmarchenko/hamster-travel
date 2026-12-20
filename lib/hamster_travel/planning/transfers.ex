@@ -43,6 +43,7 @@ defmodule HamsterTravel.Planning.Transfers do
 
   def update_transfer(%Transfer{} = transfer, attrs) do
     transfer
+    |> preloading()
     |> Transfer.changeset(attrs)
     |> Repo.update()
     |> Common.preload_after_db_call(&preloading(&1))
@@ -62,7 +63,7 @@ defmodule HamsterTravel.Planning.Transfers do
   end
 
   def change_transfer(%Transfer{} = transfer, attrs \\ %{}) do
-    Transfer.changeset(transfer, attrs)
+    transfer |> preloading() |> Transfer.changeset(attrs)
   end
 
   def delete_transfer(%Transfer{} = transfer) do
@@ -88,6 +89,8 @@ defmodule HamsterTravel.Planning.Transfers do
   def preloading_query do
     [
       :expense,
+      :departure_location,
+      :arrival_location,
       departure_city: Geo.city_preloading_query(),
       arrival_city: Geo.city_preloading_query()
     ]

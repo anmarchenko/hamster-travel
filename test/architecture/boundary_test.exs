@@ -16,7 +16,11 @@ defmodule HamsterTravel.Architecture.BoundaryTest do
     for internal <- [
           HamsterTravel.Planning.Trips,
           HamsterTravel.Planning.Policy,
-          HamsterTravel.Planning.PubSub
+          HamsterTravel.Planning.PubSub,
+          HamsterTravel.Places.ActivitySearch,
+          HamsterTravel.Places.HotelSearch,
+          HamsterTravel.Places.StationSearch,
+          HamsterTravel.Places.SearchPipeline
         ] do
       refute allowed?(view, HamsterTravel.Mcp, internal)
       refute allowed?(view, HamsterTravelWeb.Planning.ShowTrip, internal)
@@ -29,6 +33,17 @@ defmodule HamsterTravel.Architecture.BoundaryTest do
       assert allowed?(view, caller, HamsterTravel.Planning.Trip, :struct_expansion)
       assert allowed?(view, caller, HamsterTravel.Planning.Trip, :alias_reference)
     end
+  end
+
+  test "request limiting utilities are reusable by provider integrations", %{view: view} do
+    assert allowed?(
+             view,
+             HamsterTravel.Places.GeoapifyRequestLimiter,
+             HamsterTravel.Utilities.RequestLimiter
+           )
+
+    assert allowed?(view, HamsterTravel.Geo, HamsterTravel.Utilities.RequestLimiter)
+    refute allowed?(view, HamsterTravel.Utilities.RequestLimiter, HamsterTravel.Places)
   end
 
   test "only contexts and infrastructure can use Repo", %{view: view} do

@@ -86,6 +86,7 @@ defmodule HamsterTravel.Mcp.Records do
     record
     |> Map.take(fields)
     |> add_location(record)
+    |> add_transfer_locations(record)
     |> add_cost(record)
     |> add_city(record)
     |> compact()
@@ -135,6 +136,20 @@ defmodule HamsterTravel.Mcp.Records do
     do: Map.merge(result, Map.take(location, Location.fields()))
 
   defp add_location(result, _record), do: result
+
+  defp add_transfer_locations(result, %Planning.Transfer{} = transfer) do
+    Enum.reduce([:departure_location, :arrival_location], result, fn field, result ->
+      case Map.fetch!(transfer, field) do
+        %Location{} = location ->
+          Map.put(result, field, Map.take(location, Location.fields() -- [:address]))
+
+        nil ->
+          result
+      end
+    end)
+  end
+
+  defp add_transfer_locations(result, _record), do: result
 
   defp add_cost(result, %{price: %Money{} = price}), do: Map.put(result, :cost, money(price))
 

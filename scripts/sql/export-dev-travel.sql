@@ -78,6 +78,8 @@ COPY (
       SELECT to_jsonb(l) FROM locations l
       WHERE activity_id IN (SELECT id FROM activities WHERE trip_id IN (SELECT id FROM visible_trips))
         OR accommodation_id IN (SELECT id FROM accommodations WHERE trip_id IN (SELECT id FROM visible_trips))
+        OR departure_transfer_id IN (SELECT id FROM selected_transfers)
+        OR arrival_transfer_id IN (SELECT id FROM selected_transfers)
     ),
     'day_expenses', ARRAY(
       SELECT to_jsonb(d) FROM day_expenses d WHERE trip_id IN (SELECT id FROM visible_trips)

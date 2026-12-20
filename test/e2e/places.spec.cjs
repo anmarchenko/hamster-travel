@@ -19,7 +19,7 @@ test('place keyboard selection, address click selection, and free text remain us
   const address = form.locator('input[name="activity[location][address]"]');
   const save = form.getByRole('button', { name: 'Save', exact: true }).filter({ visible: true });
   await add.click();
-  await name.fill('Filtered places');
+  await name.fill('Louvre Museum');
   const filteredRoot = form.locator('[id^="activity-name-location-"][phx-hook]');
   await expect(filteredRoot).toHaveAttribute('data-search-phase', 'full');
   await expect(filteredRoot.getByRole('option')).toHaveCount(1);
@@ -198,7 +198,7 @@ test('place keyboard selection, address click selection, and free text remain us
   await expect(form).toHaveCount(0);
 
   await add.click();
-  await name.fill('Multiple');
+  await name.fill('Museum');
   await expect(form.locator('[data-location-option]')).toHaveCount(3);
   await name.press('ArrowUp');
   await expect(name).toHaveAttribute('aria-activedescendant', /option-2$/);
@@ -216,37 +216,37 @@ test('place keyboard selection, address click selection, and free text remain us
     });
     window.locationSuggestionObserver.observe(root, { childList: true, subtree: true });
   });
-  await name.fill('Reorder');
+  await name.fill('Louvre collection');
   await expect(nameRoot.getByRole('status')).toContainText('Searching');
   await expect(name).toHaveAttribute('aria-busy', 'true');
   await expect(nameRoot.getByRole('option')).toHaveCount(0);
   const nextFieldTop = await form.locator('input[name="activity[link]"]').evaluate(input => input.getBoundingClientRect().top + window.scrollY);
   await nameRoot.locator('[data-location-results]').screenshot({ path: '/tmp/hamster-place-search-loading.png' });
   await expect(nameRoot).toHaveAttribute('data-search-phase', 'full');
-  await expect(nameRoot.getByRole('option')).toHaveCount(2);
-  await expect(nameRoot.getByRole('option').first()).toContainText('Popular place');
+  await expect(nameRoot.getByRole('option')).toHaveCount(1);
+  await expect(nameRoot.getByRole('option').first()).toContainText('Louvre Collection');
   const snapshots = await page.evaluate(() => {
     window.locationSuggestionObserver.disconnect();
     return window.locationSuggestionSnapshots;
   });
   expect(snapshots.length).toBeGreaterThan(0);
-  for (const labels of snapshots) expect(labels).toEqual(['Popular place', 'Louvre Museum']);
+  for (const labels of snapshots) expect(labels).toEqual(['Louvre Collection']);
   expect(await form.locator('input[name="activity[link]"]').evaluate(input => input.getBoundingClientRect().top + window.scrollY)).toBe(nextFieldTop);
   await nameRoot.locator('[data-location-results]').screenshot({ path: '/tmp/hamster-place-search-final.png' });
   await name.press('ArrowDown');
   await name.press('Enter');
-  await expect(name).toHaveValue('Popular place');
+  await expect(name).toHaveValue('Louvre Collection');
   await form.getByRole('button', { name: 'Cancel', exact: true }).filter({ visible: true }).click();
 
   await add.click();
-  await name.fill('Late prefix');
+  await name.fill('Louvre exhibitions');
   await expect(nameRoot.getByRole('status')).toContainText('Searching');
   await expect(nameRoot.getByRole('option')).toHaveCount(0);
   await expect(nameRoot).toHaveAttribute('data-search-phase', 'full');
-  await expect(nameRoot.getByRole('option')).toHaveCount(2);
-  await expect(nameRoot.getByRole('option').first()).toContainText('Full match');
+  await expect(nameRoot.getByRole('option')).toHaveCount(1);
+  await expect(nameRoot.getByRole('option').first()).toContainText('Louvre Exhibitions');
   await nameRoot.getByRole('option').last().click();
-  await expect(name).toHaveValue('Louvre Museum');
+  await expect(name).toHaveValue('Louvre Exhibitions');
   await form.getByRole('button', { name: 'Cancel', exact: true }).filter({ visible: true }).click();
 
   await add.click();

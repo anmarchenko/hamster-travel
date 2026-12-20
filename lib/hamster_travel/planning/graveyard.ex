@@ -132,6 +132,8 @@ defmodule HamsterTravel.Planning.Graveyard do
       "vessel_number" => transfer.vessel_number,
       "carrier" => transfer.carrier,
       "departure_station" => transfer.departure_station,
+      "departure_location" => location_payload(transfer.departure_location),
+      "arrival_location" => location_payload(transfer.arrival_location),
       "arrival_station" => transfer.arrival_station,
       "departure_city_id" => transfer.departure_city_id,
       "arrival_city_id" => transfer.arrival_city_id,
@@ -323,6 +325,8 @@ defmodule HamsterTravel.Planning.Graveyard do
           vessel_number: Map.get(transfer, "vessel_number"),
           carrier: Map.get(transfer, "carrier"),
           departure_station: Map.get(transfer, "departure_station"),
+          departure_location: restore_location(%{"location" => transfer["departure_location"]}),
+          arrival_location: restore_location(%{"location" => transfer["arrival_location"]}),
           arrival_station: Map.get(transfer, "arrival_station"),
           departure_city_id: Map.get(transfer, "departure_city_id"),
           arrival_city_id: Map.get(transfer, "arrival_city_id")

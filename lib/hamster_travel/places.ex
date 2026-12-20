@@ -2,14 +2,14 @@ defmodule HamsterTravel.Places do
   @moduledoc "External place search and address autocomplete, independent of the GeoNames gazetteer."
 
   use Boundary,
-    deps: [],
-    exports: [CategoryCache, PlaceDetails, PlaceSuggestion, RequestLimiter]
+    deps: [HamsterTravel.Utilities],
+    exports: [CategoryCache, GeoapifyRequestLimiter, PlaceDetails, PlaceSuggestion]
 
   alias HamsterTravel.Places.{
+    GeoapifyRequestLimiter,
     GeoapifySearch,
     PlaceSearch,
     PlaceSuggestion,
-    RequestLimiter,
     Wikipedia
   }
 
@@ -37,7 +37,7 @@ defmodule HamsterTravel.Places do
       when is_binary(id) and byte_size(id) in 1..512 do
     cond do
       !available?() -> {:error, :unavailable}
-      !RequestLimiter.allow?() -> {:error, :rate_limited}
+      !GeoapifyRequestLimiter.acquire() -> {:error, :rate_limited}
       true -> load_details(id, options)
     end
   end
@@ -68,7 +68,7 @@ defmodule HamsterTravel.Places do
       !available?() ->
         {:error, :unavailable}
 
-      !RequestLimiter.allow?() ->
+      !GeoapifyRequestLimiter.acquire() ->
         {:error, :rate_limited}
 
       true ->
@@ -87,8 +87,11 @@ defmodule HamsterTravel.Places do
       {:ok, suggestions} when operation != :suggest_addresses ->
         {:ok,
          suggestions
-         |> Enum.filter(&PlaceSuggestion.allowed_for?(&1, options[:purpose] || :activity))
-         |> PlaceSuggestion.merge([], options[:purpose] || :activity)}
+         |> PlaceSuggestion.merge(
+           [],
+           options[:purpose] || :activity,
+           Keyword.put(options, :query, query)
+         )}
 
       {:ok, suggestions} ->
         {:ok, Enum.take(suggestions, 5)}

@@ -2,7 +2,7 @@ defmodule HamsterTravel.PlacesTest do
   use ExUnit.Case, async: false
 
   alias HamsterTravel.Places
-  alias HamsterTravel.Places.{GeoapifySearch, PlaceSuggestion, RequestLimiter}
+  alias HamsterTravel.Places.{GeoapifySearch, PlaceSuggestion}
 
   setup do
     previous = Application.get_env(:hamster_travel, :places)
@@ -162,9 +162,574 @@ defmodule HamsterTravel.PlacesTest do
 
     for operation <- [:suggest_places, :search_places] do
       assert {:ok, hotels} = apply(Places, operation, ["Hilton", [purpose: :accommodation]])
-      assert Enum.map(hotels, & &1.name) == ["Hilton Tokyo", "Family hostel"]
+      assert Enum.map(hotels, & &1.name) == ["Hilton Tokyo"]
       assert {:ok, [%{name: "Cafe Hilton"}]} = apply(Places, operation, ["Hilton", []])
     end
+  end
+
+  test "airport codes return whole airports and exclude terminals before limiting results" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      case conn.request_path do
+        "/v2/place-details" ->
+          categories =
+            if String.starts_with?(conn.query_params["id"], "airport-regression-facility-"),
+              do: ["airport", "airport.international", "wheelchair.yes"],
+              else: ["airport.terminal", "building", "building.transportation"]
+
+          Req.Test.json(conn, %{
+            "features" => [
+              %{
+                "properties" => %{
+                  "feature_type" => "details",
+                  "categories" => categories,
+                  "airport" => %{
+                    "iata" =>
+                      String.replace_prefix(
+                        conn.query_params["id"],
+                        "airport-regression-facility-",
+                        ""
+                      ),
+                    "icao" => "EDDB"
+                  }
+                }
+              }
+            ]
+          })
+
+        _ ->
+          assert conn.query_params["text"] in ["BER airport", "FRA airport", "EDDB airport"]
+          refute conn.query_params["filter"]
+          assert conn.query_params["bias"] == "countrycode:none"
+
+          rows =
+            Enum.map(
+              [
+                "Frankfurt Airport",
+                "Terminal 1 Flugsteig B",
+                "Terminal 1 Flugsteig A-Plus",
+                "Lufthansa FirstClass Terminal",
+                "222;223"
+              ],
+              fn name ->
+                %{
+                  "name" => name,
+                  "formatted" => "Airport street",
+                  "place_id" =>
+                    if(name == "Frankfurt Airport",
+                      do:
+                        "airport-regression-facility-" <>
+                          hd(String.split(conn.query_params["text"])),
+                      else: name
+                    ),
+                  "result_type" => "amenity",
+                  "lat" => 50.03,
+                  "lon" => 8.57
+                }
+              end
+            )
+
+          Req.Test.json(conn, %{
+            "results" =>
+              rows ++
+                [
+                  %{
+                    "name" => "Airport Cafe",
+                    "formatted" => "Cafe street",
+                    "category" => "catering.cafe"
+                  },
+                  %{
+                    "name" => "Terminal with parent tag",
+                    "formatted" => "Airport street",
+                    "category" => "airport;airport.terminal"
+                  },
+                  %{
+                    "name" => "Gate 222",
+                    "formatted" => "Airport street",
+                    "category" => "airport.gate"
+                  }
+                ]
+          })
+      end
+    end)
+
+    for code <- ["ber", "fra", "FRA", "EDDB"],
+        language <- ["en", "ru"],
+        operation <- [:suggest_places, :search_places] do
+      assert {:ok, [%{name: "Frankfurt Airport"}]} =
+               apply(Places, operation, [
+                 code,
+                 [
+                   purpose: :airport,
+                   language: language,
+                   country_codes: ["JP"],
+                   bias: {35, 139},
+                   city: "Tokyo"
+                 ]
+               ])
+    end
+  end
+
+  test "airport name searches load verified codes for already categorized airports" do
+    id = "named-airport-#{System.unique_integer([:positive])}"
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      case conn.request_path do
+        "/v2/place-details" ->
+          Req.Test.json(conn, %{
+            "features" => [
+              %{
+                "properties" => %{
+                  "feature_type" => "details",
+                  "categories" => ["airport", "airport.international"],
+                  "airport" => %{"iata" => "BER", "icao" => "EDDB"}
+                }
+              }
+            ]
+          })
+
+        _ ->
+          Req.Test.json(conn, %{
+            "results" => [
+              %{
+                "name" => "Berlin Brandenburg Airport",
+                "formatted" => "Berlin",
+                "place_id" => id,
+                "category" => "airport.international",
+                "rank" => %{"confidence" => 1}
+              }
+            ]
+          })
+      end
+    end)
+
+    assert {:ok, [airport]} = Places.search_places("Berlin Brandenburg", purpose: :airport)
+    assert PlaceSuggestion.selected_name(airport, :airport) == "BER — Berlin Brandenburg Airport"
+  end
+
+  test "selected airport names prefer IATA, retain existing prefixes, and preserve uncoded or other places" do
+    airport = %PlaceSuggestion{
+      name: "Frankfurt Airport",
+      address: "Frankfurt",
+      airport_codes: ["EDDF", "FRA"]
+    }
+
+    assert PlaceSuggestion.selected_name(airport, :airport) == "FRA — Frankfurt Airport"
+
+    assert PlaceSuggestion.selected_name(%{airport | airport_codes: ["EDDF"]}, :airport) ==
+             "EDDF — Frankfurt Airport"
+
+    assert PlaceSuggestion.selected_name(%{airport | name: "FRA — Frankfurt Airport"}, :airport) ==
+             "FRA — Frankfurt Airport"
+
+    assert PlaceSuggestion.selected_name(%{airport | airport_codes: []}, :airport) ==
+             "Frankfurt Airport"
+
+    assert PlaceSuggestion.selected_name(airport, :train_station) == "Frankfurt Airport"
+  end
+
+  test "verified IATA and ICAO matches stop enrichment and reuse cached verification" do
+    owner = self()
+
+    for {query, metadata} <- [
+          {"fra", %{"airport" => %{"iata" => "fra", "icao" => "EDDF"}}},
+          {"eddf", %{"datasource" => %{"raw" => %{"iata" => "FRA", "icao" => "eddf"}}}}
+        ] do
+      id = "exact-code-#{System.unique_integer([:positive])}"
+
+      Req.Test.stub(__MODULE__, fn conn ->
+        conn = Plug.Conn.fetch_query_params(conn)
+
+        case conn.request_path do
+          "/v2/place-details" ->
+            assert conn.query_params["id"] == id
+            send(owner, {:verified_airport, id})
+
+            properties =
+              Map.merge(metadata, %{
+                "feature_type" => "details",
+                "categories" => ["airport", "airport.international"]
+              })
+
+            Req.Test.json(conn, %{"features" => [%{"properties" => properties}]})
+
+          path ->
+            assert path == "/v1/geocode/autocomplete"
+            assert conn.query_params["text"] == String.upcase(query) <> " airport"
+
+            Req.Test.json(conn, %{
+              "results" => [
+                %{
+                  "name" => "Frankfurt Airport",
+                  "formatted" => "Frankfurt",
+                  "place_id" => id,
+                  "rank" => %{"confidence" => 0},
+                  "result_type" => "amenity"
+                },
+                %{
+                  "name" => "Terminal 222;223",
+                  "formatted" => "Frankfurt",
+                  "place_id" => "unnecessary-terminal"
+                }
+              ]
+            })
+        end
+      end)
+
+      for language <- ["en", "ru"], operation <- [:suggest_places, :search_places] do
+        assert {:ok, [airport]} =
+                 apply(Places, operation, [query, [purpose: :airport, language: language]])
+
+        assert airport.name == "Frankfurt Airport"
+        assert String.upcase(query) in airport.airport_codes
+      end
+
+      assert_receive {:verified_airport, ^id}
+      refute_receive {:verified_airport, ^id}
+    end
+  end
+
+  test "exact-code lookup passes a different airport and terminal before verifying the matching airport" do
+    owner = self()
+    prefix = "verify-code-#{System.unique_integer([:positive])}"
+    ids = Enum.map(~w(other terminal exact unused), &(prefix <> &1))
+    [other, terminal, exact, unused] = ids
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      case conn.request_path do
+        "/v2/place-details" ->
+          id = conn.query_params["id"]
+          refute id == unused
+          send(owner, {:classified_airport, id})
+
+          {category, iata} =
+            case id do
+              ^other -> {"airport.international", "FRB"}
+              ^terminal -> {"airport.terminal", "FRA"}
+              ^exact -> {"airport.international", "FRA"}
+            end
+
+          Req.Test.json(conn, %{
+            "features" => [
+              %{
+                "properties" => %{
+                  "feature_type" => "details",
+                  "categories" => [category],
+                  "airport" => %{"iata" => iata}
+                }
+              }
+            ]
+          })
+
+        _ ->
+          Req.Test.json(conn, %{
+            "results" =>
+              Enum.map(ids, fn id ->
+                %{
+                  "name" => id,
+                  "formatted" => "Address",
+                  "place_id" => id,
+                  "category" => if(id == other, do: "airport.international"),
+                  "rank" => %{"confidence" => 1}
+                }
+              end)
+          })
+      end
+    end)
+
+    assert {:ok, [%{provider_id: ^exact}]} = Places.search_places("FRA", purpose: :airport)
+    assert_receive {:classified_airport, ^other}
+    assert_receive {:classified_airport, ^terminal}
+    assert_receive {:classified_airport, ^exact}
+    refute_receive {:classified_airport, _}
+  end
+
+  test "station search retains its mode category and classifies uncategorized stations" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      case conn.request_path do
+        "/v2/place-details" ->
+          Req.Test.json(conn, %{
+            "features" => [
+              %{
+                "properties" => %{
+                  "feature_type" => "details",
+                  "categories" => ["public_transport.train"]
+                }
+              }
+            ]
+          })
+
+        _ ->
+          Req.Test.json(conn, %{
+            "results" => [
+              %{
+                "name" => "Main station",
+                "formatted" => "Street 1",
+                "place_id" => "station-purpose-test",
+                "result_type" => "amenity"
+              },
+              %{
+                "name" => "Main station cafe",
+                "formatted" => "Street 1",
+                "category" => "catering.cafe",
+                "result_type" => "amenity"
+              }
+            ]
+          })
+      end
+    end)
+
+    assert {:ok, [%{name: "Main station"}]} =
+             Places.search_places("Main station", purpose: :train_station)
+
+    assert {:ok, []} = Places.search_places("Main station", purpose: :bus_station)
+    assert {:ok, []} = Places.search_places("Main station", purpose: :ferry_terminal)
+  end
+
+  test "station searches start with city-qualified autocomplete in both languages" do
+    for {purpose, category} <- [
+          train_station: "public_transport.train",
+          bus_station: "public_transport.bus",
+          ferry_terminal: "public_transport.ferry"
+        ] do
+      Req.Test.stub(__MODULE__, fn conn ->
+        conn = Plug.Conn.fetch_query_params(conn)
+
+        assert conn.query_params["text"] in [
+                 "Main terminal, Paris",
+                 "Paris Main terminal, Paris"
+               ]
+
+        assert conn.request_path == "/v1/geocode/autocomplete"
+        assert conn.query_params["filter"] == "countrycode:fr"
+        assert conn.query_params["lang"] in ["en", "ru"]
+
+        Req.Test.json(conn, %{
+          "results" => [
+            %{
+              "name" => "Main terminal",
+              "formatted" => "Terminal street",
+              "category" => category,
+              "rank" => %{"confidence" => 1},
+              "result_type" => "amenity"
+            }
+          ]
+        })
+      end)
+
+      for language <- ["en", "ru"], query <- ["Main terminal", "Paris Main terminal"] do
+        assert {:ok, [%{name: "Main terminal"}]} =
+                 Places.search_places(query,
+                   purpose: purpose,
+                   city: "Paris",
+                   country_codes: ["FR"],
+                   language: language
+                 )
+      end
+    end
+  end
+
+  test "transport tags classify rail, bus and maritime places with accessibility-only categories" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      case conn.request_path do
+        "/v2/place-details" ->
+          raw =
+            case conn.query_params["id"] do
+              "railway_station" -> %{"railway" => "station"}
+              "harbour" -> %{"harbour" => "yes"}
+              "marina" -> %{"leisure" => "marina"}
+              amenity -> %{"amenity" => amenity}
+            end
+
+          Req.Test.json(conn, %{
+            "features" => [
+              %{
+                "properties" => %{
+                  "feature_type" => "details",
+                  "categories" => ["wheelchair", "wheelchair.yes"],
+                  "datasource" => %{"raw" => raw}
+                }
+              }
+            ]
+          })
+
+        _ ->
+          Req.Test.json(conn, %{
+            "results" =>
+              Enum.map(
+                ~w(bus_station ferry_terminal railway_station harbour marina bicycle_rental),
+                fn tag ->
+                  %{
+                    "name" => tag,
+                    "formatted" => "Terminal street",
+                    "place_id" => tag,
+                    "result_type" => "amenity"
+                  }
+                end
+              ) ++
+                [
+                  %{
+                    "name" => "Harbour pier",
+                    "formatted" => "Harbour",
+                    "category" => "man_made.pier",
+                    "result_type" => "amenity"
+                  }
+                ]
+          })
+      end
+    end)
+
+    assert {:ok, [%{name: "bus_station"}]} =
+             Places.search_places("Terminal", purpose: :bus_station)
+
+    assert {:ok, [%{name: "railway_station"}]} =
+             Places.search_places("Terminal", purpose: :train_station)
+
+    assert {:ok,
+            [
+              %{name: "ferry_terminal"},
+              %{name: "harbour"},
+              %{name: "marina"},
+              %{name: "Harbour pier"}
+            ]} =
+             Places.search_places("Terminal", purpose: :ferry_terminal)
+  end
+
+  test "station searches retain uncategorized venues after details and exclude unrelated categorized places" do
+    venue_id = "uncategorized-transport-#{System.unique_integer([:positive])}"
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      if conn.request_path == "/v2/place-details" do
+        Req.Test.json(conn, %{"features" => [%{"properties" => %{"feature_type" => "details"}}]})
+      else
+        Req.Test.json(conn, %{
+          "results" => [
+            %{
+              "name" => "Main transport hub",
+              "formatted" => "City",
+              "place_id" => venue_id,
+              "result_type" => "amenity"
+            },
+            %{"name" => "Hub cafe", "category" => "catering.cafe", "result_type" => "amenity"},
+            %{
+              "name" => "Hub hotel",
+              "category" => "accommodation.hotel",
+              "result_type" => "amenity"
+            }
+          ]
+        })
+      end
+    end)
+
+    for purpose <- [:train_station, :bus_station, :ferry_terminal] do
+      assert {:ok, [%{name: "Main transport hub"}]} =
+               Places.search_places("Main transport hub", purpose: purpose)
+    end
+
+    assert {:ok, []} = Places.search_places("Main transport hub", purpose: :airport)
+  end
+
+  test "place, hotel, and station details overlap with bounded concurrency and retain provider order" do
+    owner = self()
+
+    for {purpose, category} <- [
+          activity: "tourism.attraction",
+          accommodation: "accommodation.hotel",
+          train_station: "public_transport.train"
+        ] do
+      prefix = "parallel-#{purpose}-#{System.unique_integer([:positive])}"
+      ids = Enum.map(1..6, &"#{prefix}-#{&1}")
+      failed = List.last(ids)
+
+      Req.Test.stub(__MODULE__, fn conn ->
+        conn = Plug.Conn.fetch_query_params(conn)
+
+        if conn.request_path == "/v2/place-details" do
+          id = conn.query_params["id"]
+          send(owner, {:detail_started, id, self()})
+          receive do: (:release_detail -> :ok)
+
+          if id == failed do
+            Plug.Conn.send_resp(conn, 503, "Unavailable")
+          else
+            Req.Test.json(conn, %{
+              "features" => [
+                %{"properties" => %{"feature_type" => "details", "categories" => [category]}}
+              ]
+            })
+          end
+        else
+          Req.Test.json(conn, %{
+            "results" =>
+              Enum.map(ids, fn id ->
+                %{
+                  "name" => "Parallel candidates #{id}",
+                  "formatted" => "Address",
+                  "place_id" => id
+                }
+              end)
+          })
+        end
+      end)
+
+      search =
+        Task.async(fn -> Places.suggest_places("Parallel candidates", purpose: purpose) end)
+
+      for _wave <- 1..2 do
+        workers =
+          for _ <- 1..3 do
+            assert_receive {:detail_started, _id, worker}
+            worker
+          end
+
+        refute_receive {:detail_started, _, _}
+        workers |> Enum.reverse() |> Enum.each(&send(&1, :release_detail))
+      end
+
+      assert {:ok, results} = Task.await(search)
+      assert Enum.map(results, & &1.provider_id) == Enum.take(ids, 5)
+    end
+  end
+
+  test "canceling a search terminates its in-flight detail requests" do
+    owner = self()
+    prefix = "cancel-details-#{System.unique_integer([:positive])}"
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      if conn.request_path == "/v2/place-details" do
+        send(owner, {:detail_worker, self()})
+        receive do: (:release_detail -> Req.Test.json(conn, %{"features" => []}))
+      else
+        Req.Test.json(conn, %{
+          "results" =>
+            Enum.map(1..6, fn index ->
+              %{
+                "name" => "Candidate #{index}",
+                "formatted" => "Address",
+                "place_id" => "#{prefix}-#{index}"
+              }
+            end)
+        })
+      end
+    end)
+
+    search = Task.async(fn -> Places.suggest_places("Canceled candidates") end)
+
+    refs =
+      for _ <- 1..3 do
+        assert_receive {:detail_worker, pid}
+        Process.monitor(pid)
+      end
+
+    Task.shutdown(search, :brutal_kill)
+
+    for ref <- refs, do: assert_receive({:DOWN, ^ref, :process, _, _})
+    refute_receive {:detail_worker, _}
   end
 
   test "no credentials, short queries, and invalid input never require a provider request" do
@@ -205,10 +770,10 @@ defmodule HamsterTravel.PlacesTest do
       end
     end)
 
-    assert {:ok, [%{name: "Shibuya Crossing"}]} = Places.suggest_places("Tokyo")
+    assert {:ok, [%{name: "Shibuya Crossing"}]} = Places.suggest_places("Shibuya Crossing")
     assert_receive {:classification, ^hotel_id}
     assert_receive {:classification, ^landmark_id}
-    assert {:ok, [%{name: "Shibuya Crossing"}]} = Places.search_places("Tokyo")
+    assert {:ok, [%{name: "Shibuya Crossing"}]} = Places.search_places("Shibuya Crossing")
     refute_receive {:classification, _}
     assert {:ok, [%{name: "First Cabin Haneda"}, _]} = Places.suggest_addresses("Tokyo")
     refute_receive {:classification, _}
@@ -228,7 +793,7 @@ defmodule HamsterTravel.PlacesTest do
       end
     end)
 
-    assert {:ok, [%{name: "Pokemon Cafe"}]} = Places.suggest_places("Tokyo")
+    assert {:ok, [%{name: "Pokemon Cafe"}]} = Places.suggest_places("Pokemon Cafe")
   end
 
   test "quota, authorization, malformed results, and HTTP failures return safe errors" do
@@ -295,6 +860,53 @@ defmodule HamsterTravel.PlacesTest do
     assert result.category == "tourism.sights.tower"
     assert result.importance == 0.62
     assert result.distance == 1000
+  end
+
+  test "hotel name confidence keeps an uncategorized match ahead of categorized alternatives in the top five" do
+    correct = %PlaceSuggestion{
+      name: "Hotel Grand Bach Kyoto",
+      address: "Kyoto, Japan",
+      provider_id: "grand-bach-kyoto",
+      category: "",
+      confidence: 0.8,
+      distance: 75
+    }
+
+    unrelated =
+      for index <- 1..6 do
+        %PlaceSuggestion{
+          name: "Other Grand Hotel #{index}",
+          address: "Japan",
+          provider_id: "other-grand-#{index}",
+          category: "accommodation.hotel",
+          confidence: 0.0,
+          importance: 0.9,
+          distance: 65_000
+        }
+      end
+
+    assert [^correct | alternatives] = PlaceSuggestion.merge(unrelated, [correct], :accommodation)
+    assert length(alternatives) == 4
+
+    weaker = %{hd(unrelated) | confidence: 0.7, distance: 50}
+    assert [^correct, ^weaker] = PlaceSuggestion.merge([weaker], [correct], :accommodation)
+  end
+
+  test "hotel category completeness breaks ties after name confidence and locality" do
+    hotel = %PlaceSuggestion{
+      name: "Family Hotel",
+      address: "Kyoto, Japan",
+      provider_id: "categorized-hotel",
+      category: "accommodation.hotel",
+      confidence: 0.9,
+      distance: 100
+    }
+
+    unknown = %{hotel | category: nil, provider_id: "uncategorized-hotel"}
+    assert [^hotel, ^unknown] = PlaceSuggestion.merge([unknown], [hotel], :accommodation)
+
+    distant = %{hotel | distance: 100_000}
+    assert [^unknown, ^distant] = PlaceSuggestion.merge([distant], [unknown], :accommodation)
   end
 
   test "ranking promotes local landmarks, keeps distinct entities, and deduplicates provider IDs" do
@@ -623,7 +1235,7 @@ defmodule HamsterTravel.PlacesTest do
       &Req.Test.json(&1, %{
         "results" => [
           %{
-            "name" => "Garden",
+            "name" => "Luxembourg Gardens",
             "formatted" => "Garden, Paris",
             "place_id" => "garden",
             "category" => "leisure.park"
@@ -637,16 +1249,8 @@ defmodule HamsterTravel.PlacesTest do
       })
     )
 
-    assert {:ok, [%PlaceSuggestion{name: "Garden"}]} = Places.search_places("Luxembourg Gardens")
-  end
-
-  test "global admission limits account for both query volume and a daily budget" do
-    {:ok, limiter} =
-      start_supervised({RequestLimiter, name: nil, requests_per_second: 2, daily_budget: 2})
-
-    assert RequestLimiter.allow?(limiter)
-    assert RequestLimiter.allow?(limiter)
-    refute RequestLimiter.allow?(limiter)
+    assert {:ok, [%PlaceSuggestion{name: "Luxembourg Gardens"}]} =
+             Places.search_places("Luxembourg Gardens")
   end
 
   test "selected place details use an exact ID and preserve useful data when Wikipedia fails" do
@@ -735,6 +1339,81 @@ defmodule HamsterTravel.PlacesTest do
 
       assert {:ok, %{name: ^expected}} = Places.place_details(suggestion, language: language)
     end
+  end
+
+  test "a simplified hotel name recovers an empty search and stops after a strong match" do
+    caller = self()
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      text = conn.query_params["text"]
+      send(caller, {:hotel_query, text})
+      assert conn.query_params["filter"] == "countrycode:jp"
+
+      rows =
+        if text == "Suminoyu, Yamanouchi" do
+          [
+            %{
+              "name" => "Onyado Suminoyu",
+              "formatted" => "Yamanouchi, Japan",
+              "category" => "accommodation.hotel",
+              "rank" => %{"confidence" => 1}
+            }
+          ]
+        else
+          []
+        end
+
+      Req.Test.json(conn, %{"results" => rows})
+    end)
+
+    assert {:ok, [%{name: "Onyado Suminoyu"}]} =
+             Places.search_places("Suminoyu Ryokan (Shibu Onsen)",
+               purpose: :accommodation,
+               city: "Yamanouchi",
+               country_codes: ["JP"]
+             )
+
+    assert_received {:hotel_query, "Suminoyu Ryokan (Shibu Onsen)"}
+    assert_received {:hotel_query, "Suminoyu Ryokan (Shibu Onsen), Yamanouchi"}
+    assert_received {:hotel_query, "Suminoyu, Yamanouchi"}
+    refute_received {:hotel_query, _}
+  end
+
+  test "details aliases preserve a translated landmark returned with a different name" do
+    id = "translated-landmark-#{System.unique_integer([:positive])}"
+
+    Req.Test.stub(__MODULE__, fn conn ->
+      if conn.request_path == "/v2/place-details" do
+        Req.Test.json(conn, %{
+          "features" => [
+            %{
+              "properties" => %{
+                "feature_type" => "details",
+                "categories" => ["tourism.attraction"],
+                "datasource" => %{"raw" => %{"name:pt" => "Cristo Redentor"}}
+              }
+            }
+          ]
+        })
+      else
+        Req.Test.json(conn, %{
+          "results" => [
+            %{
+              "name" => "Christ the Redeemer",
+              "formatted" => "Rio de Janeiro, Brazil",
+              "place_id" => id,
+              "category" => "tourism.attraction",
+              "rank" => %{"confidence" => 1}
+            }
+          ]
+        })
+      end
+    end)
+
+    assert {:ok, [landmark]} = Places.suggest_places("Cristo Redentor", language: "en")
+    assert landmark.name == "Christ the Redeemer"
+    assert "Cristo Redentor" in landmark.aliases
   end
 
   test "names using Latin or the current language script remain readable" do

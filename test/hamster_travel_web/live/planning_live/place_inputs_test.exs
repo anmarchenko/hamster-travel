@@ -40,10 +40,12 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
       prefix_result(query, options)
     end
 
-    def search_places("slow", _),
-      do: {:ok, [%{suggestion() | name: "Full match", provider_id: "full", importance: 1.0}]}
+    def search_places("Louvre late", _),
+      do:
+        {:ok,
+         [%{suggestion() | name: "Louvre late museum", provider_id: "full", importance: 1.0}]}
 
-    def search_places("refine", _) do
+    def search_places("Louvre Palace", _) do
       owner = Application.fetch_env!(:hamster_travel, :places)[:observer]
       send(owner, {:refinement_started, self()})
 
@@ -53,10 +55,10 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
       end
     end
 
-    def search_places("full error", _), do: {:error, :provider_error}
+    def search_places("Louvre Museum error", _), do: {:error, :provider_error}
     def search_places(query, options), do: prefix_result(query, options)
 
-    defp prefix_result("slow", _) do
+    defp prefix_result("Louvre late", _) do
       Process.sleep(75)
       {:ok, [suggestion()]}
     end
@@ -79,7 +81,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     end
 
     defp prefix_result(query, _options) do
-      language = if query == "English fallback", do: "en"
+      language = if query == "Louvre Museum English", do: "en"
       {:ok, [%{suggestion() | language: language}]}
     end
 
@@ -237,11 +239,11 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
     Application.put_env(:hamster_travel, :places, Keyword.put(config, :observer, self()))
     {:ok, view, _} = live(log_in_user(conn, user), ~p"/trips/#{trip.slug}?tab=activities")
     view |> element("#activity-new-0 [phx-click='add_activity']") |> render_click()
-    suggest(view, "name", "English fallback")
-    assert_receive {:lookup, "English fallback", original}
+    suggest(view, "name", "Louvre Museum English")
+    assert_receive {:lookup, "Louvre Museum English", original}
     assert original[:language] == "ru"
-    suggest(view, "name", "More text", 2)
-    assert_receive {:lookup, "More text", subsequent}
+    suggest(view, "name", "Louvre Museum more", 2)
+    assert_receive {:lookup, "Louvre Museum more", subsequent}
     assert subsequent[:language] == "en"
   end
 
@@ -486,7 +488,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
 
     view
     |> element(input_selector("name"))
-    |> render_hook("suggest", %{query: "refine", revision: 1})
+    |> render_hook("suggest", %{query: "Louvre Palace", revision: 1})
 
     assert_receive {:refinement_started, task}
     assert has_element?(view, "#{input_selector("name")} [role=status]", "Searching")
@@ -502,15 +504,11 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
              "Louvre Palace"
            )
 
-    assert has_element?(
-             view,
-             "#{input_selector("name")} [data-location-option='1']",
-             "Louvre Museum"
-           )
+    refute has_element?(view, "#{input_selector("name")} [data-location-option='1']")
 
     refute has_element?(view, "#{input_selector("name")} input[aria-busy=true]")
 
-    select(view, "name", "refine", params())
+    select(view, "name", "Louvre Palace", params())
 
     view
     |> form(form_selector())
@@ -523,7 +521,7 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
   end
 
   test "failed refinement publishes useful autocomplete results", %{view: view} do
-    suggest(view, "name", "full error")
+    suggest(view, "name", "Louvre Museum error")
     assert has_element?(view, "[data-location-option]", "Louvre Museum")
     refute has_element?(view, "#{input_selector("name")} [role=status]", "unavailable")
   end
@@ -534,11 +532,11 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
 
     view
     |> element(input_selector("name"))
-    |> render_hook("suggest", %{query: "refine", revision: 1})
+    |> render_hook("suggest", %{query: "Louvre Palace", revision: 1})
 
     assert_receive {:refinement_started, task}
     view |> element(input_selector("name")) |> render_hook("dismiss", %{})
-    suggest(view, "name", "Fresh query", 2)
+    suggest(view, "name", "Louvre Museum", 2)
     send(task, :finish_refinement)
     assert has_element?(view, "[data-location-option]", "Louvre Museum")
     refute has_element?(view, "[data-location-option]", "Louvre Palace")
@@ -584,21 +582,17 @@ defmodule HamsterTravelWeb.Planning.PlaceInputsTest do
   test "a completed refinement waits for late autocomplete results", %{view: view} do
     view
     |> element(input_selector("name"))
-    |> render_hook("suggest", %{query: "slow", revision: 1})
+    |> render_hook("suggest", %{query: "Louvre late", revision: 1})
 
     render_async(view)
 
     assert has_element?(
              view,
              "#{input_selector("name")} [data-location-option='0']",
-             "Full match"
+             "Louvre late museum"
            )
 
-    assert has_element?(
-             view,
-             "#{input_selector("name")} [data-location-option='1']",
-             "Louvre Museum"
-           )
+    refute has_element?(view, "#{input_selector("name")} [data-location-option='1']")
   end
 
   test "multiple destination countries are retained without choosing an arbitrary city bias", %{

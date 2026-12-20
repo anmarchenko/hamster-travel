@@ -7,7 +7,20 @@ defmodule HamsterTravelWeb.LocationInput do
 
   attr :field, Phoenix.HTML.FormField, required: true
   attr :form_name, :string, values: ["activity", "accommodation", "transfer"], default: "activity"
-  attr :purpose, :atom, values: [:activity, :accommodation], default: :activity
+
+  attr :purpose, :atom,
+    values: [
+      :activity,
+      :accommodation,
+      :airport,
+      :train_station,
+      :bus_station,
+      :ferry_terminal,
+      :transfer
+    ],
+    default: :activity
+
+  attr :name_only, :boolean, default: false
   attr :mode, :atom, values: [:place, :address], required: true
   attr :label, :string, required: true
   attr :placeholder, :string, default: ""
@@ -77,7 +90,7 @@ defmodule HamsterTravelWeb.LocationInput do
             />
             <span class="min-w-0 break-words">
               <span class="block font-medium text-zinc-900 dark:text-zinc-100">{suggestion.name}</span>
-              <span class="block text-xs text-zinc-500 dark:text-zinc-400">{suggestion_detail(
+              <span :if={!@name_only} class="block text-xs text-zinc-500 dark:text-zinc-400">{suggestion_detail(
                 suggestion,
                 @mode
               )}</span>
@@ -108,7 +121,11 @@ defmodule HamsterTravelWeb.LocationInput do
           data-location-scope
           class="block w-full border-t border-zinc-200 px-3 py-2 text-left text-xs text-primary-600 hover:bg-primary-50 dark:border-zinc-700 dark:text-primary-400 dark:hover:bg-zinc-800"
         >
-          {if @worldwide, do: gettext("Search trip destinations"), else: gettext("Search worldwide")}
+          {cond do
+            @worldwide && @name_only -> gettext("Search nearby")
+            @worldwide -> gettext("Search trip destinations")
+            true -> gettext("Search worldwide")
+          end}
         </button>
       </div>
       <p
@@ -126,6 +143,7 @@ defmodule HamsterTravelWeb.LocationInput do
   @impl true
   def update(assigns, socket) do
     assigns = assigns |> Map.put_new(:form_name, "activity") |> Map.put_new(:purpose, :activity)
+    assigns = Map.put_new(assigns, :name_only, false)
     assigns = Map.put_new(assigns, :country_codes, [])
     assigns = Map.put_new(assigns, :city, nil)
     previous_value = socket.assigns[:field] && socket.assigns.field.value
@@ -181,7 +199,16 @@ defmodule HamsterTravelWeb.LocationInput do
 
     if socket.assigns.search_available && String.length(query) in 3..256 do
       lookups =
-        if socket.assigns.mode == :place, do: [:suggestions, :place_search], else: [:suggestions]
+        case {socket.assigns.mode, socket.assigns.purpose} do
+          {:place, purpose} when purpose in [:activity, :accommodation] ->
+            [:suggestions, :place_search]
+
+          {:place, _} ->
+            [:place_search]
+
+          _ ->
+            [:suggestions]
+        end
 
       socket = assign(socket, active_query: true, refining: true, pending_lookups: lookups)
       {:noreply, Enum.reduce(lookups, socket, &start_lookup(&2, &1))}
@@ -215,6 +242,11 @@ defmodule HamsterTravelWeb.LocationInput do
          suggestion when not is_nil(suggestion) <-
            Enum.find(socket.assigns.suggestions, &(PlaceSuggestion.key(&1) == key)),
          {:ok, form_params} <- decode_form(params["form"], socket.assigns.form_name) do
+      suggestion = %{
+        suggestion
+        | name: PlaceSuggestion.selected_name(suggestion, socket.assigns.purpose)
+      }
+
       socket.assigns.on_select.(%{
         suggestion: suggestion,
         mode: socket.assigns.mode,
@@ -327,9 +359,15 @@ defmodule HamsterTravelWeb.LocationInput do
             PlaceSuggestion.merge(
               socket.assigns.full_results,
               socket.assigns.prefix_results,
-              socket.assigns.purpose
+              socket.assigns.purpose,
+              Keyword.put(search_options(socket), :query, socket.assigns.query)
             ),
           else: socket.assigns.prefix_results
+
+      suggestions =
+        if socket.assigns.name_only,
+          do: Enum.uniq_by(suggestions, &String.downcase(String.trim(&1.name))),
+          else: suggestions
 
       assign(socket,
         suggestions: suggestions,
@@ -358,9 +396,30 @@ defmodule HamsterTravelWeb.LocationInput do
   defp suggestion_icon(_suggestion, :address), do: "hero-map-pin"
 
   defp suggestion_icon(suggestion, :place) do
-    case place_category(suggestion.category) do
-      {_label, icon} -> icon
-      nil -> "hero-map-pin"
+    category = suggestion.category || ""
+    categories = String.split(category, ";", trim: true)
+
+    cond do
+      Enum.any?(categories, &String.starts_with?(&1, "airport")) ->
+        "hero-paper-airplane"
+
+      Enum.any?(categories, &String.starts_with?(&1, "public_transport.train")) ->
+        "hero-building-office-2"
+
+      Enum.any?(categories, &String.starts_with?(&1, "public_transport.bus")) ->
+        "hero-truck"
+
+      Enum.any?(
+        categories,
+        &String.starts_with?(&1, ["public_transport.ferry", "man_made.pier", "maritime"])
+      ) ->
+        "hero-lifebuoy"
+
+      true ->
+        case place_category(category) do
+          {_label, icon} -> icon
+          nil -> "hero-map-pin"
+        end
     end
   end
 

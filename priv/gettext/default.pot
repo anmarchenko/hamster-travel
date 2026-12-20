@@ -2370,3 +2370,6 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Theme park"
 msgstr ""
+
+msgid "Search nearby"
+msgstr ""

@@ -743,6 +743,8 @@ defmodule HamsterTravel.Planning.Trips do
         vessel_number: transfer.vessel_number,
         carrier: transfer.carrier,
         departure_station: transfer.departure_station,
+        departure_location: Location.copy(transfer.departure_location),
+        arrival_location: Location.copy(transfer.arrival_location),
         arrival_station: transfer.arrival_station,
         departure_city_id: transfer.departure_city_id,
         arrival_city_id: transfer.arrival_city_id
@@ -957,12 +959,7 @@ defmodule HamsterTravel.Planning.Trips do
   def preload_itinerary_record(:day_expense, entity), do: Repo.preload(entity, [:expense])
 
   def preload_itinerary_record(:transfer, entity),
-    do:
-      Repo.preload(entity, [
-        :expense,
-        departure_city: Geo.city_preloading_query(),
-        arrival_city: Geo.city_preloading_query()
-      ])
+    do: Repo.preload(entity, Transfers.preloading_query())
 
   def preload_trip_countries(trip), do: Repo.preload(trip, :countries)
 end
