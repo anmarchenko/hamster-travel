@@ -2,14 +2,14 @@ defmodule HamsterTravel.Planning.BudgetCategoryFoodSetting do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias HamsterTravel.Planning.{BudgetCategory, MoneyType}
+  alias HamsterTravel.Planning.BudgetCategory
 
   @calculation_mode_total "total"
   @calculation_mode_per_day "per_day"
   @calculation_modes [@calculation_mode_total, @calculation_mode_per_day]
 
   schema "budget_category_food_settings" do
-    field :price_per_day, MoneyType
+    field :price_per_day, Money.Ecto.Composite.Type
     field :days_count, :integer
     field :people_count, :integer
     field :calculation_mode, :string, default: @calculation_mode_per_day

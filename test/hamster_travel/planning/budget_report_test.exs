@@ -123,21 +123,32 @@ defmodule HamsterTravel.Planning.BudgetReportTest do
   end
 
   test "finished trips suppress matching plans at currency precision without hiding real differences" do
-    for {estimate, actual, compare?} <- [
-          {"50", "50", false},
-          {"50.001", "50", false},
-          {"55", "50", true}
+    for {currency, estimate, actual, compare?} <- [
+          {:EUR, "50", "50", false},
+          {:EUR, "50.001", "50", false},
+          {:EUR, "55", "50", true},
+          {:HUF, "50.25", "50", true}
         ] do
       trip =
         trip([
-          expense(estimate, budget_category_id: 5, budget_role: "category_estimate"),
-          expense(actual, budget_category_id: 5, budget_role: "category_actual")
+          %Expense{
+            price: Money.new(currency, estimate),
+            budget_category_id: 5,
+            budget_role: "category_estimate"
+          },
+          %Expense{
+            price: Money.new(currency, actual),
+            budget_category_id: 5,
+            budget_role: "category_actual"
+          }
         ])
 
-      assert hd(Planning.budget_report(%{trip | status: Trip.finished()}, :EUR).groups).compare? ==
+      trip = %{trip | currency: Atom.to_string(currency)}
+
+      assert hd(Planning.budget_report(%{trip | status: Trip.finished()}, currency).groups).compare? ==
                compare?
 
-      assert hd(Planning.budget_report(%{trip | status: Trip.planned()}, :EUR).groups).compare?
+      assert hd(Planning.budget_report(%{trip | status: Trip.planned()}, currency).groups).compare?
     end
   end
 

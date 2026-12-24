@@ -84,7 +84,7 @@ defmodule HamsterTravelWeb.Planning.BudgetExpenseSheet do
 
   defp copy_amount(%Money{currency: currency} = money, display_currency, locale) do
     if to_string(currency) == display_currency do
-      money = Money.round(money)
+      money = Money.round(money, currency_digits: :iso)
       Cldr.format_money_input(money.amount, locale)
     end
   end

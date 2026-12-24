@@ -52,7 +52,9 @@ defmodule HamsterTravel.Planning.BudgetReport do
   end
 
   defp hide_matching_plan(group, %{status: "2_finished"}) do
-    equal? = Money.equal?(Money.round(group.budget), Money.round(group.recorded))
+    budget = Money.round(group.budget, currency_digits: :iso)
+    recorded = Money.round(group.recorded, currency_digits: :iso)
+    equal? = Money.equal?(budget, recorded)
     %{group | compare?: group.compare? && !equal?}
   end
 

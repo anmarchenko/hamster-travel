@@ -54,7 +54,8 @@ defmodule HamsterTravel.MixProject do
       {:phoenix_live_view, "~> 1.0"},
       {:phoenix_html, "~> 4.0"},
       {:html_sanitize_ex, "~> 1.4"},
-      {:mdex, "~> 0.15.1"},
+      {:mdex, "~> 0.16.0"},
+      {:mdex_native, "~> 0.5.0"},
       {:floki, "~> 0.38"},
       {:petal_components, "~> 4.18"},
       {:live_select, "~> 1.0"},
@@ -101,7 +102,7 @@ defmodule HamsterTravel.MixProject do
 
       # money
       {:ex_money, "~> 6.2"},
-      {:ex_money_sql, "~> 2.1"},
+      {:ex_money_sql, "~> 2.3"},
 
       # PDF generation
       {:chromic_pdf, "~> 1.16"},

@@ -2,14 +2,12 @@ defmodule HamsterTravel.Planning.Expense do
   use Ecto.Schema
   import Ecto.Changeset
 
-  alias HamsterTravel.Planning.MoneyType
-
   @budget_role_estimate "category_estimate"
   @budget_role_actual "category_actual"
   @budget_roles [@budget_role_estimate, @budget_role_actual]
 
   schema "expenses" do
-    field :price, MoneyType
+    field :price, Money.Ecto.Composite.Type
     field :name, :string
     field :budget_role, :string
 
