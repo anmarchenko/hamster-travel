@@ -9,7 +9,7 @@ export type CityId = number; // Positive application ID returned by search_citie
 export type Revision = string; // Opaque revision from a read or successful write.
 export type RequestId = string; // Nonempty; up to 80 characters.
 export type ISODate = string; // YYYY-MM-DD.
-export type TransferTime = string; // HH:MM, HH:MM:SS or an ISO UTC datetime.
+export type TransferTime = string; // Local HH:MM at the endpoint, matching the web form.
 export type Markdown = string;
 export type Currency = string;
 export type DecimalAmount = string; // Decimal major currency units.
@@ -80,8 +80,8 @@ export interface DestinationData {
 }
 export interface AccommodationData {
   name: string;
-  start_day: DayIndex;
-  end_day: DayIndex; // Inclusive.
+  start_day: DayIndex; // Check-in day.
+  end_day: DayCount; // Exclusive checkout day; 0 to 2 means two nights.
   link?: string;
   address?: string;
   location?: LocationInput; // Supply address or location in each item.
@@ -104,6 +104,7 @@ export interface TransferData {
   note?: Markdown;
   cost?: CostInput;
 }
+/** A named place visited: museum, sight, park or restaurant. */
 export interface ActivityData {
   name: string;
   day_index: DayIndex;
@@ -175,6 +176,7 @@ export interface DeleteItem {
   delete_cost?: boolean; // Required as true when deleting a linked expense too.
 }
 
+/** Coordinates are strongly preferred for hotels, activities and transfer endpoints, from search or direct entry. */
 /** Input snapshots replace the saved location; omitted fields preserve the whole association. */
 export interface PointInput {
   lat: number; // -90..90; paired with lon.
@@ -203,8 +205,8 @@ export interface Destination extends DestinationData {
 export interface Accommodation extends LocationFields {
   id: ItemId;
   name: string;
-  start_day: DayIndex;
-  end_day: DayIndex;
+  start_day: DayIndex; // Check-in day.
+  end_day: DayCount; // Exclusive checkout day.
   link?: string;
   note?: Markdown;
   cost?: Money;
@@ -215,8 +217,8 @@ export interface Transfer {
   departure_city_id: CityId;
   arrival_city_id: CityId;
   day_index: DayIndex;
-  departure_time: string; // ISO UTC datetime, including anchored dates for clock-only inputs.
-  arrival_time: string;
+  departure_time: TransferTime; // Local clock; day_index supplies the trip day.
+  arrival_time: TransferTime;
   departure_station?: string;
   arrival_station?: string;
   departure_location?: TransferLocation;
@@ -317,7 +319,7 @@ export interface City {
   lon: number | null;
 }
 export interface SearchCitiesResult {
-  results: { query: string; cities: City[] }[]; // Up to ten cities per query.
+  results: { query: string; cities: City[] }[]; // Query is the trimmed prefix before the first comma; up to ten cities.
 }
 export type PlacePurpose =
   | "activity" | "accommodation" | "airport" | "train_station"

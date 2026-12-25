@@ -632,6 +632,28 @@ defmodule HamsterTravel.Mcp.PlanningTest do
     assert hd(hamburg.cities).country == "DE"
   end
 
+  test "city lookups return the trimmed city prefix used for each query", %{user: user} do
+    geonames_fixture()
+
+    assert {:ok, %{results: [berlin, hamburg, russian, empty]}} =
+             call(user, "search_cities", %{
+               "queries" => [
+                 "  Berlin, Germany  ",
+                 "Hamburg, DE, Europe",
+                 "Берлин, Германия",
+                 ", Austria"
+               ]
+             })
+
+    assert berlin.query == "Berlin"
+    assert hd(berlin.cities).name == "Berlin"
+    assert hamburg.query == "Hamburg"
+    assert hd(hamburg.cities).name == "Hamburg"
+    assert russian.query == "Берлин"
+    assert hd(russian.cities).name == "Berlin"
+    assert empty == %{query: "", cities: []}
+  end
+
   test "metadata date changes derive duration and invalid shortening rolls back", %{user: user} do
     {:ok, first} = create(user, %{"items" => [activity("Last day", 2)]})
 

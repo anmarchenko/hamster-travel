@@ -47,7 +47,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "search_cities",
-        "Resolve up to 20 city names in one call. Use returned IDs for destinations and transfers.",
+        "Resolve up to 20 city names in one call. Text after the first comma is removed; response query shows the city query used. Use returned IDs for destinations and transfers.",
         S.object(%{"queries" => S.array(S.string(100), 20, 1)}, ["queries"]),
         :read
       ),
@@ -77,7 +77,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "create_trip",
-        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
+        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
         S.object(
           Map.merge(write_fields(), %{
             "trip" => trip_schema(),
@@ -89,7 +89,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "update_trip",
-        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
+        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
         S.object(
           Map.merge(edit_fields(), %{
             "trip" => trip_schema(),
@@ -139,22 +139,29 @@ defmodule HamsterTravel.Mcp.Catalog do
   def data_fields("accommodation") do
     Map.merge(place_fields(), %{
       "note" => S.string(),
-      "start_day" => S.integer(0, 29),
-      "end_day" => S.integer(0, 29),
-      "cost" => cost_schema()
+      "start_day" => S.integer(0, 29) |> Map.put("description", "Zero-based check-in day."),
+      "end_day" =>
+        S.integer(1, 30)
+        |> Map.put(
+          "description",
+          "Zero-based checkout day, exclusive. Friday check-in 0, Sunday checkout 2 means two nights."
+        ),
+      "cost" =>
+        cost_schema() |> Map.put("description", "Total cost for the entire stay and party.")
     })
   end
 
   def data_fields("transfer") do
     Map.merge(
-      named_strings(
-        ~w(departure_time arrival_time note vessel_number carrier departure_station arrival_station)
-      ),
+      named_strings(~w(vessel_number carrier departure_station arrival_station)),
       %{
         "transport_mode" => S.enum(~w(flight train bus car taxi boat)),
         "departure_city_id" => S.integer(1),
         "arrival_city_id" => S.integer(1),
         "day_index" => S.integer(0, 29),
+        "departure_time" => transfer_time_schema("departure"),
+        "arrival_time" => transfer_time_schema("arrival"),
+        "note" => S.string(),
         "departure_location" => location_schema(false),
         "arrival_location" => location_schema(false),
         "cost" => cost_schema()
@@ -209,7 +216,8 @@ defmodule HamsterTravel.Mcp.Catalog do
           fields = %{
             "type" => S.enum([type]),
             "ref" => S.string(80),
-            "data" => S.object(data_fields(type))
+            "data" =>
+              S.object(data_fields(type), if(update?, do: [], else: required_fields(type)))
           }
 
           fields =
@@ -249,6 +257,25 @@ defmodule HamsterTravel.Mcp.Catalog do
     end
   end
 
+  defp required_fields("destination"), do: ~w(city_id start_day end_day)
+  defp required_fields("accommodation"), do: ~w(name start_day end_day)
+
+  defp required_fields("transfer"),
+    do: ~w(transport_mode departure_city_id arrival_city_id day_index departure_time arrival_time)
+
+  defp required_fields("activity"), do: ~w(name day_index)
+  defp required_fields("note"), do: ~w(title)
+  defp required_fields("day_expense"), do: ~w(name day_index)
+  defp required_fields("expense"), do: ~w(cost)
+
+  defp transfer_time_schema(endpoint) do
+    S.string(5)
+    |> Map.put(
+      "description",
+      "Local #{endpoint} time in HH:MM format, e.g. 09:15, matching the web form. Use day_index for the trip day."
+    )
+  end
+
   defp cost_schema,
     do: S.object(%{"amount" => S.string(30), "currency" => S.string(3)}, ["amount"])
 
@@ -270,9 +297,8 @@ defmodule HamsterTravel.Mcp.Catalog do
 
     description =
       if address?,
-        do: "Supply an address, a lat/lon pair, or both directly. Place search is optional.",
-        else:
-          "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields."
+        do: "An address, a complete lat/lon pair, or both.",
+        else: "A complete lat/lon pair. Station names use separate fields."
 
     fields
     |> S.object()

@@ -374,7 +374,7 @@ defmodule HamsterTravelWeb.BrowserTest do
             "data" => %{
               "name" => "MCP hotel",
               "start_day" => 0,
-              "end_day" => 1,
+              "end_day" => 2,
               "location" => location_snapshot(hotel)
             }
           },
@@ -419,6 +419,7 @@ defmodule HamsterTravelWeb.BrowserTest do
     assert hd(trip.activities).location.location_source == :manual
     assert hd(trip.accommodations).name == "MCP hotel edited"
     assert hd(trip.accommodations).location.lat == hotel.lat
+    assert {hd(trip.accommodations).start_day, hd(trip.accommodations).end_day} == {0, 1}
     assert hd(trip.transfers).carrier == "MCP edited carrier"
     assert hd(trip.transfers).departure_location.lat == departure.lat
     assert hd(trip.transfers).arrival_location.lon == arrival.lon

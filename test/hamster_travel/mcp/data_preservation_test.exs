@@ -353,7 +353,7 @@ defmodule HamsterTravel.Mcp.DataPreservationTest do
     after_trip = Planning.get_trip!(first.trip_id)
     assert after_trip.duration == 3
     assert hd(after_trip.destinations).end_day == 2
-    assert hd(after_trip.accommodations).end_day == 2
+    assert hd(after_trip.accommodations).end_day == 1
     assert Records.revision(after_trip) == Records.revision(before)
     assert after_trip.budget_categories == before.budget_categories
   end
@@ -874,7 +874,7 @@ defmodule HamsterTravel.Mcp.DataPreservationTest do
     assert trip.duration == 2
     assert {hd(trip.destinations).start_day, hd(trip.destinations).end_day} == {0, 1}
     saved = hd(trip.accommodations)
-    assert {saved.start_day, saved.end_day} == {0, 1}
+    assert {saved.start_day, saved.end_day} == {0, 0}
     assert saved.expense.id == before.id
     assert Money.equal?(saved.expense.price, before.price)
   end

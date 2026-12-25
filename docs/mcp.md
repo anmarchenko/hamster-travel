@@ -34,6 +34,9 @@ separate document ingestion service. The MCP server itself does not fetch arbitr
 `HamsterTravelWeb.McpTransport` handles protocol and bearer authentication before browser sessions
 and ordinary parsers. `HamsterTravel.Mcp` is a domain adapter calling the existing Planning, Geo and Places
 APIs. `Catalog` provides discovery and shared validation schemas; `Records` controls serialization.
+`Mcp.Scheduling` translates agent-facing hotel check-in/checkout days and transfer clocks to and from
+the existing persistence conventions. These semantics are confined to MCP; the website, planning models
+and database schema retain their existing behavior.
 OAuth uses the existing website login and consent, with separate hashed credentials. Successful
 writes store compact durable receipts and emit one trip update after commit. Individual planning
 notifications are suppressed during the batch; failed writes, previews, and receipt replays emit none.
@@ -140,7 +143,9 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
   unchanged optional fields. Empty strings can clear optional scalar text through Ecto casting;
   existing nonempty prose (`text`, `description`, `note`) requires an explicit excerpt edit.
 - Trip IDs are UUID strings; item and city IDs are positive integers.
-- Days are zero-based, from 0 to `duration - 1`; trip length is 1–30 days. Day ranges are inclusive.
+- Days are zero-based, from 0 to `duration - 1`; trip length is 1–30 days. Destination ranges are inclusive.
+  Hotels use check-in `start_day` and exclusive checkout `end_day`: Friday 0 to Sunday 2 means two nights.
+  Checkout must follow check-in and can equal `duration`. Reads use these same hotel semantics.
 - Dates use `YYYY-MM-DD`. Supplying `start_date` selects known-date mode; send both dates when
   changing an unknown-date trip. Known-date duration is derived from the inclusive date range.
 - `status` is `draft`, `planned`, or `finished`; internal database prefixes are not exposed.
@@ -216,6 +221,10 @@ Read the expense section only when budget details are needed. Do not sum parent 
 section together. V1 does not perform exchange-rate aggregation or expose budget category editing.
 
 ## Tool 3: search_cities
+
+Each query uses the trimmed text before its first comma. `Vienna, Austria` searches `Vienna`;
+the response `query` contains the exact city query used. An empty prefix returns no cities.
+Place and address queries retain their full text.
 
 Scope: `travel:read`. Read-only, idempotent, closed-world.
 
@@ -348,16 +357,18 @@ All types additionally accept an optional client `ref` outside `data`. Only upda
 | `day_expense` | name, day_index | link, position, cost |
 | `expense` | cost | name |
 
-Transfer transport modes: flight, train, bus, car, taxi, boat. Times accept `HH:MM`, `HH:MM:SS`, or
-ISO UTC datetimes. The underlying application anchors clock-only times; v1 does not infer time zones.
-Use explicit UTC datetimes when an overnight arrival must be represented. End day cannot precede
-start day. All city IDs must exist. Costs update the parent's existing expense. Standalone expense operations cannot target a linked expense or category expense;
-edit the parent cost instead. Category budgets, actual-spending management, and food settings are
+Transfer transport modes: flight, train, bus, car, taxi, boat. Transfer times use local `HH:MM` clocks
+at each endpoint, matching the web form. `day_index` supplies the trip day; MCP reads return the same
+clock format. The MCP adapter handles input validation and read formatting through the existing
+Planning APIs. Destination end day cannot precede start day. Hotel end day is the exclusive checkout
+day and must follow check-in. All city IDs must exist. Costs update the parent's existing expense.
+Standalone expense operations cannot target a linked expense or category expense; edit the parent cost instead. Category budgets, actual-spending management, and food settings are
 outside v1's write surface.
 
 ### Optional location snapshots
 
-Known addresses and coordinates can be supplied directly through MCP. `search_places` is optional.
+Coordinates are strongly preferred for activities, hotels and both transfer endpoints. Use
+`search_places` to resolve them or supply known coordinates directly. Locations remain optional.
 For example, an activity/hotel can use `location: {address: "Paris, France", lat: 48.86, lon: 2.33}`;
 a transfer endpoint can use `departure_location: {lat: 48.86, lon: 2.33}`.
 Activities/hotels can also save an address alone.
@@ -452,9 +463,6 @@ Domain error codes:
 | linked_cost_confirmation_required | Clarify removal intent; explicitly acknowledge the linked cost with delete_cost=true |
 | budget_recalculation_required | Clarify whether finishing should overwrite estimates, then set recalculate_budget=true |
 
-Safety regressions and live model evaluation results are recorded in
-[the evaluation journal](evals/mcp-data-preservation-2026-12-04.md).
-
 ## Example: create a whole itinerary
 
 First resolve all required cities with `search_cities({"queries":["Kyoto"]})`. Use the real returned
@@ -466,7 +474,7 @@ ID for the request below.
   "trip": {"name":"Kyoto with the family","start_date":"2027-04-04","end_date":"2027-04-06","people_count":4,"currency":"JPY"},
   "items": [
     {"type":"destination","data":{"city_id":123,"start_day":0,"end_day":2}},
-    {"type":"activity","ref":"first-morning","data":{"name":"Explore the neighbourhood","day_index":0,"priority":2,"description":"A gentle arrival-day walk; allow breaks for the children."}},
+    {"type":"activity","ref":"first-morning","data":{"name":"Nishiki Market","day_index":0,"priority":2,"description":"Food stalls and traditional Kyoto snacks."}},
     {"type":"note","data":{"title":"Planning assumptions","text":"**Family pace**\n\n- Public transport\n- An afternoon rest"}}
   ]
 }
@@ -477,9 +485,18 @@ then pass its revision to `update_trip` with all note additions/patches in one `
 
 ## Server instructions and custom MCP connection
 
+`HamsterTravel.Mcp.Guidance.instructions/0` owns the shared guidance. The transport uses the public
+`Mcp.instructions/0` API to return it through `initialize.instructions`. Tool descriptions retain operation
+purposes and field semantics; planning and writing preferences are maintained once in the shared guidance.
+
 The initialization response includes shared planning guidance in `instructions`: efficient reads and
 batched writes, family constraints, guide imports and source handling, Markdown prose and todos, day and
-cost conventions, and bounded retry behavior. Tool schemas carry operation-specific details.
+cost conventions, and bounded retry behavior. Activities are named places to visit; arrival, hotel
+check-in, checkout and routine travel logistics belong with relevant hotel/transfer details. Hotel and
+transfer notes contain laconic, essential specifics. Use actual names and omit candidate/estimate labels,
+technical research caveats, generic airport buffers and repeated uncertainty boilerplate. Put useful
+budget assumptions and material uncertainty once in a concise trip-wide note. Tool schemas carry
+operation-specific details.
 The custom MCP connection supplies the tools and instructions together; no separate skills, plugin
 manifest, or packaging/build step is required.
 

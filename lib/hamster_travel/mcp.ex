@@ -9,12 +9,14 @@ defmodule HamsterTravel.Mcp do
 
   alias HamsterTravel.Mcp.{
     Catalog,
+    Guidance,
     Locations,
     Markdown,
     MarkdownEdits,
     OAuth,
     Receipt,
     Records,
+    Scheduling,
     Schema
   }
 
@@ -24,6 +26,9 @@ defmodule HamsterTravel.Mcp do
 
   @spec tools() :: [map()]
   defdelegate tools(), to: Catalog
+
+  @spec instructions() :: String.t()
+  defdelegate instructions(), to: Guidance
 
   @spec oauth_resource() :: String.t()
   defdelegate oauth_resource(), to: OAuth, as: :resource
@@ -102,8 +107,10 @@ defmodule HamsterTravel.Mcp do
   defp execute(_user, "search_cities", args) do
     results =
       Enum.map(args["queries"], fn query ->
+        query = query |> String.split(",", parts: 2) |> hd() |> String.trim()
+
         cities =
-          Enum.map(Geo.search_cities(query), fn city ->
+          Enum.map(if(query == "", do: [], else: Geo.search_cities(query)), fn city ->
             %{
               id: city.id,
               name: city.name,
@@ -396,8 +403,10 @@ defmodule HamsterTravel.Mcp do
 
     validate_city_ids(attrs)
 
-    case Locations.item_attrs(item["type"], attrs, existing) do
-      {:ok, attrs} -> attrs
+    with {:ok, attrs} <- Scheduling.item_attrs(item["type"], attrs, existing),
+         {:ok, attrs} <- Locations.item_attrs(item["type"], attrs, existing) do
+      attrs
+    else
       {:error, error} -> Repo.rollback(Map.put(error, :index, index))
     end
   end

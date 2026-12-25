@@ -15,6 +15,8 @@ test('MCP location snapshots render and survive editing in the app', async ({ pa
   const flight = page.locator('[data-transfer-id]');
   await expect(flight.locator('[data-transfer-endpoint=departure] [data-airport-code]')).toHaveText('BER');
   await expect(flight.locator('[data-transfer-endpoint=arrival] [data-airport-code]')).toHaveText('FRA');
+  await expect(flight).toContainText('09:15');
+  await expect(flight).toContainText('10:25');
   await expect(flight).not.toContainText('5 Rue de Rivoli');
   const hotel = page.getByRole('heading', { name: 'MCP hotel', exact: true }).first().locator('xpath=../../..');
   await expect(hotel).toContainText('6-6-2 Nishi-Shinjuku, Tokyo');
@@ -41,10 +43,14 @@ test('MCP location snapshots render and survive editing in the app', async ({ pa
   await flight.locator('[phx-click=edit]').click();
   const transferForm = page.locator('form[id^=transfer-form-]');
   await expect(transferForm.locator('input[name*=address]')).toHaveCount(0);
+  await expect(transferForm.locator('input[name="transfer[departure_time]"]')).toHaveValue('09:15');
+  await expect(transferForm.locator('input[name="transfer[arrival_time]"]')).toHaveValue('10:25');
   await expect(transferForm.locator('input[name="transfer[departure_station]"]')).toHaveValue('BER — Berlin Brandenburg Airport');
   await transferForm.locator('input[name="transfer[carrier]"]').fill('MCP edited carrier');
   await transferForm.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(transferForm).toHaveCount(0);
+  await expect(flight).toContainText('09:15');
+  await expect(flight).toContainText('10:25');
 
   await hotel.locator('[phx-click=edit]').click();
   const hotelForm = page.locator('form[id^=accommodation-form-]');

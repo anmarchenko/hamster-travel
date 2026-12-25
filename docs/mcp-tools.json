@@ -127,7 +127,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Resolve up to 20 city names in one call. Use returned IDs for destinations and transfers.",
+      "description": "Resolve up to 20 city names in one call. Text after the first comma is removed; response query shows the city query used. Use returned IDs for destinations and transfers.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -232,7 +232,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
+      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -264,7 +264,11 @@
                           "type": "integer"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "city_id",
+                        "start_day",
+                        "end_day"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -295,6 +299,7 @@
                         },
                         "cost": {
                           "additionalProperties": false,
+                          "description": "Total cost for the entire stay and party.",
                           "properties": {
                             "amount": {
                               "maxLength": 30,
@@ -311,8 +316,9 @@
                           "type": "object"
                         },
                         "end_day": {
-                          "maximum": 29,
-                          "minimum": 0,
+                          "description": "Zero-based checkout day, exclusive. Friday check-in 0, Sunday checkout 2 means two nights.",
+                          "maximum": 30,
+                          "minimum": 1,
                           "type": "integer"
                         },
                         "link": {
@@ -346,7 +352,7 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "An address, a complete lat/lon pair, or both. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "name": {
                           "maxLength": 200,
@@ -357,12 +363,17 @@
                           "type": "string"
                         },
                         "start_day": {
+                          "description": "Zero-based check-in day.",
                           "maximum": 29,
                           "minimum": 0,
                           "type": "integer"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "name",
+                        "start_day",
+                        "end_day"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -415,14 +426,15 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "A complete lat/lon pair. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "arrival_station": {
                           "maxLength": 8000,
                           "type": "string"
                         },
                         "arrival_time": {
-                          "maxLength": 8000,
+                          "description": "Local arrival time in HH:MM format, e.g. 09:15, matching the web form. Use day_index for the trip day.",
+                          "maxLength": 5,
                           "type": "string"
                         },
                         "carrier": {
@@ -479,14 +491,15 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "A complete lat/lon pair. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "departure_station": {
                           "maxLength": 8000,
                           "type": "string"
                         },
                         "departure_time": {
-                          "maxLength": 8000,
+                          "description": "Local departure time in HH:MM format, e.g. 09:15, matching the web form. Use day_index for the trip day.",
+                          "maxLength": 5,
                           "type": "string"
                         },
                         "note": {
@@ -508,7 +521,14 @@
                           "type": "string"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "transport_mode",
+                        "departure_city_id",
+                        "arrival_city_id",
+                        "day_index",
+                        "departure_time",
+                        "arrival_time"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -594,7 +614,7 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "An address, a complete lat/lon pair, or both. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "name": {
                           "maxLength": 200,
@@ -611,7 +631,10 @@
                           "type": "integer"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "name",
+                        "day_index"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -650,7 +673,9 @@
                           "type": "string"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "title"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -711,7 +736,10 @@
                           "type": "integer"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "name",
+                        "day_index"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -758,7 +786,9 @@
                           "type": "string"
                         }
                       },
-                      "required": [],
+                      "required": [
+                        "cost"
+                      ],
                       "type": "object"
                     },
                     "ref": {
@@ -852,7 +882,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
+      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -924,6 +954,7 @@
                         },
                         "cost": {
                           "additionalProperties": false,
+                          "description": "Total cost for the entire stay and party.",
                           "properties": {
                             "amount": {
                               "maxLength": 30,
@@ -940,8 +971,9 @@
                           "type": "object"
                         },
                         "end_day": {
-                          "maximum": 29,
-                          "minimum": 0,
+                          "description": "Zero-based checkout day, exclusive. Friday check-in 0, Sunday checkout 2 means two nights.",
+                          "maximum": 30,
+                          "minimum": 1,
                           "type": "integer"
                         },
                         "link": {
@@ -975,7 +1007,7 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "An address, a complete lat/lon pair, or both. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "name": {
                           "maxLength": 200,
@@ -986,6 +1018,7 @@
                           "type": "string"
                         },
                         "start_day": {
+                          "description": "Zero-based check-in day.",
                           "maximum": 29,
                           "minimum": 0,
                           "type": "integer"
@@ -1078,14 +1111,15 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "A complete lat/lon pair. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "arrival_station": {
                           "maxLength": 8000,
                           "type": "string"
                         },
                         "arrival_time": {
-                          "maxLength": 8000,
+                          "description": "Local arrival time in HH:MM format, e.g. 09:15, matching the web form. Use day_index for the trip day.",
+                          "maxLength": 5,
                           "type": "string"
                         },
                         "carrier": {
@@ -1142,14 +1176,15 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "A complete lat/lon pair. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "departure_station": {
                           "maxLength": 8000,
                           "type": "string"
                         },
                         "departure_time": {
-                          "maxLength": 8000,
+                          "description": "Local departure time in HH:MM format, e.g. 09:15, matching the web form. Use day_index for the trip day.",
+                          "maxLength": 5,
                           "type": "string"
                         },
                         "note": {
@@ -1291,7 +1326,7 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
+                          "description": "An address, a complete lat/lon pair, or both. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "name": {
                           "maxLength": 200,

@@ -1,6 +1,7 @@
 defmodule HamsterTravel.Mcp.Records do
   @moduledoc false
   alias HamsterTravel.Mcp.Markdown
+  alias HamsterTravel.Mcp.Scheduling
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Location
 
@@ -96,6 +97,7 @@ defmodule HamsterTravel.Mcp.Records do
     record
     |> serialize(section, detail)
     |> public_locations()
+    |> Scheduling.for_mcp(record)
     |> Map.new(fn
       {key, value} when key in [:text, :description, :note] -> {key, Markdown.to_markdown(value)}
       pair -> pair
