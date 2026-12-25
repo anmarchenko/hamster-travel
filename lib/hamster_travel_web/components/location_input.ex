@@ -160,10 +160,6 @@ defmodule HamsterTravelWeb.LocationInput do
       |> assign_new(:query, fn -> value end)
       |> assign_new(:revision, fn -> 0 end)
       |> assign_new(:suggestions, fn -> [] end)
-      |> assign_new(:prefix_results, fn -> [] end)
-      |> assign_new(:full_results, fn -> [] end)
-      |> assign_new(:pending_lookups, fn -> [] end)
-      |> assign_new(:lookup_failed, fn -> false end)
       |> assign_new(:refining, fn -> false end)
       |> assign_new(:searched, fn -> false end)
       |> assign_new(:active_query, fn -> false end)
@@ -198,20 +194,8 @@ defmodule HamsterTravelWeb.LocationInput do
     socket = socket |> reset_search() |> assign(query: query, revision: revision)
 
     if socket.assigns.search_available && String.length(query) in 3..256 do
-      lookups =
-        case {socket.assigns.mode, socket.assigns.purpose} do
-          {:place, purpose} when purpose in [:activity, :accommodation] ->
-            [:suggestions, :place_search]
-
-          {:place, _} ->
-            [:place_search]
-
-          _ ->
-            [:suggestions]
-        end
-
-      socket = assign(socket, active_query: true, refining: true, pending_lookups: lookups)
-      {:noreply, Enum.reduce(lookups, socket, &start_lookup(&2, &1))}
+      socket = assign(socket, active_query: true, refining: true)
+      {:noreply, start_lookup(socket)}
     else
       {:noreply, socket}
     end
@@ -266,18 +250,17 @@ defmodule HamsterTravelWeb.LocationInput do
   end
 
   @impl true
-  def handle_async(kind, {:ok, {query, revision, scope, result}}, socket)
-      when kind in [:suggestions, :place_search] do
+  def handle_async(:lookup, {:ok, {query, revision, scope, result}}, socket) do
     if current_query?(socket, query, revision) && same_scope?(scope, search_options(socket)) do
-      {:noreply, apply_results(socket, kind, result)}
+      {:noreply, apply_results(socket, result)}
     else
       {:noreply, socket}
     end
   end
 
-  def handle_async(kind, {:exit, _reason}, socket) when kind in [:suggestions, :place_search] do
-    if kind in socket.assigns.pending_lookups,
-      do: {:noreply, apply_results(socket, kind, {:error, :provider_error})},
+  def handle_async(:lookup, {:exit, _reason}, socket) do
+    if socket.assigns.refining,
+      do: {:noreply, apply_results(socket, {:error, :provider_error})},
       else: {:noreply, socket}
   end
 
@@ -291,14 +274,9 @@ defmodule HamsterTravelWeb.LocationInput do
 
   defp reset_search(socket) do
     socket
-    |> cancel_async(:suggestions)
-    |> cancel_async(:place_search)
+    |> cancel_async(:lookup)
     |> assign(
       suggestions: [],
-      prefix_results: [],
-      full_results: [],
-      pending_lookups: [],
-      lookup_failed: false,
       refining: false,
       searched: false,
       active_query: false,
@@ -306,24 +284,21 @@ defmodule HamsterTravelWeb.LocationInput do
     )
   end
 
-  defp start_lookup(socket, kind) do
+  defp start_lookup(socket) do
     query = socket.assigns.query
     revision = socket.assigns.revision
     options = search_options(socket)
-    operation = lookup_operation(kind, socket.assigns.mode)
 
-    start_async(socket, kind, fn ->
-      {query, revision, options, apply(Places, operation, [query, options])}
+    start_async(socket, :lookup, fn ->
+      {query, revision, options, Places.lookup(query, options)}
     end)
   end
-
-  defp lookup_operation(:place_search, :place), do: :search_places
-  defp lookup_operation(:suggestions, :place), do: :suggest_places
-  defp lookup_operation(:suggestions, :address), do: :suggest_addresses
 
   defp search_options(socket) do
     [
       purpose: socket.assigns.purpose,
+      mode: socket.assigns.mode,
+      name_only: socket.assigns.name_only,
       bias: if(socket.assigns.worldwide, do: nil, else: socket.assigns.bias),
       country_codes: if(socket.assigns.worldwide, do: [], else: socket.assigns.country_codes),
       city: if(socket.assigns.worldwide, do: nil, else: socket.assigns.city),
@@ -332,53 +307,17 @@ defmodule HamsterTravelWeb.LocationInput do
     ]
   end
 
-  defp apply_results(socket, kind, {:ok, results}) do
-    field = if kind == :place_search, do: :full_results, else: :prefix_results
-    socket = assign(socket, field, results)
-
+  defp apply_results(socket, {:ok, results}) do
     socket =
       if Enum.any?(results, &(&1.language == "en")),
         do: assign(socket, :preferred_language, "en"),
         else: socket
 
-    complete_lookup(socket, kind)
+    assign(socket, suggestions: results, refining: false, searched: true, error: false)
   end
 
-  defp apply_results(socket, kind, {:error, _}) do
-    socket |> assign(:lookup_failed, true) |> complete_lookup(kind)
-  end
-
-  defp complete_lookup(socket, kind) do
-    pending = List.delete(socket.assigns.pending_lookups, kind)
-    socket = assign(socket, :pending_lookups, pending)
-
-    if pending == [] do
-      suggestions =
-        if socket.assigns.mode == :place,
-          do:
-            PlaceSuggestion.merge(
-              socket.assigns.full_results,
-              socket.assigns.prefix_results,
-              socket.assigns.purpose,
-              Keyword.put(search_options(socket), :query, socket.assigns.query)
-            ),
-          else: socket.assigns.prefix_results
-
-      suggestions =
-        if socket.assigns.name_only,
-          do: Enum.uniq_by(suggestions, &String.downcase(String.trim(&1.name))),
-          else: suggestions
-
-      assign(socket,
-        suggestions: suggestions,
-        refining: false,
-        searched: true,
-        error: socket.assigns.lookup_failed && suggestions == []
-      )
-    else
-      socket
-    end
-  end
+  defp apply_results(socket, {:error, _}),
+    do: assign(socket, suggestions: [], refining: false, searched: true, error: true)
 
   defp suggestion_detail(suggestion, mode) do
     type = if mode == :place, do: place_type(suggestion.category)

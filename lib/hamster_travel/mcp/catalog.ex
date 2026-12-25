@@ -4,6 +4,7 @@ defmodule HamsterTravel.Mcp.Catalog do
 
   @types ~w(destination accommodation transfer activity note day_expense expense)
   @sections ~w(destinations accommodations transfers activities notes day_expenses expenses)
+  @place_purposes ~w(activity accommodation airport train_station bus_station ferry_terminal transfer address)
 
   @spec types() :: [String.t()]
   def types, do: @types
@@ -51,8 +52,32 @@ defmodule HamsterTravel.Mcp.Catalog do
         :read
       ),
       tool(
+        "search_places",
+        "Find locations for activities, hotels and transfer endpoints. Returns names, addresses and coordinates to copy into item locations.",
+        S.object(
+          %{
+            "queries" =>
+              S.array(
+                S.object(
+                  %{
+                    "query" => S.string(256),
+                    "purpose" => S.enum(@place_purposes),
+                    "city_id" => S.integer(1)
+                  },
+                  ["query", "purpose"]
+                ),
+                5,
+                1
+              ),
+            "language" => S.enum(~w(en ru))
+          },
+          ["queries"]
+        ),
+        :read
+      ),
+      tool(
         "create_trip",
-        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
+        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
         S.object(
           Map.merge(write_fields(), %{
             "trip" => trip_schema(),
@@ -64,7 +89,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "update_trip",
-        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
+        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
         S.object(
           Map.merge(edit_fields(), %{
             "trip" => trip_schema(),
@@ -130,6 +155,8 @@ defmodule HamsterTravel.Mcp.Catalog do
         "departure_city_id" => S.integer(1),
         "arrival_city_id" => S.integer(1),
         "day_index" => S.integer(0, 29),
+        "departure_location" => location_schema(false),
+        "arrival_location" => location_schema(false),
         "cost" => cost_schema()
       }
     )
@@ -226,7 +253,35 @@ defmodule HamsterTravel.Mcp.Catalog do
     do: S.object(%{"amount" => S.string(30), "currency" => S.string(3)}, ["amount"])
 
   defp place_fields,
-    do: %{"name" => S.string(200), "link" => S.string(2_000), "address" => S.string(500)}
+    do: %{
+      "name" => S.string(200),
+      "link" => S.string(2_000),
+      "address" => S.string(500),
+      "location" => location_schema(true)
+    }
+
+  defp location_schema(address?) do
+    fields = %{
+      "lat" => S.number(-90, 90),
+      "lon" => S.number(-180, 180)
+    }
+
+    fields = if address?, do: Map.put(fields, "address", S.string(500)), else: fields
+
+    description =
+      if address?,
+        do: "Supply an address, a lat/lon pair, or both directly. Place search is optional.",
+        else:
+          "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields."
+
+    fields
+    |> S.object()
+    |> S.nullable()
+    |> Map.put(
+      "description",
+      description <> " Omit to preserve; null clears; supplied objects replace the location."
+    )
+  end
 
   defp named_strings(names), do: Map.new(names, &{&1, S.string()})
 
@@ -249,7 +304,7 @@ defmodule HamsterTravel.Mcp.Catalog do
         "readOnlyHint" => mode == :read,
         "destructiveHint" => mode in [:delete, :update],
         "idempotentHint" => true,
-        "openWorldHint" => false
+        "openWorldHint" => name == "search_places"
       },
       "securitySchemes" => [%{"type" => "oauth2", "scopes" => [scope]}]
     }

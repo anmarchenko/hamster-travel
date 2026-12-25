@@ -18,6 +18,12 @@ defmodule HamsterTravel.Mcp.Schema do
   def integer(min \\ 0, max \\ 2_147_483_647),
     do: %{"type" => "integer", "minimum" => min, "maximum" => max}
 
+  @spec number(number(), number()) :: map()
+  def number(min, max), do: %{"type" => "number", "minimum" => min, "maximum" => max}
+
+  @spec nullable(map()) :: map()
+  def nullable(schema), do: %{"anyOf" => [schema, %{"type" => "null"}]}
+
   @spec enum([term()]) :: map()
   def enum(values), do: %{"enum" => values}
 
@@ -31,8 +37,13 @@ defmodule HamsterTravel.Mcp.Schema do
 
   defp check(value, %{"anyOf" => choices}, path) do
     case matching_variant(value, choices) do
-      nil -> invalid(path, "does not match an allowed item type")
-      choice -> check(value, choice, path)
+      nil ->
+        if Enum.any?(choices, &(check(value, &1, path) == :ok)),
+          do: :ok,
+          else: invalid(path, "does not match an allowed value")
+
+      choice ->
+        check(value, choice, path)
     end
   end
 
@@ -72,11 +83,18 @@ defmodule HamsterTravel.Mcp.Schema do
     if value in schema["minimum"]..schema["maximum"], do: :ok, else: invalid(path, "out of range")
   end
 
+  defp check(value, %{"type" => "number"} = schema, path) when is_number(value) do
+    if value >= schema["minimum"] && value <= schema["maximum"],
+      do: :ok,
+      else: invalid(path, "out of range")
+  end
+
+  defp check(nil, %{"type" => "null"}, _path), do: :ok
   defp check(value, %{"type" => "boolean"}, _path) when is_boolean(value), do: :ok
   defp check(_value, _schema, path), do: invalid(path, "wrong value type")
 
   defp matching_variant(%{"type" => type}, choices),
-    do: Enum.find(choices, &(type in get_in(&1, ["properties", "type", "enum"])))
+    do: Enum.find(choices, &(type in (get_in(&1, ["properties", "type", "enum"]) || [])))
 
   defp matching_variant(_value, _choices), do: nil
 

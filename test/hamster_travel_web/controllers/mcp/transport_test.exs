@@ -43,8 +43,11 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     assert initialized["result"]["capabilities"]["tools"] == %{"listChanged" => false}
     assert initialized["result"]["instructions"] =~ "accept and return Markdown"
     assert initialized["result"]["instructions"] =~ "- [ ] / - [x] todos"
+    refute initialized["result"]["instructions"] =~ "provider_id"
+    refute initialized["result"]["instructions"] =~ "Geoapify"
     tools = rpc(tokens, "tools/list") |> json_response(200)
-    assert length(tools["result"]["tools"]) == 6
+    assert length(tools["result"]["tools"]) == 7
+    assert Enum.any?(tools["result"]["tools"], &(&1["name"] == "search_places"))
 
     result =
       rpc(tokens, "tools/call", %{
@@ -52,7 +55,19 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
         "arguments" => %{
           "request_id" => "transport-create",
           "trip" => %{"name" => "From ChatGPT"},
-          "items" => [%{"type" => "activity", "data" => %{"name" => "Park", "day_index" => 0}}]
+          "items" => [
+            %{
+              "type" => "activity",
+              "data" => %{
+                "name" => "Park",
+                "day_index" => 0,
+                "location" => %{
+                  "lat" => 48.86,
+                  "lon" => 2.33
+                }
+              }
+            }
+          ]
         }
       })
       |> json_response(200)
@@ -60,6 +75,9 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     assert [%{"type" => "text", "text" => text}] = result["result"]["content"]
     saved = Jason.decode!(text)
     assert Planning.get_trip!(saved["trip_id"]).name == "From ChatGPT"
+    location = hd(Planning.get_trip!(saved["trip_id"]).activities).location
+    assert location.lat == 48.86
+    assert location.location_source == :manual
     refute Map.has_key?(result["result"], "structuredContent")
     refute text =~ "author_id"
   end

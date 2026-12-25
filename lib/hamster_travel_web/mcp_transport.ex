@@ -15,10 +15,24 @@ defmodule HamsterTravelWeb.McpTransport do
   For an existing trip, use search_trips if its ID is unknown, then get_trip for only the needed sections and days.
   Read notes with detail=full when they contain constraints or when updating notes; summary omits prose bodies.
   Preserve relevant user-written information and avoid duplicate stops or notes. Resolve all destination/transfer
-  cities in one search_cities call; disambiguate by country/region and never invent IDs. City lookup is not research
-  about attractions. Prefer one create_trip with the full itinerary or one update_trip with batched changes.
+  cities in one search_cities call; disambiguate by country/region and never invent IDs.
+  Prefer one create_trip with the full itinerary or one update_trip with batched changes.
   New trips created through MCP are public. For scheduling, supply start_date and end_date together, or duration.
   Omit scheduling fields when an update should preserve the current schedule.
+
+  Known activity/hotel addresses and coordinate pairs can be supplied directly. Place search is optional.
+  Use search_places to resolve up to five activity, accommodation, airport, train_station, bus_station,
+  ferry_terminal, transfer or address queries. Supply an optional city_id for proximity/country context;
+  omit it for worldwide search. Exact airport codes are searched globally. Choose the correct name/address
+  before copying its lat and lon into data.location for activities/accommodations,
+  or departure_location/arrival_location for transfers. Activity/hotel locations may also include address.
+  Transfer location inputs contain coordinates; copy the returned name into the
+  corresponding station field, including the airport code prefix. All locations are optional; freeform names
+  and addresses remain supported. Omitted location fields preserve saved locations, null clears them, and a
+  supplied location object replaces its fields. Supply either the legacy address field or location in an item.
+  Broad address results can lack coordinates; save their address alone. Writes use these snapshots without external lookups.
+  Research websites, opening hours and introductions with host browsing tools, then use link/description/note
+  and the existing prose edit rules to save useful information. Search failures allow freeform entry.
 
   Days are zero-based. Represent stops as activities with practical descriptions, addresses, and source links.
   Put activity timing/duration in description. Priority is 1 high, 2 normal (default), 3 optional. Notes are trip-wide:

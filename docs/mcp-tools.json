@@ -160,10 +160,79 @@
       "annotations": {
         "destructiveHint": false,
         "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "description": "Find locations for activities, hotels and transfer endpoints. Returns names, addresses and coordinates to copy into item locations.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "language": {
+            "enum": [
+              "en",
+              "ru"
+            ]
+          },
+          "queries": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "city_id": {
+                  "maximum": 2147483647,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "purpose": {
+                  "enum": [
+                    "activity",
+                    "accommodation",
+                    "airport",
+                    "train_station",
+                    "bus_station",
+                    "ferry_terminal",
+                    "transfer",
+                    "address"
+                  ]
+                },
+                "query": {
+                  "maxLength": 256,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "query",
+                "purpose"
+              ],
+              "type": "object"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "queries"
+        ],
+        "type": "object"
+      },
+      "name": "search_places",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:read"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
+      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -250,6 +319,35 @@
                           "maxLength": 2000,
                           "type": "string"
                         },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "address": {
+                                  "maxLength": 500,
+                                  "type": "string"
+                                },
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
+                        },
                         "name": {
                           "maxLength": 200,
                           "type": "string"
@@ -294,6 +392,31 @@
                           "minimum": 1,
                           "type": "integer"
                         },
+                        "arrival_location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
+                        },
                         "arrival_station": {
                           "maxLength": 8000,
                           "type": "string"
@@ -332,6 +455,31 @@
                           "maximum": 2147483647,
                           "minimum": 1,
                           "type": "integer"
+                        },
+                        "departure_location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "departure_station": {
                           "maxLength": 8000,
@@ -418,6 +566,35 @@
                         "link": {
                           "maxLength": 2000,
                           "type": "string"
+                        },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "address": {
+                                  "maxLength": 500,
+                                  "type": "string"
+                                },
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "name": {
                           "maxLength": 200,
@@ -675,7 +852,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
+      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision. Supply activity/hotel addresses and location coordinate pairs directly; search_places is optional.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -771,6 +948,35 @@
                           "maxLength": 2000,
                           "type": "string"
                         },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "address": {
+                                  "maxLength": 500,
+                                  "type": "string"
+                                },
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
+                        },
                         "name": {
                           "maxLength": 200,
                           "type": "string"
@@ -849,6 +1055,31 @@
                           "minimum": 1,
                           "type": "integer"
                         },
+                        "arrival_location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
+                        },
                         "arrival_station": {
                           "maxLength": 8000,
                           "type": "string"
@@ -887,6 +1118,31 @@
                           "maximum": 2147483647,
                           "minimum": 1,
                           "type": "integer"
+                        },
+                        "departure_location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply a lat/lon pair directly. Place search is optional. Station names use separate fields. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "departure_station": {
                           "maxLength": 8000,
@@ -1007,6 +1263,35 @@
                         "link": {
                           "maxLength": 2000,
                           "type": "string"
+                        },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "address": {
+                                  "maxLength": 500,
+                                  "type": "string"
+                                },
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "Supply an address, a lat/lon pair, or both directly. Place search is optional. Omit to preserve; null clears; supplied objects replace the location."
                         },
                         "name": {
                           "maxLength": 200,

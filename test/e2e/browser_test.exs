@@ -5,6 +5,7 @@ defmodule HamsterTravelWeb.BrowserTest do
   import HamsterTravel.PlanningFixtures
   import HamsterTravel.GeoFixtures
 
+  alias HamsterTravel.Mcp
   alias HamsterTravel.Planning
   alias HamsterTravelWeb.Endpoint
 
@@ -333,6 +334,100 @@ defmodule HamsterTravelWeb.BrowserTest do
     assert address.location.location_source == :geoapify_address
     assert free_text.name == "Beach afternoon"
     assert is_nil(free_text.location)
+  end
+
+  test "Chromium displays and edits MCP location snapshots" do
+    user = user_fixture()
+    geonames_fixture()
+    city = HamsterTravel.Geo.find_city_by_geonames_id("2950159")
+    places = Application.fetch_env!(:hamster_travel, :places)
+    put_test_env(:hamster_travel, :places, Keyword.put(places, :provider, PlaceSearch))
+
+    {:ok, %{results: results}} =
+      Mcp.call(user, ["travel:read"], "search_places", %{
+        "queries" => [
+          %{"query" => "Louvre Museum", "purpose" => "activity"},
+          %{"query" => "Hilton", "purpose" => "accommodation"},
+          %{"query" => "BER", "purpose" => "airport"},
+          %{"query" => "FRA", "purpose" => "airport"}
+        ]
+      })
+
+    [museum, hotel, departure, arrival] = Enum.map(results, &hd(&1.places))
+
+    {:ok, saved} =
+      Mcp.call(user, ["travel:write"], "create_trip", %{
+        "request_id" => Ecto.UUID.generate(),
+        "trip" => %{"name" => "MCP Locations E2E", "duration" => 3},
+        "items" => [
+          %{
+            "type" => "activity",
+            "data" => %{
+              "name" => "MCP museum",
+              "day_index" => 0,
+              "description" => "Bring the family tickets.",
+              "location" => location_snapshot(museum)
+            }
+          },
+          %{
+            "type" => "accommodation",
+            "data" => %{
+              "name" => "MCP hotel",
+              "start_day" => 0,
+              "end_day" => 1,
+              "location" => location_snapshot(hotel)
+            }
+          },
+          %{
+            "type" => "transfer",
+            "data" => %{
+              "transport_mode" => "flight",
+              "day_index" => 0,
+              "departure_city_id" => city.id,
+              "arrival_city_id" => city.id,
+              "departure_time" => "09:15",
+              "arrival_time" => "10:25",
+              "departure_station" => departure.name,
+              "arrival_station" => arrival.name,
+              "departure_location" => location_snapshot(departure, false),
+              "arrival_location" => location_snapshot(arrival, false)
+            }
+          }
+        ]
+      })
+
+    trip = Planning.get_trip!(saved.trip_id)
+    base_url = start_browser_server!()
+
+    {output, status} =
+      System.cmd("npm", ["test", "--", "mcp_locations.spec.cjs"],
+        cd: __DIR__,
+        stderr_to_stdout: true,
+        env: [
+          {"E2E_BASE_URL", base_url},
+          {"E2E_EMAIL", user.email},
+          {"E2E_PASSWORD", valid_user_password()},
+          {"E2E_MCP_TRIP", trip.slug}
+        ]
+      )
+
+    assert status == 0, output
+    IO.write(output)
+    trip = Planning.get_trip!(trip.id)
+    assert hd(trip.activities).name == "MCP museum edited"
+    assert hd(trip.activities).location.lat == museum.lat
+    assert hd(trip.activities).location.location_source == :manual
+    assert hd(trip.accommodations).name == "MCP hotel edited"
+    assert hd(trip.accommodations).location.lat == hotel.lat
+    assert hd(trip.transfers).carrier == "MCP edited carrier"
+    assert hd(trip.transfers).departure_location.lat == departure.lat
+    assert hd(trip.transfers).arrival_location.lon == arrival.lon
+  end
+
+  defp location_snapshot(place, address? \\ true) do
+    fields = ~w(lat lon)a
+    fields = if address?, do: [:address | fields], else: fields
+    place |> Map.take(fields) |> Jason.encode!() |> Jason.decode!()
   end
 
   test "Chromium trip workflows" do

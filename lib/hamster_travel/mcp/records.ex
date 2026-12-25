@@ -95,9 +95,21 @@ defmodule HamsterTravel.Mcp.Records do
   def for_mcp(record, section, detail) do
     record
     |> serialize(section, detail)
+    |> public_locations()
     |> Map.new(fn
       {key, value} when key in [:text, :description, :note] -> {key, Markdown.to_markdown(value)}
       pair -> pair
+    end)
+  end
+
+  defp public_locations(record) do
+    record = Map.drop(record, Location.fields() -- ~w(address lat lon)a)
+
+    Enum.reduce([:departure_location, :arrival_location], record, fn field, record ->
+      case Map.fetch(record, field) do
+        {:ok, location} -> Map.put(record, field, Map.take(location, [:lat, :lon]))
+        :error -> record
+      end
     end)
   end
 

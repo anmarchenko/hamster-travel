@@ -32,7 +32,7 @@ separate document ingestion service. The MCP server itself does not fetch arbitr
 ## Architecture and dependency decision
 
 `HamsterTravelWeb.McpTransport` handles protocol and bearer authentication before browser sessions
-and ordinary parsers. `HamsterTravel.Mcp` is a domain adapter calling the existing Planning and Geo
+and ordinary parsers. `HamsterTravel.Mcp` is a domain adapter calling the existing Planning, Geo and Places
 APIs. `Catalog` provides discovery and shared validation schemas; `Records` controls serialization.
 OAuth uses the existing website login and consent, with separate hashed credentials. Successful
 writes store compact durable receipts and emit one trip update after commit. Individual planning
@@ -44,7 +44,7 @@ adapter targets the app's editor vocabulary and preserves note content. Storage 
 to hash original stored HTML, including formatting attributes.
 
 Use the existing Phoenix, Plug, Jason, Ecto, and crypto stack. No additional MCP library is added.
-V1 needs stateless JSON responses, discovery, and six tools; a client stack, SSE processes, resource
+V1 needs stateless JSON responses, discovery, and seven tools; a client stack, SSE processes, resource
 subscriptions, and additional supervision do not currently improve this interface. The protocol is
 isolated so an SDK can replace it if streaming, tasks, resources, or broader protocol coverage become
 necessary. The schema validator supports only the vocabulary emitted by this catalog; it is not a
@@ -226,7 +226,36 @@ per query. No web requests or attraction discovery.
 Returns `{results: [{query, cities: [{id,name,name_ru,country,region,lat,lon}]}]}`. Nullable translated
 or regional values may be null. Choose an existing ID from the appropriate country/region.
 
-## Tool 4: create_trip
+## Tool 4: search_places
+
+Scope: `travel:read`. Read-only, idempotent, open-world. Uses the configured location search service and
+shared request limiter. Freeform writes remain available when search is unconfigured or unavailable.
+
+Input: `{queries: [{query, purpose, city_id?}], language?}`. Supply 1–5 queries, each containing
+3–256 trimmed characters. Language is `en` or `ru`, defaulting to the connected user's locale.
+Purposes: `activity`, `accommodation`, `airport`, `train_station`, `bus_station`, `ferry_terminal`,
+`transfer`, `address`. Each uses the application's existing filtering, ranking and multilingual fallback.
+Activity/hotel searches await full-query and autocomplete refinement before returning a final list.
+
+Optional `city_id` comes from `search_cities`. It supplies proximity bias, city matching and a country filter.
+Omit it for worldwide search. Exact IATA/ICAO airport searches retain global matching.
+Invalid city IDs or arguments reject the call before search work starts. Two query jobs can run concurrently;
+each request uses the shared limiter.
+
+Returns `{results: [{index, query, places: [...]} | {index, query, error: {code, message}}]}` in input order.
+Each query returns up to five candidates. Empty successful searches contain `places: []`; search errors
+use `search_unavailable`, `rate_limited` or `search_error` per query.
+
+Candidate fields: `name`, optional `address`, `lat`/`lon`, `category` and verified `airport_codes`.
+Airport names include the verified IATA prefix, with ICAO fallback.
+Addresses help disambiguate every search purpose, including transfer endpoints. Coordinates are returned
+together for precise amenity/building results; broad address candidates can contain address text alone.
+
+Copy the chosen candidate's location fields into a trip write using the rules below. Agent research for
+websites, hours and introductions uses the host's browsing tools; researched content can be saved through
+the existing link and prose fields.
+
+## Tool 5: create_trip
 
 Scope: `travel:write`. Mutating, idempotent via receipt, non-destructive creation, closed-world.
 
@@ -254,7 +283,7 @@ Trip metadata fields (all optional on a patch; name is required on creation):
 | `currency` | supported currency code, max 3 characters |
 | `people_count` | 1–100 |
 
-## Tool 5: update_trip
+## Tool 6: update_trip
 
 Scope: `travel:write`. Mutating, potentially destructive overwrite, idempotent via receipt, closed-world.
 
@@ -312,9 +341,9 @@ All types additionally accept an optional client `ref` outside `data`. Only upda
 | Type | Required on creation | Other accepted fields |
 | --- | --- | --- |
 | `destination` | city_id, start_day, end_day | — |
-| `accommodation` | name, start_day, end_day | link, address, note, cost |
-| `transfer` | transport_mode, departure_city_id, arrival_city_id, day_index, departure_time, arrival_time | note, vessel_number, carrier, departure_station, arrival_station, cost |
-| `activity` | name, day_index | priority, link, address, description, position, cost |
+| `accommodation` | name, start_day, end_day | link, address, location, note, cost |
+| `transfer` | transport_mode, departure_city_id, arrival_city_id, day_index, departure_time, arrival_time | note, vessel_number, carrier, departure_station, arrival_station, departure_location, arrival_location, cost |
+| `activity` | name, day_index | priority, link, address, location, description, position, cost |
 | `note` | title | text, position |
 | `day_expense` | name, day_index | link, position, cost |
 | `expense` | cost | name |
@@ -326,7 +355,48 @@ start day. All city IDs must exist. Costs update the parent's existing expense. 
 edit the parent cost instead. Category budgets, actual-spending management, and food settings are
 outside v1's write surface.
 
-## Tool 6: delete_trip_items
+### Optional location snapshots
+
+Known addresses and coordinates can be supplied directly through MCP. `search_places` is optional.
+For example, an activity/hotel can use `location: {address: "Paris, France", lat: 48.86, lon: 2.33}`;
+a transfer endpoint can use `departure_location: {lat: 48.86, lon: 2.33}`.
+Activities/hotels can also save an address alone.
+
+Activity/hotel `location` accepts `{address?, lat?, lon?}` or `null`.
+Supply a complete coordinate pair, an address, or both. Latitude is -90..90 and longitude -180..180;
+JSON numbers are required. Addresses retain their 500-character limit. The server manages persistence
+metadata internally. Search results, saved-location reads and write inputs expose address/coordinates.
+
+Transfer `departure_location` and `arrival_location` accept `{lat, lon}` or `null`.
+Copy a selected result's name into `departure_station`/`arrival_station`, including the verified airport
+code prefix. Addresses can help choose an endpoint during search; transfer inputs and display retain names.
+
+All location fields are optional. Omission preserves a saved association. A supplied object replaces its
+location fields and clears omitted old fields; `null` clears the association. Names, links and prose remain
+independent. Legacy top-level `address` is still accepted for activities/hotels and retains stale-point
+invalidation. Supplying both `address` and `location` for one item is rejected. Changing a transfer city,
+station name or transport mode clears the affected saved endpoint unless that write supplies its replacement.
+
+Writes save the supplied snapshot through the existing Planning associations without external requests.
+No selection token or extra lookup is required. Existing authorization, revisions, atomic batches,
+receipts and previews continue to apply. Internal metadata remains covered by trip revisions.
+
+```json
+{
+  "type": "activity",
+  "data": {
+    "name": "Louvre",
+    "day_index": 0,
+    "location": {
+      "address": "Rue de Rivoli, Paris, France",
+      "lat": 48.8606,
+      "lon": 2.3376
+    }
+  }
+}
+```
+
+## Tool 7: delete_trip_items
 
 Scope: `travel:write`. Mutating, destructive, idempotent via receipt, closed-world.
 

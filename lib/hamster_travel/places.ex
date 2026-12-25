@@ -28,6 +28,59 @@ defmodule HamsterTravel.Places do
           {:ok, [PlaceSuggestion.t()]} | {:error, PlaceSearch.error()}
   def suggest_addresses(query, options \\ []), do: suggest(:suggest_addresses, query, options)
 
+  @doc "Completes all lookup phases before returning the final ranked suggestions."
+  @spec lookup(String.t(), keyword()) ::
+          {:ok, [PlaceSuggestion.t()]} | {:error, PlaceSearch.error()}
+  def lookup(query, options \\ []) do
+    mode = Keyword.get(options, :mode, :place)
+    purpose = Keyword.get(options, :purpose, :activity)
+
+    results =
+      lookup_operations(mode, purpose)
+      |> Task.async_stream(&apply(__MODULE__, &1, [query, options]),
+        max_concurrency: 2,
+        timeout: 45_000,
+        on_timeout: :kill_task
+      )
+      |> Enum.map(fn
+        {:ok, result} -> result
+        {:exit, _} -> {:error, :provider_error}
+      end)
+
+    suggestions =
+      Enum.flat_map(results, fn
+        {:ok, places} -> places
+        _ -> []
+      end)
+
+    options =
+      if Enum.any?(suggestions, &(&1.language == "en")),
+        do: Keyword.put(options, :language, "en"),
+        else: options
+
+    suggestions =
+      if mode == :place,
+        do: PlaceSuggestion.merge(suggestions, [], purpose, Keyword.put(options, :query, query)),
+        else: suggestions
+
+    suggestions =
+      if Keyword.get(options, :name_only, false),
+        do: Enum.uniq_by(suggestions, &String.downcase(String.trim(&1.name))),
+        else: suggestions
+
+    case {suggestions, Enum.find(results, &match?({:error, _}, &1))} do
+      {[], {:error, _} = error} -> error
+      _ -> {:ok, suggestions}
+    end
+  end
+
+  defp lookup_operations(:address, _purpose), do: [:suggest_addresses]
+
+  defp lookup_operations(:place, purpose) when purpose in [:activity, :accommodation],
+    do: [:search_places, :suggest_places]
+
+  defp lookup_operations(:place, _purpose), do: [:search_places]
+
   @doc "Loads optional details for a server-confirmed suggestion."
   @spec place_details(PlaceSuggestion.t(), keyword()) ::
           {:ok, HamsterTravel.Places.PlaceDetails.t()} | {:error, PlaceSearch.error()}

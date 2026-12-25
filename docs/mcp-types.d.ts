@@ -1,7 +1,7 @@
 /**
  * Hamster Travel MCP tool inputs and decoded outputs.
  * Runtime length, range and array-size limits are defined in mcp-tools.json.
- * Optional input fields are omitted. JSON null and unknown input keys are rejected.
+ * Optional input fields are omitted. Location fields accept null to clear; unknown input keys are rejected.
  */
 export type UUID = string;
 export type ItemId = number; // Positive application ID.
@@ -84,6 +84,7 @@ export interface AccommodationData {
   end_day: DayIndex; // Inclusive.
   link?: string;
   address?: string;
+  location?: LocationInput; // Supply address or location in each item.
   note?: Markdown;
   cost?: CostInput;
 }
@@ -96,6 +97,8 @@ export interface TransferData {
   arrival_time: TransferTime;
   departure_station?: string;
   arrival_station?: string;
+  departure_location?: EndpointLocationInput;
+  arrival_location?: EndpointLocationInput;
   vessel_number?: string;
   carrier?: string;
   note?: Markdown;
@@ -107,6 +110,7 @@ export interface ActivityData {
   priority?: Priority; // Default: 2.
   link?: string;
   address?: string;
+  location?: LocationInput; // Supply address or location in each item.
   description?: Markdown;
   position?: Position;
   cost?: CostInput;
@@ -171,23 +175,25 @@ export interface DeleteItem {
   delete_cost?: boolean; // Required as true when deleting a linked expense too.
 }
 
-/** Saved location metadata is currently read-only through MCP. */
-export type LocationSource = "manual" | "geoapify_place" | "geoapify_address";
+/** Input snapshots replace the saved location; omitted fields preserve the whole association. */
+export interface PointInput {
+  lat: number; // -90..90; paired with lon.
+  lon: number; // -180..180; paired with lat.
+}
+export type EndpointLocationInput = PointInput | null;
+export type LocationInput =
+  | (PointInput & { address?: string })
+  | { address: string; lat?: never; lon?: never }
+  | null;
 export interface LocationFields {
   address?: string;
   lat?: number;
   lon?: number;
-  location_source?: LocationSource;
-  location_provider_id?: string;
-  location_attribution?: JsonObject;
 }
 /** Transfer locations omit addresses; nested null fields are retained. */
 export interface TransferLocation {
   lat: number | null;
   lon: number | null;
-  location_source: LocationSource | null;
-  location_provider_id: string | null;
-  location_attribution: JsonObject | null;
 }
 export interface Destination extends DestinationData {
   id: ItemId;
@@ -313,6 +319,37 @@ export interface City {
 export interface SearchCitiesResult {
   results: { query: string; cities: City[] }[]; // Up to ten cities per query.
 }
+export type PlacePurpose =
+  | "activity" | "accommodation" | "airport" | "train_station"
+  | "bus_station" | "ferry_terminal" | "transfer" | "address";
+export interface PlaceQuery {
+  query: string; // Trimmed length: 3..256 characters.
+  purpose: PlacePurpose;
+  city_id?: CityId; // Proximity bias and country filter; omit for worldwide search.
+}
+export interface SearchPlacesInput {
+  queries: PlaceQuery[]; // 1..5.
+  language?: "en" | "ru"; // Defaults to the connected user's locale.
+}
+export interface PlaceCandidate {
+  name: string; // Airport selections include a verified IATA/ICAO prefix.
+  address?: string;
+  lat?: number;
+  lon?: number; // Coordinates appear together for precise results.
+  category?: string;
+  airport_codes?: string[];
+}
+export interface PlaceSearchError {
+  code: "search_unavailable" | "rate_limited" | "search_error";
+  message: string;
+}
+export type PlaceSearchEntry = { index: number; query: string } & (
+  | { places: PlaceCandidate[]; error?: never }
+  | { error: PlaceSearchError; places?: never }
+);
+export interface SearchPlacesResult {
+  results: PlaceSearchEntry[]; // Input order; up to five candidates per query.
+}
 export interface WriteOptions {
   request_id: RequestId;
   dry_run?: boolean;
@@ -355,6 +392,7 @@ export interface ToolInputs {
   search_trips: SearchTripsInput;
   get_trip: GetTripInput;
   search_cities: SearchCitiesInput;
+  search_places: SearchPlacesInput;
   create_trip: CreateTripInput;
   update_trip: UpdateTripInput;
   delete_trip_items: DeleteTripItemsInput;
@@ -363,6 +401,7 @@ export interface ToolOutputs {
   search_trips: SearchTripsResult;
   get_trip: GetTripResult;
   search_cities: SearchCitiesResult;
+  search_places: SearchPlacesResult;
   create_trip: CreateTripResult;
   update_trip: UpdateTripResult;
   delete_trip_items: DeleteTripItemsResult;

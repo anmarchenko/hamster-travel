@@ -1,12 +1,23 @@
 defmodule HamsterTravel.Mcp do
   @moduledoc "Authenticated, bounded travel planning operations shared by MCP transports."
 
-  use Boundary, deps: [HamsterTravel.{Accounts, Geo, Planning, Repo, Utilities}]
+  use Boundary, deps: [HamsterTravel.{Accounts, Geo, Places, Planning, Repo, Utilities}]
 
   alias HamsterTravel.Accounts
   alias HamsterTravel.Accounts.User
   alias HamsterTravel.Geo
-  alias HamsterTravel.Mcp.{Catalog, Markdown, MarkdownEdits, OAuth, Receipt, Records, Schema}
+
+  alias HamsterTravel.Mcp.{
+    Catalog,
+    Locations,
+    Markdown,
+    MarkdownEdits,
+    OAuth,
+    Receipt,
+    Records,
+    Schema
+  }
+
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Trip
   alias HamsterTravel.Repo
@@ -109,6 +120,8 @@ defmodule HamsterTravel.Mcp do
 
     {:ok, %{results: results}}
   end
+
+  defp execute(user, "search_places", args), do: Locations.search(user, args)
 
   defp execute(user, name, args) do
     Planning.without_broadcasts(fn ->
@@ -331,7 +344,7 @@ defmodule HamsterTravel.Mcp do
 
         delete.(existing)
       else
-        attrs = item_attrs(trip, item, existing)
+        attrs = item_attrs(trip, item, existing, index)
         if existing, do: update.(existing, attrs), else: create.(trip, attrs)
       end
 
@@ -362,7 +375,7 @@ defmodule HamsterTravel.Mcp do
     )
   end
 
-  defp item_attrs(trip, item, existing) do
+  defp item_attrs(trip, item, existing, index) do
     attrs =
       item["data"]
       |> protect_text(existing)
@@ -383,11 +396,9 @@ defmodule HamsterTravel.Mcp do
 
     validate_city_ids(attrs)
 
-    if item["type"] in ~w(activity accommodation) && Map.has_key?(attrs, "address") do
-      {address, attrs} = Map.pop(attrs, "address")
-      Map.put(attrs, "location", %{"address" => address})
-    else
-      attrs
+    case Locations.item_attrs(item["type"], attrs, existing) do
+      {:ok, attrs} -> attrs
+      {:error, error} -> Repo.rollback(Map.put(error, :index, index))
     end
   end
 
