@@ -53,8 +53,7 @@ defmodule HamsterTravel.Mcp.Records do
 
   @spec summary_fields() :: [atom()]
   def summary_fields,
-    do:
-      ~w(id name slug status dates_unknown start_date end_date duration currency people_count private)a
+    do: ~w(id name slug status start_date end_date duration currency people_count)a
 
   @spec summary(struct()) :: map()
   def summary(trip) do
@@ -126,7 +125,9 @@ defmodule HamsterTravel.Mcp.Records do
       end)
       |> Enum.sort()
 
-    {summary(trip), sections, categories}
+    metadata = Map.merge(summary(trip), Map.take(trip, [:private, :dates_unknown]))
+
+    {metadata, sections, categories}
     |> :erlang.term_to_binary([:deterministic])
     |> then(&:crypto.hash(:sha256, &1))
     |> Base.encode16(case: :lower)

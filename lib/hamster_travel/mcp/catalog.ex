@@ -52,7 +52,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "create_trip",
-        "Create a private draft and up to 100 items atomically. Prose is Markdown. Use request_id for safe retries.",
+        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
         S.object(
           Map.merge(write_fields(), %{
             "trip" => trip_schema(),
@@ -163,14 +163,16 @@ defmodule HamsterTravel.Mcp.Catalog do
     S.object(%{
       "name" => S.string(200),
       "status" => S.enum(~w(draft planned finished)),
-      "dates_unknown" => %{"type" => "boolean"},
       "duration" => S.integer(1, 30),
       "start_date" => S.string(10),
       "end_date" => S.string(10),
       "currency" => S.string(3),
-      "people_count" => S.integer(1, 100),
-      "private" => %{"type" => "boolean"}
+      "people_count" => S.integer(1, 100)
     })
+    |> Map.put(
+      "description",
+      "Supply start_date and end_date together, or duration. Omit scheduling fields to preserve an existing schedule."
+    )
   end
 
   defp item_schema(update?) do

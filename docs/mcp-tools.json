@@ -163,7 +163,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a private draft and up to 100 items atomically. Prose is Markdown. Use request_id for safe retries.",
+      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -612,13 +612,11 @@
           },
           "trip": {
             "additionalProperties": false,
+            "description": "Supply start_date and end_date together, or duration. Omit scheduling fields to preserve an existing schedule.",
             "properties": {
               "currency": {
                 "maxLength": 3,
                 "type": "string"
-              },
-              "dates_unknown": {
-                "type": "boolean"
               },
               "duration": {
                 "maximum": 30,
@@ -637,9 +635,6 @@
                 "maximum": 100,
                 "minimum": 1,
                 "type": "integer"
-              },
-              "private": {
-                "type": "boolean"
               },
               "start_date": {
                 "maxLength": 10,
@@ -1307,13 +1302,11 @@
           },
           "trip": {
             "additionalProperties": false,
+            "description": "Supply start_date and end_date together, or duration. Omit scheduling fields to preserve an existing schedule.",
             "properties": {
               "currency": {
                 "maxLength": 3,
                 "type": "string"
-              },
-              "dates_unknown": {
-                "type": "boolean"
               },
               "duration": {
                 "maximum": 30,
@@ -1332,9 +1325,6 @@
                 "maximum": 100,
                 "minimum": 1,
                 "type": "integer"
-              },
-              "private": {
-                "type": "boolean"
               },
               "start_date": {
                 "maxLength": 10,

@@ -3,6 +3,7 @@
 Implementation: authenticated MCP tools with shared server instructions and OAuth account linking.
 The exact machine-readable `tools/list` payload is [mcp-tools.json](mcp-tools.json).
 Regenerate it with `mix mcp.spec --output docs/mcp-tools.json` after changing the catalog.
+Complete tool inputs, decoded outputs, item records and transport types are in [mcp-types.d.ts](mcp-types.d.ts).
 
 ## Product boundary
 
@@ -183,7 +184,7 @@ Scope: `travel:read`. Read-only, idempotent, closed-world.
 Returns `{trips: [TripSummary], next_offset: integer|null}`. No itineraries or prose. Stable ordering
 uses newest insertion first and UUID as a tiebreaker. SQL wildcard characters in queries are treated
 as separators. `TripSummary` contains `id`, `name`,
-`slug`, `status`, `dates_unknown`, `duration`, `currency`, `people_count`, `private`, and known dates.
+`slug`, `status`, `duration`, `currency`, `people_count`, and the date pair when dates are set.
 Null and empty summary values are omitted.
 
 ## Tool 2: get_trip
@@ -236,22 +237,22 @@ Scope: `travel:write`. Mutating, idempotent via receipt, non-destructive creatio
 | `items` | no | up to 100 `{type, data, ref?}` records; IDs not accepted |
 | `dry_run` | no | false; validate without saving |
 
-Defaults: private draft, EUR, 2 people, unknown dates, duration 1 day. Supplying a start date enables
-known-date mode. Explicit metadata can override defaults. The application initializes its usual
+All trips created through MCP are public. Defaults: draft, EUR, 2 people and duration 1 day.
+Supply `start_date` and `end_date` together, or `duration`. A date range derives the inclusive duration;
+a duration creates duration-only planning. Omitted scheduling fields use the one-day default.
+Explicit metadata can override the other defaults. The application initializes its usual
 food budget category. The trip and every supplied item either all persist or all roll back.
 
-Trip metadata fields:
+Trip metadata fields (all optional on a patch; name is required on creation):
 
 | Field | Constraints |
 | --- | --- |
 | `name` | nonempty, max 200 characters |
 | `status` | draft/planned/finished; finished requires known dates |
-| `dates_unknown` | boolean; send true to switch to duration-only planning |
-| `duration` | 1–30 for unknown dates |
-| `start_date`, `end_date` | ISO dates, inclusive, 1–30 days apart |
+| `duration` | 1–30; selects duration-only planning |
+| `start_date`, `end_date` | supply together; ISO dates with an inclusive duration of 1–30 days |
 | `currency` | supported currency code, max 3 characters |
 | `people_count` | 1–100 |
-| `private` | boolean |
 
 ## Tool 5: update_trip
 
@@ -274,8 +275,11 @@ operations in array order, then an optional whole-day move. Each item ID must be
 A day move shifts destinations, stays, transfers, activities, and day expenses together using the
 existing application rules. Notes are not day-bound. Invalid final day bounds roll the batch back,
 including attempted duration shortening. Implicit destination/stay clipping is rejected: explicitly
-adjust affected ranges first, then shorten using the new revision. Switching `dates_unknown` to true
-clears calendar dates. Duration changes adjust food-budget settings and totals using application rules.
+adjust affected ranges first, then shorten using the new revision. Supplying `duration`
+clears calendar dates and selects duration-only planning. Supplying both dates restores dated planning.
+Dates and duration are mutually exclusive write inputs. A single date is rejected. Omitted scheduling
+fields preserve the existing schedule. Existing trip visibility is preserved by MCP updates.
+Duration changes adjust food-budget settings and totals using application rules.
 Finishing a trip can replace category estimates with actual totals; if it would change them, the
 batch requires `recalculate_budget: true`. Explain these effects and obtain the user's intent.
 
@@ -423,7 +427,7 @@ See [fixture provenance](../test/fixtures/mcp_markdown/README.md).
    No wildcard callbacks, API keys, or website passwords are placed in the plugin.
 5. Log into Hamster Travel in the OAuth flow and allow the requested access.
 6. Install the custom plugin created by ChatGPT, then verify initialization (including server
-   instructions), tool discovery, a read, and a disposable private-trip write in a real conversation.
+   instructions), tool discovery, a read, and a disposable public-trip write in a real conversation.
    Refresh the connection's tools and server instructions after changing the MCP server.
 
 Local automated tests cover protocol framing, discovery, consent, token exchange/rotation/revocation,

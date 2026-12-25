@@ -17,6 +17,8 @@ defmodule HamsterTravelWeb.McpTransport do
   Preserve relevant user-written information and avoid duplicate stops or notes. Resolve all destination/transfer
   cities in one search_cities call; disambiguate by country/region and never invent IDs. City lookup is not research
   about attractions. Prefer one create_trip with the full itinerary or one update_trip with batched changes.
+  New trips created through MCP are public. For scheduling, supply start_date and end_date together, or duration.
+  Omit scheduling fields when an update should preserve the current schedule.
 
   Days are zero-based. Represent stops as activities with practical descriptions, addresses, and source links.
   Put activity timing/duration in description. Priority is 1 high, 2 normal (default), 3 optional. Notes are trip-wide:
@@ -33,7 +35,8 @@ defmodule HamsterTravelWeb.McpTransport do
   also deletes its cost and requires delete_cost=true; ask when cleanup/removal intent is ambiguous. Shortening never
   clips ranges implicitly: explicitly adjust affected items first. Finishing that overwrites category estimates needs
   recalculate_budget=true and explicit user intent;
-  duration changes adjust food budgets, and dates_unknown=true clears calendar dates. Explain these effects first.
+  duration changes adjust food budgets, and supplying duration switches to duration-only planning and clears dates.
+  Explain these effects first.
 
   Read guide links with available host tools; ask for pasted text if inaccessible. Summarize guides and preserve
   source links. Verify changing or high-stakes claims with current authoritative sources; mark

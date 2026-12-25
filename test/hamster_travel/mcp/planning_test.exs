@@ -43,7 +43,7 @@ defmodule HamsterTravel.Mcp.PlanningTest do
     )
   end
 
-  test "creates a full private draft with ordered activities and notes in one call", %{user: user} do
+  test "creates a full public draft with ordered activities and notes in one call", %{user: user} do
     geonames_fixture()
     city = HamsterTravel.Geo.find_city_by_geonames_id("2950159")
 
@@ -61,13 +61,150 @@ defmodule HamsterTravel.Mcp.PlanningTest do
       })
 
     trip = Planning.get_trip!(result.trip_id)
-    assert trip.private
+    refute trip.private
     assert trip.status == "0_draft"
     assert trip.author_id == user.id
     assert Enum.map(trip.activities, & &1.name) == ["Museum", "Park"]
     assert hd(trip.destinations).city_id == city.id
     assert hd(trip.notes).title == "Cuisine"
     assert length(result.results) == 4
+  end
+
+  test "trip flags are absent from MCP inputs and summaries", %{user: user} do
+    for flag <- ~w(private dates_unknown) do
+      for tool <- ~w(create_trip update_trip) do
+        args =
+          if tool == "create_trip" do
+            %{"request_id" => request(), "trip" => %{"name" => "Flags", flag => true}}
+          else
+            %{
+              "request_id" => request(),
+              "trip_id" => Ecto.UUID.generate(),
+              "expected_revision" => "revision",
+              "trip" => %{flag => true}
+            }
+          end
+
+        assert {:error, %{code: "invalid_arguments", path: "arguments.trip"}} =
+                 call(user, tool, args)
+      end
+    end
+
+    {:ok, created} = create(user, %{})
+    {:ok, read} = call(user, "get_trip", %{"trip_id" => created.trip_id, "sections" => []})
+    {:ok, %{trips: summaries}} = call(user, "search_trips", %{})
+
+    for summary <- [read.trip | summaries] do
+      refute Map.has_key?(summary, :private)
+      refute Map.has_key?(summary, :dates_unknown)
+    end
+  end
+
+  test "a complete date range derives duration when creating a public trip", %{user: user} do
+    assert {:ok, created} =
+             create(user, %{
+               "trip" => %{
+                 "name" => "Dated trip",
+                 "start_date" => "2027-05-01",
+                 "end_date" => "2027-05-03"
+               }
+             })
+
+    trip = Planning.get_trip!(created.trip_id)
+    assert {trip.start_date, trip.end_date, trip.duration} == {~D[2027-05-01], ~D[2027-05-03], 3}
+    refute trip.private
+    refute trip.dates_unknown
+  end
+
+  test "duration switches a dated trip to duration-only planning", %{user: user} do
+    {:ok, created} =
+      create(user, %{
+        "trip" => %{
+          "name" => "Dated trip",
+          "start_date" => "2027-05-01",
+          "end_date" => "2027-05-03"
+        },
+        "items" => [activity("Last day", 2)]
+      })
+
+    assert {:ok, updated} =
+             call(user, "update_trip", edit(created, %{"trip" => %{"duration" => 4}}))
+
+    trip = Planning.get_trip!(updated.trip_id)
+    assert trip.dates_unknown
+    assert trip.duration == 4
+    assert is_nil(trip.start_date)
+    assert is_nil(trip.end_date)
+    assert hd(trip.activities).day_index == 2
+  end
+
+  test "finished trips require dates through the public scheduling fields", %{user: user} do
+    assert {:error, %{code: "validation_error", fields: fields}} =
+             create(user, %{
+               "trip" => %{"name" => "Finished", "status" => "finished", "duration" => 3}
+             })
+
+    assert fields.start_date == ["dates must be known for a finished trip"]
+    refute Map.has_key?(fields, :dates_unknown)
+  end
+
+  test "metadata-only patches preserve dates and existing private visibility", %{user: user} do
+    trip =
+      trip_fixture(user, %{
+        private: true,
+        dates_unknown: false,
+        start_date: ~D[2027-05-01],
+        end_date: ~D[2027-05-03]
+      })
+      |> then(&Planning.get_trip!(&1.id))
+
+    assert {:ok, updated} =
+             call(
+               user,
+               "update_trip",
+               edit(%{trip_id: trip.id, revision: Records.revision(trip)}, %{
+                 "trip" => %{"name" => "Renamed"}
+               })
+             )
+
+    saved = Planning.get_trip!(updated.trip_id)
+    assert saved.private
+
+    assert {saved.start_date, saved.end_date, saved.duration} ==
+             {trip.start_date, trip.end_date, trip.duration}
+
+    refute saved.dates_unknown
+    refute Records.revision(saved) == Records.revision(%{saved | private: false})
+  end
+
+  test "partial and conflicting schedules fail atomically", %{user: user} do
+    invalid_schedules = [
+      %{"start_date" => "2027-05-01"},
+      %{"end_date" => "2027-05-03"},
+      %{"start_date" => "2027-05-01", "duration" => 3},
+      %{"start_date" => "2027-05-01", "end_date" => "2027-05-03", "duration" => 3}
+    ]
+
+    {:ok, created} = create(user, %{})
+
+    for schedule <- invalid_schedules do
+      assert {:error, %{code: "invalid_arguments"}} =
+               create(user, %{"trip" => Map.put(schedule, "name", "Invalid")})
+
+      assert {:error, %{code: "invalid_arguments"}} =
+               call(
+                 user,
+                 "update_trip",
+                 edit(created, %{
+                   "trip" => schedule,
+                   "items" => [activity("Should roll back")]
+                 })
+               )
+    end
+
+    trip = Planning.get_trip!(created.trip_id)
+    assert trip.activities == []
+    assert Records.revision(trip) == created.revision
   end
 
   test "selective paginated reads omit prose until full detail is requested", %{user: user} do

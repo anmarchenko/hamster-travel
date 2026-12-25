@@ -230,17 +230,17 @@ defmodule HamsterTravel.Mcp do
 
   defp prepare_trip(user, "create_trip", args) do
     defaults = %{
-      "status" => "draft",
-      "private" => true,
+      "status" => Trip.draft(),
+      "private" => false,
       "currency" => "EUR",
       "people_count" => 2,
       "dates_unknown" => true,
       "duration" => 1
     }
 
-    attrs = Map.merge(defaults, args["trip"])
+    attrs = Map.merge(defaults, trip_attrs(args["trip"]))
 
-    Planning.create_trip(trip_attrs(attrs), user) |> unwrap()
+    Planning.create_trip(attrs, user) |> unwrap()
   end
 
   defp prepare_trip(user, _name, args) do
@@ -292,12 +292,25 @@ defmodule HamsterTravel.Mcp do
 
   defp trip_attrs(attrs) do
     if attrs["currency"], do: money(%{"amount" => "0", "currency" => attrs["currency"]}, "EUR")
-    attrs = infer_known_dates(attrs)
+    attrs = infer_schedule(attrs)
     if attrs["status"], do: Map.update!(attrs, "status", &status/1), else: attrs
   end
 
-  defp infer_known_dates(%{"start_date" => _} = attrs), do: Map.put(attrs, "dates_unknown", false)
-  defp infer_known_dates(attrs), do: attrs
+  defp infer_schedule(attrs) do
+    case Enum.map(~w(start_date end_date duration), &Map.has_key?(attrs, &1)) do
+      [true, true, false] ->
+        Map.put(attrs, "dates_unknown", false)
+
+      [false, false, true] ->
+        Map.put(attrs, "dates_unknown", true)
+
+      [false, false, false] ->
+        attrs
+
+      _ ->
+        fail("invalid_arguments", "Supply start_date and end_date together, or supply duration")
+    end
+  end
 
   defp status("draft"), do: Trip.draft()
   defp status("planned"), do: Trip.planned()
@@ -529,7 +542,14 @@ defmodule HamsterTravel.Mcp do
   defp unwrap({:ok, record}, _index), do: record
 
   defp unwrap({:error, %Ecto.Changeset{} = changeset}, index) do
-    errors = Ecto.Changeset.traverse_errors(changeset, fn {message, _opts} -> message end)
+    errors =
+      changeset
+      |> Ecto.Changeset.traverse_errors(fn {message, _opts} -> message end)
+      |> Map.new(fn
+        {:dates_unknown, messages} -> {:start_date, messages}
+        field -> field
+      end)
+
     Repo.rollback(%{code: "validation_error", index: index, fields: errors})
   end
 
