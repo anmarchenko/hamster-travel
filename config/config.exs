@@ -79,6 +79,7 @@ config :ex_money,
   json_library: Jason
 
 config :localize,
+  allow_runtime_locale_download: true,
   default_locale: :en,
   otp_app: :hamster_travel,
   supported_locales: [:en, :ru]

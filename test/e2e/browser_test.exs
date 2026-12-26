@@ -453,6 +453,14 @@ defmodule HamsterTravelWeb.BrowserTest do
       location: %{lat: 52.52, lon: 13.41, address: "Hotel street, Berlin"}
     })
 
+    accommodation_fixture(%{
+      trip_id: trip.id,
+      name: "Hamburg hotel",
+      start_day: 2,
+      end_day: 2,
+      location: %{lat: 53.55, lon: 10.01, address: "Hotel street, Hamburg"}
+    })
+
     transfer_fixture(%{
       trip_id: trip.id,
       day_index: 2,

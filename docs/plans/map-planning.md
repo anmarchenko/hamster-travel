@@ -74,7 +74,7 @@ Hotels use a hotel icon and a dedicated rose color. Transfer stations use a stat
 slate color. These colors remain constant across days and cities. Different marker shapes help distinguish
 activities from supporting locations. A compact legend identifies the visible days, hotels and stations.
 
-Hotel day relevance includes check-in and checkout dates, supporting arrival and luggage collection.
+Hotel day relevance includes check-in and same-city checkout dates, supporting arrival and luggage collection.
 The map's date relevance is a presentation rule; existing inclusive hotel-night storage and nightly cost
 calculation remain unchanged. In a city overview, use the hotel's stay/destination context and available
 location metadata. A stay spanning a city change can appear in both relevant city contexts when its
@@ -93,11 +93,12 @@ as hotel names and icons, with the usual walking/driving controls on their route
 default; each hotel connection's mode is saved independently. They are derived route endpoints and keep activity numbering and
 activity records intact. Transfer stations remain contextual pins.
 
-Use the previous night's hotel for the morning and the current night's hotel for the evening. On a hotel
-change day this routes from the old hotel to the new hotel. On the first check-in or last checkout day,
-use the available relevant hotel at both ends. If bookings overlap, use the most recently started stay
-for that night, with record ID as a deterministic tie breaker. Preserve optional locations: a hotel or
-activity without coordinates produces a route gap. Empty activity days have no hotel-to-hotel route.
+Use the current night's hotel for both ends of the route, including hotel-change days. A checkout hotel
+can frame a day when its destination continues into that day, or destination data is missing. When the
+itinerary moves to a different city, exclude the previous hotel's checkout from the day/city pins and route.
+Prefer a booked night over a checkout. If bookings overlap, use the most recently started stay, with
+record ID as a deterministic tie breaker. Preserve optional locations: a hotel or activity without
+coordinates produces a route gap. Empty activity days have no hotel-to-hotel route.
 Days without a relevant hotel keep their ordinary activity route. Showing several routes for every visible day would clutter the overview, so render the active day's route. The selected
 day's color identifies it; line style and the per-leg controls communicate transport mode.
 

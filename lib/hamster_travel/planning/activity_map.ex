@@ -18,7 +18,12 @@ defmodule HamsterTravel.Planning.ActivityMap do
     activity_legs = legs(activities, preferences)
 
     {hotel_start, hotel_end} =
-      hotel_endpoints(trip.accommodations, activities, state.day, hotel_preferences(trip.id))
+      hotel_endpoints(
+        hotels_for_day(trip, state.day),
+        activities,
+        state.day,
+        hotel_preferences(trip.id)
+      )
 
     route_legs =
       endpoint_legs(hotel_start) ++ activity_legs ++ endpoint_legs(hotel_end)
@@ -100,11 +105,10 @@ defmodule HamsterTravel.Planning.ActivityMap do
   end
 
   defp hotel_pins(trip, days, state) do
-    trip.accommodations
-    |> Enum.filter(fn hotel ->
-      located?(hotel.location) &&
-        Enum.any?(days, &(&1 >= hotel.start_day && &1 <= hotel.end_day + 1))
-    end)
+    days
+    |> Enum.flat_map(&hotels_for_day(trip, &1))
+    |> Enum.uniq_by(& &1.id)
+    |> Enum.filter(&located?(&1.location))
     |> Enum.map(fn hotel ->
       Map.merge(point(hotel.location), %{
         id: "hotel-#{hotel.id}",
@@ -169,19 +173,33 @@ defmodule HamsterTravel.Planning.ActivityMap do
   defp hotel_endpoints(_hotels, [], _day, _preferences), do: {nil, nil}
 
   defp hotel_endpoints(hotels, activities, day, preferences) do
-    morning = hotel_for_night(hotels, day - 1)
-    evening = hotel_for_night(hotels, day)
+    hotel = Enum.max_by(hotels, &{&1.end_day >= day, &1.start_day, &1.id}, fn -> nil end)
 
     {
-      hotel_endpoint(morning || evening, hd(activities), :start, preferences),
-      hotel_endpoint(evening || morning, List.last(activities), :end, preferences)
+      hotel_endpoint(hotel, hd(activities), :start, preferences),
+      hotel_endpoint(hotel, List.last(activities), :end, preferences)
     }
   end
 
-  defp hotel_for_night(hotels, night) do
-    hotels
-    |> Enum.filter(&(&1.start_day <= night && &1.end_day >= night))
-    |> Enum.max_by(&{&1.start_day, &1.id}, fn -> nil end)
+  defp hotels_for_day(trip, day) do
+    Enum.filter(trip.accommodations, fn hotel ->
+      (hotel.start_day <= day && hotel.end_day >= day) ||
+        (hotel.end_day + 1 == day && same_destination?(trip.destinations, day - 1, day))
+    end)
+  end
+
+  defp same_destination?(destinations, previous_day, day) do
+    previous = destination_city_ids(destinations, previous_day)
+    current = destination_city_ids(destinations, day)
+
+    MapSet.size(previous) == 0 || MapSet.size(current) == 0 ||
+      !MapSet.disjoint?(previous, current)
+  end
+
+  defp destination_city_ids(destinations, day) do
+    destinations
+    |> Enum.filter(&(&1.start_day <= day && &1.end_day >= day))
+    |> MapSet.new(& &1.city_id)
   end
 
   defp hotel_endpoint(nil, _activity, _direction, _preferences), do: nil

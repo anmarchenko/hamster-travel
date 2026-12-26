@@ -46,7 +46,7 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   const planner = page.locator('#trip-activity-map');
   await expect(page.locator('#activity-map-canvas')).toHaveAttribute('data-map-ready', 'true');
   await expect(pins(page, 'activity')).toHaveCount(4);
-  await expect(pins(page, 'hotel')).toHaveCount(1);
+  await expect(pins(page, 'hotel')).toHaveCount(2);
   await expect(pins(page, 'station')).toHaveCount(3);
   await expect(page.locator('[data-map-pin][aria-label="Home airport"], [data-map-pin][aria-label="Home railway station"]')).toHaveCount(0);
   await expect(planner.getByRole('button', { name: 'All days', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -90,7 +90,7 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('1');
   await expect(page.locator('[data-map-activity].is-selected')).toContainText('Museum Island');
 
-  await pins(page, 'hotel').click();
+  await pins(page, 'hotel').first().click();
   await expect(page.locator('.activity-map-popup')).toContainText('Checkout');
   await page.locator('.mapboxgl-popup-close-button').click();
   await pins(page, 'station').first().click();
@@ -111,13 +111,21 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(cityTabs.getByRole('button', { name: 'Hamburg', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(pins(page, 'activity')).toHaveCount(1);
   await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('3');
-  // Checkout remains relevant on the third day.
   await expect(pins(page, 'hotel')).toHaveCount(1);
+  await expect(pins(page, 'hotel')).toHaveAttribute('aria-label', 'Hamburg hotel');
+  await expect(page.locator('[data-map-hotel-endpoint=start]')).toContainText('Hamburg hotel');
+  await expect(page.locator('[data-map-hotel-endpoint=end]')).toContainText('Hamburg hotel');
+  expect((await snapshot(page)).legs[0].from).toEqual({ lat: 53.55, lon: 10.01 });
+  expect((await snapshot(page)).legs.at(-1).to).toEqual({ lat: 53.55, lon: 10.01 });
+  await expect(hotelLegs.first()).toHaveText('20 min · 1.6 km');
+  await expect(hotelLegs.last()).toHaveText('20 min · 1.6 km');
+  await planner.screenshot({ path: '/tmp/hamster-map-current-city-hotel.png', animations: 'disabled' });
   await planner.getByRole('button', { name: 'One day', exact: true }).click();
   await expect(pins(page, 'station')).toHaveCount(0);
   await expect(page.locator('#activity-map-day')).toHaveCount(0);
   await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('3');
   await expect(pins(page, 'activity')).toHaveCount(1);
+  await expect(pins(page, 'hotel')).toHaveAttribute('aria-label', 'Hamburg hotel');
   await page.locator('#activity-map-sidebar-day').selectOption('1');
   await expect(pins(page, 'activity')).toHaveCount(2);
   await planner.getByRole('button', { name: 'Next day', exact: true }).click();

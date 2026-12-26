@@ -102,7 +102,7 @@ defmodule HamsterTravel.Planning.ActivityMapTest do
     assert map.hotel_end.leg.mode == "walking"
   end
 
-  test "city and day scopes retain optional locations, hotel checkout and active day", ctx do
+  test "city and day scopes retain optional locations and active day", ctx do
     city =
       Planning.activity_map(ctx.trip, %{"scope" => "city", "city_id" => to_string(ctx.hamburg.id)})
 
@@ -112,7 +112,7 @@ defmodule HamsterTravel.Planning.ActivityMapTest do
     assert Enum.count(city.pins, &(&1.kind == "station")) == 1
     day = Planning.activity_map(ctx.trip, %{"scope" => "day", "day" => "3"})
     refute Enum.any?(day.pins, &(&1.kind == "station"))
-    assert Enum.any?(day.pins, &(&1.kind == "hotel"))
+    refute Enum.any?(day.pins, &(&1.kind == "hotel"))
     all = Planning.activity_map(ctx.trip, %{"day" => "3"})
 
     assert Enum.find(all.pins, &(&1.entity_id == ctx.other.id && &1.kind == "activity")).color ==
@@ -122,17 +122,25 @@ defmodule HamsterTravel.Planning.ActivityMapTest do
   end
 
   test "a hotel loop also routes a day with a single activity", ctx do
-    map = Planning.activity_map(ctx.trip, %{"day" => "3"})
+    hotel =
+      accommodation_fixture(%{
+        trip_id: ctx.trip.id,
+        start_day: 2,
+        end_day: 2,
+        location: %{lat: 53.55, lon: 10.01}
+      })
+
+    map = Planning.activity_map(Planning.get_trip!(ctx.trip.id), %{"day" => "3"})
     assert Enum.map(map.activities, & &1.id) == [ctx.other.id]
     assert map.activity_legs == []
     assert length(map.legs) == 2
-    assert map.hotel_start.hotel.id == ctx.hotel.id
-    assert map.hotel_end.hotel.id == ctx.hotel.id
+    assert map.hotel_start.hotel.id == hotel.id
+    assert map.hotel_end.hotel.id == hotel.id
     assert map.hotel_start.leg.to == map.hotel_end.leg.from
     assert map.hotel_start.leg.from == map.hotel_end.leg.to
   end
 
-  test "hotel changes use the previous night for departure and the new night for return", ctx do
+  test "both endpoints use the current day's hotel when changing cities", ctx do
     activity_fixture(%{
       trip_id: ctx.trip.id,
       day_index: 1,
@@ -144,7 +152,7 @@ defmodule HamsterTravel.Planning.ActivityMapTest do
       accommodation_fixture(%{
         trip_id: ctx.trip.id,
         name: "Next hotel",
-        start_day: 1,
+        start_day: 2,
         end_day: 2,
         location: %{lat: 53.55, lon: 10.01}
       })
@@ -155,12 +163,99 @@ defmodule HamsterTravel.Planning.ActivityMapTest do
     assert arrival.hotel_end.hotel.id == ctx.hotel.id
     change = Planning.activity_map(trip, %{"day" => "2"})
     assert change.hotel_start.hotel.id == ctx.hotel.id
-    assert change.hotel_end.hotel.id == next_hotel.id
-    following = Planning.activity_map(trip, %{"day" => "3"})
-    assert following.hotel_start.hotel.id == next_hotel.id
-    assert following.hotel_end.hotel.id == next_hotel.id
+    assert change.hotel_end.hotel.id == ctx.hotel.id
+
+    for params <- [
+          %{"day" => "3"},
+          %{"scope" => "day", "day" => "3"},
+          %{"scope" => "city", "city_id" => to_string(ctx.hamburg.id)}
+        ] do
+      following = Planning.activity_map(trip, params)
+      assert following.hotel_start.hotel.id == next_hotel.id
+      assert following.hotel_end.hotel.id == next_hotel.id
+      assert following.hotel_start.leg.from == %{lat: 53.55, lon: 10.01}
+      assert following.hotel_end.leg.to == %{lat: 53.55, lon: 10.01}
+
+      if params["scope"] do
+        assert Enum.map(Enum.filter(following.pins, &(&1.kind == "hotel")), & &1.entity_id) ==
+                 [next_hotel.id]
+      end
+    end
+
     assert ctx.hotel.end_day == 1
     assert next_hotel.end_day == 2
+  end
+
+  test "leaving a city without a new booking keeps the route free of its checkout hotel", ctx do
+    for params <- [
+          %{"day" => "3"},
+          %{"scope" => "day", "day" => "3"},
+          %{"scope" => "city", "city_id" => to_string(ctx.hamburg.id)}
+        ] do
+      map = Planning.activity_map(ctx.trip, params)
+      assert map.hotel_start == nil
+      assert map.hotel_end == nil
+      assert map.legs == map.activity_legs
+
+      if params["scope"], do: refute(Enum.any?(map.pins, &(&1.kind == "hotel")))
+    end
+  end
+
+  test "checkout retains the hotel while visiting the same city", ctx do
+    {:ok, _} = Planning.update_accommodation(ctx.hotel, %{end_day: 0})
+
+    activity_fixture(%{
+      trip_id: ctx.trip.id,
+      day_index: 1,
+      name: "Checkout day museum",
+      location: %{lat: 52.51, lon: 13.4}
+    })
+
+    trip = Planning.get_trip!(ctx.trip.id)
+
+    for trip <- [trip, %{trip | destinations: []}] do
+      map = Planning.activity_map(trip, %{"scope" => "day", "day" => "2"})
+      assert map.hotel_start.hotel.id == ctx.hotel.id
+      assert map.hotel_end.hotel.id == ctx.hotel.id
+      assert Enum.any?(map.pins, &(&1.kind == "hotel" && &1.entity_id == ctx.hotel.id))
+    end
+  end
+
+  test "a new hotel takes both endpoints when changing hotels within a city", ctx do
+    hotel =
+      accommodation_fixture(%{
+        trip_id: ctx.trip.id,
+        start_day: 0,
+        end_day: 1,
+        location: %{lat: 52.52, lon: 13.43}
+      })
+
+    map = Planning.activity_map(Planning.get_trip!(ctx.trip.id), %{})
+    assert map.hotel_start.hotel.id == hotel.id
+    assert map.hotel_end.hotel.id == hotel.id
+
+    {:ok, _} = Planning.update_accommodation(hotel, %{location: nil})
+    map = Planning.activity_map(Planning.get_trip!(ctx.trip.id), %{})
+    assert map.hotel_start.hotel.id == hotel.id
+    assert map.hotel_start.leg.from == nil
+    assert map.hotel_end.leg.to == nil
+  end
+
+  test "a booked night takes priority over an overlapping stay's checkout", ctx do
+    {:ok, _} = Planning.update_accommodation(ctx.hotel, %{start_day: 1, end_day: 1})
+
+    hotel =
+      accommodation_fixture(%{
+        trip_id: ctx.trip.id,
+        start_day: 0,
+        end_day: 2,
+        location: %{lat: 53.55, lon: 10.01}
+      })
+
+    trip = %{Planning.get_trip!(ctx.trip.id) | destinations: []}
+    map = Planning.activity_map(trip, %{"day" => "3"})
+    assert map.hotel_start.hotel.id == hotel.id
+    assert map.hotel_end.hotel.id == hotel.id
   end
 
   test "empty days and absent bookings keep their activity routing behavior", ctx do
@@ -333,12 +428,12 @@ defmodule HamsterTravel.Planning.ActivityMapTest do
                ctx.trip,
                ctx.user,
                ctx.hotel.id,
-               ctx.other.id,
+               ctx.first.id,
                "end",
                "driving"
              )
 
-    single = Planning.activity_map(ctx.trip, %{"day" => "3"})
+    single = Planning.activity_map(%{ctx.trip | activities: [ctx.first]}, %{})
     assert single.hotel_start.leg.mode == "walking"
     assert single.hotel_end.leg.mode == "driving"
     assert {:ok, _} = Planning.delete_accommodation(ctx.hotel)
