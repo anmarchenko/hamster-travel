@@ -425,6 +425,124 @@ defmodule HamsterTravelWeb.BrowserTest do
     assert hd(trip.transfers).arrival_location.lon == arrival.lon
   end
 
+  test "Chromium map planning with optional locations and saved routes" do
+    user = user_fixture()
+    reader = user_fixture()
+    trip = trip_fixture(user, %{name: "Map planning E2E"})
+    geonames_fixture()
+    berlin = HamsterTravel.Geo.find_city_by_geonames_id("2950159")
+    hamburg = HamsterTravel.Geo.find_city_by_geonames_id("2911298")
+    {:ok, _} = Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 1})
+    {:ok, _} = Planning.create_destination(trip, %{city_id: hamburg.id, start_day: 2, end_day: 2})
+
+    for {name, day, location} <- [
+          {"Museum Island", 0, %{lat: 52.516, lon: 13.402, address: "Museum Island, Berlin"}},
+          {"Brandenburg Gate", 0, %{lat: 52.5163, lon: 13.3777}},
+          {"Family walk", 0, nil},
+          {"Tiergarten", 1, %{lat: 52.5145, lon: 13.3501}},
+          {"Harbour", 2, %{lat: 53.544, lon: 9.967}}
+        ] do
+      activity_fixture(%{trip_id: trip.id, day_index: day, name: name, location: location})
+    end
+
+    accommodation_fixture(%{
+      trip_id: trip.id,
+      name: "Berlin hotel",
+      start_day: 0,
+      end_day: 1,
+      location: %{lat: 52.52, lon: 13.41, address: "Hotel street, Berlin"}
+    })
+
+    transfer_fixture(%{
+      trip_id: trip.id,
+      day_index: 2,
+      departure_city_id: berlin.id,
+      arrival_city_id: hamburg.id,
+      departure_station: "Berlin Central",
+      arrival_station: "Hamburg Central",
+      departure_location: %{lat: 52.525, lon: 13.369, address: "PRIVATE STATION ADDRESS"},
+      arrival_location: %{lat: 53.553, lon: 10.007}
+    })
+
+    transfer_fixture(%{
+      trip_id: trip.id,
+      day_index: 2,
+      transport_mode: "flight",
+      departure_city_id: berlin.id,
+      arrival_city_id: hamburg.id,
+      departure_station: "BER — Berlin Brandenburg Airport",
+      arrival_station: "Hamburg Central",
+      departure_location: %{lat: 52.3667, lon: 13.5033},
+      arrival_location: %{lat: 53.553, lon: 10.007}
+    })
+
+    country = country_fixture()
+    region = region_fixture(country)
+    home = city_fixture(country, region)
+
+    transfer_fixture(%{
+      trip_id: trip.id,
+      day_index: 0,
+      transport_mode: "flight",
+      departure_city_id: home.id,
+      arrival_city_id: berlin.id,
+      departure_station: "Home airport",
+      arrival_station: "Berlin Central",
+      departure_location: %{lat: 49.0097, lon: 2.5479},
+      arrival_location: %{lat: 52.525, lon: 13.369}
+    })
+
+    transfer_fixture(%{
+      trip_id: trip.id,
+      day_index: 2,
+      departure_city_id: hamburg.id,
+      arrival_city_id: home.id,
+      departure_station: "Hamburg Central",
+      arrival_station: "Home railway station",
+      departure_location: %{lat: 53.553, lon: 10.007},
+      arrival_location: %{lat: 48.8809, lon: 2.3553}
+    })
+
+    mapbox = Application.get_env(:hamster_travel, :mapbox, [])
+
+    put_test_env(
+      :hamster_travel,
+      :mapbox,
+      Keyword.merge(mapbox,
+        access_token: "pk.e2e",
+        planning_style_url: "https://maps.example.test/style.json"
+      )
+    )
+
+    base_url = start_browser_server!()
+
+    {output, status} =
+      System.cmd("npm", ["test", "--", "map_planning.spec.cjs"],
+        cd: __DIR__,
+        stderr_to_stdout: true,
+        env: [
+          {"E2E_BASE_URL", base_url},
+          {"E2E_EMAIL", user.email},
+          {"E2E_PASSWORD", valid_user_password()},
+          {"E2E_MAP_TRIP", trip.slug},
+          {"E2E_MAP_READER_EMAIL", reader.email}
+        ]
+      )
+
+    assert status == 0, output
+    IO.write(output)
+    activities = Planning.list_activities(trip)
+    assert Enum.find(activities, &(&1.name == "Family walk")).location.lat
+
+    assert Enum.find(activities, &(&1.name == "Museum Island edited")).location.address ==
+             "Museum Island, Berlin"
+
+    assert Enum.find(activities, &(&1.name == "Unscheduled cafe")).location == nil
+
+    assert hd(Planning.activity_map(Planning.get_trip!(trip.id), %{}).activity_legs).mode ==
+             "driving"
+  end
+
   defp location_snapshot(place, address? \\ true) do
     fields = ~w(lat lon)a
     fields = if address?, do: [:address | fields], else: fields

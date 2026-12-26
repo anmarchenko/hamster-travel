@@ -57,6 +57,38 @@ defmodule HamsterTravel.Planning do
 
   # Trip functions
 
+  @doc "Projects map scopes, contextual pins and the active day's activity route."
+  @spec activity_map(Trip.t(), map()) :: map()
+  defdelegate activity_map(trip, params), to: HamsterTravel.Planning.ActivityMap, as: :build
+
+  @doc "Saves the walking/driving preference for an authorized trip's directed activity pair."
+  @spec set_activity_route_mode(Trip.t(), User.t() | nil, integer(), integer(), String.t()) ::
+          {:ok, struct()} | {:error, term()}
+  defdelegate set_activity_route_mode(trip, user, from_id, to_id, mode),
+    to: HamsterTravel.Planning.ActivityMap,
+    as: :set_mode
+
+  @doc "Saves the walking/driving mode for a trip's hotel-to-activity or return connection."
+  @spec set_hotel_route_mode(
+          Trip.t(),
+          User.t() | nil,
+          integer(),
+          integer(),
+          String.t(),
+          String.t()
+        ) ::
+          {:ok, struct()} | {:error, term()}
+  defdelegate set_hotel_route_mode(trip, user, hotel_id, activity_id, direction, mode),
+    to: HamsterTravel.Planning.ActivityMap,
+    as: :set_hotel_mode
+
+  @doc "Places an activity on the map while preserving its existing address."
+  @spec set_activity_map_location(Trip.t(), User.t() | nil, integer(), map()) ::
+          {:ok, Activity.t()} | {:error, term()}
+  defdelegate set_activity_map_location(trip, user, activity_id, attrs),
+    to: HamsterTravel.Planning.ActivityMap,
+    as: :set_location
+
   @doc """
   Lists planned and finished trips visible to a user.
 

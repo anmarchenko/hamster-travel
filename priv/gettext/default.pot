@@ -2373,3 +2373,175 @@ msgstr ""
 
 msgid "Search nearby"
 msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Activity list day"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Activity map"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Add locations to build this route"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "All days"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "By city"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Check-in"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Checkout"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Click the map to place the activity"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not save the travel mode."
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not save this location."
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Day activities"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Delete this activity?"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Drive"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Edit activity"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Expand map"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Fit"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Loading map…"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Loading route…"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map city"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map day"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map display"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map is unavailable. You can continue planning in the list."
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map legend"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Move pin"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "No activities planned for this day."
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "No map pin"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "One day"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Place on map"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Plan as list"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Plan as map"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Planning view"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Previous day"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Reconnect to load routes"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Route unavailable"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Save or cancel the current edit first."
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Station"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Stations"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Travel mode"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Walk"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "km"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "min"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Move activity up"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Move activity down"
+msgstr ""

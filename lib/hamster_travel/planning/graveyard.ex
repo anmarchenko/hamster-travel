@@ -6,12 +6,15 @@ defmodule HamsterTravel.Planning.Graveyard do
   alias HamsterTravel.Planning.{
     Accommodation,
     Activity,
+    ActivityMap,
+    ActivityRoutePreference,
     BudgetCategories,
     BudgetCategory,
     BudgetCategoryFoodSetting,
     DayExpense,
     Destination,
     Expense,
+    HotelRoutePreference,
     Location,
     Note,
     Transfer,
@@ -73,6 +76,14 @@ defmodule HamsterTravel.Planning.Graveyard do
       "accommodations" => Enum.map(trip.accommodations, &accommodation_payload/1),
       "transfers" => Enum.map(trip.transfers, &transfer_payload/1),
       "activities" => Enum.map(trip.activities, &activity_payload/1),
+      "hotel_routes" =>
+        Enum.map(ActivityMap.hotel_preferences(trip.id), fn {{hotel, activity, direction}, mode} ->
+          %{"hotel" => hotel, "activity" => activity, "direction" => direction, "mode" => mode}
+        end),
+      "activity_routes" =>
+        Enum.map(ActivityMap.preferences(trip.id), fn {{from, to}, mode} ->
+          %{"from" => from, "to" => to, "mode" => mode}
+        end),
       "day_expenses" => Enum.map(trip.day_expenses, &day_expense_payload/1),
       "notes" => Enum.map(trip.notes, &note_payload/1),
       "budget_categories" => Enum.map(trip.budget_categories, &budget_category_payload/1),
@@ -110,6 +121,7 @@ defmodule HamsterTravel.Planning.Graveyard do
 
   defp accommodation_payload(%Accommodation{} = accommodation) do
     %{
+      "original_id" => accommodation.id,
       "name" => accommodation.name,
       "link" => accommodation.link,
       "location" => location_payload(accommodation.location),
@@ -145,6 +157,7 @@ defmodule HamsterTravel.Planning.Graveyard do
 
   defp activity_payload(%Activity{} = activity) do
     %{
+      "original_id" => activity.id,
       "name" => activity.name,
       "day_index" => activity.day_index,
       "priority" => activity.priority,
@@ -273,9 +286,31 @@ defmodule HamsterTravel.Planning.Graveyard do
 
   defp restore_trip_associations(payload, %Trip{} = trip) do
     restore_destinations(trip, Map.get(payload, "destinations", []))
-    restore_accommodations(trip, Map.get(payload, "accommodations", []))
+    hotel_ids = restore_accommodations(trip, Map.get(payload, "accommodations", []))
     restore_transfers(trip, Map.get(payload, "transfers", []))
-    restore_activities(trip, Map.get(payload, "activities", []))
+    activity_ids = restore_activities(trip, Map.get(payload, "activities", []))
+
+    Enum.each(Map.get(payload, "activity_routes", []), fn preference ->
+      %ActivityRoutePreference{
+        trip_id: trip.id,
+        mode: preference["mode"],
+        from_activity_id: Map.fetch!(activity_ids, preference["from"]),
+        to_activity_id: Map.fetch!(activity_ids, preference["to"])
+      }
+      |> insert_or_rollback()
+    end)
+
+    Enum.each(Map.get(payload, "hotel_routes", []), fn preference ->
+      %HotelRoutePreference{
+        trip_id: trip.id,
+        mode: preference["mode"],
+        direction: preference["direction"],
+        accommodation_id: Map.fetch!(hotel_ids, preference["hotel"]),
+        activity_id: Map.fetch!(activity_ids, preference["activity"])
+      }
+      |> insert_or_rollback()
+    end)
+
     restore_day_expenses(trip, Map.get(payload, "day_expenses", []))
     restore_notes(trip, Map.get(payload, "notes", []))
     restore_budget_categories(trip, Map.fetch!(payload, "budget_categories"))
@@ -295,7 +330,7 @@ defmodule HamsterTravel.Planning.Graveyard do
   end
 
   defp restore_accommodations(%Trip{} = trip, accommodations) do
-    Enum.each(accommodations, fn accommodation ->
+    Map.new(accommodations, fn accommodation ->
       record =
         %Accommodation{
           trip_id: trip.id,
@@ -309,6 +344,7 @@ defmodule HamsterTravel.Planning.Graveyard do
         |> insert_or_rollback()
 
       restore_expense_for(trip, record, Map.get(accommodation, "expense"), :accommodation_id)
+      {accommodation["original_id"], record.id}
     end)
   end
 
@@ -338,7 +374,7 @@ defmodule HamsterTravel.Planning.Graveyard do
   end
 
   defp restore_activities(%Trip{} = trip, activities) do
-    Enum.each(activities, fn activity ->
+    Map.new(activities, fn activity ->
       record =
         %Activity{
           trip_id: trip.id,
@@ -353,6 +389,7 @@ defmodule HamsterTravel.Planning.Graveyard do
         |> insert_or_rollback()
 
       restore_expense_for(trip, record, Map.get(activity, "expense"), :activity_id)
+      {activity["original_id"], record.id}
     end)
   end
 

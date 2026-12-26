@@ -166,6 +166,8 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         can_edit={@can_edit}
         open_form={@open_form}
         reading_note_id={@reading_note_id}
+        activity_view={@activity_view}
+        activity_map_params={@activity_map_params}
         notes_path={~p"/trips/#{@trip.slug}?#{[tab: "notes", return_to: @return_to]}"}
       />
     </.container>
@@ -218,6 +220,10 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       |> assign(mobile_menu: :plan_tabs)
       |> assign(offline_local_tabs: true)
       |> assign(trip_slug: trip.slug)
+      |> assign(
+        activity_view: activity_view(params),
+        activity_map_params: Map.take(params, ~w(scope city_id day))
+      )
       |> assign(active_tab: fetch_tab(params))
       |> assign(active_nav: active_nav)
       |> assign(page_title: trip.name)
@@ -247,24 +253,60 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   @impl true
   def handle_params(params, _url, socket) do
-    active_tab = fetch_tab(params)
-    reading_note_id = if active_tab == "notes", do: params["note"]
+    if socket.assigns.open_form &&
+         (activity_view(params) != socket.assigns.activity_view ||
+            (socket.assigns.activity_view == "map" &&
+               Map.take(params, ~w(scope city_id day)) !=
+                 Map.take(socket.assigns.activity_map_params, ~w(scope city_id day)))) do
+      {:noreply,
+       socket
+       |> put_flash(:error, gettext("Save or cancel the current edit first."))
+       |> push_patch(
+         to:
+           activity_view_path(
+             socket,
+             socket.assigns.activity_view,
+             socket.assigns.activity_map_params
+           )
+       )}
+    else
+      active_tab = fetch_tab(params)
+      reading_note_id = if active_tab == "notes", do: params["note"]
 
-    socket =
-      if socket.assigns.reading_note_id != reading_note_id and socket.assigns.open_form do
-        close_form(socket)
-      else
+      socket =
+        if socket.assigns.reading_note_id != reading_note_id and socket.assigns.open_form do
+          close_form(socket)
+        else
+          socket
+        end
+
+      socket =
         socket
-      end
+        |> maybe_clear_open_form_for_tab(active_tab)
+        |> assign(active_tab: active_tab)
+        |> assign(
+          activity_view: activity_view(params),
+          activity_map_params: Map.take(params, ~w(scope city_id day))
+        )
+        |> assign(reading_note_id: reading_note_id)
+        |> assign(return_to: return_to(params, socket.assigns.active_nav))
 
-    socket =
-      socket
-      |> maybe_clear_open_form_for_tab(active_tab)
-      |> assign(active_tab: active_tab)
-      |> assign(reading_note_id: reading_note_id)
-      |> assign(return_to: return_to(params, socket.assigns.active_nav))
+      {:noreply, socket}
+    end
+  end
 
-    {:noreply, socket}
+  @impl true
+  def handle_info({:activity_map_navigate, params}, socket) do
+    if socket.assigns.open_form do
+      {:noreply, socket}
+    else
+      {:noreply, push_patch(socket, to: activity_view_path(socket, "map", params), replace: true)}
+    end
+  end
+
+  def handle_info({[:activity_route, :updated], _payload}, socket) do
+    params = Map.put(socket.assigns.activity_map_params, "refresh", System.unique_integer())
+    {:noreply, assign(socket, :activity_map_params, params)}
   end
 
   @impl true
@@ -499,6 +541,17 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
       true ->
         {:noreply, socket}
+    end
+  end
+
+  @impl true
+  def handle_event("activity_view", %{"view" => view}, socket) when view in ["list", "map"] do
+    if socket.assigns.open_form do
+      {:noreply, put_flash(socket, :error, gettext("Save or cancel the current edit first."))}
+    else
+      params = socket.assigns.activity_map_params
+      params = if view == "map", do: Map.put(params, "scope", "all"), else: params
+      {:noreply, push_patch(socket, to: activity_view_path(socket, view, params))}
     end
   end
 
@@ -1018,7 +1071,40 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         data-offline-lock
         class={@active_tab != "activities" && "hidden"}
       >
+        <div class="activity-view-selector" role="group" aria-label={gettext("Planning view")}>
+          <button
+            type="button"
+            phx-click="activity_view"
+            phx-value-view="list"
+            disabled={@open_form != nil}
+            aria-pressed={to_string(@activity_view != "map")}
+          >
+            <.icon name="hero-list-bullet" class="h-5 w-5" />{gettext("Plan as list")}
+          </button>
+          <button
+            type="button"
+            phx-click="activity_view"
+            phx-value-view="map"
+            disabled={@open_form != nil}
+            aria-pressed={to_string(@activity_view == "map")}
+          >
+            <.icon name="hero-map" class="h-5 w-5" />{gettext("Plan as map")}
+          </button>
+        </div>
+        <.live_component
+          :if={@active_tab == "activities" && @activity_view == "map"}
+          module={HamsterTravelWeb.Planning.ActivityMap}
+          id="trip-activity-map"
+          trip={@trip}
+          params={@activity_map_params}
+          current_user={@current_user}
+          can_edit={@can_edit}
+          currency_options={@currency_options}
+          display_currency={@display_currency}
+          open_form={open_form_for_tab(@open_form, "activities")}
+        />
         <.tab_activity
+          :if={@active_tab != "activities" || @activity_view != "map"}
           day_projection={@day_projection}
           trip={@trip}
           currency_options={@currency_options}
@@ -2628,6 +2714,21 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
     end
   end
 
+  defp activity_view(%{"view" => "map"}), do: "map"
+  defp activity_view(_params), do: "list"
+
+  defp activity_view_path(socket, view, params) do
+    query =
+      Map.take(params, ~w(scope city_id day))
+      |> Map.merge(%{
+        "tab" => "activities",
+        "view" => view,
+        "return_to" => socket.assigns.return_to
+      })
+
+    ~p"/trips/#{socket.assigns.trip.slug}?#{query}"
+  end
+
   defp fetch_tab(%{"tab" => tab})
        when tab in @tabs,
        do: tab
@@ -2766,6 +2867,8 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
        do: false
 
   defp form_component_identity_exists?(_open_form, _trip, _active_tab), do: true
+
+  defp form_identity_exists?(_trip, "new", "activity", "map-new"), do: true
 
   defp form_identity_exists?(trip, "new", type, id) do
     id in new_form_ids(trip, type)

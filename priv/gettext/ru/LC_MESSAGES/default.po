@@ -2368,3 +2368,175 @@ msgstr "Парк развлечений"
 
 msgid "Search nearby"
 msgstr "Искать поблизости"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Activity list day"
+msgstr "День в списке впечатлений"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Activity map"
+msgstr "Карта впечатлений"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Add locations to build this route"
+msgstr "Добавьте места для построения маршрута"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "All days"
+msgstr "Все дни"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "By city"
+msgstr "По городам"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Check-in"
+msgstr "Заезд"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Checkout"
+msgstr "Выезд"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Click the map to place the activity"
+msgstr "Нажмите на карту, чтобы поставить отметку"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not save the travel mode."
+msgstr "Не удалось сохранить способ передвижения."
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not save this location."
+msgstr "Не удалось сохранить место."
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Day activities"
+msgstr "Впечатления на день"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Delete this activity?"
+msgstr "Удалить это впечатление?"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Drive"
+msgstr "На машине"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Edit activity"
+msgstr "Редактировать впечатление"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Expand map"
+msgstr "Развернуть карту"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Fit"
+msgstr "Показать всё"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Loading map…"
+msgstr "Загружаем карту…"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Loading route…"
+msgstr "Строим маршрут…"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map city"
+msgstr "Город на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map day"
+msgstr "День на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map display"
+msgstr "Что показать на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map is unavailable. You can continue planning in the list."
+msgstr "Карта недоступна. Вы можете продолжить планирование списком."
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Map legend"
+msgstr "Обозначения на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Move pin"
+msgstr "Переместить отметку"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "No activities planned for this day."
+msgstr "На этот день пока нет впечатлений."
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "No map pin"
+msgstr "Без отметки на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "One day"
+msgstr "Один день"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Place on map"
+msgstr "Отметить на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Plan as list"
+msgstr "План списком"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Plan as map"
+msgstr "План на карте"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Planning view"
+msgstr "Вид плана"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Previous day"
+msgstr "Предыдущий день"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Reconnect to load routes"
+msgstr "Подключитесь к сети, чтобы загрузить маршруты"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Route unavailable"
+msgstr "Маршрут недоступен"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Save or cancel the current edit first."
+msgstr "Сначала сохраните или отмените текущее изменение."
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Station"
+msgstr "Станция"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Stations"
+msgstr "Станции"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Travel mode"
+msgstr "Способ передвижения"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Walk"
+msgstr "Пешком"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "km"
+msgstr "км"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "min"
+msgstr "мин"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Move activity up"
+msgstr "Переместить впечатление выше"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Move activity down"
+msgstr "Переместить впечатление ниже"

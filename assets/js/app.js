@@ -66,6 +66,7 @@ let hooks = {
   FinancialReport: lazyHook(() => import('./financial_report'), 'FinancialReport'),
   ProfileHistory: lazyHook(() => import('./profile_history'), 'ProfileHistory'),
   FormattedTextArea: lazyHook(() => import('./formatted_text_area'), 'FormattedTextArea'),
+  ActivityMap: lazyHook(() => import('./activity_map'), 'ActivityMap'),
   UserMap: lazyHook(() => import('./user_map'), 'UserMap'),
   OfflineReadOnly,
 };

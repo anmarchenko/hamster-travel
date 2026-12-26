@@ -47,10 +47,10 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
           </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8 items-stretch">
-          <div class="space-y-4 md:col-span-1">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
-              <div class="grow">
+        <div class="activity-form-fields grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8 items-stretch">
+          <div class="activity-form-inputs space-y-4 md:col-span-1">
+            <div class="activity-form-name-priority flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div class="activity-form-name grow">
                 <.live_component
                   module={LocationInput}
                   id={"activity-name-location-#{@id}"}
@@ -105,7 +105,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
               placeholder={gettext("e.g. Rue de Rivoli, 75001 Paris")}
             />
 
-            <div class="hidden md:flex justify-between mt-2">
+            <div class="activity-form-desktop-actions hidden md:flex justify-between mt-2">
               <.button color="light" type="button" phx-click="cancel" phx-target={@myself}>
                 {gettext("Cancel")}
               </.button>
@@ -121,7 +121,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
             </div>
           </div>
 
-          <div class="md:col-span-2 flex flex-col h-full">
+          <div class="activity-form-description md:col-span-2 flex flex-col h-full">
             <p
               :if={@details_loading}
               role="status"
@@ -139,7 +139,7 @@ defmodule HamsterTravelWeb.Planning.ActivityForm do
           </div>
         </div>
 
-        <div class="flex md:hidden justify-between mt-4">
+        <div class="activity-form-mobile-actions flex md:hidden justify-between mt-4">
           <.button color="light" type="button" phx-click="cancel" phx-target={@myself}>
             {gettext("Cancel")}
           </.button>

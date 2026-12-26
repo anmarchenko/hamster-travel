@@ -34,10 +34,12 @@ defmodule HamsterTravel.Planning.Trips do
   alias HamsterTravel.Planning.{
     Accommodation,
     Activity,
+    ActivityRoutePreference,
     BudgetCategory,
     DayExpense,
     Destination,
-    Expense
+    Expense,
+    HotelRoutePreference
   }
 
   alias HamsterTravel.Planning.TripCover
@@ -673,9 +675,11 @@ defmodule HamsterTravel.Planning.Trips do
 
   defp copy_trip_associations(repo, %Trip{} = trip, %Trip{} = source_trip) do
     with :ok <- copy_destinations(repo, trip, source_trip.destinations),
-         :ok <- copy_accommodations(repo, trip, source_trip.accommodations),
+         {:ok, hotel_ids} <- copy_accommodations(repo, trip, source_trip.accommodations),
          :ok <- copy_transfers(repo, trip, source_trip.transfers),
-         :ok <- copy_activities(repo, trip, source_trip.activities),
+         {:ok, activity_ids} <- copy_activities(repo, trip, source_trip.activities),
+         :ok <- copy_activity_routes(repo, trip, source_trip.id, activity_ids),
+         :ok <- copy_hotel_routes(repo, trip, source_trip.id, hotel_ids, activity_ids),
          :ok <- copy_day_expenses(repo, trip, source_trip.day_expenses),
          :ok <- copy_notes(repo, trip, source_trip.notes),
          :ok <- copy_food_budget_category(repo, trip, source_trip.budget_categories),
@@ -706,7 +710,7 @@ defmodule HamsterTravel.Planning.Trips do
 
   defp copy_accommodations(repo, %Trip{} = trip, accommodations) do
     accommodations
-    |> Enum.reduce_while(:ok, fn accommodation, :ok ->
+    |> Enum.reduce_while({:ok, %{}}, fn accommodation, {:ok, ids} ->
       %Accommodation{
         trip_id: trip.id,
         name: accommodation.name,
@@ -720,7 +724,7 @@ defmodule HamsterTravel.Planning.Trips do
       |> case do
         {:ok, record} ->
           case copy_expense_for(repo, trip, accommodation.expense, :accommodation_id, record.id) do
-            :ok -> {:cont, :ok}
+            :ok -> {:cont, {:ok, Map.put(ids, accommodation.id, record.id)}}
             {:error, changeset} -> {:halt, {:error, changeset}}
           end
 
@@ -765,7 +769,7 @@ defmodule HamsterTravel.Planning.Trips do
 
   defp copy_activities(repo, %Trip{} = trip, activities) do
     activities
-    |> Enum.reduce_while(:ok, fn activity, :ok ->
+    |> Enum.reduce_while({:ok, %{}}, fn activity, {:ok, ids} ->
       %Activity{
         trip_id: trip.id,
         name: activity.name,
@@ -780,7 +784,7 @@ defmodule HamsterTravel.Planning.Trips do
       |> case do
         {:ok, record} ->
           case copy_expense_for(repo, trip, activity.expense, :activity_id, record.id) do
-            :ok -> {:cont, :ok}
+            :ok -> {:cont, {:ok, Map.put(ids, activity.id, record.id)}}
             {:error, changeset} -> {:halt, {:error, changeset}}
           end
 
@@ -788,6 +792,39 @@ defmodule HamsterTravel.Planning.Trips do
           {:halt, {:error, changeset}}
       end
     end)
+  end
+
+  defp copy_activity_routes(repo, trip, source_id, ids) do
+    ActivityRoutePreference
+    |> where([p], p.trip_id == ^source_id)
+    |> repo.all()
+    |> Enum.each(fn preference ->
+      repo.insert!(%ActivityRoutePreference{
+        trip_id: trip.id,
+        mode: preference.mode,
+        from_activity_id: Map.fetch!(ids, preference.from_activity_id),
+        to_activity_id: Map.fetch!(ids, preference.to_activity_id)
+      })
+    end)
+
+    :ok
+  end
+
+  defp copy_hotel_routes(repo, trip, source_id, hotels, activities) do
+    HotelRoutePreference
+    |> where([p], p.trip_id == ^source_id)
+    |> repo.all()
+    |> Enum.each(fn preference ->
+      repo.insert!(%HotelRoutePreference{
+        trip_id: trip.id,
+        mode: preference.mode,
+        direction: preference.direction,
+        accommodation_id: Map.fetch!(hotels, preference.accommodation_id),
+        activity_id: Map.fetch!(activities, preference.activity_id)
+      })
+    end)
+
+    :ok
   end
 
   defp copy_day_expenses(repo, %Trip{} = trip, day_expenses) do
