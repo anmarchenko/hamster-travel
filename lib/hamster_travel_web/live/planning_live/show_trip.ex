@@ -45,7 +45,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   @tabs ["itinerary", "activities", "budget", "notes"]
   @destination_tabs ["itinerary", "activities"]
-  @open_form_types ~w(destination accommodation transfer activity day-expense note budget-category budget-expense)
+  @open_form_types ~w(destination accommodation transfer activity bookmarked-place day-expense note budget-category budget-expense)
   @budget_expense_sources ~w(hotel transfer activity)
   @drag_drop_edit_events ~w(move_transfer move_activity reorder_activity reorder_note)
   @day_move_types [:destinations, :accommodations, :transfers, :activities, :day_expenses]
@@ -61,50 +61,65 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       class="px-6 pt-2 pb-2 sm:mt-4 sm:p-6 3xl:max-w-[1920px]"
     >
       <div class="flex flex-col-reverse sm:flex-row">
-        <div class="flex-1 flex flex-col gap-y-4">
-          <.header>
+        <div class="min-w-0 flex-1 flex flex-col gap-y-4">
+          <.header class="trip-heading">
             {@trip.name}
             <:subtitle>
               {Cldr.date_range(@trip.start_date, @trip.end_date)}
             </:subtitle>
+            <:actions :if={@current_user}>
+              <div id="trip-actions" class="trip-actions" role="group" aria-label={gettext("Actions")}>
+                <.link
+                  :if={@can_edit}
+                  navigate={trip_url(@trip.slug, :edit, @return_to)}
+                  class="trip-action"
+                  aria-label={gettext("Edit")}
+                  title={gettext("Edit")}
+                >
+                  <.icon name="hero-pencil" class="h-4 w-4" />
+                </.link>
+                <.link
+                  navigate={trip_url(@trip.id, :copy, @return_to)}
+                  class="trip-action"
+                  aria-label={gettext("Make a copy")}
+                  title={gettext("Make a copy")}
+                >
+                  <.icon name="hero-document-duplicate" class="h-4 w-4" />
+                </.link>
+                <button
+                  type="button"
+                  phx-click="export_pdf"
+                  disabled={@pdf_export_status == :running}
+                  aria-busy={to_string(@pdf_export_status == :running)}
+                  aria-label={pdf_export_label(@pdf_export_status)}
+                  title={pdf_export_label(@pdf_export_status)}
+                  class="trip-action"
+                >
+                  <.icon
+                    name={pdf_export_icon(@pdf_export_status)}
+                    class={[
+                      "h-4 w-4",
+                      @pdf_export_status == :running && "animate-spin motion-reduce:animate-none"
+                    ]}
+                  />
+                  <span class="sr-only" role="status">{if @pdf_export_status == :running,
+                    do: pdf_export_label(@pdf_export_status)}</span>
+                </button>
+                <button
+                  :if={Planning.authorized?(:delete, @trip, @current_user)}
+                  type="button"
+                  phx-click="delete_trip"
+                  data-confirm={gettext("Are you sure you want to delete this trip?")}
+                  aria-label={gettext("Delete")}
+                  title={gettext("Delete")}
+                  class="trip-action trip-action-delete"
+                >
+                  <.icon name="hero-trash" class="h-4 w-4" />
+                </button>
+              </div>
+            </:actions>
           </.header>
           <.shorts trip={@trip} budget={@budget} display_currency={@display_currency} />
-          <.inline :if={@current_user} class="gap-3 text-xs sm:text-base">
-            <.button
-              :if={@can_edit}
-              link_type="live_redirect"
-              to={trip_url(@trip.slug, :edit, @return_to)}
-              color="secondary"
-            >
-              <.icon_text icon="hero-pencil" label={gettext("Edit")} />
-            </.button>
-            <.button
-              link_type="live_redirect"
-              to={trip_url(@trip.id, :copy, @return_to)}
-              color="secondary"
-            >
-              <.icon_text icon="hero-document-duplicate" label={gettext("Make a copy")} />
-            </.button>
-            <.button
-              phx-click="export_pdf"
-              phx-disable-with={gettext("Preparing PDF")}
-              disabled={@pdf_export_status == :running}
-              color="secondary"
-            >
-              <.icon_text
-                icon={pdf_export_icon(@pdf_export_status)}
-                label={pdf_export_label(@pdf_export_status)}
-              />
-            </.button>
-            <.button
-              :if={Planning.authorized?(:delete, @trip, @current_user)}
-              phx-click="delete_trip"
-              data-confirm={gettext("Are you sure you want to delete this trip?")}
-              color="danger"
-            >
-              <.icon_text icon="hero-trash" label={gettext("Delete")} />
-            </.button>
-          </.inline>
           <.inline :if={@current_user} class="items-center gap-3 flex-wrap">
             <.status_row trip={@trip} class="gap-3" />
             <.trip_participants
@@ -173,6 +188,20 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
     </.container>
 
     <.modal
+      :if={@map_export}
+      id="map-export-modal"
+      padding_class="px-5 pb-5 pt-14 sm:p-8"
+      max_width_class="max-w-2xl"
+      show
+      on_cancel={JS.push("close_map_export")}
+    >
+      <HamsterTravelWeb.Planning.MapExportDialog.content
+        export={@map_export}
+        format={@map_export_format}
+      />
+    </.modal>
+
+    <.modal
       :if={@show_invite_participant_modal}
       id="trip-invite-participant-modal"
       show
@@ -235,6 +264,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       |> assign(show_invite_participant_modal: false)
       |> assign(day_orders: nil, day_reorder_error: nil)
       |> assign(day_move_types: @day_move_types)
+      |> assign(map_export: nil, map_export_format: "organic-maps")
       |> assign(pdf_export_status: :idle)
       |> assign_trip_state(trip)
       |> recover_open_form()
@@ -307,6 +337,18 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   def handle_info({[:activity_route, :updated], _payload}, socket) do
     params = Map.put(socket.assigns.activity_map_params, "refresh", System.unique_integer())
     {:noreply, assign(socket, :activity_map_params, params)}
+  end
+
+  def handle_info({[:bookmarked_place, operation], %{value: place}}, socket) do
+    socket = assign_projected_trip(socket, Planning.get_trip!(socket.assigns.trip.id))
+
+    socket =
+      if operation == :deleted &&
+           open_form_matches?(socket.assigns.open_form, "edit", "bookmarked-place", place.id),
+         do: close_form(socket),
+         else: socket
+
+    {:noreply, socket}
   end
 
   @impl true
@@ -629,6 +671,19 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   end
 
   @impl true
+  def handle_event("open_map_export", _params, socket) do
+    {:noreply, assign(socket, map_export: Planning.map_export(socket.assigns.trip))}
+  end
+
+  def handle_event("close_map_export", _params, socket) do
+    {:noreply, assign(socket, map_export: nil)}
+  end
+
+  def handle_event("map_export_format", %{"format" => format}, socket)
+      when format in ~w(organic-maps google-maps) do
+    {:noreply, assign(socket, map_export_format: format)}
+  end
+
   def handle_event("export_pdf", _params, socket) do
     if socket.assigns.pdf_export_status == :running do
       {:noreply, socket}
@@ -2869,6 +2924,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   defp form_component_identity_exists?(_open_form, _trip, _active_tab), do: true
 
   defp form_identity_exists?(_trip, "new", "activity", "map-new"), do: true
+  defp form_identity_exists?(_trip, "new", "bookmarked-place", "bookmark-new"), do: true
 
   defp form_identity_exists?(trip, "new", type, id) do
     id in new_form_ids(trip, type)
@@ -2889,6 +2945,9 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   defp form_identity_exists?(trip, "edit", "activity", id) do
     entity_id_exists?(trip.activities, id)
   end
+
+  defp form_identity_exists?(trip, "edit", "bookmarked-place", id),
+    do: entity_id_exists?(trip.bookmarked_places, id)
 
   defp form_identity_exists?(trip, "edit", "day-expense", id) do
     entity_id_exists?(trip.day_expenses, id)

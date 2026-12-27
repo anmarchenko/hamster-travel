@@ -3,16 +3,22 @@ defmodule HamsterTravel.Places.PlaceDetails do
 
   defstruct [
     :name,
+    :address,
+    :provider_id,
     :website,
     :opening_hours,
     :wikipedia,
     :wikidata,
     :introduction,
-    :wikipedia_url
+    :wikipedia_url,
+    aliases: []
   ]
 
   @type t :: %__MODULE__{
           name: String.t() | nil,
+          address: String.t() | nil,
+          provider_id: String.t() | nil,
+          aliases: [String.t()],
           website: String.t() | nil,
           opening_hours: String.t() | nil,
           wikipedia: String.t() | nil,

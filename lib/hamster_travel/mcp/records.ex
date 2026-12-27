@@ -5,8 +5,8 @@ defmodule HamsterTravel.Mcp.Records do
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Location
 
-  @spec entities() :: map()
-  def entities do
+  @spec entities(HamsterTravel.Accounts.User.t() | nil) :: map()
+  def entities(user \\ nil) do
     %{
       "destination" =>
         {:destinations, &Planning.create_destination/2, &Planning.update_destination/2,
@@ -20,6 +20,20 @@ defmodule HamsterTravel.Mcp.Records do
       "activity" =>
         {:activities, &Planning.create_activity/2, &Planning.update_activity/2,
          &Planning.delete_activity/1},
+      "bookmarked_place" =>
+        {:bookmarked_places,
+         fn trip, attrs -> Planning.create_bookmarked_place(trip, user, attrs) end,
+         fn record, attrs ->
+           Planning.update_bookmarked_place(
+             %Planning.Trip{id: record.trip_id},
+             user,
+             record.id,
+             attrs
+           )
+         end,
+         fn record ->
+           Planning.delete_bookmarked_place(%Planning.Trip{id: record.trip_id}, user, record.id)
+         end},
       "note" =>
         {:notes, &Planning.create_note/2, &Planning.update_note/2, &Planning.delete_note/1},
       "day_expense" =>
@@ -44,6 +58,8 @@ defmodule HamsterTravel.Mcp.Records do
 
   def section_fields(:activities),
     do: ~w(id name day_index priority link description rank)a
+
+  def section_fields(:bookmarked_places), do: ~w(id name description)a
 
   def section_fields(:notes), do: ~w(id title text rank)a
   def section_fields(:day_expenses), do: ~w(id name link day_index rank)a
@@ -76,7 +92,8 @@ defmodule HamsterTravel.Mcp.Records do
   def ordered(records, :transfers),
     do: Enum.sort_by(records, &{&1.day_index, &1.departure_time, &1.id})
 
-  def ordered(records, :expenses), do: Enum.sort_by(records, & &1.id)
+  def ordered(records, section) when section in [:expenses, :bookmarked_places],
+    do: Enum.sort_by(records, & &1.id)
 
   @spec serialize(struct(), atom(), String.t()) :: map()
   def serialize(record, section, detail \\ "full") do
@@ -99,10 +116,13 @@ defmodule HamsterTravel.Mcp.Records do
     |> public_locations()
     |> Scheduling.for_mcp(record)
     |> Map.new(fn
-      {key, value} when key in [:text, :description, :note] -> {key, Markdown.to_markdown(value)}
+      {key, value} when key in [:text, :description, :note] -> {key, prose(value, section)}
       pair -> pair
     end)
   end
+
+  defp prose(value, :bookmarked_places), do: value
+  defp prose(value, _section), do: Markdown.to_markdown(value)
 
   defp public_locations(record) do
     record = Map.drop(record, Location.fields() -- ~w(address lat lon)a)

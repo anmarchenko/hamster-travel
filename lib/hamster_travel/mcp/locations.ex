@@ -32,7 +32,8 @@ defmodule HamsterTravel.Mcp.Locations do
   end
 
   @spec item_attrs(String.t(), map(), struct() | nil) :: {:ok, map()} | {:error, map()}
-  def item_attrs(type, attrs, existing) when type in ~w(activity accommodation) do
+  def item_attrs(type, attrs, existing)
+      when type in ~w(activity accommodation bookmarked_place) do
     cond do
       Map.has_key?(attrs, "address") && Map.has_key?(attrs, "location") ->
         invalid("location", "Supply address or location in each item")

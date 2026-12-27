@@ -61,6 +61,7 @@ defmodule HamsterTravel.Planning.Trip do
     has_many(:accommodations, Accommodation)
     has_many(:transfers, Transfer)
     has_many(:activities, HamsterTravel.Planning.Activity)
+    has_many(:bookmarked_places, HamsterTravel.Planning.BookmarkedPlace)
     has_many(:day_expenses, DayExpense)
     has_many(:notes, Note)
 

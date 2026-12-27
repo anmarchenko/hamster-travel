@@ -43,7 +43,7 @@ notifications are suppressed during the batch; failed writes, previews, and rece
 
 `Mcp.Markdown` converts stored editor HTML to Markdown for MCP reads and uses MDEx to parse incoming
 Markdown. Floki, already used in tests, is now a runtime HTML parser. The small HTML-to-Markdown
-adapter targets the app's editor vocabulary and preserves note content. Storage remains HTML; ordinary website context APIs are unchanged. Revisions continue
+adapter targets the app's editor vocabulary and preserves note content. Editor prose remains HTML in storage; bookmarked-place descriptions remain plain text. Ordinary website context APIs are unchanged. Revisions continue
 to hash original stored HTML, including formatting attributes.
 
 Use the existing Phoenix, Plug, Jason, Ecto, and crypto stack. No additional MCP library is added.
@@ -156,12 +156,12 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
   Missing cost means unknown/unset and is not silently converted to a zero-price claim.
   Linked itinerary items can therefore have no expense row. Website cards must omit their price,
   and editing an unpriced item must preserve that state until a price is explicitly entered.
-- Notes are trip-wide. Activity timing/duration belongs in `description`; no activity time fields exist.
+- Notes and bookmarked places are trip-wide. Activity timing/duration belongs in `description`; no activity time fields exist.
 - Priority: 1 high, 2 normal, 3 optional; default for new activities is 2.
 - `position` is a zero-based ordered-list insertion position, 0–100; omitted means append for new
   items and for day moves. For ordinary patches without a day change, omitted position preserves order.
   `rank` is a read-only, opaque ordering value.
-- All prose (`text`, `description`, `note`) crosses MCP as **Markdown**, including full-detail reads,
+- Activity, note, hotel and transfer prose (`text`, `description`, `note`) crosses MCP as **Markdown**, including full-detail reads,
   new content and `text_edits.find`/`replace`. Markdown is parsed and sanitized into the existing
   editor-compatible HTML. Titles, names and addresses remain plain strings. Links must use HTTP or HTTPS.
 - Supported formatting: paragraphs, hard line breaks (two trailing spaces), bold, italic,
@@ -174,6 +174,14 @@ Expired credentials and receipts are not automatically pruned in v1; define rete
   activity/stay links allow 2,000 and their addresses 500. Exact bounds are in the JSON schema.
 - Write item batches contain at most 100 operations; execution is sequential and atomic.
 - An operation's optional `ref` (up to 80 characters) is echoed back as a client label.
+
+Bookmarked places have no day, cost, priority or standalone link field. They appear on the map and stay
+outside daily plans, routes and budgets. Their descriptions and exact text edits remain plain text throughout;
+put opening hours, a short reason to visit and source URLs there. Use `search_places` with `purpose="activity"`
+to resolve a bookmark's location. Saving a visit as an activity preserves its bookmark until explicitly removed.
+Bookmarks participate in trip revisions, idempotent writes, dry runs and atomic batches. They are returned by
+`get_trip` by default, can be selected with `sections=["bookmarked_places"]`, and survive a `days` filter.
+Summary detail omits their descriptions; full detail returns them unchanged.
 
 ## Tool 1: search_trips
 
@@ -199,13 +207,13 @@ Scope: `travel:read`. Read-only, idempotent, closed-world.
 | Argument | Required | Default / bounds |
 | --- | --- | --- |
 | `trip_id` | yes | UUID |
-| `sections` | no | destinations, accommodations, transfers, activities |
+| `sections` | no | destinations, accommodations, transfers, activities, bookmarked_places |
 | `days` | no | all days; up to 30 zero-based indices |
 | `detail` | no | `summary` or `full`; default `summary` |
 | `limit` | no | 100; 1–100 per section |
 | `offset` | no | 0; applied independently to each requested section |
 
-Allowed sections: `destinations`, `accommodations`, `transfers`, `activities`, `notes`,
+Allowed sections: `destinations`, `accommodations`, `transfers`, `activities`, `bookmarked_places`, `notes`,
 `day_expenses`, `expenses`. An empty sections list reads metadata and revision only. Day filtering
 includes overlapping destination/stay ranges; notes and general expenses remain trip-wide.
 
@@ -214,7 +222,7 @@ Returns `{trip: TripSummary, revision, editable, ...requestedSections}`. Each se
 `note`. Full detail includes them. Both include stable IDs, scalar record fields, costs when present,
 and ordering rank for ordered records. Destination results include city name and country code.
 Records are ordered by scheduled day and rank/time, or start day; notes by rank; expenses by ID.
-Full-detail prose is Markdown, never a dump of the editor's HTML attributes.
+Full-detail editor prose is Markdown. Bookmark descriptions are plain text.
 
 `expenses` includes linked and category expenses; linked costs can also appear on their parent items.
 Read the expense section only when budget details are needed. Do not sum parent costs and that
@@ -311,7 +319,7 @@ An absent ID creates; a present ID patches that item. Omitted fields and unmenti
 preserved. There is no implicit replace-all or deletion. Metadata changes run first, then item
 operations in array order, then an optional whole-day move. Each item ID must belong to this trip.
 A day move shifts destinations, stays, transfers, activities, and day expenses together using the
-existing application rules. Notes are not day-bound. Invalid final day bounds roll the batch back,
+existing application rules. Notes and bookmarks are trip-wide. Invalid final day bounds roll the batch back,
 including attempted duration shortening. Implicit destination/stay clipping is rejected: explicitly
 adjust affected ranges first, then shorten using the new revision. Supplying `duration`
 clears calendar dates and selects duration-only planning. Supplying both dates restores dated planning.
@@ -326,7 +334,8 @@ up to 20 `text_edits` on the existing item, each `{field, find, replace}`. `fiel
 `text`, `description`, or `note` field, omitted from `data` (which can be `{}`). An empty `find`
 appends; a nonempty `find` must match exactly once. Edits run sequentially; missing/repeated matches
 roll back the entire batch. New or previously empty prose can still be supplied directly in `data`.
-Both `find` and `replace` use Markdown from the latest full read, including formatting markers and
+For bookmarked places, `description`, `find` and `replace` use literal plain text. An empty `find` appends a paragraph.
+For editor prose, both `find` and `replace` use Markdown from the latest full read, including formatting markers and
 checkbox state. Append adds Markdown blocks and leaves the existing HTML byte for byte intact.
 Literal text edits preserve surrounding markup when possible; formatting edits convert only the
 affected top-level blocks. Untouched blocks retain their exact HTML. If the Markdown projection
@@ -353,6 +362,7 @@ All types additionally accept an optional client `ref` outside `data`. Only upda
 | `accommodation` | name, start_day, end_day | link, address, location, note, cost |
 | `transfer` | transport_mode, departure_city_id, arrival_city_id, day_index, departure_time, arrival_time | note, vessel_number, carrier, departure_station, arrival_station, departure_location, arrival_location, cost |
 | `activity` | name, day_index | priority, link, address, location, description, position, cost |
+| `bookmarked_place` | name | address, location, description (plain text; hours, short comment and source URLs) |
 | `note` | title | text, position |
 | `day_expense` | name, day_index | link, position, cost |
 | `expense` | cost | name |
@@ -367,7 +377,7 @@ outside v1's write surface.
 
 ### Optional location snapshots
 
-Coordinates are strongly preferred for activities, hotels and both transfer endpoints. Use
+Coordinates are strongly preferred for activities, bookmarked places, hotels and both transfer endpoints. Use
 `search_places` to resolve them or supply known coordinates directly. Locations remain optional.
 For example, an activity/hotel can use `location: {address: "Paris, France", lat: 48.86, lon: 2.33}`;
 a transfer endpoint can use `departure_location: {lat: 48.86, lon: 2.33}`.
@@ -384,7 +394,7 @@ code prefix. Addresses can help choose an endpoint during search; transfer input
 
 All location fields are optional. Omission preserves a saved association. A supplied object replaces its
 location fields and clears omitted old fields; `null` clears the association. Names, links and prose remain
-independent. Legacy top-level `address` is still accepted for activities/hotels and retains stale-point
+independent. Legacy top-level `address` is still accepted for activities/hotels/bookmarks and retains stale-point
 invalidation. Supplying both `address` and `location` for one item is rejected. Changing a transfer city,
 station name or transport mode clears the affected saved endpoint unless that write supplies its replacement.
 

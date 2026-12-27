@@ -6,7 +6,10 @@ defmodule HamsterTravelWeb.LocationInput do
   alias HamsterTravel.Places.PlaceSuggestion
 
   attr :field, Phoenix.HTML.FormField, required: true
-  attr :form_name, :string, values: ["activity", "accommodation", "transfer"], default: "activity"
+
+  attr :form_name, :string,
+    values: ["activity", "accommodation", "transfer", "bookmarked_place"],
+    default: "activity"
 
   attr :purpose, :atom,
     values: [
@@ -29,6 +32,7 @@ defmodule HamsterTravelWeb.LocationInput do
   attr :country_codes, :list, default: []
   attr :city, :string, default: nil
   attr :search_enabled, :boolean, default: true
+  attr :search_error, :string, default: nil
   attr :on_select, :any, required: true
 
   @impl true
@@ -134,7 +138,7 @@ defmodule HamsterTravelWeb.LocationInput do
         role="status"
         class="mt-1 text-xs text-zinc-500 dark:text-zinc-400"
       >
-        {gettext("Search is unavailable. You can still enter text.")}
+        {@search_error || gettext("Search is unavailable. You can still enter text.")}
       </p>
     </div>
     """
@@ -146,6 +150,7 @@ defmodule HamsterTravelWeb.LocationInput do
     assigns = Map.put_new(assigns, :name_only, false)
     assigns = Map.put_new(assigns, :country_codes, [])
     assigns = Map.put_new(assigns, :city, nil)
+    assigns = Map.put_new(assigns, :search_error, nil)
     previous_value = socket.assigns[:field] && socket.assigns.field.value
 
     previous_context =

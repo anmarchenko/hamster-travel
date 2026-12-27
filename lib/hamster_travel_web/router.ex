@@ -37,6 +37,7 @@ defmodule HamsterTravelWeb.Router do
 
     delete "/users/log_out", UserSessionController, :delete
     get "/trips/:trip_slug/export.pdf", TripPdfController, :show
+    get "/trips/:trip_slug/export-map/:format", TripMapExportController, :show
 
     live_session :authenticated,
       on_mount: [

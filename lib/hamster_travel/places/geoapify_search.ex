@@ -6,10 +6,12 @@ defmodule HamsterTravel.Places.GeoapifySearch do
     AddressSearch,
     CategoryCache,
     GeoapifyRequestLimiter,
+    NearbySearch,
     PlaceDetails,
     PlaceSuggestion,
     SearchPolicy,
     SearchRanking,
+    SearchText,
     StationSearch
   }
 
@@ -53,6 +55,75 @@ defmodule HamsterTravel.Places.GeoapifySearch do
     id |> request_details(language(options)) |> normalize_details(language(options))
   end
 
+  @impl true
+  def nearby_places(categories, bounds, options),
+    do: NearbySearch.search(categories, bounds, options, &get/3)
+
+  @impl true
+  def map_place_details(place, options) do
+    language = language(options)
+
+    params = [
+      lat: place.lat,
+      lon: place.lon,
+      features: "details",
+      apiKey: api_key(),
+      lang: language
+    ]
+
+    result = get("v2/place-details", params, 3_000) |> normalize_details(language)
+
+    details =
+      case result do
+        {:ok, details} -> matched_map_details(details, place.name)
+        _ -> %PlaceDetails{}
+      end
+
+    if details.address do
+      {:ok, details}
+    else
+      fallback = if match?({:ok, _}, result), do: {:ok, details}, else: result
+      reverse_map_address(place, language, details, fallback)
+    end
+  end
+
+  defp reverse_map_address(place, language, details, original) do
+    if GeoapifyRequestLimiter.acquire() do
+      params = [
+        lat: place.lat,
+        lon: place.lon,
+        lang: language,
+        format: "json",
+        limit: 1,
+        apiKey: api_key()
+      ]
+
+      case get("v1/geocode/reverse", params, 3_000) do
+        {:ok, %{status: 200, body: %{"results" => [result | _]}}} ->
+          {:ok, %{details | address: string(result["formatted"])}}
+
+        _ ->
+          original
+      end
+    else
+      original
+    end
+  end
+
+  defp matched_map_details(details, name) do
+    expected = SearchText.normalize(name)
+    terms = MapSet.new(SearchText.terms(name, nil))
+
+    matched? =
+      Enum.any?([details.name | details.aliases], fn candidate ->
+        is_binary(candidate) &&
+          (SearchText.normalize(candidate) == expected ||
+             (MapSet.size(terms) > 0 && MapSet.new(SearchText.terms(candidate, nil)) == terms))
+      end)
+
+    if matched?, do: details, else: %PlaceDetails{}
+  end
+
   defp request_details(id, language) do
     params = [id: id, features: "details", apiKey: api_key()] |> add_option(:lang, language)
     get("v2/place-details", params, 3_000)
@@ -71,6 +142,9 @@ defmodule HamsterTravel.Places.GeoapifySearch do
     {:ok,
      %PlaceDetails{
        name: preferred_name(properties, language),
+       address: string(properties["formatted"]) || string(properties["address_line2"]),
+       provider_id: string(properties["place_id"]),
+       aliases: aliases(properties),
        website: PlaceDetails.website_url(properties["website"]),
        opening_hours: string(properties["opening_hours"]),
        wikipedia: string(wiki["wikipedia"]),

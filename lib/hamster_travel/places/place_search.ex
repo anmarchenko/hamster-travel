@@ -12,4 +12,8 @@ defmodule HamsterTravel.Places.PlaceSearch do
   @callback suggest_addresses(String.t(), keyword()) ::
               {:ok, [PlaceSuggestion.t()]} | {:error, error()}
   @callback place_details(String.t(), keyword()) :: {:ok, PlaceDetails.t()} | {:error, error()}
+  @callback map_place_details(map(), keyword()) :: {:ok, PlaceDetails.t()} | {:error, error()}
+  @callback nearby_places([String.t()], map(), keyword()) ::
+              {:ok, [PlaceSuggestion.t()]} | {:error, error()}
+  @optional_callbacks map_place_details: 2, nearby_places: 3
 end

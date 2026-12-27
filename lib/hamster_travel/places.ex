@@ -3,11 +3,17 @@ defmodule HamsterTravel.Places do
 
   use Boundary,
     deps: [HamsterTravel.Utilities],
-    exports: [CategoryCache, GeoapifyRequestLimiter, PlaceDetails, PlaceSuggestion]
+    exports: [
+      CategoryCache,
+      GeoapifyRequestLimiter,
+      PlaceDetails,
+      PlaceSuggestion
+    ]
 
   alias HamsterTravel.Places.{
     GeoapifyRequestLimiter,
     GeoapifySearch,
+    NearbySearch,
     PlaceSearch,
     PlaceSuggestion,
     Wikipedia
@@ -15,6 +21,36 @@ defmodule HamsterTravel.Places do
 
   @spec available?() :: boolean()
   def available?, do: provider().available?()
+
+  @doc "Finds named places in selected categories inside a neighbourhood-sized map viewport."
+  @spec nearby_places([String.t()], map(), keyword()) ::
+          {:ok, [PlaceSuggestion.t()]} | {:error, PlaceSearch.error()}
+  def nearby_places(categories, bounds, options \\ []) do
+    cond do
+      !NearbySearch.valid_query?(categories, bounds) ->
+        {:error, :invalid_query}
+
+      !available?() || !function_exported?(provider(), :nearby_places, 3) ->
+        {:error, :unavailable}
+
+      !GeoapifyRequestLimiter.acquire() ->
+        {:error, :rate_limited}
+
+      true ->
+        provider().nearby_places(
+          Enum.uniq(categories),
+          bounds,
+          Keyword.take(options, [:language])
+        )
+    end
+  end
+
+  @doc "Returns the discovery group for a provider category."
+  @spec nearby_category(String.t() | nil, [String.t()]) :: String.t() | nil
+  def nearby_category(category, selected \\ []), do: NearbySearch.category(category, selected)
+
+  @spec nearby_limit() :: pos_integer()
+  def nearby_limit, do: NearbySearch.limit()
 
   @spec suggest_places(String.t(), keyword()) ::
           {:ok, [PlaceSuggestion.t()]} | {:error, PlaceSearch.error()}
@@ -96,6 +132,37 @@ defmodule HamsterTravel.Places do
   end
 
   def place_details(_, _), do: {:error, :invalid_query}
+
+  @doc "Resolves the address and optional matched details of a clicked map place."
+  @spec map_place_details(map(), keyword()) ::
+          {:ok, HamsterTravel.Places.PlaceDetails.t()} | {:error, PlaceSearch.error()}
+  def map_place_details(place, options \\ []) do
+    cond do
+      !match?(%{name: name, lat: _, lon: _} when is_binary(name), place) ->
+        {:error, :invalid_query}
+
+      !PlaceSuggestion.valid_point?(place) ->
+        {:error, :invalid_query}
+
+      String.trim(place.name) == "" || byte_size(place.name) > 1024 ->
+        {:error, :invalid_query}
+
+      !available?() ->
+        {:error, :unavailable}
+
+      !function_exported?(provider(), :map_place_details, 2) ->
+        {:error, :unavailable}
+
+      !GeoapifyRequestLimiter.acquire() ->
+        {:error, :rate_limited}
+
+      true ->
+        with {:ok, details} <-
+               provider().map_place_details(place, Keyword.take(options, [:language])) do
+          {:ok, Wikipedia.enrich(details, options[:language])}
+        end
+    end
+  end
 
   defp load_details(id, options) do
     with {:ok, details} <- provider().place_details(id, Keyword.take(options, [:language])) do

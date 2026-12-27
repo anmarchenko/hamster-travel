@@ -47,6 +47,12 @@ defmodule HamsterTravelWeb.Planning.ActivityPlaceDetails do
     end)
   end
 
+  @spec bookmark_description(PlaceDetails.t()) :: String.t()
+  def bookmark_description(%{opening_hours: hours}) when is_binary(hours) and hours != "",
+    do: gettext("Opening hours") <> "\n" <> opening_hours(hours)
+
+  def bookmark_description(_), do: ""
+
   defp translate_tokens(value) do
     tokens = %{
       "Mo" => gettext("Mon"),

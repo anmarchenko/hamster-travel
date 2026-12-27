@@ -155,7 +155,10 @@ defmodule HamsterTravel.Mcp do
   defp read_trip(trip, user, args) do
     offset = args["offset"] || 0
     limit = args["limit"] || 100
-    sections = args["sections"] || ~w(destinations accommodations transfers activities)
+
+    sections =
+      args["sections"] || ~w(destinations accommodations transfers activities bookmarked_places)
+
     selected = Enum.map(sections, &String.to_existing_atom/1)
 
     data =
@@ -222,7 +225,7 @@ defmodule HamsterTravel.Mcp do
       |> Map.get("items", [])
       |> Enum.with_index()
       |> Enum.map(fn {item, index} ->
-        change_item(trip, name, item, index)
+        change_item(trip, user, name, item, index)
       end)
 
     trip = Planning.get_trip!(trip.id)
@@ -336,8 +339,8 @@ defmodule HamsterTravel.Mcp do
   defp status("planned"), do: Trip.planned()
   defp status("finished"), do: Trip.finished()
 
-  defp change_item(trip, name, item, index) do
-    {section, create, update, delete} = Records.entities()[item["type"]]
+  defp change_item(trip, user, name, item, index) do
+    {section, create, update, delete} = Records.entities(user)[item["type"]]
     existing = find_item(trip, section, item["id"])
 
     result =
@@ -386,7 +389,7 @@ defmodule HamsterTravel.Mcp do
     attrs =
       item["data"]
       |> protect_text(existing)
-      |> sanitize()
+      |> sanitize(item["type"])
       |> edit_text(item, existing)
       |> add_expense(item["type"], trip, existing)
 
@@ -417,7 +420,7 @@ defmodule HamsterTravel.Mcp do
     for key <- ~w(text description note), Map.has_key?(attrs, key) do
       old = Map.get(existing, String.to_existing_atom(key))
 
-      if old not in [nil, ""] and attrs[key] not in [old, Markdown.to_markdown(old)],
+      if old not in [nil, ""] and attrs[key] not in prose_versions(old, existing),
         do:
           fail(
             "text_edit_required",
@@ -428,12 +431,12 @@ defmodule HamsterTravel.Mcp do
     # Echoing an unchanged body must not normalize or strip existing HTML attributes.
     Map.reject(attrs, fn {key, value} ->
       key in ~w(text description note) and
-        value in [
-          Map.get(existing, String.to_existing_atom(key)),
-          Markdown.to_markdown(Map.get(existing, String.to_existing_atom(key)))
-        ]
+        value in prose_versions(Map.get(existing, String.to_existing_atom(key)), existing)
     end)
   end
+
+  defp prose_versions(value, %Planning.BookmarkedPlace{}), do: [value]
+  defp prose_versions(value, _record), do: [value, Markdown.to_markdown(value)]
 
   defp edit_text(attrs, item, existing) do
     Enum.reduce(item["text_edits"] || [], attrs, fn edit, result ->
@@ -443,22 +446,30 @@ defmodule HamsterTravel.Mcp do
       old = Map.get(result, field, Map.get(existing, String.to_existing_atom(field)) || "")
 
       edited =
-        case MarkdownEdits.apply(old, edit["find"], edit["replace"]) do
+        case apply_text_edit(item["type"], old, edit) do
           {:ok, edited} -> edited
           {:error, code, message} -> fail(code, message)
         end
 
-      if String.length(Markdown.to_markdown(edited)) >
-           max(8_000, String.length(Markdown.to_markdown(old))),
-         do:
-           fail(
-             "invalid_arguments",
-             "Edited Markdown exceeds 8000 characters or grows an existing longer body"
-           )
+      if prose_length(edited, item["type"]) > max(8_000, prose_length(old, item["type"])),
+        do:
+          fail(
+            "invalid_arguments",
+            "Edited text exceeds 8000 characters or grows an existing longer body"
+          )
 
       Map.put(result, field, edited)
     end)
   end
+
+  defp apply_text_edit("bookmarked_place", text, edit),
+    do: HamsterTravel.Mcp.PlainTextEdits.apply(text, edit["find"], edit["replace"])
+
+  defp apply_text_edit(_type, text, edit),
+    do: MarkdownEdits.apply(text, edit["find"], edit["replace"])
+
+  defp prose_length(text, "bookmarked_place"), do: String.length(text)
+  defp prose_length(text, _type), do: text |> Markdown.to_markdown() |> String.length()
 
   defp validate_text_target(item, existing, field) do
     unless existing && Map.has_key?(Catalog.data_fields(item["type"]), field) &&
@@ -470,10 +481,12 @@ defmodule HamsterTravel.Mcp do
              )
   end
 
-  defp sanitize(attrs) do
+  defp sanitize(attrs, type) do
     Enum.reduce(attrs, %{}, fn {key, value}, result ->
       value =
-        if key in ~w(text description note), do: Markdown.to_html(value), else: value
+        if key in ~w(text description note) && type != "bookmarked_place",
+          do: Markdown.to_html(value),
+          else: value
 
       if key == "link" and value != "" and URI.parse(value).scheme not in ["https", "http"],
         do: fail("invalid_arguments", "Links must use HTTP or HTTPS")

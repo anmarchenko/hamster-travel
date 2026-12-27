@@ -22,6 +22,84 @@ defmodule HamsterTravel.PlacesTest do
     :ok
   end
 
+  test "map point details supply a full address and verified place information" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+      assert conn.request_path == "/v2/place-details"
+      assert conn.query_params["lat"] == "48.86"
+      assert conn.query_params["lon"] == "2.33"
+      refute conn.query_params["id"]
+
+      Req.Test.json(conn, %{
+        "features" => [
+          %{
+            "properties" => %{
+              "feature_type" => "details",
+              "name" => "Лувр",
+              "name_international" => %{"en" => "Louvre"},
+              "place_id" => "museum-point",
+              "formatted" => "Rue de Rivoli, Paris, France",
+              "website" => "https://www.louvre.fr/",
+              "opening_hours" => "Mo 09:00-18:00"
+            }
+          }
+        ]
+      })
+    end)
+
+    assert {:ok, details} =
+             Places.map_place_details(%{name: "Louvre", lat: 48.86, lon: 2.33}, language: "ru")
+
+    assert details.address == "Rue de Rivoli, Paris, France"
+    assert details.provider_id == "museum-point"
+    assert details.website == "https://www.louvre.fr/"
+    assert details.opening_hours == "Mo 09:00-18:00"
+  end
+
+  test "map addresses fall back to reverse geocoding while unrelated business details are discarded" do
+    Req.Test.stub(__MODULE__, fn conn ->
+      conn = Plug.Conn.fetch_query_params(conn)
+
+      if conn.request_path == "/v2/place-details" do
+        Req.Test.json(conn, %{
+          "features" => [
+            %{
+              "properties" => %{
+                "feature_type" => "details",
+                "name" => "Nearby cafe",
+                "formatted" => "Wrong cafe address",
+                "place_id" => "wrong",
+                "website" => "https://wrong.example/",
+                "opening_hours" => "24/7"
+              }
+            }
+          ]
+        })
+      else
+        assert conn.request_path == "/v1/geocode/reverse"
+        assert conn.query_params["limit"] == "1"
+        Req.Test.json(conn, %{"results" => [%{"formatted" => "1 Museum Road, Paris, France"}]})
+      end
+    end)
+
+    assert {:ok, details} = Places.map_place_details(%{name: "Louvre", lat: 48.86, lon: 2.33})
+    assert details.address == "1 Museum Road, Paris, France"
+    assert details.website == nil
+    assert details.opening_hours == nil
+    assert details.provider_id == nil
+  end
+
+  test "map lookups reject malformed points and report provider failure" do
+    for point <- [%{}, %{name: "Louvre", lat: 100, lon: 2}, %{lat: 48, lon: 2}] do
+      assert {:error, :invalid_query} = Places.map_place_details(point)
+    end
+
+    Req.Test.stub(__MODULE__, &Plug.Conn.send_resp(&1, 503, "Unavailable"))
+
+    assert {:error, :provider_error} =
+             Places.map_place_details(%{name: "Louvre", lat: 48.86, lon: 2.33})
+  end
+
   test "place search sends bounded, localized amenity requests and normalizes results" do
     Req.Test.stub(__MODULE__, fn conn ->
       conn = Plug.Conn.fetch_query_params(conn)

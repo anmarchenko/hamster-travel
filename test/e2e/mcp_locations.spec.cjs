@@ -71,5 +71,23 @@ test('MCP location snapshots render and survive editing in the app', async ({ pa
   await activityForm.locator('input[name="activity[name]"]').fill('MCP museum edited');
   await activityForm.getByRole('button', { name: 'Save', exact: true }).filter({ visible: true }).click();
   await expect(activityForm).toHaveCount(0);
+  // Trip-wide MCP bookmarks remain outside the day list and use the plain-text web editor.
+  await expect(page.locator('[data-activity-id]')).toHaveCount(1);
+  await page.goto(`${tripUrl}?tab=activities&view=map`);
+  await page.locator('[phx-click=map_bookmarks_toggle]').click();
+  const bookmark=page.locator('[data-bookmark-item]').filter({hasText:'MCP bookmark'});
+  await expect(bookmark).toContainText('5 Rue de Rivoli, Paris');
+  await bookmark.locator('[phx-click=map_edit_bookmark]').click();
+  const bookmarkForm=page.locator('#bookmarked-place-form');
+  await expect(bookmarkForm.locator('textarea')).toHaveValue('Open 09:00–18:00.\nA < B & C. Visit the quiet garden.');
+  await bookmarkForm.locator('input[name="bookmarked_place[name]"]').fill('MCP bookmark edited');
+  await bookmarkForm.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(bookmarkForm).toHaveCount(0);
+  await page.reload();
+  await page.locator('[phx-click=map_bookmarks_toggle]').click();
+  await expect(page.locator('[data-bookmark-item]')).toContainText('MCP bookmark edited');
+  await page.getByRole('button',{name:'Plan as list',exact:true}).click();
+  await expect(page.locator('[data-activity-id]')).toHaveCount(1);
+  await expect(page.locator('[data-activity-id]')).not.toContainText('MCP bookmark');
   expect(errors).toEqual([]);
 });

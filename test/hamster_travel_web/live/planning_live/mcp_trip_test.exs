@@ -111,6 +111,54 @@ defmodule HamsterTravelWeb.Planning.McpTripTest do
     end
   end
 
+  test "MCP bookmarks appear on an open map and remain editable as plain text", %{conn: conn} do
+    user = user_fixture()
+    trip = trip_fixture(user, %{}) |> then(&Planning.get_trip!(&1.id))
+
+    {:ok, view, _} =
+      live(log_in_user(conn, user), ~p"/trips/#{trip.slug}?tab=activities&view=map")
+
+    description = "Hours: 09:00–18:00\nA < B & C. Visit the garden."
+
+    {:ok, result} =
+      Mcp.call(user, ~w(travel:read travel:write), "update_trip", %{
+        "request_id" => Ecto.UUID.generate(),
+        "trip_id" => trip.id,
+        "expected_revision" => Records.revision(trip),
+        "items" => [
+          %{
+            "type" => "bookmarked_place",
+            "data" => %{
+              "name" => "Museum garden",
+              "description" => description,
+              "location" => %{"address" => "Garden street", "lat" => 48.86, "lon" => 2.33}
+            }
+          }
+        ]
+      })
+
+    [saved] = result.results
+    render(view)
+    view |> element("[phx-click=map_bookmarks_toggle]") |> render_click()
+    assert has_element?(view, "[data-bookmark-item='#{saved.id}']", "Museum garden")
+    refute has_element?(view, "[data-map-activity]")
+
+    view
+    |> element("[data-bookmark-item='#{saved.id}'] [phx-click=map_edit_bookmark]")
+    |> render_click()
+
+    textarea = view |> element("#bookmarked-place-form textarea") |> render()
+    assert textarea =~ description |> Phoenix.HTML.html_escape() |> Phoenix.HTML.safe_to_string()
+
+    view
+    |> form("#bookmarked-place-form", %{"bookmarked_place" => %{"name" => "Museum garden edited"}})
+    |> render_submit()
+
+    assert hd(Planning.list_bookmarked_places(trip)).description == description
+    assert hd(Planning.list_bookmarked_places(trip)).location.lat == 48.86
+    refute has_element?(view, "#bookmarked-place-form")
+  end
+
   defp item_tab("activity"), do: "activities"
   defp item_tab("day_expense"), do: "budget"
   defp item_tab(_type), do: "itinerary"

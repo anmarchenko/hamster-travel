@@ -4,7 +4,15 @@ defmodule HamsterTravel.Planning.ActivityMap do
 
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning
-  alias HamsterTravel.Planning.{ActivityRoutePreference, HotelRoutePreference, Policy, PubSub}
+
+  alias HamsterTravel.Planning.{
+    ActivityRoutePreference,
+    HotelRoutePreference,
+    MapPlace,
+    Policy,
+    PubSub
+  }
+
   alias HamsterTravel.Repo
 
   @colors ~w(#7c3aed #2563eb #0f766e #b45309 #c2410c #4338ca #0369a1 #4d7c0f)
@@ -30,7 +38,7 @@ defmodule HamsterTravel.Planning.ActivityMap do
 
     pins =
       activity_pins(trip, days) ++
-        hotel_pins(trip, days, state) ++ station_pins(trip, state, cities)
+        hotel_pins(trip, days, state) ++ station_pins(trip, state, cities) ++ bookmark_pins(trip)
 
     %{
       scope: state.scope,
@@ -332,5 +340,40 @@ defmodule HamsterTravel.Planning.ActivityMap do
     else
       _ -> {:error, :unauthorized}
     end
+  end
+
+  def add_activity(trip, user, day, place) do
+    trip = Planning.get_trip!(trip.id)
+
+    with true <- Policy.authorized?(:edit, trip, user),
+         true <- is_integer(day) && day >= 0 && day < trip.duration,
+         {:ok, attrs} <- MapPlace.params(place) do
+      activities = Planning.activities_for_day(day, trip.activities)
+      existing = Enum.find(activities, &MapPlace.same_place?(&1, attrs))
+
+      if existing do
+        {:ok, existing}
+      else
+        Planning.create_activity(trip, Map.merge(attrs, %{"day_index" => day, "priority" => 2}))
+      end
+    else
+      _ -> {:error, :invalid_place}
+    end
+  end
+
+  defp bookmark_pins(trip) do
+    trip.bookmarked_places
+    |> Enum.filter(&located?(&1.location))
+    |> Enum.map(fn place ->
+      Map.merge(point(place.location), %{
+        id: "bookmark-#{place.id}",
+        entity_id: place.id,
+        kind: "bookmark",
+        name: place.name,
+        address: place.location.address,
+        description: place.description,
+        color: "#a16207"
+      })
+    end)
   end
 end

@@ -35,6 +35,7 @@ defmodule HamsterTravel.Planning.Trips do
     Accommodation,
     Activity,
     ActivityRoutePreference,
+    BookmarkedPlace,
     BudgetCategory,
     DayExpense,
     Destination,
@@ -464,6 +465,7 @@ defmodule HamsterTravel.Planning.Trips do
       accommodations: [:expense, :location],
       day_expenses: DayExpenses.preloading_query(),
       activities: Activities.preloading_query(),
+      bookmarked_places: :location,
       notes: Notes.preloading_query(),
       destinations: Destinations.preloading_query(),
       transfers: Transfers.preloading_query()
@@ -682,6 +684,7 @@ defmodule HamsterTravel.Planning.Trips do
          :ok <- copy_hotel_routes(repo, trip, source_trip.id, hotel_ids, activity_ids),
          :ok <- copy_day_expenses(repo, trip, source_trip.day_expenses),
          :ok <- copy_notes(repo, trip, source_trip.notes),
+         :ok <- copy_bookmarked_places(repo, trip, source_trip.bookmarked_places),
          :ok <- copy_food_budget_category(repo, trip, source_trip.budget_categories),
          :ok <- copy_budget_categories(repo, trip, source_trip.budget_categories),
          :ok <- copy_standalone_expenses(repo, trip, source_trip.expenses) do
@@ -859,6 +862,22 @@ defmodule HamsterTravel.Planning.Trips do
         title: note.title,
         text: note.text,
         rank: note.rank
+      }
+      |> repo.insert()
+      |> case do
+        {:ok, _} -> {:cont, :ok}
+        {:error, changeset} -> {:halt, {:error, changeset}}
+      end
+    end)
+  end
+
+  defp copy_bookmarked_places(repo, trip, places) do
+    Enum.reduce_while(places, :ok, fn place, :ok ->
+      %BookmarkedPlace{
+        trip_id: trip.id,
+        name: place.name,
+        description: place.description,
+        location: Location.copy(place.location)
       }
       |> repo.insert()
       |> case do

@@ -74,11 +74,13 @@ COPY (
       SELECT to_jsonb(a) || jsonb_build_object('description', regexp_replace(a.description, pattern, '', 'gi'))
       FROM activities a CROSS JOIN image_tag WHERE trip_id IN (SELECT id FROM visible_trips)
     ),
+    'bookmarked_places', ARRAY(SELECT to_jsonb(p) FROM bookmarked_places p WHERE trip_id IN (SELECT id FROM visible_trips)),
     'activity_route_preferences', ARRAY(SELECT to_jsonb(p) FROM activity_route_preferences p WHERE trip_id IN (SELECT id FROM visible_trips)),
     'hotel_route_preferences', ARRAY(SELECT to_jsonb(p) FROM hotel_route_preferences p WHERE trip_id IN (SELECT id FROM visible_trips)),
     'locations', ARRAY(
       SELECT to_jsonb(l) FROM locations l
       WHERE activity_id IN (SELECT id FROM activities WHERE trip_id IN (SELECT id FROM visible_trips))
+        OR bookmarked_place_id IN (SELECT id FROM bookmarked_places WHERE trip_id IN (SELECT id FROM visible_trips))
         OR accommodation_id IN (SELECT id FROM accommodations WHERE trip_id IN (SELECT id FROM visible_trips))
         OR departure_transfer_id IN (SELECT id FROM selected_transfers)
         OR arrival_transfer_id IN (SELECT id FROM selected_transfers)

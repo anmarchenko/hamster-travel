@@ -34,16 +34,25 @@ test('styles trip navigation and Petal forms across screen sizes and color modes
   await expect(page.locator('#trip-tabs')).toBeHidden();
   await expect(page.locator('#mobile-trip-tab-activities')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const actions = page.locator('header #trip-actions');
+  await expect(actions).toBeVisible();
+  for (const action of await actions.locator('> *').all()) {
+    await expect(action).toHaveAttribute('title', /.+/);
+    await expect(action).toHaveCSS('width', '44px');
+    await expect(action).toHaveCSS('height', '44px');
+  }
   await page.screenshot({ path: testInfo.outputPath('styles-mobile-light.png'), fullPage: true });
 
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect(page.locator('#trip-tabs')).toBeVisible();
   await expect(page.locator('#mobile-trip-tab-activities')).toBeHidden();
   const editButton = page.locator('#trip-offline-header a[href*="/edit"]');
-  await expect.poll(() => editButton.evaluate(button => {
-    const icon = button.querySelector('.hero-pencil');
-    return icon.nextElementSibling.getBoundingClientRect().left - icon.getBoundingClientRect().right;
-  })).toBe(8);
+  await expect(editButton).toHaveAccessibleName('Edit');
+  await expect(editButton).toHaveAttribute('title', 'Edit');
+  await expect(editButton).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(editButton.locator('.hero-pencil')).toHaveCSS('width', '16px');
+  await expect(editButton).toHaveCSS('width', '32px');
+  await expect(page.locator('header #trip-actions > *')).toHaveCount(4);
   const tab = page.locator('#trip-tab-activities');
   await tab.click();
   await expect(tab).toHaveAttribute('aria-selected', 'true');

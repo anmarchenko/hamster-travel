@@ -2540,3 +2540,221 @@ msgstr "Переместить впечатление выше"
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
 msgid "Move activity down"
 msgstr "Переместить впечатление ниже"
+
+#, elixir-autogen, elixir-format
+msgid "Add to day %{day}"
+msgstr "Добавить в день %{day}"
+
+#, elixir-autogen, elixir-format
+msgid "Cafe"
+msgstr "Кафе"
+
+#, elixir-autogen, elixir-format
+msgid "Historic site"
+msgstr "Историческое место"
+
+#, elixir-autogen, elixir-format
+msgid "Could not add this place."
+msgstr "Не удалось добавить это место."
+
+#, elixir-autogen, elixir-format
+msgid "Place details unavailable"
+msgstr "Информация о месте недоступна"
+
+msgid "Search places"
+msgstr "Поиск мест"
+
+msgid "This place has no map location."
+msgstr "У этого места нет координат."
+
+msgid "Place search is unavailable. Try again."
+msgstr "Поиск мест недоступен. Попробуйте ещё раз."
+
+msgid "Show places on map"
+msgstr "Показать места на карте"
+
+msgid "Restaurants"
+msgstr "Рестораны"
+
+msgid "Cafés"
+msgstr "Кафе"
+
+msgid "Groceries"
+msgstr "Продукты"
+
+msgid "Sights"
+msgstr "Достопримечательности"
+
+msgid "Museums"
+msgstr "Музеи"
+
+msgid "Parks"
+msgstr "Парки"
+
+msgid "Bars"
+msgstr "Бары"
+
+msgid "Finding places…"
+msgstr "Ищем места…"
+
+msgid "No places found in this area."
+msgstr "В этой области места не найдены."
+
+msgid "Could not load places."
+msgstr "Не удалось загрузить места."
+
+msgid "Zoom in to find places."
+msgstr "Приблизьте карту, чтобы найти места."
+
+msgid "Reconnect to find places."
+msgstr "Восстановите соединение, чтобы найти места."
+
+msgid "Showing up to %{count} places. Zoom in for more."
+msgstr "Показано до %{count} мест. Приблизьте карту, чтобы увидеть больше."
+
+msgid "Nearby places"
+msgstr "Места поблизости"
+
+msgid "%{count} places. Zoom in."
+msgstr "Мест: %{count}. Приблизить."
+
+msgid "Bookmarks"
+msgstr "Закладки"
+
+msgid "Bookmarked place"
+msgstr "Место в закладках"
+
+msgid "Bookmark place"
+msgstr "Добавить закладку"
+
+msgid "Edit bookmarked place"
+msgstr "Редактировать закладку"
+
+msgid "Remove bookmarked place"
+msgstr "Удалить закладку"
+
+msgid "Remove this bookmarked place?"
+msgstr "Удалить это место из закладок?"
+
+msgid "No bookmarked places yet."
+msgstr "В закладках пока нет мест."
+
+msgid "Opening hours and a short comment"
+msgstr "Часы работы и короткий комментарий"
+
+msgid "Could not save this bookmarked place."
+msgstr "Не удалось сохранить закладку."
+
+msgid "Could not remove this bookmarked place."
+msgstr "Не удалось удалить закладку."
+
+msgid "Could not bookmark this place."
+msgstr "Не удалось добавить место в закладки."
+
+msgid "Export map"
+msgstr "Экспорт карты"
+
+msgid "Map app"
+msgstr "Приложение карт"
+
+msgid "Daily activities, bookmarks, hotels and destination stations."
+msgstr "Впечатления по дням, закладки, отели и станции в городах поездки."
+
+msgid "One bookmark list named after this trip. Activities are colored by day; bookmarks are orange, hotels pink and stations gray-blue."
+msgstr "Один список с названием поездки. Цвет впечатлений зависит от дня; закладки — оранжевые, отели — розовые, станции — серо-синие."
+
+msgid "Download the KMZ file on your iPhone."
+msgstr "Скачайте файл KMZ на iPhone."
+
+msgid "In Files, share it and choose Organic Maps."
+msgstr "В приложении «Файлы» нажмите «Поделиться» и выберите Organic Maps."
+
+msgid "After the trip, delete the trip list in Organic Maps to remove all its pins."
+msgstr "После поездки удалите её список в Organic Maps вместе со всеми отметками."
+
+msgid "For an updated export, delete the previous list before importing again."
+msgstr "Перед импортом обновлённого файла удалите предыдущий список."
+
+msgid "Download and unzip the files. On a computer, create a map in Google My Maps."
+msgstr "Скачайте и распакуйте архив. На компьютере создайте карту в Google My Maps."
+
+msgid "Import each CSV into a layer. Select Latitude and Longitude for positions, and Name for titles."
+msgstr "Импортируйте каждый CSV в отдельный слой. Выберите Latitude и Longitude для координат, Name — для названий."
+
+msgid "Style each layer by Group to color activities by day and other pins by type."
+msgstr "Выберите оформление по столбцу Group: впечатления будут разделены по дням, остальные отметки — по типу."
+
+msgid "On iPhone, open Google Maps → You → Maps using the same account."
+msgstr "На iPhone откройте Google Maps → Вы → Карты под той же учётной записью."
+
+msgid "Open Google My Maps"
+msgstr "Открыть Google My Maps"
+
+msgid "Delete the whole map in My Maps after the trip. The ZIP includes import instructions and a list of places missing coordinates."
+msgstr "После поездки удалите всю карту в My Maps. В архиве ZIP есть инструкция и список мест без координат."
+
+msgid "Download KMZ"
+msgstr "Скачать KMZ"
+
+msgid "Download ZIP"
+msgstr "Скачать ZIP"
+
+msgid "Add coordinates to a place to export the map."
+msgstr "Добавьте координаты хотя бы одному месту для экспорта карты."
+
+msgid "Check-in: %{day}"
+msgstr "Заезд: %{day}"
+
+msgid "Check-out: %{day}"
+msgstr "Выезд: %{day}"
+
+msgid "%{count} place with coordinates"
+msgid_plural "%{count} places with coordinates"
+msgstr[0] "%{count} место с координатами"
+msgstr[1] "%{count} места с координатами"
+msgstr[2] "%{count} мест с координатами"
+
+msgid "%{count} place excluded: coordinates missing"
+msgid_plural "%{count} places excluded: coordinates missing"
+msgstr[0] "%{count} место исключено: нет координат"
+msgstr[1] "%{count} места исключены: нет координат"
+msgstr[2] "%{count} мест исключены: нет координат"
+
+msgid "1. Unzip this download. On a computer, open https://www.google.com/mymaps and create one map."
+msgstr "1. Распакуйте архив. На компьютере откройте https://www.google.com/mymaps и создайте карту."
+
+msgid "2. Import each activities, bookmarks and hotels-and-stations CSV into its own layer."
+msgstr "2. Импортируйте каждый CSV activities, bookmarks и hotels-and-stations в отдельный слой."
+
+msgid "3. Choose Latitude and Longitude for positions, and Name for marker titles."
+msgstr "3. Выберите Latitude и Longitude для координат, Name — для названий отметок."
+
+msgid "4. In each layer's style settings, choose Group to color activities by day and other pins by type."
+msgstr "4. В настройках оформления каждого слоя выберите Group для разделения впечатлений по дням, а остальных отметок по типу."
+
+msgid "5. On iPhone, open Google Maps > You > Maps and select this map using the same Google account."
+msgstr "5. На iPhone откройте Google Maps > Вы > Карты и выберите эту карту под той же учётной записью."
+
+msgid "Each CSV contains up to 2,000 places. My Maps supports 10 layers per map; use another map for additional files."
+msgstr "В каждом CSV до 2000 мест. В My Maps до 10 слоёв на карте; создайте ещё одну карту для остальных файлов."
+
+msgid "Places without coordinates: %{count}. See missing-locations.csv when included."
+msgstr "Мест без координат: %{count}. Они перечислены в missing-locations.csv, если файл включён в архив."
+
+msgid "These files contain a snapshot. Replace old layers when importing an updated trip."
+msgstr "Файлы содержат снимок данных поездки. Замените старые слои при импорте обновлённой поездки."
+
+msgid "After the trip, delete the whole map from My Maps to remove all its pins together."
+msgstr "После поездки удалите всю карту в My Maps вместе со всеми отметками."
+
+msgid "Bookmarked places"
+msgstr "Места в закладках"
+
+msgid "Download"
+msgstr "Скачать"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Could not move this activity."
+msgstr "Не удалось переместить впечатление."

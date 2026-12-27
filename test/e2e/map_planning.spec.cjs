@@ -5,8 +5,13 @@ test.use({ actionTimeout: 10_000 });
 async function mapProvider(context, options = {}) {
   await context.route('https://maps.example.test/style.json', route => options.failMap
     ? route.abort()
-    : route.fulfill({ json: { version: 8, sources: {}, layers: [
+    : route.fulfill({ json: { version: 8, sources: { places: { type: 'geojson', data: {
+      type: 'FeatureCollection', features: [{ type: 'Feature', properties: {
+        name: 'Map cafe', name_ru: 'Кафе на карте', maki: 'cafe',
+      }, geometry: { type: 'Point', coordinates: [9.9885, 53.547] } }],
+    } } }, layers: [
       { id: 'background', type: 'background', paint: { 'background-color': '#e5eee4' } },
+      { id: 'poi-label', type: 'circle', source: 'places', paint: { 'circle-radius': 25, 'circle-color': '#64748b' } },
     ] } }));
   await context.route('https://api.mapbox.com/directions/v5/**', async route => {
     if (options.failRoutes) return route.fulfill({ status: 503, json: { message: 'Unavailable' } });
@@ -28,6 +33,27 @@ async function login(page, email = process.env.E2E_EMAIL) {
 
 const pins = (page, kind) => page.locator(`[data-map-pin][data-kind="${kind}"]`);
 const snapshot = page => page.locator('#trip-activity-map').evaluate(el => JSON.parse(el.dataset.snapshot));
+async function clickMapPlace(page) {
+  const canvas = page.locator('#activity-map-canvas canvas');
+  const box = await canvas.boundingBox();
+  await canvas.click({ position: { x: box.width / 2, y: box.height / 2 - 15 } });
+}
+
+async function expectPlaceLinks(popup, query, googleQuery = query) {
+  const google = popup.getByRole('link', { name: 'Google Maps', exact: true });
+  const tripadvisor = popup.getByRole('link', { name: 'Tripadvisor', exact: true });
+  const googleURL = new URL(await google.getAttribute('href'));
+  expect(googleURL.origin + googleURL.pathname).toBe('https://www.google.com/maps/search/');
+  expect(googleURL.searchParams.get('api')).toBe('1');
+  expect(googleURL.searchParams.get('query')).toBe(googleQuery);
+  const tripadvisorURL = new URL(await tripadvisor.getAttribute('href'));
+  expect(tripadvisorURL.origin + tripadvisorURL.pathname).toBe('https://www.tripadvisor.com/Search');
+  expect(tripadvisorURL.searchParams.get('q')).toBe(query);
+  for (const link of [google, tripadvisor]) {
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+}
 
 test('map scopes, selection, editing, placement, routing and responsive states', async ({ page, browser }) => {
   test.skip(!process.env.E2E_MAP_TRIP, 'Uses the dedicated map fixture');
@@ -50,6 +76,11 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(pins(page, 'station')).toHaveCount(3);
   await expect(page.locator('[data-map-pin][aria-label="Home airport"], [data-map-pin][aria-label="Home railway station"]')).toHaveCount(0);
   await expect(planner.getByRole('button', { name: 'All days', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const categories = planner.getByRole('group', { name: 'Show places on map', exact: true });
+  await expect(page.locator('[data-map-discovery]')).toHaveCount(0);
+  await categories.getByRole('button', { name: 'Restaurants', exact: true }).click();
+  await expect(page.locator('[data-map-nearby-status]')).toHaveText('Zoom in to find places.');
+  await categories.getByRole('button', { name: 'Restaurants', exact: true }).click();
   const firstColor = (await snapshot(page)).pins.find(pin => pin.name === 'Museum Island').color;
   await expect(page.locator('[data-map-hotel-endpoint=start]')).toContainText('Berlin hotel');
   await expect(page.locator('[data-map-hotel-endpoint=end]')).toContainText('Berlin hotel');
@@ -86,15 +117,21 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await page.screenshot({ path: '/tmp/hamster-hotel-return-mobile.png', animations: 'disabled' });
   await page.evaluate(() => document.documentElement.classList.remove('dark'));
   await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.locator('[data-map-pin][aria-label$=": Tiergarten"]').click();
+  await expectPlaceLinks(page.locator('.activity-map-popup'), 'Tiergarten', 'Tiergarten 52.5145,13.3501');
+  await page.locator('.mapboxgl-popup-close-button').click();
   await pins(page, 'activity').filter({ hasText: '1.1' }).click();
   await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('1');
   await expect(page.locator('[data-map-activity].is-selected')).toContainText('Museum Island');
-
+  await expectPlaceLinks(page.locator('.activity-map-popup'), 'Museum Island, Museum Island, Berlin');
+  await page.locator('.mapboxgl-popup-close-button').click();
   await pins(page, 'hotel').first().click();
   await expect(page.locator('.activity-map-popup')).toContainText('Checkout');
+  await expectPlaceLinks(page.locator('.activity-map-popup'), 'Berlin hotel, Hotel street, Berlin');
   await page.locator('.mapboxgl-popup-close-button').click();
   await pins(page, 'station').first().click();
   await expect(page.locator('.activity-map-popup')).not.toContainText('PRIVATE STATION ADDRESS');
+  await expectPlaceLinks(page.locator('.activity-map-popup'), 'Berlin Central, Berlin');
   await page.locator('.mapboxgl-popup-close-button').click();
   await planner.getByRole('button', { name: 'By city', exact: true }).click();
   await expect(pins(page, 'activity')).toHaveCount(3);
@@ -120,17 +157,351 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(hotelLegs.first()).toHaveText('20 min · 1.6 km');
   await expect(hotelLegs.last()).toHaveText('20 min · 1.6 km');
   await planner.screenshot({ path: '/tmp/hamster-map-current-city-hotel.png', animations: 'disabled' });
+  await categories.getByRole('button', { name: 'Bars', exact: true }).click();
+  await expect(page.locator('[data-map-nearby-status]')).toHaveText('No places found in this area.');
+  await categories.getByRole('button', { name: 'Bars', exact: true }).click();
+  await categories.getByRole('button', { name: 'Parks', exact: true }).click();
+  await expect(page.locator('[data-map-nearby-status]')).toHaveText('Could not load places.');
+  await page.locator('[data-map-nearby-retry]').click();
+  await expect(page.locator('[data-map-nearby-status]')).toHaveText('Could not load places.');
+  await categories.getByRole('button', { name: 'Parks', exact: true }).click();
+  for (const name of ['Restaurants', 'Groceries', 'Cafés', 'Sights', 'Museums']) {
+    await categories.getByRole('button', { name, exact: true }).click();
+  }
+  await expect(page.locator('[data-map-discovery]')).toHaveCount(5);
+  await expect(page.locator('#activity-map-nearby-status')).toBeHidden();
+  await expect(pins(page, 'activity')).toHaveCount(1);
+  await expect(pins(page, 'hotel')).toHaveCount(1);
+  await planner.screenshot({ path: '/tmp/hamster-map-categories.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await categories.scrollIntoViewIfNeeded();
+  await expect(page.locator('#activity-map-nearby-status')).toBeHidden();
+  await page.screenshot({ path: '/tmp/hamster-map-categories-mobile.png', animations: 'disabled' });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  if (await page.locator('[data-map-discovery=groceries]').count() === 0) {
+    await page.locator('[data-map-discovery-cluster][data-map-discovery-groups~="groceries"]').click();
+    await expect(page.locator('[data-map-discovery=groceries]')).toHaveCount(1);
+  }
+  await page.locator('[data-map-discovery=groceries]').click();
+  const nearbyPopup = page.locator('[data-map-place]');
+  await expect(nearbyPopup).toContainText('Harbour market');
+  await expect(nearbyPopup).toContainText('Harbour street, Hamburg');
+  await expect(nearbyPopup).toContainText('Mon-Sun 08:00-20:00');
+  await expectPlaceLinks(nearbyPopup, 'Harbour market, Harbour street, Hamburg');
+  await nearbyPopup.getByRole('button', { name: 'Add to day 3', exact: true }).scrollIntoViewIfNeeded();
+  await nearbyPopup.getByRole('button', { name: 'Add to day 3', exact: true }).click({ trial: true });
+  await expect(page.locator('#activity-map-nearby-status')).toBeHidden();
+  await page.screenshot({ path: '/tmp/hamster-map-categories-add-mobile.png', animations: 'disabled' });
+  await nearbyPopup.getByRole('button', { name: 'Add to day 3', exact: true }).click();
+  const market = page.locator('[data-map-activity]').filter({ hasText: 'Harbour market' });
+  await expect(market).toBeVisible();
+  await expect(page.locator('#activity-map-editor')).toHaveCount(0);
+  await expect(page.locator('[data-map-discovery=groceries]')).toHaveCount(0);
+  await page.evaluate(() => document.documentElement.classList.remove('dark'));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.reload();
+  await expect(market).toBeVisible();
+  const savedMarket = (await snapshot(page)).pins.find(pin => pin.name === 'Harbour market');
+  expect(savedMarket.day).toBe(2);
+  expect(savedMarket.address).toBe('Harbour street, Hamburg');
+  expect(savedMarket.lat).toBe(53.546);
+  expect(savedMarket.lon).toBe(9.995);
+  page.once('dialog', dialog => dialog.accept());
+  await market.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(market).toHaveCount(0);
+  await planner.locator('[data-map-fit]').click();
+  const search = page.getByRole('combobox', { name: 'Search places', exact: true });
+  const routesBeforeBookmark = (await snapshot(page)).legs;
+  await search.fill('Map gallery');
+  await page.getByRole('option', { name: /Map gallery/ }).click();
+  await expect(page.locator('[data-map-place]')).toContainText('Mon-Fri 09:00-18:00');
+  await page.getByRole('button', { name: 'Bookmark place', exact: true }).click();
+  await expect(pins(page, 'bookmark')).toHaveCount(1);
+  await expect(page.locator('[data-map-bookmark]')).toContainText('Opening hours');
+  expect((await snapshot(page)).legs).toEqual(routesBeforeBookmark);
+  await expect(pins(page, 'activity')).toHaveCount(1);
+  await expect(page.locator('[data-map-activity]')).not.toContainText('Map gallery');
+  await page.getByRole('button', { name: 'Edit bookmarked place', exact: true }).click();
+  const bookmarkForm = page.locator('#bookmarked-place-form');
+  await expect(bookmarkForm).toBeVisible();
+  await expect(bookmarkForm.locator('input[type=text]')).toHaveCount(2);
+  await expect(bookmarkForm.getByRole('combobox', { name: /^Name/ })).toHaveValue('Map gallery');
+  await bookmarkForm.getByRole('combobox', { name: /^Name/ }).fill('Bookmarked gallery');
+  await bookmarkForm.getByRole('textbox', { name: 'Description', exact: true }).fill('Mon–Fri 09:00–18:00. Visit if we have time. Small exhibitions change monthly.');
+  await bookmarkForm.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(bookmarkForm).toHaveCount(0);
+  await pins(page, 'bookmark').click();
+  await expect(page.locator('[data-map-bookmark]')).toContainText('Visit if we have time.');
+  await expectPlaceLinks(page.locator('[data-map-bookmark]'), 'Bookmarked gallery, Gallery street, Hamburg');
+  await expect.poll(async()=>{
+    const popup=await page.locator('[data-map-bookmark]').boundingBox();
+    const map=await page.locator('#activity-map-canvas').boundingBox();
+    return popup.y >= map.y && popup.y+popup.height <= map.y+map.height;
+  }).toBe(true);
+  await planner.screenshot({path:'/tmp/hamster-bookmark-desktop.png', animations:'disabled'});
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('[phx-click=map_bookmarks_toggle]').scrollIntoViewIfNeeded();
+  await page.locator('[phx-click=map_bookmarks_toggle]').click();
+  await expect(page.locator('#map-bookmarks-list')).toContainText('Bookmarked gallery');
+  const menuBounds=await page.locator('#map-bookmarks-list').boundingBox();
+  expect(menuBounds.x).toBeGreaterThanOrEqual(0);
+  expect(menuBounds.x+menuBounds.width).toBeLessThanOrEqual(390);
+  await page.screenshot({path:'/tmp/hamster-bookmark-mobile.png', animations:'disabled'});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.locator('#map-bookmarks-list .activity-map-bookmark-name').click();
+  await expect(page.locator('[data-map-bookmark]')).toContainText('Bookmarked gallery');
+  await page.setViewportSize({width:1440,height:1000});
+  await page.locator('.mapboxgl-popup-close-button').click();
+  await planner.getByRole('button', {name:'One day',exact:true}).click();
+  await page.locator('#activity-map-sidebar-day').selectOption('1');
+  await expect(pins(page,'bookmark')).toHaveCount(1);
+  await page.locator('#activity-map-sidebar-day').selectOption('3');
+  await page.getByRole('button',{name:'Plan as list',exact:true}).click();
+  await expect(page.getByText('Bookmarked gallery',{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Plan as map',exact:true}).click();
+  await planner.getByRole('button',{name:'By city',exact:true}).click();
+  await cityTabs.getByRole('button',{name:'Hamburg',exact:true}).click();
+  await page.reload();
+  await expect(pins(page,'bookmark')).toHaveCount(1);
+  const savedBookmark = (await snapshot(page)).pins.find(p=>p.kind==='bookmark');
+  expect(savedBookmark.address).toBe('Gallery street, Hamburg');
+  expect(savedBookmark.description).toContain('Small exhibitions change monthly.');
+  expect(savedBookmark.lat).toBe(53.547);
+  await page.locator('[phx-click=map_bookmarks_toggle]').click();
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#map-bookmarks-list').getByRole('button',{name:'Remove bookmarked place',exact:true}).click();
+  await expect(pins(page,'bookmark')).toHaveCount(0);
+  await page.locator('#map-bookmarks-list [phx-click=map_new_bookmark]').click();
+  await expect(bookmarkForm).toBeVisible();
+  await bookmarkForm.getByRole('combobox',{name:/^Name/}).fill('Coffee recommendation');
+  await bookmarkForm.getByRole('combobox',{name:'Address',exact:true}).fill('Ask at reception');
+  await bookmarkForm.getByRole('textbox',{name:'Description',exact:true}).fill('Check the opening hours. Try the pastries.');
+  await bookmarkForm.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(bookmarkForm).toHaveCount(0);
+  await expect(pins(page,'bookmark')).toHaveCount(0);
+  await page.locator('[phx-click=map_bookmarks_toggle]').click();
+  await expect(page.locator('#map-bookmarks-list')).toContainText('Coffee recommendation');
+  page.once('dialog',dialog=>dialog.accept());
+  await page.locator('#map-bookmarks-list').getByRole('button',{name:'Remove bookmarked place',exact:true}).click();
+  await expect(page.locator('#map-bookmarks-list [data-bookmark-item]')).toHaveCount(0);
+  await page.locator('[phx-click=map_bookmarks_toggle]').click();
+  await planner.locator('[data-map-fit]').click();
+  await search.fill('error');
+  await expect(page.locator('#map-place-search-input')).toContainText('Place search is unavailable. Try again.');
+  await search.fill('Only hotels');
+  await expect(page.locator('#map-place-search-input')).toContainText('No places found.');
+  await search.fill('Map gallery');
+  await expect(page.getByRole('option', { name: /Map gallery/ })).toBeVisible();
+  await planner.screenshot({ path: '/tmp/hamster-map-search.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await search.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '/tmp/hamster-map-search-mobile.png', animations: 'disabled' });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await search.press('ArrowDown');
+  await search.press('Enter');
+  const searchPopup = page.locator('[data-map-place]');
+  await expect(searchPopup).toContainText('Map gallery');
+  await expect(searchPopup).toContainText('Gallery street, Hamburg');
+  await expect(searchPopup).toContainText('Mon-Fri 09:00-18:00');
+  await expect(searchPopup.locator('.activity-map-place-website')).toHaveAttribute('href', 'https://gallery.example/');
+  await expectPlaceLinks(searchPopup, 'Map gallery, Gallery street, Hamburg');
+  await expect(page.locator('.activity-map-search-pin')).toHaveCount(1);
+  await searchPopup.getByRole('button', { name: 'Add to day 3', exact: true }).scrollIntoViewIfNeeded();
+  await expect.poll(async () => {
+    const add = await searchPopup.getByRole('button', { name: 'Add to day 3', exact: true }).boundingBox();
+    const map = await page.locator('#activity-map-canvas').boundingBox();
+    return add.y + add.height <= map.y + map.height;
+  }).toBe(true);
+  await page.screenshot({ path: '/tmp/hamster-map-search-details-mobile.png', animations: 'disabled' });
+  await searchPopup.getByRole('button', { name: 'Add to day 3', exact: true }).click();
+  await expect(page.locator('#activity-map-editor')).toHaveCount(0);
+  await expect(page.locator('.activity-map-search-pin')).toHaveCount(0);
+  const gallery = page.locator('[data-map-activity]').filter({ hasText: 'Map gallery' });
+  await expect(gallery).toBeVisible();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.reload();
+  await expect(gallery).toBeVisible();
+  const savedGallery = (await snapshot(page)).pins.find(pin => pin.name === 'Map gallery');
+  expect(savedGallery.day).toBe(2);
+  expect(savedGallery.address).toBe('Gallery street, Hamburg');
+  expect(savedGallery.lat).toBe(53.547);
+  expect(savedGallery.lon).toBe(9.99);
+  page.once('dialog', dialog => dialog.accept());
+  await gallery.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(gallery).toHaveCount(0);
+  await planner.locator('[data-map-fit]').click();
   await planner.getByRole('button', { name: 'One day', exact: true }).click();
   await expect(pins(page, 'station')).toHaveCount(0);
   await expect(page.locator('#activity-map-day')).toHaveCount(0);
   await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('3');
   await expect(pins(page, 'activity')).toHaveCount(1);
   await expect(pins(page, 'hotel')).toHaveAttribute('aria-label', 'Hamburg hotel');
+  await clickMapPlace(page);
+  const placePopup = page.locator('[data-map-place]');
+  await expect(placePopup).toContainText('Map cafe');
+  await expect(placePopup).toContainText('Cafe');
+  await expect(placePopup).toContainText('Fetched cafe street, Hamburg');
+  await expect(placePopup).toContainText('Mon-Fri 09:00-18:00');
+  await expect(placePopup.locator('.activity-map-place-website')).toHaveAttribute('href', 'https://cafe.example/');
+  await expectPlaceLinks(placePopup, 'Map cafe, Fetched cafe street, Hamburg');
+  for (const name of ['Google Maps', 'Tripadvisor']) {
+    const link = placePopup.getByRole('link', { name, exact: true });
+    const href = await link.getAttribute('href');
+    await page.context().route(href, route => route.fulfill({ contentType: 'text/html', body: '<title>External search</title>' }));
+    const opened = page.waitForEvent('popup');
+    await link.focus();
+    await page.keyboard.press('Enter');
+    const tab = await opened;
+    await tab.waitForLoadState('domcontentloaded');
+    expect(tab.url()).toBe(href);
+    await tab.close();
+  }
+  await page.screenshot({ path: '/tmp/hamster-map-place-popup.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await placePopup.scrollIntoViewIfNeeded();
+  const popupBounds = await placePopup.boundingBox();
+  for (const link of await placePopup.locator('.activity-map-place-links a').all()) {
+    const bounds = await link.boundingBox();
+    expect(bounds.x - 4).toBeGreaterThanOrEqual(popupBounds.x);
+    expect(bounds.x + bounds.width + 4).toBeLessThanOrEqual(popupBounds.x + popupBounds.width);
+  }
+  await placePopup.getByRole('button', { name: 'Add to day 3', exact: true }).scrollIntoViewIfNeeded();
+  await expect(placePopup.getByRole('button', { name: 'Add to day 3', exact: true })).toBeInViewport();
+  await placePopup.getByRole('button', { name: 'Add to day 3', exact: true }).click({ trial: true });
+  await page.screenshot({ path: '/tmp/hamster-map-place-popup-mobile.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await placePopup.getByRole('button', { name: 'Add to day 3', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#activity-map-editor')).toHaveCount(0);
+  const addedPlace = page.locator('[data-map-activity]').filter({ hasText: 'Map cafe' });
+  await expect(addedPlace).toBeVisible();
+  await page.reload();
+  await expect(addedPlace).toBeVisible();
+  const savedPlace = (await snapshot(page)).pins.find(pin => pin.kind === 'activity' && pin.name === 'Map cafe');
+  expect(savedPlace.day).toBe(2);
+  expect(savedPlace.address).toBe("Fetched cafe street, Hamburg");
+  expect(savedPlace.lat).toBeCloseTo(53.547, 4);
+  expect(savedPlace.lon).toBeCloseTo(9.9885, 4);
+  page.once('dialog', dialog => dialog.accept());
+  await addedPlace.getByRole('button', { name: 'Delete', exact: true }).click();
+  await expect(addedPlace).toHaveCount(0);
   await page.locator('#activity-map-sidebar-day').selectOption('1');
   await expect(pins(page, 'activity')).toHaveCount(2);
   await planner.getByRole('button', { name: 'Next day', exact: true }).click();
   await expect(pins(page, 'activity')).toHaveCount(1);
   await expect(pins(page, 'activity')).toHaveAttribute('data-day', '1');
+
+  const tiergarten = (await snapshot(page)).pins.find(pin => pin.name === 'Tiergarten');
+  const originalPoint = { lat: tiergarten.lat, lon: tiergarten.lon };
+  const tiergartenPin = page.locator(`[data-map-pin="${tiergarten.id}"]`);
+  await tiergartenPin.scrollIntoViewIfNeeded();
+  const markerBounds = await tiergartenPin.boundingBox();
+  const start = { x: markerBounds.x + markerBounds.width / 2, y: markerBounds.y + markerBounds.height / 2 };
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(start.x + 65, start.y + 35, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(page.locator('#activity-map-canvas')).toHaveAttribute('data-map-ready', 'true');
+  const afterDrag = (await snapshot(page)).pins.find(pin => pin.id === tiergarten.id);
+  expect({ lat: afterDrag.lat, lon: afterDrag.lon }).toEqual(originalPoint);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await tiergartenPin.scrollIntoViewIfNeeded();
+  const touchBounds = await tiergartenPin.boundingBox();
+  const touchStart = { x: touchBounds.x + touchBounds.width / 2, y: touchBounds.y + touchBounds.height / 2 };
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touchStart] });
+  for (let step = 1; step <= 8; step++) {
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove', touchPoints: [{ x: touchStart.x + 60 * step / 8, y: touchStart.y + 25 * step / 8 }],
+    });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+  await page.waitForTimeout(300);
+  await page.reload();
+  await expect(page.locator('#activity-map-canvas')).toHaveAttribute('data-map-ready', 'true');
+  const afterTouch = (await snapshot(page)).pins.find(pin => pin.id === tiergarten.id);
+  expect({ lat: afterTouch.lat, lon: afterTouch.lon }).toEqual(originalPoint);
+
+  const tiergartenCard = page.locator('[data-map-activity]').filter({ hasText: 'Tiergarten' });
+  await tiergartenCard.getByRole('button', { name: 'Move pin', exact: true }).click();
+  await expect(page.locator('#activity-map-placement')).toBeInViewport();
+  await page.screenshot({ path: '/tmp/hamster-button-pin-mobile.png', animations: 'disabled' });
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#activity-map-placement')).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await tiergartenCard.getByRole('button', { name: 'Move pin', exact: true }).click();
+  await page.screenshot({ path: '/tmp/hamster-button-pin-desktop.png', animations: 'disabled' });
+  await page.locator('#activity-map-canvas canvas').click({ position: { x: 180, y: 170 } });
+  await expect(page.locator('#activity-map-placement')).toBeHidden();
+  await expect.poll(async () => {
+    const pin = (await snapshot(page)).pins.find(pin => pin.id === tiergarten.id);
+    return { lat: pin.lat, lon: pin.lon };
+  }).not.toEqual(originalPoint);
+  const moved = (await snapshot(page)).pins.find(pin => pin.id === tiergarten.id);
+  await page.reload();
+  await expect(page.locator('#activity-map-canvas')).toHaveAttribute('data-map-ready', 'true');
+  const afterReload = (await snapshot(page)).pins.find(pin => pin.id === tiergarten.id);
+  expect({ lat: afterReload.lat, lon: afterReload.lon }).toEqual({ lat: moved.lat, lon: moved.lon });
+
+  const dayPicker = page.locator('#map-move-activity-modal');
+  await tiergartenCard.getByRole('button', { name: 'Move to day', exact: true }).click();
+  await expect(page.locator('#map-move-activity-modal-container')).toBeVisible();
+  await expect(dayPicker).toContainText('Tiergarten');
+  await expect(dayPicker.locator('[data-day-index="1"]')).toBeDisabled();
+  await page.screenshot({ path: '/tmp/hamster-activity-move-day-desktop.png', animations: 'disabled' });
+  await dayPicker.locator('[data-day-index="2"]').click();
+  await expect(dayPicker).toHaveCount(0);
+  await expect(tiergartenCard).toHaveCount(0);
+  await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('2');
+  await page.locator('#activity-map-sidebar-day').selectOption('3');
+  await expect(page.locator('.activity-map-card-main strong')).toHaveText(['Harbour', 'Tiergarten']);
+  expect((await snapshot(page)).pins.find(pin => pin.id === tiergarten.id).day).toBe(2);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await tiergartenCard.getByRole('button', { name: 'Move to day', exact: true }).click();
+  await expect(dayPicker.locator('[data-day-index="2"]')).toBeDisabled();
+  await expect(page.locator('#map-move-activity-modal-container')).toBeVisible();
+  const dialogBounds = await page.getByRole('dialog', { name: 'Move to day', exact: true }).boundingBox();
+  expect(dialogBounds.x).toBeGreaterThanOrEqual(0);
+  expect(dialogBounds.x + dialogBounds.width).toBeLessThanOrEqual(390);
+  await page.screenshot({ path: '/tmp/hamster-activity-move-day-mobile-dark.png', animations: 'disabled' });
+  await page.keyboard.press('Escape');
+  await expect(dayPicker).toHaveCount(0);
+  await expect(tiergartenCard).toBeVisible();
+  await page.evaluate(() => document.documentElement.classList.remove('dark'));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await planner.getByRole('button', { name: 'Expand map', exact: true }).click();
+  await tiergartenCard.getByRole('button', { name: 'Move to day', exact: true }).click();
+  await expect(dayPicker.locator('[role="dialog"]')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dayPicker).toHaveCount(0);
+  await expect(planner).toHaveClass(/is-expanded/);
+  await tiergartenCard.getByRole('button', { name: 'Move to day', exact: true }).click();
+  await dayPicker.locator('[data-day-index="1"]').click();
+  await expect(dayPicker).toHaveCount(0);
+  await expect(tiergartenCard).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(planner).not.toHaveClass(/is-expanded/);
+  await page.locator('#activity-map-sidebar-day').selectOption('2');
+  await expect(tiergartenCard).toBeVisible();
+  expect((await snapshot(page)).pins.find(pin => pin.id === tiergarten.id).lat).toBe(moved.lat);
+
+  await page.getByRole('button', { name: 'Plan as list', exact: true }).click();
+  const listTiergarten = page.locator(`[data-activity-id="${tiergarten.entity_id}"]`);
+  await listTiergarten.getByRole('button', { name: 'Move to day', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Move to day', exact: true })).toContainText('Tiergarten');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Move to day', exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Plan as map', exact: true }).click();
+  await planner.getByRole('button', { name: 'One day', exact: true }).click();
+  await page.locator('#activity-map-sidebar-day').selectOption('2');
+
   await planner.getByRole('button', { name: 'Previous day', exact: true }).click();
   await expect(pins(page, 'activity')).toHaveCount(2);
   expect((await snapshot(page)).pins.find(pin => pin.name === 'Museum Island').color).toBe(firstColor);
@@ -143,9 +514,13 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   const actions = museum.locator('.activity-map-card-actions');
   const editBox = await actions.getByRole('button', { name: 'Edit activity', exact: true }).boundingBox();
   const pinBox = await actions.getByRole('button', { name: 'Move pin', exact: true }).boundingBox();
+  const calendarBox = await actions.getByRole('button', { name: 'Move to day', exact: true }).boundingBox();
   const deleteBox = await actions.getByRole('button', { name: 'Delete', exact: true }).boundingBox();
   expect(pinBox.y).toBeGreaterThanOrEqual(editBox.y + editBox.height);
-  expect(deleteBox.y).toBeGreaterThanOrEqual(pinBox.y + pinBox.height);
+  expect(calendarBox.y).toBeGreaterThanOrEqual(pinBox.y + pinBox.height);
+  expect(deleteBox.y).toBeGreaterThanOrEqual(calendarBox.y + calendarBox.height);
+  const cardBox = await museum.boundingBox();
+  expect(deleteBox.y + deleteBox.height).toBeLessThanOrEqual(cardBox.y + cardBox.height);
   expect(pinBox.x).toBe(editBox.x);expect(deleteBox.x).toBe(editBox.x);
   const compactHeight = (await museum.boundingBox()).height;
   await museum.locator('.activity-map-card-main').click();

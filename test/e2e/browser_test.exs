@@ -35,6 +35,72 @@ defmodule HamsterTravelWeb.BrowserTest do
 
     def available?, do: true
 
+    def nearby_places(["parks"], _, _), do: {:error, :provider_error}
+
+    def nearby_places(categories, bounds, _) do
+      Process.sleep(200)
+
+      places = [
+        {"restaurants", "River bistro", "catering.restaurant", 53.549, 9.985},
+        {"groceries", "Harbour market", "commercial.supermarket", 53.546, 9.995},
+        {"cafes", "Coffee house", "catering.cafe", 53.548, 9.98},
+        {"sights", "Harbour lookout", "tourism.attraction.viewpoint", 53.545, 9.99},
+        {"museums", "City museum", "entertainment.museum", 53.548, 9.993}
+      ]
+
+      {:ok,
+       for {group, name, category, lat, lon} <- places,
+           group in categories,
+           lat >= bounds.south,
+           lat <= bounds.north,
+           lon >= bounds.west,
+           lon <= bounds.east do
+         %HamsterTravel.Places.PlaceSuggestion{
+           name: name,
+           address: "Harbour street, Hamburg",
+           lat: lat,
+           lon: lon,
+           category: category,
+           provider_id: "nearby-#{group}"
+         }
+       end}
+    end
+
+    def map_place_details(_, _) do
+      Process.sleep(150)
+
+      {:ok,
+       %HamsterTravel.Places.PlaceDetails{
+         name: "Map cafe",
+         address: "Fetched cafe street, Hamburg",
+         provider_id: "browser-map-cafe",
+         website: "https://cafe.example/",
+         opening_hours: "Mo-Fr 09:00-18:00",
+         introduction: "A cafe by the harbour.",
+         wikipedia_url: "https://en.wikipedia.org/wiki/Cafe"
+       }}
+    end
+
+    def place_details("nearby-" <> _, _) do
+      Process.sleep(100)
+
+      {:ok,
+       %HamsterTravel.Places.PlaceDetails{
+         website: "https://harbour.example/",
+         opening_hours: "Mo-Su 08:00-20:00"
+       }}
+    end
+
+    def place_details("browser-gallery", _) do
+      Process.sleep(150)
+
+      {:ok,
+       %HamsterTravel.Places.PlaceDetails{
+         website: "https://gallery.example/",
+         opening_hours: "Mo-Fr 09:00-18:00"
+       }}
+    end
+
     def place_details("browser-hotel", _) do
       Process.sleep(350)
 
@@ -113,6 +179,22 @@ defmodule HamsterTravelWeb.BrowserTest do
              provider_id: query,
              aliases: [query],
              airport_codes: if(options[:purpose] == :airport, do: [query], else: [])
+         }
+       ]}
+    end
+
+    def suggest_places("Map gallery", _) do
+      Process.sleep(150)
+
+      {:ok,
+       [
+         %HamsterTravel.Places.PlaceSuggestion{
+           name: "Map gallery",
+           address: "Gallery street, Hamburg",
+           lat: 53.547,
+           lon: 9.99,
+           provider_id: "browser-gallery",
+           category: "entertainment.museum"
          }
        ]}
     end
@@ -370,6 +452,14 @@ defmodule HamsterTravelWeb.BrowserTest do
             }
           },
           %{
+            "type" => "bookmarked_place",
+            "data" => %{
+              "name" => "MCP bookmark",
+              "description" => "Open 09:00–18:00.\nA < B & C. Visit the quiet garden.",
+              "location" => location_snapshot(museum)
+            }
+          },
+          %{
             "type" => "accommodation",
             "data" => %{
               "name" => "MCP hotel",
@@ -414,6 +504,13 @@ defmodule HamsterTravelWeb.BrowserTest do
     assert status == 0, output
     IO.write(output)
     trip = Planning.get_trip!(trip.id)
+    assert hd(trip.bookmarked_places).name == "MCP bookmark edited"
+
+    assert hd(trip.bookmarked_places).description ==
+             "Open 09:00–18:00.\nA < B & C. Visit the quiet garden."
+
+    assert hd(trip.bookmarked_places).location.lat == museum.lat
+    assert length(trip.activities) == 1
     assert hd(trip.activities).name == "MCP museum edited"
     assert hd(trip.activities).location.lat == museum.lat
     assert hd(trip.activities).location.location_source == :manual
@@ -522,6 +619,9 @@ defmodule HamsterTravelWeb.BrowserTest do
       )
     )
 
+    places = Application.fetch_env!(:hamster_travel, :places)
+    put_test_env(:hamster_travel, :places, Keyword.put(places, :provider, PlaceSearch))
+
     base_url = start_browser_server!()
 
     {output, status} =
@@ -549,6 +649,90 @@ defmodule HamsterTravelWeb.BrowserTest do
 
     assert hd(Planning.activity_map(Planning.get_trip!(trip.id), %{}).activity_legs).mode ==
              "driving"
+  end
+
+  test "Chromium map export downloads and file import compatibility" do
+    user = user_fixture()
+
+    trip =
+      trip_fixture(user, %{
+        name: "Paris & Kyoto getaway",
+        start_date: ~D[2027-05-01],
+        end_date: ~D[2027-05-03]
+      })
+
+    geonames_fixture()
+    berlin = HamsterTravel.Geo.find_city_by_geonames_id("2950159")
+    hamburg = HamsterTravel.Geo.find_city_by_geonames_id("2911298")
+    {:ok, _} = Planning.create_destination(trip, %{city_id: hamburg.id, start_day: 0, end_day: 2})
+
+    for {name, day, location, description} <- [
+          {"Musée & gardens", 0, %{lat: 48.8606, lon: 2.3376, address: "Rue de Rivoli, Paris"},
+           "<p>Open 09:00–18:00.</p>"},
+          {"Riverside walk", 0, %{lat: 48.85, lon: 2.35}, nil},
+          {"城公園", 1, %{lat: 34.6873, lon: 135.5262}, nil},
+          {"Decide later", 2, nil, nil}
+        ] do
+      activity_fixture(%{
+        trip_id: trip.id,
+        day_index: day,
+        name: name,
+        location: location,
+        description: description
+      })
+    end
+
+    {:ok, _} =
+      Planning.create_bookmarked_place(trip, user, %{
+        name: "Picnic market",
+        description: "Daily 08:00–20:00. Pick up picnic supplies.",
+        location: %{lat: 48.852, lon: 2.352, address: "Market street", location_source: :manual}
+      })
+
+    accommodation_fixture(%{
+      trip_id: trip.id,
+      name: "Riverside hotel",
+      start_day: 0,
+      end_day: 1,
+      location: %{lat: 48.853, lon: 2.353, address: "Hotel street"}
+    })
+
+    transfer_fixture(%{
+      trip_id: trip.id,
+      departure_city_id: berlin.id,
+      arrival_city_id: hamburg.id,
+      departure_station: "Home airport",
+      arrival_station: "Central station",
+      departure_location: %{lat: 52.3, lon: 13.5},
+      arrival_location: %{lat: 48.88, lon: 2.35}
+    })
+
+    transfer_fixture(%{
+      trip_id: trip.id,
+      departure_city_id: hamburg.id,
+      arrival_city_id: hamburg.id,
+      departure_station: "Central station",
+      arrival_station: "Destination airport",
+      departure_location: %{lat: 48.88, lon: 2.35},
+      arrival_location: %{lat: 49.0, lon: 2.55}
+    })
+
+    base_url = start_browser_server!()
+
+    {output, status} =
+      System.cmd("npm", ["test", "--", "map_export.spec.cjs"],
+        cd: __DIR__,
+        stderr_to_stdout: true,
+        env: [
+          {"E2E_BASE_URL", base_url},
+          {"E2E_EMAIL", user.email},
+          {"E2E_PASSWORD", valid_user_password()},
+          {"E2E_EXPORT_TRIP", trip.slug}
+        ]
+      )
+
+    assert status == 0, output
+    IO.write(output)
   end
 
   defp location_snapshot(place, address? \\ true) do

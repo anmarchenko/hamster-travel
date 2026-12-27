@@ -10,6 +10,7 @@ defmodule HamsterTravel.Planning do
     exports: [
       Accommodation,
       Activity,
+      BookmarkedPlace,
       BudgetCategory,
       BudgetCategoryFoodSetting,
       DayExpense,
@@ -33,6 +34,8 @@ defmodule HamsterTravel.Planning do
     Accommodations,
     Activities,
     Activity,
+    BookmarkedPlace,
+    BookmarkedPlaces,
     BudgetCategories,
     BudgetCategory,
     BudgetReport,
@@ -55,7 +58,37 @@ defmodule HamsterTravel.Planning do
     Trips
   }
 
+  @doc "Builds the trip map export preview, including places without coordinates."
+  @spec map_export(Trip.t()) :: map()
+  defdelegate map_export(trip), to: HamsterTravel.Planning.MapExport, as: :build
+
+  @doc "Exports trip locations as an Organic Maps KMZ or a Google My Maps CSV archive."
+  @spec export_map(Trip.t(), String.t()) :: {:ok, map()} | {:error, atom()}
+  defdelegate export_map(trip, format), to: HamsterTravel.Planning.MapExport, as: :download
+
   # Trip functions
+
+  @spec list_bookmarked_places(Trip.t()) :: [BookmarkedPlace.t()]
+  defdelegate list_bookmarked_places(trip), to: BookmarkedPlaces, as: :list
+
+  @spec create_bookmarked_place(Trip.t(), User.t() | nil, map()) ::
+          {:ok, BookmarkedPlace.t()} | {:error, Ecto.Changeset.t() | atom()}
+  defdelegate create_bookmarked_place(trip, user, attrs), to: BookmarkedPlaces, as: :create
+
+  @spec update_bookmarked_place(Trip.t(), User.t() | nil, integer(), map()) ::
+          {:ok, BookmarkedPlace.t()} | {:error, Ecto.Changeset.t() | atom()}
+  defdelegate update_bookmarked_place(trip, user, id, attrs), to: BookmarkedPlaces, as: :update
+
+  @spec delete_bookmarked_place(Trip.t(), User.t() | nil, integer()) ::
+          {:ok, BookmarkedPlace.t()} | {:error, Ecto.Changeset.t() | atom()}
+  defdelegate delete_bookmarked_place(trip, user, id), to: BookmarkedPlaces, as: :delete
+
+  @spec bookmark_place_from_map(Trip.t(), User.t() | nil, map()) ::
+          {:ok, BookmarkedPlace.t()} | {:error, Ecto.Changeset.t() | atom()}
+  defdelegate bookmark_place_from_map(trip, user, place), to: BookmarkedPlaces, as: :from_map
+
+  @spec change_bookmarked_place(BookmarkedPlace.t(), map()) :: Ecto.Changeset.t()
+  def change_bookmarked_place(place, attrs \\ %{}), do: BookmarkedPlace.changeset(place, attrs)
 
   @doc "Projects map scopes, contextual pins and the active day's activity route."
   @spec activity_map(Trip.t(), map()) :: map()
@@ -88,6 +121,13 @@ defmodule HamsterTravel.Planning do
   defdelegate set_activity_map_location(trip, user, activity_id, attrs),
     to: HamsterTravel.Planning.ActivityMap,
     as: :set_location
+
+  @doc "Adds a selected map place to a trip day with its coordinates and default priority."
+  @spec add_activity_from_map(Trip.t(), User.t() | nil, integer(), map()) ::
+          {:ok, Activity.t()} | {:error, term()}
+  defdelegate add_activity_from_map(trip, user, day, place),
+    to: HamsterTravel.Planning.ActivityMap,
+    as: :add_activity
 
   @doc """
   Lists planned and finished trips visible to a user.

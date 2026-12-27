@@ -8,6 +8,7 @@ defmodule HamsterTravel.Mcp.Guidance do
   decisions that materially affect the plan, such as destination, dates/duration, children's needs, mobility, or pace.
 
   For an existing trip, use search_trips if its ID is unknown, then get_trip for only the needed sections and days.
+  Bookmarks are returned in bookmarked_places and remain trip-wide when days are filtered.
   Read notes with detail=full when they contain constraints or when updating notes; summary omits prose bodies.
   Preserve relevant user-written information and avoid duplicate stops or notes. Resolve all destination/transfer
   cities in one search_cities call; disambiguate by country/region and never invent IDs.
@@ -16,13 +17,13 @@ defmodule HamsterTravel.Mcp.Guidance do
   New trips created through MCP are public. For scheduling, supply start_date and end_date together, or duration.
   Omit scheduling fields when an update should preserve the current schedule.
 
-  It is highly desirable to provide coordinates for activities, hotels and both transfer endpoints.
+  It is highly desirable to provide coordinates for activities, bookmarked places, hotels and both transfer endpoints.
   Prefer batched places search; known addresses and coordinate pairs can also be supplied directly.
   Use search_places to resolve up to five activity, accommodation, airport, train_station, bus_station,
   ferry_terminal, transfer or address queries. Supply an optional city_id for proximity/country context;
   omit it for worldwide search. Exact airport codes are searched globally. Choose the correct name/address
-  before copying its lat and lon into data.location for activities/accommodations,
-  or departure_location/arrival_location for transfers. Activity/hotel locations may also include address.
+  before copying its lat and lon into data.location for activities/accommodations/bookmarked places,
+  or departure_location/arrival_location for transfers. Activity, hotel and bookmark locations may also include address. Use purpose=activity when searching for a bookmark.
   Transfer location inputs contain coordinates; copy the returned name into the
   corresponding station field, including the airport code prefix. All locations are optional; freeform names
   and addresses remain supported. Omitted location fields preserve saved locations, null clears them, and a
@@ -30,6 +31,13 @@ defmodule HamsterTravel.Mcp.Guidance do
   Broad address results can lack coordinates; save their address alone. Writes use these snapshots without external lookups.
   Research websites, opening hours and introductions with host browsing tools, then use link/description/note
   and the existing prose edit rules to save useful information. Search failures allow freeform entry.
+
+  Save worthwhile places to consider with type=bookmarked_place. Only name is required; add an optional address,
+  location and a short plain-text description with useful opening hours, reasons to visit and source URLs.
+  Bookmarks are independent of days and appear on the map. They stay outside the daily plan, route and budget.
+  Use get_trip sections=["bookmarked_places"] and detail=full before editing existing bookmark descriptions.
+  Bookmark descriptions and their text_edits use plain text; find="" appends a paragraph.
+  Activities represent scheduled visits. Preserve a bookmark when also scheduling an activity unless asked to remove it.
 
   Days are zero-based. Hotel start_day is check-in and end_day is checkout, exclusive: 0 to 2 means two nights.
   Transfer times use local HH:MM values, matching the web form. Use day_index for the trip day;
@@ -42,15 +50,16 @@ defmodule HamsterTravel.Mcp.Guidance do
   and material uncertainty once in a concise trip-wide note. Avoid filler activities for arrival/check-in/checkout.
   Represent visited places with practical descriptions, addresses, coordinates and source links.
   Put activity timing/duration in description. Priority is 1 high, 2 normal (default), 3 optional. Notes are trip-wide:
-  use title and Markdown text for cuisine, country context, sources, or shared preferences. All prose fields (text,
+  use title and Markdown text for cuisine, country context, sources, or shared preferences. Activity/note/hotel/transfer prose fields (text,
   description, note) accept and return Markdown: bold/italic, headings, lists, links, code, and - [ ] / - [x] todos.
   Do not send HTML or wrap the whole body in a code fence. Costs are decimal major
   currency units, never cents; omit unknown costs and record useful estimate assumptions in a trip-wide note. Group nearby stops, allow travel and
   rest breaks, and consider the return journey for day trips. Omitted item IDs create; supplied IDs patch. Preserve
   unmentioned items. Use position to reorder, move_day for an entire day, and delete_trip_items for requested removals.
   Omitted fields and costs survive patches; amount-only costs retain their currency. Existing prose requires
-  text_edits=[{field,find,replace}] with data={}: find="" appends Markdown blocks; otherwise find is one exact Markdown
-  excerpt from the latest full read, and replace is Markdown. Only affected blocks are converted; untouched HTML stays.
+  text_edits=[{field,find,replace}] with data={}: find="" appends prose; otherwise find is one exact excerpt
+  from the latest full read. Bookmark replacements use plain text; other prose replacements use Markdown.
+  For Markdown prose, only affected blocks are converted; untouched HTML stays.
   Keep surrounding text and source links. Do not replace a whole guide with an update fragment. Linked-item deletion
   also deletes its cost and requires delete_cost=true; ask when cleanup/removal intent is ambiguous. Shortening never
   clips ranges implicitly: explicitly adjust affected items first. Finishing that overwrites category estimates needs

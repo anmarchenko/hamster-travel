@@ -216,7 +216,11 @@ defmodule HamsterTravelWeb.Planning.ShowTripTest do
 
       # Verify copy button is displayed
       assert html =~ "Make a copy"
-      assert has_element?(view, "button[phx-click='export_pdf']", "Export to PDF")
+
+      assert has_element?(
+               view,
+               "header #trip-actions button[phx-click='export_pdf'][aria-label='Export to PDF']"
+             )
 
       # Verify that the tabs are rendered
       assert has_element?(view, "button[role='tab']", "Transfers and hotels")
@@ -244,7 +248,7 @@ defmodule HamsterTravelWeb.Planning.ShowTripTest do
 
         html =
           view
-          |> element("button[phx-click='export_pdf']", "Export to PDF")
+          |> element("button[phx-click='export_pdf'][aria-label='Export to PDF']")
           |> render_click()
 
         assert html =~ "Preparing PDF"

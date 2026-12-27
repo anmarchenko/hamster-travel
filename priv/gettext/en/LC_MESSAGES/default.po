@@ -2537,3 +2537,219 @@ msgstr ""
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
 msgid "Move activity down"
 msgstr ""
+
+#, elixir-autogen, elixir-format
+msgid "Add to day %{day}"
+msgstr "Add to day %{day}"
+
+#, elixir-autogen, elixir-format
+msgid "Cafe"
+msgstr "Cafe"
+
+#, elixir-autogen, elixir-format
+msgid "Historic site"
+msgstr "Historic site"
+
+#, elixir-autogen, elixir-format
+msgid "Could not add this place."
+msgstr "Could not add this place."
+
+#, elixir-autogen, elixir-format
+msgid "Place details unavailable"
+msgstr "Place details unavailable"
+
+msgid "Search places"
+msgstr "Search places"
+
+msgid "This place has no map location."
+msgstr "This place has no map location."
+
+msgid "Place search is unavailable. Try again."
+msgstr "Place search is unavailable. Try again."
+
+msgid "Show places on map"
+msgstr "Show places on map"
+
+msgid "Restaurants"
+msgstr "Restaurants"
+
+msgid "Cafés"
+msgstr "Cafés"
+
+msgid "Groceries"
+msgstr "Groceries"
+
+msgid "Sights"
+msgstr "Sights"
+
+msgid "Museums"
+msgstr "Museums"
+
+msgid "Parks"
+msgstr "Parks"
+
+msgid "Bars"
+msgstr "Bars"
+
+msgid "Finding places…"
+msgstr "Finding places…"
+
+msgid "No places found in this area."
+msgstr "No places found in this area."
+
+msgid "Could not load places."
+msgstr "Could not load places."
+
+msgid "Zoom in to find places."
+msgstr "Zoom in to find places."
+
+msgid "Reconnect to find places."
+msgstr "Reconnect to find places."
+
+msgid "Showing up to %{count} places. Zoom in for more."
+msgstr "Showing up to %{count} places. Zoom in for more."
+
+msgid "Nearby places"
+msgstr "Nearby places"
+
+msgid "%{count} places. Zoom in."
+msgstr "%{count} places. Zoom in."
+
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+msgid "Bookmarked place"
+msgstr "Bookmarked place"
+
+msgid "Bookmark place"
+msgstr "Bookmark place"
+
+msgid "Edit bookmarked place"
+msgstr "Edit bookmarked place"
+
+msgid "Remove bookmarked place"
+msgstr "Remove bookmarked place"
+
+msgid "Remove this bookmarked place?"
+msgstr "Remove this bookmarked place?"
+
+msgid "No bookmarked places yet."
+msgstr "No bookmarked places yet."
+
+msgid "Opening hours and a short comment"
+msgstr "Opening hours and a short comment"
+
+msgid "Could not save this bookmarked place."
+msgstr "Could not save this bookmarked place."
+
+msgid "Could not remove this bookmarked place."
+msgstr "Could not remove this bookmarked place."
+
+msgid "Could not bookmark this place."
+msgstr "Could not bookmark this place."
+
+msgid "Export map"
+msgstr "Export map"
+
+msgid "Map app"
+msgstr "Map app"
+
+msgid "Daily activities, bookmarks, hotels and destination stations."
+msgstr "Daily activities, bookmarks, hotels and destination stations."
+
+msgid "One bookmark list named after this trip. Activities are colored by day; bookmarks are orange, hotels pink and stations gray-blue."
+msgstr "One bookmark list named after this trip. Activities are colored by day; bookmarks are orange, hotels pink and stations gray-blue."
+
+msgid "Download the KMZ file on your iPhone."
+msgstr "Download the KMZ file on your iPhone."
+
+msgid "In Files, share it and choose Organic Maps."
+msgstr "In Files, share it and choose Organic Maps."
+
+msgid "After the trip, delete the trip list in Organic Maps to remove all its pins."
+msgstr "After the trip, delete the trip list in Organic Maps to remove all its pins."
+
+msgid "For an updated export, delete the previous list before importing again."
+msgstr "For an updated export, delete the previous list before importing again."
+
+msgid "Download and unzip the files. On a computer, create a map in Google My Maps."
+msgstr "Download and unzip the files. On a computer, create a map in Google My Maps."
+
+msgid "Import each CSV into a layer. Select Latitude and Longitude for positions, and Name for titles."
+msgstr "Import each CSV into a layer. Select Latitude and Longitude for positions, and Name for titles."
+
+msgid "Style each layer by Group to color activities by day and other pins by type."
+msgstr "Style each layer by Group to color activities by day and other pins by type."
+
+msgid "On iPhone, open Google Maps → You → Maps using the same account."
+msgstr "On iPhone, open Google Maps → You → Maps using the same account."
+
+msgid "Open Google My Maps"
+msgstr "Open Google My Maps"
+
+msgid "Delete the whole map in My Maps after the trip. The ZIP includes import instructions and a list of places missing coordinates."
+msgstr "Delete the whole map in My Maps after the trip. The ZIP includes import instructions and a list of places missing coordinates."
+
+msgid "Download KMZ"
+msgstr "Download KMZ"
+
+msgid "Download ZIP"
+msgstr "Download ZIP"
+
+msgid "Add coordinates to a place to export the map."
+msgstr "Add coordinates to a place to export the map."
+
+msgid "Check-in: %{day}"
+msgstr "Check-in: %{day}"
+
+msgid "Check-out: %{day}"
+msgstr "Check-out: %{day}"
+
+msgid "%{count} place with coordinates"
+msgid_plural "%{count} places with coordinates"
+msgstr[0] "%{count} place with coordinates"
+msgstr[1] "%{count} places with coordinates"
+
+msgid "%{count} place excluded: coordinates missing"
+msgid_plural "%{count} places excluded: coordinates missing"
+msgstr[0] "%{count} place excluded: coordinates missing"
+msgstr[1] "%{count} places excluded: coordinates missing"
+
+msgid "1. Unzip this download. On a computer, open https://www.google.com/mymaps and create one map."
+msgstr "1. Unzip this download. On a computer, open https://www.google.com/mymaps and create one map."
+
+msgid "2. Import each activities, bookmarks and hotels-and-stations CSV into its own layer."
+msgstr "2. Import each activities, bookmarks and hotels-and-stations CSV into its own layer."
+
+msgid "3. Choose Latitude and Longitude for positions, and Name for marker titles."
+msgstr "3. Choose Latitude and Longitude for positions, and Name for marker titles."
+
+msgid "4. In each layer's style settings, choose Group to color activities by day and other pins by type."
+msgstr "4. In each layer's style settings, choose Group to color activities by day and other pins by type."
+
+msgid "5. On iPhone, open Google Maps > You > Maps and select this map using the same Google account."
+msgstr "5. On iPhone, open Google Maps > You > Maps and select this map using the same Google account."
+
+msgid "Each CSV contains up to 2,000 places. My Maps supports 10 layers per map; use another map for additional files."
+msgstr "Each CSV contains up to 2,000 places. My Maps supports 10 layers per map; use another map for additional files."
+
+msgid "Places without coordinates: %{count}. See missing-locations.csv when included."
+msgstr "Places without coordinates: %{count}. See missing-locations.csv when included."
+
+msgid "These files contain a snapshot. Replace old layers when importing an updated trip."
+msgstr "These files contain a snapshot. Replace old layers when importing an updated trip."
+
+msgid "After the trip, delete the whole map from My Maps to remove all its pins together."
+msgstr "After the trip, delete the whole map from My Maps to remove all its pins together."
+
+msgid "Bookmarked places"
+msgstr "Bookmarked places"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Add"
+msgstr "Add"
+
+msgid "Could not move this activity."
+msgstr "Could not move this activity."

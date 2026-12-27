@@ -20,6 +20,7 @@ defmodule HamsterTravel.Planning.Location do
     belongs_to :departure_transfer, HamsterTravel.Planning.Transfer
     belongs_to :arrival_transfer, HamsterTravel.Planning.Transfer
     belongs_to :accommodation, HamsterTravel.Planning.Accommodation
+    belongs_to :bookmarked_place, HamsterTravel.Planning.BookmarkedPlace
     timestamps()
   end
 
@@ -39,6 +40,7 @@ defmodule HamsterTravel.Planning.Location do
     |> unique_constraint(:accommodation_id)
     |> unique_constraint(:departure_transfer_id)
     |> unique_constraint(:arrival_transfer_id)
+    |> unique_constraint(:bookmarked_place_id)
   end
 
   @doc "Casts an optional owned location from nested parent parameters."

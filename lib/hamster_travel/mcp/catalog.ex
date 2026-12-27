@@ -2,8 +2,8 @@ defmodule HamsterTravel.Mcp.Catalog do
   @moduledoc "MCP tool definitions. Schemas are also enforced before executing any tool."
   alias HamsterTravel.Mcp.Schema, as: S
 
-  @types ~w(destination accommodation transfer activity note day_expense expense)
-  @sections ~w(destinations accommodations transfers activities notes day_expenses expenses)
+  @types ~w(destination accommodation transfer activity bookmarked_place note day_expense expense)
+  @sections ~w(destinations accommodations transfers activities bookmarked_places notes day_expenses expenses)
   @place_purposes ~w(activity accommodation airport train_station bus_station ferry_terminal transfer address)
 
   @spec types() :: [String.t()]
@@ -31,11 +31,11 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "get_trip",
-        "Read a trip/revision; full prose is Markdown. Select sections/days to reduce tokens; notes are trip-wide.",
+        "Read a trip/revision; full prose is Markdown; bookmark descriptions are plain text. Select sections/days to reduce tokens; notes and bookmarks are trip-wide.",
         S.object(
           %{
             "trip_id" => S.string(36),
-            "sections" => S.array(S.enum(@sections), 7),
+            "sections" => S.array(S.enum(@sections), 8),
             "days" => S.array(S.integer(0, 29), 30),
             "detail" => S.enum(~w(summary full)),
             "offset" => S.integer(),
@@ -53,7 +53,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "search_places",
-        "Find locations for activities, hotels and transfer endpoints. Returns names, addresses and coordinates to copy into item locations.",
+        "Find locations for activities, bookmarked places, hotels and transfer endpoints. Returns names, addresses and coordinates to copy into item locations.",
         S.object(
           %{
             "queries" =>
@@ -77,7 +77,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "create_trip",
-        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
+        "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown; bookmark descriptions are plain text. Use request_id for retries.",
         S.object(
           Map.merge(write_fields(), %{
             "trip" => trip_schema(),
@@ -89,7 +89,7 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       tool(
         "update_trip",
-        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
+        "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown; bookmark descriptions and their text_edits use plain text. Requires revision.",
         S.object(
           Map.merge(edit_fields(), %{
             "trip" => trip_schema(),
@@ -179,6 +179,20 @@ defmodule HamsterTravel.Mcp.Catalog do
     })
   end
 
+  def data_fields("bookmarked_place") do
+    %{
+      "name" => S.string(200),
+      "address" => S.string(500),
+      "location" => location_schema(true),
+      "description" =>
+        S.string()
+        |> Map.put(
+          "description",
+          "Plain text: opening hours and a short useful comment or source URL."
+        )
+    }
+  end
+
   def data_fields("note"),
     do: %{"title" => S.string(200), "text" => S.string(), "position" => S.integer(0, 100)}
 
@@ -264,6 +278,7 @@ defmodule HamsterTravel.Mcp.Catalog do
     do: ~w(transport_mode departure_city_id arrival_city_id day_index departure_time arrival_time)
 
   defp required_fields("activity"), do: ~w(name day_index)
+  defp required_fields("bookmarked_place"), do: ~w(name)
   defp required_fields("note"), do: ~w(title)
   defp required_fields("day_expense"), do: ~w(name day_index)
   defp required_fields("expense"), do: ~w(cost)
