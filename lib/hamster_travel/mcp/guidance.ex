@@ -39,6 +39,16 @@ defmodule HamsterTravel.Mcp.Guidance do
   Bookmark descriptions and their text_edits use plain text; find="" appends a paragraph.
   Activities represent scheduled visits. Preserve a bookmark when also scheduling an activity unless asked to remove it.
 
+  Add user-provided photos with upload_trip_photos after the activity, transfer or hotel has been saved.
+  Select its entity_type and entity_id from the latest get_trip result. Pass 1–10 photo attachments in photos;
+  each photo can be up to 25 MB (JPG, PNG, WebP, HEIC or HEIF). Use the host's file attachment mechanism,
+  which supplies download_url and file_id, plus optional file_name and mime_type. Keep file_id stable across
+  retries; temporary download_url values may be refreshed with the same request_id. Other arguments must
+  remain identical. Preserve existing photos and upload only the photos the user wants attached to that item.
+  Read get_trip sections=["photos"] to see saved photo IDs, image URLs and entity labels; day filtering follows
+  the attached item's days. Photos change the trip revision. Uploads and previews clean up temporary files;
+  dry_run validates images and removes preview uploads. Return saved photo counts and the trip URL.
+
   Days are zero-based. Hotel start_day is check-in and end_day is checkout, exclusive: 0 to 2 means two nights.
   Transfer times use local HH:MM values, matching the web form. Use day_index for the trip day;
   departure_time and arrival_time are the local clocks at their respective endpoints. Reads return HH:MM.

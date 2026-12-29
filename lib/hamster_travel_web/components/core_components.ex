@@ -215,7 +215,7 @@ defmodule HamsterTravelWeb.CoreComponents do
       id={@id}
       phx-click={JS.push("lv:clear-flash", value: %{key: :error}) |> hide("##{@id}")}
       role="alert"
-      class="fixed top-2 right-2 w-80 sm:w-96 z-50 rounded-lg p-3 ring-1 bg-rose-50 text-rose-900 shadow-md ring-rose-500 fill-rose-900"
+      class="fixed top-2 right-2 w-[calc(100%-1rem)] max-w-80 sm:max-w-96 z-50 rounded-lg p-3 ring-1 bg-rose-50 text-rose-900 shadow-md ring-rose-500 fill-rose-900"
       {@rest}
     >
       <p :if={@title} class="flex items-center gap-1.5 text-sm font-semibold leading-6">
@@ -503,6 +503,7 @@ defmodule HamsterTravelWeb.CoreComponents do
   attr :class, :string, default: nil
   attr :edit_label, :string, default: nil
   attr :delete_label, :string, default: nil
+  slot :before_edit
 
   def edit_delete_buttons(assigns) do
     assigns =
@@ -513,6 +514,7 @@ defmodule HamsterTravelWeb.CoreComponents do
 
     ~H"""
     <div class={build_class(["flex items-center gap-1 shrink-0", @class])}>
+      {render_slot(@before_edit)}
       <.icon_button
         size="xs"
         phx-click={@edit_event}

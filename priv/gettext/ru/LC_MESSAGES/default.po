@@ -2758,3 +2758,175 @@ msgstr "Добавить"
 
 msgid "Could not move this activity."
 msgstr "Не удалось переместить впечатление."
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:47
+#, elixir-autogen, elixir-format
+msgid "%{current} of %{total}"
+msgstr "%{current} из %{total}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:70
+#, elixir-autogen, elixir-format
+msgid "Activity · %{name}"
+msgstr "Впечатление · %{name}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:63
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:174
+#, elixir-autogen, elixir-format
+msgid "Add photos"
+msgstr "Добавить фото"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:105
+#, elixir-autogen, elixir-format
+msgid "Add photos from an activity, transfer, or hotel."
+msgstr "Добавьте фото к впечатлению, трансферу или жилью."
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:60
+#, elixir-autogen, elixir-format
+msgid "Add photos to %{entity}"
+msgstr "Добавить фото: %{entity}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:201
+#, elixir-autogen, elixir-format
+msgid "Cancel upload"
+msgstr "Отменить загрузку"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:384
+#, elixir-autogen, elixir-format
+msgid "Choose up to 10 photos at a time."
+msgstr "Выберите до 10 фотографий за раз."
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:55
+#, elixir-autogen, elixir-format
+msgid "Close gallery"
+msgstr "Закрыть галерею"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:389
+#, elixir-autogen, elixir-format
+msgid "Could not remove this photo. Please try again."
+msgstr "Не удалось удалить фото. Попробуйте ещё раз."
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:71
+#, elixir-autogen, elixir-format
+msgid "Hotel · %{name}"
+msgstr "Жильё · %{name}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:178
+#, elixir-autogen, elixir-format
+msgid "JPG, PNG, WebP, HEIC · up to %{size} MB each"
+msgstr "JPG, PNG, WebP, HEIC · до %{size} МБ на файл"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:64
+#, elixir-autogen, elixir-format
+msgid "Loading photo…"
+msgstr "Загрузка фото…"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:92
+#, elixir-autogen, elixir-format
+msgid "Next photo"
+msgstr "Следующее фото"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:103
+#, elixir-autogen, elixir-format
+msgid "No photos yet"
+msgstr "Фотографий пока нет"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:95
+#, elixir-autogen, elixir-format
+msgid "Photo"
+msgstr "Фото"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:145
+#, elixir-autogen, elixir-format
+msgid "Photo %{number}: %{entity}"
+msgstr "Фото %{number}: %{entity}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:130
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:347
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:352
+#, elixir-autogen, elixir-format
+msgid "Photos"
+msgstr "Фотографии"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:82
+#, elixir-autogen, elixir-format
+msgid "Previous photo"
+msgstr "Предыдущее фото"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:122
+#, elixir-autogen, elixir-format
+msgid "Remove photo"
+msgstr "Удалить фото"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:121
+#, elixir-autogen, elixir-format
+msgid "Remove this photo?"
+msgstr "Удалить это фото?"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:73
+#, elixir-autogen, elixir-format
+msgid "This photo could not be loaded."
+msgstr "Не удалось загрузить фото."
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:77
+#, elixir-autogen, elixir-format
+msgid "Transfer · %{name}"
+msgstr "Трансфер · %{name}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:331
+#: lib/hamster_travel_web/live/planning_live/show_trip.ex:131
+#, elixir-autogen, elixir-format
+msgid "Trip photos"
+msgstr "Фото путешествия"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:192
+#, elixir-autogen, elixir-format
+msgid "Uploading %{name}"
+msgstr "Загрузка %{name}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:48
+#, elixir-autogen, elixir-format
+msgid "View all photos for %{entity}"
+msgstr "Все фото: %{entity}"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:31
+#, elixir-autogen, elixir-format
+msgid "View photo for %{entity}"
+msgstr "Посмотреть фото: %{entity}"
+
+#: lib/hamster_travel_web/live/planning_live/show_trip.ex:136
+#, elixir-autogen, elixir-format
+msgid "%{count} photo"
+msgid_plural "%{count} photos"
+msgstr[0] "%{count} фотография"
+msgstr[1] "%{count} фотографии"
+msgstr[2] "%{count} фотографий"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_components.ex:12
+#, elixir-autogen, elixir-format
+msgid "Drop photos here"
+msgstr "Перетащите фотографии сюда"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:1
+#, elixir-autogen, elixir-format
+msgid "Add photos to"
+msgstr "Добавить фотографии к"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:1
+#, elixir-autogen, elixir-format
+msgid "Choose an activity, transfer, or hotel"
+msgstr "Выберите впечатление, трансфер или отель"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:1
+#, elixir-autogen, elixir-format
+msgid "Choose photos"
+msgstr "Выбрать фотографии"
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:1
+#, elixir-autogen, elixir-format
+msgid "Add an activity, transfer, or hotel to upload photos."
+msgstr "Добавьте впечатление, трансфер или отель, чтобы загрузить фотографии."
+
+#: lib/hamster_travel_web/live/planning_live/components/photo_gallery.ex:1
+#, elixir-autogen, elixir-format
+msgid "Choose an activity, transfer, or hotel before adding photos."
+msgstr "Перед добавлением фотографий выберите впечатление, трансфер или отель."

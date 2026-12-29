@@ -95,6 +95,8 @@ defmodule HamsterTravel.Mcp.Records do
   def ordered(records, section) when section in [:expenses, :bookmarked_places],
     do: Enum.sort_by(records, & &1.id)
 
+  def ordered(records, :photos), do: Enum.sort_by(records, &{&1.inserted_at, &1.id})
+
   @spec serialize(struct(), atom(), String.t()) :: map()
   def serialize(record, section, detail \\ "full") do
     fields = section_fields(section)
@@ -161,7 +163,14 @@ defmodule HamsterTravel.Mcp.Records do
 
     metadata = Map.merge(summary(trip), Map.take(trip, [:private, :dates_unknown]))
 
-    {metadata, sections, categories}
+    photos =
+      trip.photos
+      |> Enum.map(
+        &Map.take(&1, ~w(id storage_key file activity_id transfer_id accommodation_id)a)
+      )
+      |> Enum.sort_by(& &1.id)
+
+    {metadata, sections, categories, photos}
     |> :erlang.term_to_binary([:deterministic])
     |> then(&:crypto.hash(:sha256, &1))
     |> Base.encode16(case: :lower)

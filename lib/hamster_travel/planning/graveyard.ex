@@ -17,6 +17,7 @@ defmodule HamsterTravel.Planning.Graveyard do
     HotelRoutePreference,
     Location,
     Note,
+    Photos,
     Transfer,
     Trip,
     TripTombstone
@@ -128,6 +129,7 @@ defmodule HamsterTravel.Planning.Graveyard do
       "note" => accommodation.note,
       "start_day" => accommodation.start_day,
       "end_day" => accommodation.end_day,
+      "photos" => Photos.snapshot(accommodation.id, :accommodation_id),
       "expense" => expense_payload(accommodation.expense),
       "inserted_at" => datetime_to_iso(accommodation.inserted_at),
       "updated_at" => datetime_to_iso(accommodation.updated_at)
@@ -149,6 +151,7 @@ defmodule HamsterTravel.Planning.Graveyard do
       "arrival_station" => transfer.arrival_station,
       "departure_city_id" => transfer.departure_city_id,
       "arrival_city_id" => transfer.arrival_city_id,
+      "photos" => Photos.snapshot(transfer.id, :transfer_id),
       "expense" => expense_payload(transfer.expense),
       "inserted_at" => datetime_to_iso(transfer.inserted_at),
       "updated_at" => datetime_to_iso(transfer.updated_at)
@@ -165,6 +168,7 @@ defmodule HamsterTravel.Planning.Graveyard do
       "location" => location_payload(activity.location),
       "description" => activity.description,
       "rank" => activity.rank,
+      "photos" => Photos.snapshot(activity.id, :activity_id),
       "expense" => expense_payload(activity.expense),
       "inserted_at" => datetime_to_iso(activity.inserted_at),
       "updated_at" => datetime_to_iso(activity.updated_at)
@@ -343,6 +347,7 @@ defmodule HamsterTravel.Planning.Graveyard do
         }
         |> insert_or_rollback()
 
+      Photos.restore(record, :accommodation_id, Map.get(accommodation, "photos", []))
       restore_expense_for(trip, record, Map.get(accommodation, "expense"), :accommodation_id)
       {accommodation["original_id"], record.id}
     end)
@@ -369,6 +374,7 @@ defmodule HamsterTravel.Planning.Graveyard do
         }
         |> insert_or_rollback()
 
+      Photos.restore(record, :transfer_id, Map.get(transfer, "photos", []))
       restore_expense_for(trip, record, Map.get(transfer, "expense"), :transfer_id)
     end)
   end
@@ -388,6 +394,7 @@ defmodule HamsterTravel.Planning.Graveyard do
         }
         |> insert_or_rollback()
 
+      Photos.restore(record, :activity_id, Map.get(activity, "photos", []))
       restore_expense_for(trip, record, Map.get(activity, "expense"), :activity_id)
       {activity["original_id"], record.id}
     end)

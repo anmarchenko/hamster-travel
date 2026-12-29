@@ -64,6 +64,7 @@ defmodule HamsterTravel.Planning.Trip do
     has_many(:bookmarked_places, HamsterTravel.Planning.BookmarkedPlace)
     has_many(:day_expenses, DayExpense)
     has_many(:notes, Note)
+    has_many(:photos, HamsterTravel.Planning.Photo)
 
     timestamps()
   end

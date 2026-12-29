@@ -18,6 +18,7 @@ defmodule HamsterTravel.Planning do
       Expense,
       Location,
       Note,
+      Photo,
       Transfer,
       Trip,
       TripParticipant,
@@ -57,6 +58,31 @@ defmodule HamsterTravel.Planning do
     Trip,
     Trips
   }
+
+  @spec list_photos(Trip.t()) :: [HamsterTravel.Planning.Photo.t()]
+  defdelegate list_photos(trip), to: HamsterTravel.Planning.Photos, as: :list
+
+  @spec add_photo(Trip.t(), User.t() | nil, String.t(), term(), Plug.Upload.t()) ::
+          {:ok, HamsterTravel.Planning.Photo.t()} | {:error, term()}
+  defdelegate add_photo(trip, user, type, id, upload), to: HamsterTravel.Planning.Photos, as: :add
+
+  @spec delete_photo(Trip.t(), User.t() | nil, term()) ::
+          {:ok, HamsterTravel.Planning.Photo.t()} | {:error, term()}
+  defdelegate delete_photo(trip, user, id), to: HamsterTravel.Planning.Photos, as: :delete
+
+  @spec photo_entity(Trip.t(), String.t(), term()) :: {:ok, struct(), atom()} | {:error, atom()}
+  defdelegate photo_entity(trip, type, id), to: HamsterTravel.Planning.Photos, as: :entity
+
+  @spec entity_photos([HamsterTravel.Planning.Photo.t()], String.t(), integer()) ::
+          [HamsterTravel.Planning.Photo.t()]
+  defdelegate entity_photos(photos, type, id), to: HamsterTravel.Planning.Photos, as: :for_entity
+
+  @spec photo_url(HamsterTravel.Planning.Photo.t(), atom()) :: String.t()
+  defdelegate photo_url(photo, version), to: HamsterTravel.Planning.Photos, as: :url
+
+  @doc "Removes unreferenced files from a rolled-back photo upload."
+  @spec discard_photo_upload(HamsterTravel.Planning.Photo.t()) :: :ok
+  defdelegate discard_photo_upload(photo), to: HamsterTravel.Planning.Photos, as: :discard_upload
 
   @doc "Builds the trip map export preview, including places without coordinates."
   @spec map_export(Trip.t()) :: map()

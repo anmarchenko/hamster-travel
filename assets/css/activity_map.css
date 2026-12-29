@@ -13,7 +13,7 @@
 .activity-map-day-heading h2{flex:1;min-width:0;font-weight:600}
 .activity-map-day-dot,.activity-map-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .activity-map-activities{overflow:auto;min-height:0;flex:1;padding:0 12px 14px;scrollbar-width:thin}
-.activity-map-card{display:flex;position:relative;flex-wrap:wrap;border:1px solid transparent;border-left:3px solid var(--color-zinc-200);border-radius:6px;margin:2px 0;padding-right:32px}
+.activity-map-card{display:flex;position:relative;flex-wrap:wrap;border:1px solid transparent;border-left:3px solid var(--color-zinc-200);border-radius:6px;margin:2px 0}
 .activity-map-card.is-selected{border-color:var(--color-zinc-200);border-left-color:var(--day-color);background:var(--color-zinc-50)}
 .activity-map-card-main{display:flex;align-items:flex-start;gap:10px;padding:12px 8px;text-align:left;width:100%;font-size:13px}
 .activity-map-card-main strong{display:block;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
@@ -158,9 +158,11 @@
 
 
 .activity-map-card.is-editable{min-height:92px}
-.activity-map-card.can-change-day{min-height:118px}
-.activity-map-card-actions{position:absolute;top:8px;right:5px;display:flex;flex-direction:column;gap:2px;color:var(--color-zinc-500)}
-.activity-map-card-actions button{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px}
+.activity-map-card.is-editable .activity-map-card-main{padding-bottom:4px}
+.activity-map-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px;width:100%;padding:0 8px 8px 35px;color:var(--color-zinc-500)}
+.activity-map-card > [data-photo-uploader]{padding:0 8px 8px}
+.activity-map-card-actions button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:4px}
+@media(pointer:coarse){.activity-map-card-actions{gap:2px}.activity-map-card-actions button{width:44px;height:44px}}
 .activity-map-card-actions button:hover:not(:disabled){background:var(--color-zinc-100);color:var(--color-zinc-800)}
 .activity-map-card-actions .activity-map-delete:hover:not(:disabled){background:var(--color-red-50);color:var(--color-red-600)}
 .dark .activity-map-card-actions{color:var(--color-zinc-400)}

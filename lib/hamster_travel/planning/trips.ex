@@ -468,7 +468,8 @@ defmodule HamsterTravel.Planning.Trips do
       bookmarked_places: :location,
       notes: Notes.preloading_query(),
       destinations: Destinations.preloading_query(),
-      transfers: Transfers.preloading_query()
+      transfers: Transfers.preloading_query(),
+      photos: from(p in HamsterTravel.Planning.Photo, order_by: [asc: p.inserted_at, asc: p.id])
     ])
   end
 
@@ -726,6 +727,8 @@ defmodule HamsterTravel.Planning.Trips do
       |> repo.insert()
       |> case do
         {:ok, record} ->
+          HamsterTravel.Planning.Photos.copy_entity(accommodation.id, record, :accommodation_id)
+
           case copy_expense_for(repo, trip, accommodation.expense, :accommodation_id, record.id) do
             :ok -> {:cont, {:ok, Map.put(ids, accommodation.id, record.id)}}
             {:error, changeset} -> {:halt, {:error, changeset}}
@@ -759,6 +762,8 @@ defmodule HamsterTravel.Planning.Trips do
       |> repo.insert()
       |> case do
         {:ok, record} ->
+          HamsterTravel.Planning.Photos.copy_entity(transfer.id, record, :transfer_id)
+
           case copy_expense_for(repo, trip, transfer.expense, :transfer_id, record.id) do
             :ok -> {:cont, :ok}
             {:error, changeset} -> {:halt, {:error, changeset}}
@@ -786,6 +791,8 @@ defmodule HamsterTravel.Planning.Trips do
       |> repo.insert()
       |> case do
         {:ok, record} ->
+          HamsterTravel.Planning.Photos.copy_entity(activity.id, record, :activity_id)
+
           case copy_expense_for(repo, trip, activity.expense, :activity_id, record.id) do
             :ok -> {:cont, {:ok, Map.put(ids, activity.id, record.id)}}
             {:error, changeset} -> {:halt, {:error, changeset}}

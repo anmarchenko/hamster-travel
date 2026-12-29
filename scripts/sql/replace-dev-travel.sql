@@ -39,7 +39,7 @@ WHERE payload ?& ARRAY['trips', 'backpacks']
 -- Keep the wipe and import in one transaction. List dependencies explicitly
 -- so a new foreign key halts the refresh for dependency review.
 -- Reset MCP write receipts with the travel data they describe; keep local OAuth credentials.
-TRUNCATE mcp_receipts, trips_tombstones, trip_participants, expenses, budget_category_food_settings,
+TRUNCATE mcp_receipts, trips_tombstones, trip_participants, trip_photos, expenses, budget_category_food_settings,
   budget_categories, notes, day_expenses, activity_route_preferences, hotel_route_preferences, locations, bookmarked_places, activities, transfers, accommodations, destinations,
   trips, backpack_items, backpack_lists, backpacks RESTART IDENTITY;
 

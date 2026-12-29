@@ -187,6 +187,14 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       />
     </.container>
 
+    <.live_component
+      module={HamsterTravelWeb.Planning.PhotoGallery}
+      id="trip-photo-gallery"
+      trip={@trip}
+      current_user={@current_user}
+      can_edit={@can_edit}
+    />
+
     <.modal
       :if={@map_export}
       id="map-export-modal"
@@ -326,6 +334,11 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   end
 
   @impl true
+  def handle_info({[:photo, _operation], _payload}, socket) do
+    trip = %{socket.assigns.trip | photos: Planning.list_photos(socket.assigns.trip)}
+    {:noreply, assign_projected_trip(socket, trip)}
+  end
+
   def handle_info({:activity_map_navigate, params}, socket) do
     if socket.assigns.open_form do
       {:noreply, socket}
@@ -487,6 +500,11 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   def handle_info({:open_form, mode, component_type, entity_id, component_id}, socket) do
     {:noreply,
      open_form(socket, mode, component_type, entity_id, %{component_id: to_string(component_id)})}
+  end
+
+  @impl true
+  def handle_info({:photo_upload_error, message}, socket) do
+    {:noreply, put_flash(socket, :error, message)}
   end
 
   @impl true
@@ -1112,6 +1130,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
           transfers_outside={transfers_outside(@trip)}
           budget={@budget}
           tab_budget={@budget_report.itinerary_budget}
+          photo_count={if @active_tab == "itinerary", do: length(@trip.photos)}
           display_currency={@display_currency}
           current_user={@current_user}
           can_edit={@can_edit}
@@ -1146,6 +1165,14 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
             <.icon name="hero-map" class="h-5 w-5" />{gettext("Plan as map")}
           </button>
         </div>
+        <.tab_budget
+          :if={@active_tab == "activities" && @activity_view == "map"}
+          budget={@budget}
+          display_currency={@display_currency}
+          secondary_budget={@budget_report.activities_budget}
+          secondary_label={gettext("Activities")}
+          photo_count={length(@trip.photos)}
+        />
         <.live_component
           :if={@active_tab == "activities" && @activity_view == "map"}
           module={HamsterTravelWeb.Planning.ActivityMap}
@@ -1169,9 +1196,11 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
           activities_outside={activities_outside(@trip)}
           budget={@budget}
           tab_budget={@budget_report.activities_budget}
+          photo_count={if @active_tab == "activities", do: length(@trip.photos)}
           display_currency={@display_currency}
           can_edit={@can_edit}
           open_form={open_form_for_tab(@open_form, "activities")}
+          current_user={@current_user}
         />
       </section>
       <section
@@ -1189,6 +1218,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
           currency_options={@currency_options}
           budget={@budget}
           budget_report={@budget_report}
+          photo_count={if @active_tab == "budget", do: length(@trip.photos)}
           display_currency={@display_currency}
           can_edit={@can_edit}
           open_form={open_form_for_tab(@open_form, "budget")}
@@ -1202,7 +1232,11 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         data-offline-lock
         class={@active_tab != "notes" && "hidden"}
       >
-        <.tab_budget budget={@budget} display_currency={@display_currency} />
+        <.tab_budget
+          budget={@budget}
+          display_currency={@display_currency}
+          photo_count={if @active_tab == "notes", do: length(@trip.photos)}
+        />
         <.tab_notes
           trip={@trip}
           can_edit={@can_edit}
@@ -1356,6 +1390,8 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   attr(:tab_budget, Money, required: true)
 
+  attr(:photo_count, :integer, default: nil)
+
   def tab_itinerary(assigns) do
     ~H"""
     <div phx-hook="TransferDragDrop" id="trip-itinerary" data-can-edit={to_string(@can_edit)}>
@@ -1363,6 +1399,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         budget={@budget}
         display_currency={@display_currency}
         secondary_budget={@tab_budget}
+        photo_count={@photo_count}
         secondary_label={gettext("Transfers and hotels")}
       />
 
@@ -1404,6 +1441,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
           day_index={0}
           can_edit={@can_edit}
           open_form={@open_form}
+          current_user={@current_user}
         />
 
         <.section_header
@@ -1563,6 +1601,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
                   day_index={i}
                   can_edit={@can_edit}
                   open_form={@open_form}
+                  current_user={@current_user}
                 />
                 <.live_component
                   :if={@can_edit}
@@ -1605,6 +1644,10 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   attr(:tab_budget, Money, required: true)
 
+  attr(:photo_count, :integer, default: nil)
+
+  attr(:current_user, HamsterTravel.Accounts.User, default: nil)
+
   def tab_activity(assigns) do
     ~H"""
     <div
@@ -1616,6 +1659,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
         budget={@budget}
         display_currency={@display_currency}
         secondary_budget={@tab_budget}
+        photo_count={@photo_count}
         secondary_label={gettext("Activities")}
       />
 
@@ -1650,6 +1694,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
               display_currency={@display_currency}
               can_edit={@can_edit}
               open_form={@open_form}
+              current_user={@current_user}
             />
           </div>
         </div>
@@ -1693,6 +1738,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
                 display_currency={@display_currency}
                 can_edit={@can_edit}
                 open_form={@open_form}
+                current_user={@current_user}
               />
               <.live_component
                 :if={@can_edit}
@@ -1726,10 +1772,12 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   attr(:budget_report, :map, required: true)
 
+  attr(:photo_count, :integer, default: nil)
+
   def tab_budget_view(assigns) do
     ~H"""
     <div id={"budget-#{@trip.id}"} class="trip-budget-ledger flex flex-col gap-y-6">
-      <.tab_budget budget={@budget} display_currency={@display_currency} />
+      <.tab_budget budget={@budget} display_currency={@display_currency} photo_count={@photo_count} />
       <.financial_report report={@budget_report} />
 
       <.budget_section
@@ -1972,25 +2020,48 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   attr(:secondary_budget, Money, default: nil)
   attr(:secondary_label, :string, default: nil)
+  attr(:photo_count, :integer, default: nil)
 
   def tab_budget(assigns) do
     ~H"""
     <div
       data-trip-budget
-      class="budget-total mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 sm:mt-8"
+      class="budget-total mt-4 flex items-start justify-between gap-3 sm:mt-8 sm:items-center"
     >
-      <div class="flex flex-wrap items-baseline gap-2 text-xl font-semibold">
-        <.icon name="hero-wallet" class="h-5 w-5 self-center text-amber-600 dark:text-amber-400" />
-        <.money_display money={@budget} display_currency={@display_currency} />
+      <div class="flex min-h-11 min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 sm:min-h-9">
+        <div class="flex flex-wrap items-baseline gap-1 text-base font-semibold min-[360px]:gap-2 min-[360px]:text-xl">
+          <.icon
+            name="hero-wallet"
+            class="h-4 w-4 self-center text-amber-600 dark:text-amber-400 min-[360px]:h-5 min-[360px]:w-5"
+          />
+          <.money_display money={@budget} display_currency={@display_currency} />
+        </div>
+        <div
+          :if={@secondary_budget}
+          data-tab-budget
+          class="flex flex-wrap items-baseline gap-2 text-sm text-zinc-500 dark:text-zinc-400"
+        >
+          <span>{@secondary_label}</span>
+          <.money_display money={@secondary_budget} display_currency={@display_currency} />
+        </div>
       </div>
-      <div
-        :if={@secondary_budget}
-        data-tab-budget
-        class="flex flex-wrap items-baseline gap-2 text-sm text-zinc-500 dark:text-zinc-400"
+      <button
+        :if={@photo_count != nil}
+        type="button"
+        id="trip-open-gallery"
+        phx-click="open"
+        phx-target="#trip-photo-gallery"
+        aria-label={gettext("Trip photos")}
+        title={gettext("Trip photos")}
+        aria-haspopup="dialog"
+        aria-controls="trip-photo-dialog"
+        class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-zinc-300 bg-white px-3 text-sm font-medium text-zinc-700 shadow-sm hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-700 sm:min-h-9"
       >
-        <span>{@secondary_label}</span>
-        <.money_display money={@secondary_budget} display_currency={@display_currency} />
-      </div>
+        <.icon name="hero-photo" class="h-4 w-4" />
+        <span class="whitespace-nowrap tabular-nums">
+          {ngettext("%{count} photo", "%{count} photos", @photo_count)}
+        </span>
+      </button>
     </div>
     """
   end
@@ -2113,11 +2184,14 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   attr(:currency_options, :list, required: true)
   attr(:open_form, :map, default: nil)
 
+  attr(:current_user, HamsterTravel.Accounts.User, default: nil)
+
   def accommodations_list(assigns) do
     ~H"""
     <.live_component
       :for={accommodation <- @accommodations}
       module={Accommodation}
+      current_user={@current_user}
       id={accommodation_component_id(accommodation.id, @day_index)}
       trip={@trip}
       currency_options={@currency_options}
@@ -2146,12 +2220,15 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
   attr(:currency_options, :list, required: true)
   attr(:open_form, :map, default: nil)
 
+  attr(:current_user, HamsterTravel.Accounts.User, default: nil)
+
   def activities_list(assigns) do
     ~H"""
     <.live_component
       :for={{activity, index} <- Enum.with_index(@activities)}
       :key={activity.id}
       module={Activity}
+      current_user={@current_user}
       id={"activities-#{activity.id}-day-#{@day_index}"}
       activity={activity}
       trip={@trip}
@@ -3114,6 +3191,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
       socket.assigns.trip
       |> Map.put(entities_key, updated_entities)
       |> maybe_preload_countries(entity_type)
+      |> refresh_photos_after_delete(entity_type, operation)
 
     # Recalculate budget if the changed entity has an expense attached
     socket =
@@ -3155,6 +3233,13 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
 
   defp maybe_preload_countries(trip, :destination), do: Planning.preload_trip_countries(trip)
   defp maybe_preload_countries(trip, _), do: trip
+
+  defp refresh_photos_after_delete(trip, type, :deleted)
+       when type in [:activity, :transfer, :accommodation] do
+    %{trip | photos: Planning.list_photos(trip)}
+  end
+
+  defp refresh_photos_after_delete(trip, _type, _operation), do: trip
 
   defp refresh_budget_state(socket, trip) do
     trip = Map.put(trip, :expenses, Planning.list_expenses(trip))

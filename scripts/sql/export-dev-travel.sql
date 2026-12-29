@@ -52,6 +52,7 @@ COPY (
   image_tag AS (
     SELECT $pattern$<img(?=[[:space:]/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>$pattern$ AS pattern
   )
+  -- Trip covers and entity photo galleries stay in the source image storage.
   SELECT jsonb_build_object(
     'trips', ARRAY(
       SELECT to_jsonb(t) - ARRAY['author_id', 'cover', 'search_text'] FROM visible_trips t

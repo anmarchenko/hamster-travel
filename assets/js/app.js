@@ -25,6 +25,7 @@ import PlaceDetails from './place_details';
 import TransferDragDrop from './transfer_drag_drop';
 import ActivityDragDrop from './activity_drag_drop';
 import PackingDragDrop from './packing_drag_drop';
+import PhotoGallery from './photo_gallery';
 import { lazyHook } from './lazy_hook';
 import { registerPdfDownloadHandler } from './pdf_download';
 import { initTheme } from './theme';
@@ -62,6 +63,7 @@ let hooks = {
   ...TransferDragDrop,
   ...ActivityDragDrop,
   ...PackingDragDrop,
+  ...PhotoGallery,
   BudgetExpenseSheet: lazyHook(() => import('./budget_expense_sheet'), 'BudgetExpenseSheet'),
   FinancialReport: lazyHook(() => import('./financial_report'), 'FinancialReport'),
   ProfileHistory: lazyHook(() => import('./profile_history'), 'ProfileHistory'),

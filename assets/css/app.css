@@ -3,6 +3,7 @@
 @import "../../deps/petal_components/assets/tailwind-gray.css";
 @import "./colors.css";
 @import "./activity_map.css";
+@import "./photo_gallery.css";
 @import "../node_modules/flatpickr/dist/themes/light.css" layer(components);
 @import "../node_modules/flatpickr/dist/themes/dark.css" layer(components) (prefers-color-scheme: dark);
 @import "../node_modules/mapbox-gl/dist/mapbox-gl.css" layer(components);

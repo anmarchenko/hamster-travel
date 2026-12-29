@@ -194,7 +194,7 @@ defmodule HamsterTravelWeb.Planning.TransferPlacesTest do
     render_component(HamsterTravelWeb.Planning.Transfer,
       id: "transfer-tooltip-test",
       transfer: transfer,
-      trip: trip,
+      trip: Planning.get_trip!(trip.id),
       currency_options: [],
       display_currency: "EUR"
     )

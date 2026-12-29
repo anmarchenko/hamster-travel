@@ -2,6 +2,7 @@ const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: '.',
+  outputDir: process.env.E2E_OUTPUT_DIR || 'test-results',
   workers: 1,
   forbidOnly: !!process.env.CI,
   globalTimeout: 120_000,

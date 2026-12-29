@@ -46,7 +46,7 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     refute initialized["result"]["instructions"] =~ "provider_id"
     refute initialized["result"]["instructions"] =~ "Geoapify"
     tools = rpc(tokens, "tools/list") |> json_response(200)
-    assert length(tools["result"]["tools"]) == 7
+    assert length(tools["result"]["tools"]) == 8
     assert Enum.any?(tools["result"]["tools"], &(&1["name"] == "search_places"))
 
     result =
@@ -95,6 +95,69 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     assert rpc(tokens, "tools/call", %{"name" => "search_trips"})
            |> json_response(200)
            |> get_in(["result", "content"])
+  end
+
+  test "file attachments upload through JSON-RPC and return saved photo metadata", %{
+    user: user,
+    tokens: tokens
+  } do
+    root = Path.join(System.tmp_dir!(), "mcp-transport-photos-#{Ecto.UUID.generate()}")
+    on_exit(fn -> File.rm_rf!(root) end)
+
+    for {app, key, value} <- [
+          {:waffle, :storage_dir_prefix, root},
+          {:hamster_travel, :mcp_photo_req_options,
+           [plug: {Req.Test, HamsterTravel.Mcp.PhotoDownload}]}
+        ] do
+      previous = Application.fetch_env(app, key)
+      Application.put_env(app, key, value)
+
+      on_exit(fn ->
+        case previous do
+          {:ok, value} -> Application.put_env(app, key, value)
+          :error -> Application.delete_env(app, key)
+        end
+      end)
+    end
+
+    Req.Test.stub(HamsterTravel.Mcp.PhotoDownload, fn conn ->
+      Plug.Conn.send_resp(conn, 200, File.read!("test/e2e/fixtures/rotated.jpg"))
+    end)
+
+    trip = HamsterTravel.PlanningFixtures.trip_fixture(user, %{})
+    activity = HamsterTravel.PlanningFixtures.activity_fixture(%{trip_id: trip.id})
+
+    response =
+      rpc(tokens, "tools/call", %{
+        "name" => "upload_trip_photos",
+        "arguments" => %{
+          "request_id" => "transport-photo",
+          "trip_id" => trip.id,
+          "expected_revision" => HamsterTravel.Mcp.Records.revision(Planning.get_trip!(trip.id)),
+          "entity_type" => "activity",
+          "entity_id" => activity.id,
+          "photos" => [
+            %{
+              "file_id" => "file-activity-photo",
+              "download_url" => "https://files.oaiusercontent.com/photo?token=temporary",
+              "file_name" => "activity.jpg"
+            }
+          ]
+        }
+      })
+      |> json_response(200)
+
+    refute response["result"]["isError"]
+    assert [%{"type" => "text", "text" => text}] = response["result"]["content"]
+    result = Jason.decode!(text)
+
+    assert [%{"file_name" => "activity.jpg", "entity" => %{"type" => "activity", "id" => id}}] =
+             result["photos"]
+
+    assert id == activity.id
+    assert length(Planning.list_photos(trip)) == 1
+    refute text =~ "download_url"
+    refute text =~ "token=temporary"
   end
 
   test "valid notifications return 202 and non-POST transports return 405", %{tokens: tokens} do

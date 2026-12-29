@@ -68,7 +68,7 @@ config :phoenix, :json_library, Jason
 
 config :phoenix,
        :filter_parameters,
-       ~w(password code code_verifier access_token refresh_token token consent client_secret)
+       ~w(password code code_verifier access_token refresh_token token consent client_secret download_url)
 
 # Use Jason for currency and localisation
 config :ex_cldr,

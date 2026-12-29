@@ -5,6 +5,10 @@ defmodule HamsterTravelWeb.Planning.Transfer do
   use HamsterTravelWeb, :live_component
 
   alias HamsterTravel.Geo
+
+  import HamsterTravelWeb.Planning.PhotoComponents,
+    only: [photo_drop_hint: 1, photo_strip: 1, photo_upload_button: 1]
+
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.{Transfer, Trip}
   alias HamsterTravelWeb.Cldr, as: Formatters
@@ -47,7 +51,10 @@ defmodule HamsterTravelWeb.Planning.Transfer do
           "draggable-transfer cursor-grab hover:bg-gray-50 dark:hover:bg-gray-800 active:cursor-grabbing"
       ]}
       data-transfer-id={@transfer.id}
+      data-photo-drop-type={@can_edit && "transfer"}
+      data-photo-drop-id={@can_edit && @transfer.id}
     >
+      <.photo_drop_hint :if={@can_edit} />
       <div class="flex items-start gap-2 text-sm">
         <span class="shrink-0"><.transfer_icon type={@transfer.transport_mode} /></span>
         <div class="flex min-w-0 flex-wrap items-baseline gap-x-1.5 wrap-anywhere">
@@ -66,7 +73,11 @@ defmodule HamsterTravelWeb.Planning.Transfer do
           edit_target={@myself}
           delete_target={@myself}
           delete_confirm={gettext("Are you sure you want to delete this transfer from your trip?")}
-        />
+        >
+          <:before_edit>
+            <.photo_upload_button type="transfer" entity={@transfer} />
+          </:before_edit>
+        </.edit_delete_buttons>
       </div>
       <div class="grid grid-cols-[auto_minmax(0,1fr)] text-base">
         <div class="pr-3 pb-0.5 border-r border-gray-300 dark:border-gray-600 font-medium tabular-nums whitespace-nowrap">
@@ -96,6 +107,17 @@ defmodule HamsterTravelWeb.Planning.Transfer do
       <div :if={formatted_text_present?(@transfer.note)} class="text-gray-600 dark:text-gray-400">
         <.formatted_text text={@transfer.note} class="[&_p]:leading-snug [&_p:last-child]:mb-0" />
       </div>
+      <.photo_strip trip={@trip} entity={@transfer} type="transfer" />
+      <.live_component
+        :if={@can_edit}
+        module={HamsterTravelWeb.Planning.PhotoUpload}
+        id={"#{@id}-photo-upload"}
+        trip={@trip}
+        current_user={@current_user}
+        type="transfer"
+        entity_id={@transfer.id}
+        can_edit={@can_edit}
+      />
     </div>
     """
   end

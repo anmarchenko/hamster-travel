@@ -2,6 +2,8 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
   @moduledoc "Map planner with an independent day sidebar and contextual itinerary pins."
   use HamsterTravelWeb, :live_component
 
+  import HamsterTravelWeb.Planning.PhotoComponents, only: [photo_drop_hint: 1]
+
   alias HamsterTravel.{Places, Planning}
   alias HamsterTravel.Places.PlaceSuggestion
   alias HamsterTravel.Planning.Location
@@ -135,7 +137,23 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
             {gettext("No activities planned for this day.")}
           </p>
           <div :if={@projection.hotel_start} data-map-hotel-endpoint="start">
-            <.hotel_endpoint hotel={@projection.hotel_start.hotel} />
+            <div
+              data-photo-drop-type={@can_edit && !@editing && "accommodation"}
+              data-photo-drop-id={@can_edit && !@editing && @projection.hotel_start.hotel.id}
+            >
+              <.photo_drop_hint :if={@can_edit && !@editing} />
+              <.hotel_endpoint hotel={@projection.hotel_start.hotel} />
+              <.live_component
+                :if={@can_edit}
+                module={HamsterTravelWeb.Planning.PhotoUpload}
+                id={"map-hotel-start-#{@projection.hotel_start.hotel.id}-photo-upload"}
+                trip={@trip}
+                current_user={@current_user}
+                type="accommodation"
+                entity_id={@projection.hotel_start.hotel.id}
+                can_edit={@can_edit}
+              />
+            </div>
             <.route_leg
               leg={@projection.hotel_start.leg}
               editable={@can_edit && !@editing}
@@ -146,14 +164,16 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
             <article
               id={"map-activity-#{activity.id}"}
               data-map-activity={activity.id}
+              data-photo-drop-type={@can_edit && !@editing && "activity"}
+              data-photo-drop-id={@can_edit && !@editing && activity.id}
               class={[
                 "activity-map-card",
                 @can_edit && "is-editable",
-                @can_edit && @trip.duration > 1 && "can-change-day",
                 @selected == "activity-#{activity.id}" && "is-selected"
               ]}
               style={"--day-color: #{@projection.color}"}
             >
+              <.photo_drop_hint :if={@can_edit && !@editing} />
               <button
                 type="button"
                 class="activity-map-card-main"
@@ -251,6 +271,16 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
                   data-confirm={gettext("Delete this activity?")}
                 ><.icon name="hero-trash" class="h-4 w-4" /></button>
               </div>
+              <.live_component
+                :if={@can_edit}
+                module={HamsterTravelWeb.Planning.PhotoUpload}
+                id={"map-activity-#{activity.id}-photo-upload"}
+                trip={@trip}
+                current_user={@current_user}
+                type="activity"
+                entity_id={activity.id}
+                can_edit={@can_edit}
+              />
             </article>
             <.route_leg
               :if={index < length(@projection.activity_legs)}
@@ -265,7 +295,23 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
               editable={@can_edit && !@editing}
               target={@myself}
             />
-            <.hotel_endpoint hotel={@projection.hotel_end.hotel} />
+            <div
+              data-photo-drop-type={@can_edit && !@editing && "accommodation"}
+              data-photo-drop-id={@can_edit && !@editing && @projection.hotel_end.hotel.id}
+            >
+              <.photo_drop_hint :if={@can_edit && !@editing} />
+              <.hotel_endpoint hotel={@projection.hotel_end.hotel} />
+              <.live_component
+                :if={@can_edit}
+                module={HamsterTravelWeb.Planning.PhotoUpload}
+                id={"map-hotel-end-#{@projection.hotel_end.hotel.id}-photo-upload"}
+                trip={@trip}
+                current_user={@current_user}
+                type="accommodation"
+                entity_id={@projection.hotel_end.hotel.id}
+                can_edit={@can_edit}
+              />
+            </div>
           </div>
         </div>
         <button

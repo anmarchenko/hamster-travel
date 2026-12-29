@@ -28,7 +28,7 @@ export type ItemType =
   | "note" | "day_expense" | "expense";
 export type Section =
   | "destinations" | "accommodations" | "transfers" | "activities"
-  | "notes" | "day_expenses" | "expenses";
+  | "notes" | "day_expenses" | "expenses" | "photos";
 export type JsonValue = null | boolean | number | string | JsonValue[] | JsonObject;
 export interface JsonObject { [key: string]: JsonValue }
 
@@ -271,6 +271,22 @@ export interface SectionRecords {
   notes: Note;
   day_expenses: DayExpense;
   expenses: Expense;
+  photos: TripPhoto;
+}
+
+export type PhotoEntityType = "activity" | "transfer" | "accommodation";
+export interface PhotoAttachment {
+  download_url: string; // Temporary direct HTTPS URL on an approved file host.
+  file_id: string; // Stable across retries; unique and nonempty within the batch.
+  mime_type?: string;
+  file_name?: string;
+}
+export interface TripPhoto {
+  id: UUID;
+  file_name: string;
+  url: string; // Processed display image.
+  thumbnail_url: string;
+  entity: { type: PhotoEntityType; id: ItemId; name: string };
 }
 export interface Page<T> {
   items: T[];
@@ -373,6 +389,18 @@ export interface UpdateTripInput extends ExistingTripWriteOptions {
 export interface DeleteTripItemsInput extends ExistingTripWriteOptions {
   items: DeleteItem[]; // 1..100 operations.
 }
+export interface UploadTripPhotosInput extends ExistingTripWriteOptions {
+  entity_type: PhotoEntityType;
+  entity_id: ItemId;
+  photos: PhotoAttachment[]; // 1..10; up to 25 MB per image.
+}
+export interface UploadTripPhotosResult {
+  trip_id: UUID;
+  url: string;
+  revision: Revision;
+  photos: TripPhoto[];
+  dry_run?: true; // Preview files are removed and their IDs/URLs are temporary.
+}
 export interface ItemWriteResult {
   index: number;
   type: ItemType;
@@ -398,6 +426,7 @@ export interface ToolInputs {
   create_trip: CreateTripInput;
   update_trip: UpdateTripInput;
   delete_trip_items: DeleteTripItemsInput;
+  upload_trip_photos: UploadTripPhotosInput;
 }
 export interface ToolOutputs {
   search_trips: SearchTripsResult;
@@ -407,6 +436,7 @@ export interface ToolOutputs {
   create_trip: CreateTripResult;
   update_trip: UpdateTripResult;
   delete_trip_items: DeleteTripItemsResult;
+  upload_trip_photos: UploadTripPhotosResult;
 }
 export type ToolName = keyof ToolInputs;
 export type ToolCall<N extends ToolName = ToolName> = N extends ToolName
@@ -415,7 +445,8 @@ export type ToolCall<N extends ToolName = ToolName> = N extends ToolName
 export type ToolErrorCode =
   | "unknown_tool" | "invalid_arguments" | "validation_error" | "not_found" | "forbidden"
   | "insufficient_scope" | "revision_conflict" | "idempotency_conflict" | "text_edit_required"
-  | "text_edit_conflict" | "linked_cost_confirmation_required" | "budget_recalculation_required";
+  | "text_edit_conflict" | "linked_cost_confirmation_required" | "budget_recalculation_required"
+  | "photo_download_failed" | "photo_upload_failed" | "photo_too_large";
 export interface ToolError {
   code: ToolErrorCode;
   message?: string;
@@ -454,8 +485,9 @@ export interface ToolDefinition {
     readOnlyHint: boolean;
     destructiveHint: boolean;
     idempotentHint: true;
-    openWorldHint: false;
+    openWorldHint: boolean;
   };
+  _meta?: { "openai/fileParams": string[] };
   securitySchemes: { type: "oauth2"; scopes: Scope[] }[];
 }
 export interface ToolsListResult { tools: ToolDefinition[] }

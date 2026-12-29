@@ -54,7 +54,7 @@
         "openWorldHint": false,
         "readOnlyHint": true
       },
-      "description": "Read a trip/revision; full prose is Markdown. Select sections/days to reduce tokens; notes are trip-wide.",
+      "description": "Read a trip/revision; full prose is Markdown; bookmark descriptions are plain text. Select sections/days to reduce tokens; notes and bookmarks are trip-wide.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -91,12 +91,14 @@
                 "accommodations",
                 "transfers",
                 "activities",
+                "bookmarked_places",
                 "notes",
                 "day_expenses",
-                "expenses"
+                "expenses",
+                "photos"
               ]
             },
-            "maxItems": 7,
+            "maxItems": 9,
             "minItems": 0,
             "type": "array"
           },
@@ -163,7 +165,7 @@
         "openWorldHint": true,
         "readOnlyHint": true
       },
-      "description": "Find locations for activities, hotels and transfer endpoints. Returns names, addresses and coordinates to copy into item locations.",
+      "description": "Find locations for activities, bookmarked places, hotels and transfer endpoints. Returns names, addresses and coordinates to copy into item locations.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -232,7 +234,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown. Use request_id for retries.",
+      "description": "Create a public trip and up to 100 items atomically. Supply dates or duration. Prose is Markdown; bookmark descriptions are plain text. Use request_id for retries.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -659,6 +661,76 @@
                     "data": {
                       "additionalProperties": false,
                       "properties": {
+                        "address": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "description": {
+                          "description": "Plain text: opening hours and a short useful comment or source URL.",
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "address": {
+                                  "maxLength": 500,
+                                  "type": "string"
+                                },
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "An address, a complete lat/lon pair, or both. Omit to preserve; null clears; supplied objects replace the location."
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "bookmarked_place"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
                         "position": {
                           "maximum": 100,
                           "minimum": 0,
@@ -882,7 +954,7 @@
         "openWorldHint": false,
         "readOnlyHint": false
       },
-      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown. Requires revision.",
+      "description": "Atomically patch metadata/items; omitted fields survive. Prose and text_edits use Markdown; bookmark descriptions and their text_edits use plain text. Requires revision.",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -1402,6 +1474,108 @@
                     "data": {
                       "additionalProperties": false,
                       "properties": {
+                        "address": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "description": {
+                          "description": "Plain text: opening hours and a short useful comment or source URL.",
+                          "maxLength": 8000,
+                          "type": "string"
+                        },
+                        "location": {
+                          "anyOf": [
+                            {
+                              "additionalProperties": false,
+                              "properties": {
+                                "address": {
+                                  "maxLength": 500,
+                                  "type": "string"
+                                },
+                                "lat": {
+                                  "maximum": 90,
+                                  "minimum": -90,
+                                  "type": "number"
+                                },
+                                "lon": {
+                                  "maximum": 180,
+                                  "minimum": -180,
+                                  "type": "number"
+                                }
+                              },
+                              "required": [],
+                              "type": "object"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ],
+                          "description": "An address, a complete lat/lon pair, or both. Omit to preserve; null clears; supplied objects replace the location."
+                        },
+                        "name": {
+                          "maxLength": 200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [],
+                      "type": "object"
+                    },
+                    "id": {
+                      "maximum": 2147483647,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "ref": {
+                      "maxLength": 80,
+                      "type": "string"
+                    },
+                    "text_edits": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "field": {
+                            "enum": [
+                              "description"
+                            ]
+                          },
+                          "find": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          },
+                          "replace": {
+                            "maxLength": 8000,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "find",
+                          "replace"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 20,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "type": {
+                      "enum": [
+                        "bookmarked_place"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "data"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "data": {
+                      "additionalProperties": false,
+                      "properties": {
                         "position": {
                           "maximum": 100,
                           "minimum": 0,
@@ -1684,6 +1858,101 @@
       ]
     },
     {
+      "_meta": {
+        "openai/fileParams": [
+          "photos"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Upload 1–10 photo attachments to an existing activity, transfer or hotel. Each image can be up to 25 MB. Requires the latest revision; retries use request_id and stable file_id values.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "type": "boolean"
+          },
+          "entity_id": {
+            "maximum": 2147483647,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "entity_type": {
+            "enum": [
+              "activity",
+              "transfer",
+              "accommodation"
+            ]
+          },
+          "expected_revision": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "photos": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "download_url": {
+                  "maxLength": 8000,
+                  "type": "string"
+                },
+                "file_id": {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                "file_name": {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                "mime_type": {
+                  "maxLength": 100,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "type": "array"
+          },
+          "request_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "trip_id",
+          "expected_revision",
+          "entity_type",
+          "entity_id",
+          "photos"
+        ],
+        "type": "object"
+      },
+      "name": "upload_trip_photos",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:write"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
       "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
@@ -1719,6 +1988,7 @@
                     "accommodation",
                     "transfer",
                     "activity",
+                    "bookmarked_place",
                     "note",
                     "day_expense",
                     "expense"

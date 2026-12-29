@@ -14,6 +14,7 @@ defmodule HamsterTravel.Mcp do
     Markdown,
     MarkdownEdits,
     OAuth,
+    Photos,
     Receipt,
     Records,
     Scheduling,
@@ -131,8 +132,10 @@ defmodule HamsterTravel.Mcp do
   defp execute(user, "search_places", args), do: Locations.search(user, args)
 
   defp execute(user, name, args) do
-    Planning.without_broadcasts(fn ->
-      Repo.transaction(fn -> write(user, name, args) end)
+    Photos.with_uploads(fn ->
+      Planning.without_broadcasts(fn ->
+        Repo.transaction(fn -> write(user, name, args) end)
+      end)
     end)
     |> case do
       {:ok, {:written, result, trip}} ->
@@ -167,13 +170,13 @@ defmodule HamsterTravel.Mcp do
           trip
           |> Map.fetch!(section)
           |> Records.ordered(section)
-          |> Enum.filter(&in_days?(&1, args["days"]))
+          |> Enum.filter(&in_days?(&1, args["days"], trip))
 
         entries =
           records
           |> Enum.drop(offset)
           |> Enum.take(limit)
-          |> Enum.map(&Records.for_mcp(&1, section, args["detail"] || "summary"))
+          |> Enum.map(&read_record(&1, section, trip, args))
 
         {section,
          %{
@@ -190,18 +193,30 @@ defmodule HamsterTravel.Mcp do
     })
   end
 
-  defp in_days?(_record, nil), do: true
-  defp in_days?(%{day_index: day}, days), do: day in days
+  defp read_record(photo, :photos, trip, _args), do: Photos.for_mcp(photo, trip)
 
-  defp in_days?(%{start_day: first, end_day: last}, days),
+  defp read_record(record, section, _trip, args),
+    do: Records.for_mcp(record, section, args["detail"] || "summary")
+
+  defp in_days?(_record, nil, _trip), do: true
+  defp in_days?(%Planning.Photo{} = photo, days, trip), do: Photos.in_days?(photo, days, trip)
+  defp in_days?(%{day_index: day}, days, _trip), do: day in days
+
+  defp in_days?(%{start_day: first, end_day: last}, days, _trip),
     do: Enum.any?(days, &(&1 in first..last))
 
-  defp in_days?(_record, _days), do: true
+  defp in_days?(_record, _days, _trip), do: true
 
   defp write(user, name, args) do
     # Serializes retries by this user, including whole-trip creates with no trip ID yet.
     Accounts.lock_user!(user)
-    fingerprint = :crypto.hash(:sha256, :erlang.term_to_binary({name, args}, [:deterministic]))
+
+    fingerprint_args =
+      if name == "upload_trip_photos", do: Photos.fingerprint_args(args), else: args
+
+    fingerprint =
+      :crypto.hash(:sha256, :erlang.term_to_binary({name, fingerprint_args}, [:deterministic]))
+
     receipt = Repo.get_by(Receipt, user_id: user.id, request_id: args["request_id"])
 
     case receipt do
@@ -220,24 +235,19 @@ defmodule HamsterTravel.Mcp do
     if args["request_id"] == "", do: fail("invalid_arguments", "request_id must not be empty")
     trip = prepare_trip(user, name, args)
 
-    results =
-      args
-      |> Map.get("items", [])
-      |> Enum.with_index()
-      |> Enum.map(fn {item, index} ->
-        change_item(trip, user, name, item, index)
-      end)
+    changes = write_changes(trip, user, name, args)
 
     trip = Planning.get_trip!(trip.id)
     trip = maybe_move_day(trip, user, args["move_day"])
-    validate_all_days(trip)
+    if name != "upload_trip_photos", do: validate_all_days(trip)
 
-    result = %{
-      trip_id: trip.id,
-      url: HamsterTravel.Utilities.public_url() <> "/trips/" <> trip.slug,
-      revision: Records.revision(trip),
-      results: results
-    }
+    result =
+      %{
+        trip_id: trip.id,
+        url: HamsterTravel.Utilities.public_url() <> "/trips/" <> trip.slug,
+        revision: Records.revision(trip)
+      }
+      |> Map.merge(changes)
 
     if args["dry_run"], do: Repo.rollback({:preview, result})
 
@@ -249,6 +259,19 @@ defmodule HamsterTravel.Mcp do
     })
 
     {:written, result, trip}
+  end
+
+  defp write_changes(trip, user, "upload_trip_photos", args),
+    do: %{photos: Photos.upload(trip, user, args)}
+
+  defp write_changes(trip, user, name, args) do
+    results =
+      args
+      |> Map.get("items", [])
+      |> Enum.with_index()
+      |> Enum.map(fn {item, index} -> change_item(trip, user, name, item, index) end)
+
+    %{results: results}
   end
 
   defp prepare_trip(user, "create_trip", args) do

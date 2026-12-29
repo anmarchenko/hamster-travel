@@ -512,16 +512,19 @@ test('map scopes, selection, editing, placement, routing and responsive states',
 
   const museum = page.locator('[data-map-activity]').filter({ hasText: 'Museum Island' });
   const actions = museum.locator('.activity-map-card-actions');
+  await expect(planner.locator('[data-photo-upload-button]')).toHaveCount(0);
   const editBox = await actions.getByRole('button', { name: 'Edit activity', exact: true }).boundingBox();
   const pinBox = await actions.getByRole('button', { name: 'Move pin', exact: true }).boundingBox();
   const calendarBox = await actions.getByRole('button', { name: 'Move to day', exact: true }).boundingBox();
   const deleteBox = await actions.getByRole('button', { name: 'Delete', exact: true }).boundingBox();
-  expect(pinBox.y).toBeGreaterThanOrEqual(editBox.y + editBox.height);
-  expect(calendarBox.y).toBeGreaterThanOrEqual(pinBox.y + pinBox.height);
-  expect(deleteBox.y).toBeGreaterThanOrEqual(calendarBox.y + calendarBox.height);
+  expect(pinBox.x).toBeGreaterThanOrEqual(editBox.x + editBox.width);
+  expect(calendarBox.x).toBeGreaterThanOrEqual(pinBox.x + pinBox.width);
+  expect(deleteBox.x).toBeGreaterThanOrEqual(calendarBox.x + calendarBox.width);
   const cardBox = await museum.boundingBox();
   expect(deleteBox.y + deleteBox.height).toBeLessThanOrEqual(cardBox.y + cardBox.height);
-  expect(pinBox.x).toBe(editBox.x);expect(deleteBox.x).toBe(editBox.x);
+  expect(pinBox.y).toBe(editBox.y);expect(deleteBox.y).toBe(editBox.y);
+  const addressBox = await museum.locator('.activity-map-address').first().boundingBox();
+  expect(editBox.y).toBeGreaterThanOrEqual(addressBox.y + addressBox.height);
   const compactHeight = (await museum.boundingBox()).height;
   await museum.locator('.activity-map-card-main').click();
   await expect(museum).toHaveClass(/is-selected/);

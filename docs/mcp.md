@@ -214,7 +214,7 @@ Scope: `travel:read`. Read-only, idempotent, closed-world.
 | `offset` | no | 0; applied independently to each requested section |
 
 Allowed sections: `destinations`, `accommodations`, `transfers`, `activities`, `bookmarked_places`, `notes`,
-`day_expenses`, `expenses`. An empty sections list reads metadata and revision only. Day filtering
+`day_expenses`, `expenses`, `photos`. An empty sections list reads metadata and revision only. Day filtering
 includes overlapping destination/stay ranges; notes and general expenses remain trip-wide.
 
 Returns `{trip: TripSummary, revision, editable, ...requestedSections}`. Each section is
@@ -223,6 +223,10 @@ Returns `{trip: TripSummary, revision, editable, ...requestedSections}`. Each se
 and ordering rank for ordered records. Destination results include city name and country code.
 Records are ordered by scheduled day and rank/time, or start day; notes by rank; expenses by ID.
 Full-detail editor prose is Markdown. Bookmark descriptions are plain text.
+
+The optional `photos` section returns saved image IDs, filenames, display and thumbnail URLs, and
+`entity: {type, id, name}` for every image. Its pagination follows upload order and day filtering follows
+the attached activity, transfer or hotel nights. Photos are omitted from the default sections.
 
 `expenses` includes linked and category expenses; linked costs can also appear on their parent items.
 Read the expense section only when budget details are needed. Do not sum parent costs and that
@@ -440,14 +444,16 @@ A successful write returns only:
 `index` is the input operation's zero-based index. `ref` is null when absent. No full itinerary echo
 or repeated generated prose. The URL uses the current slug after metadata changes.
 
-`request_id` is unique per connected user across all three write tools. A durable fingerprint binds
+`request_id` is unique per connected user across all write tools. A durable fingerprint binds
 it to the tool and exact decoded arguments. Identical retries return the stored result before checking
 the now-stale revision. Reusing the key with a different payload yields `idempotency_conflict`. Failed
 writes and previews do not consume the key; reuse after a changed payload is nevertheless discouraged.
 Receipt keys have no automatic expiry in v1. JSON object key order does not affect the fingerprint.
+Photo upload fingerprints exclude temporary `download_url` values and bind each photo's stable `file_id`
+and other metadata. A retry can refresh expired download URLs while keeping the remaining arguments identical.
 
 The revision hashes the full serialized trip metadata, supported itinerary records, budget-category
-metadata and food settings, independent of read projections. Existing participant authorization is checked separately. MCP writes lock the
+metadata, food settings and entity photos, independent of read projections. Existing participant authorization is checked separately. MCP writes lock the
 user for retry serialization and the target trip for the revision check and mutation. This serializes
 competing MCP writers; browser writers retain existing locking behavior, so the revision is a
 precondition scoped to MCP writes.
@@ -472,6 +478,54 @@ Domain error codes:
 | text_edit_conflict | Reread full prose and choose an excerpt that matches exactly once |
 | linked_cost_confirmation_required | Clarify removal intent; explicitly acknowledge the linked cost with delete_cost=true |
 | budget_recalculation_required | Clarify whether finishing should overwrite estimates, then set recalculate_budget=true |
+| photo_download_failed | Refresh the attachment's temporary download URL and retry with the same request ID and file ID |
+| photo_upload_failed | Check the image contents and storage availability, then retry |
+| photo_too_large | Use a photo of at most 25 MB |
+
+## upload_trip_photos
+
+Scope: `travel:write`. Adds photos to an existing activity, transfer or hotel. The connected user must
+be a current trip participant. Inputs use the usual `request_id`, `trip_id`, `expected_revision` and
+optional `dry_run`, plus `entity_type` (`activity`, `transfer`, `accommodation`), `entity_id`, and `photos`.
+An upload targets one entity and accepts 1–10 photos, each up to 25,000,000 bytes. Supported formats are
+JPG/JPEG, PNG, WebP, HEIC and HEIF. Create the target first and use its returned ID.
+
+The tool declares `_meta["openai/fileParams"] = ["photos"]` using the
+[ChatGPT file-input contract](https://developers.openai.com/plugins/reference#file-apis). Each array entry has
+required `download_url` and `file_id` strings, plus optional `mime_type` and `file_name`. The host supplies
+these objects when files are attached. A generic MCP client supplies the same file-reference objects.
+Photo bytes are downloaded separately, preserving the existing 1 MB JSON request limit.
+
+Downloads use direct HTTPS URLs from `files.oaiusercontent.com` by default, with redirects disabled,
+connection/read deadlines and a streaming size limit. Additional trusted file services can be configured
+with `config :hamster_travel, :mcp_photo_download_hosts, ["files.oaiusercontent.com", "files.example.com"]`.
+Use exact lowercase hostnames for services you control or trust. Temporary download URLs are filtered
+from application request logs and omitted from stored receipts and photo records.
+
+The batch uses the existing image conversion and storage pipeline. A failed batch rolls back all photo
+records and removes its newly stored files. A dry run downloads and validates the images, then removes
+the preview files. Temporary downloads are removed after success and failure. Successful writes notify
+open trip pages, and photo changes participate in revision checks.
+
+Returns `{trip_id, url, revision, photos: [{id, file_name, url, thumbnail_url, entity: {type, id, name}}]}`.
+The outer URL links to the trip; each photo URL points to its processed display image. Read saved photos
+using `get_trip` with `sections: ["photos"]`. Existing photos are preserved.
+
+```json
+{
+  "request_id": "museum-photos-01",
+  "trip_id": "TRIP_UUID",
+  "expected_revision": "REVISION_FROM_GET_TRIP",
+  "entity_type": "activity",
+  "entity_id": 123,
+  "photos": [{
+    "download_url": "https://files.oaiusercontent.com/TEMPORARY_DOWNLOAD",
+    "file_id": "file-museum-photo",
+    "mime_type": "image/jpeg",
+    "file_name": "museum.jpg"
+  }]
+}
+```
 
 ## Example: create a whole itinerary
 

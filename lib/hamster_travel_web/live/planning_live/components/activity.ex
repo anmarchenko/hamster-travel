@@ -4,6 +4,9 @@ defmodule HamsterTravelWeb.Planning.Activity do
   """
   use HamsterTravelWeb, :live_component
 
+  import HamsterTravelWeb.Planning.PhotoComponents,
+    only: [photo_drop_hint: 1, photo_strip: 1, photo_upload_button: 1]
+
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.{Activity, Trip}
   alias HamsterTravelWeb.Planning.ActivityComponents
@@ -13,6 +16,7 @@ defmodule HamsterTravelWeb.Planning.Activity do
   attr(:trip, Trip, required: true)
   attr(:display_currency, :string, required: true)
   attr(:index, :integer, required: true)
+  attr(:current_user, HamsterTravel.Accounts.User, default: nil)
   attr(:can_edit, :boolean, default: false)
   attr(:edit, :boolean, default: false)
 
@@ -46,7 +50,10 @@ defmodule HamsterTravelWeb.Planning.Activity do
           "draggable-activity sm:hover:bg-zinc-50 sm:dark:hover:bg-zinc-800"
       ]}
       data-activity-id={@activity.id}
+      data-photo-drop-type={@can_edit && "activity"}
+      data-photo-drop-id={@can_edit && @activity.id}
     >
+      <.photo_drop_hint :if={@can_edit} />
       <div class="flex flex-col gap-1.5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div class="flex min-w-0 flex-1 items-center gap-2">
           <span
@@ -114,7 +121,11 @@ defmodule HamsterTravelWeb.Planning.Activity do
               delete_confirm={
                 gettext("Are you sure you want to delete activity \"%{name}\"?", name: @activity.name)
               }
-            />
+            >
+              <:before_edit>
+                <.photo_upload_button type="activity" entity={@activity} />
+              </:before_edit>
+            </.edit_delete_buttons>
           </div>
         </div>
       </div>
@@ -132,8 +143,19 @@ defmodule HamsterTravelWeb.Planning.Activity do
           icon="hero-map-pin"
           value={@activity.location && @activity.location.address}
         />
+        <.photo_strip trip={@trip} entity={@activity} type="activity" />
         <.formatted_text :if={@activity.description} text={@activity.description} class="mt-3" />
       </div>
+      <.live_component
+        :if={@can_edit}
+        module={HamsterTravelWeb.Planning.PhotoUpload}
+        id={"#{@id}-photo-upload"}
+        trip={@trip}
+        current_user={@current_user}
+        type="activity"
+        entity_id={@activity.id}
+        can_edit={@can_edit}
+      />
       <ActivityComponents.move_day_dialog
         :if={@can_edit and @move_modal_open}
         id={"move-activity-modal-#{@activity.id}"}

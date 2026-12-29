@@ -1,0 +1,133 @@
+.photo-drop-hint { display: none; }
+.photo-upload-progress { appearance: none; border: 0; border-radius: 9999px; overflow: hidden; background: var(--color-zinc-200); }
+.photo-upload-progress::-webkit-progress-bar { background: var(--color-zinc-200); }
+.photo-upload-progress::-webkit-progress-value { background: var(--color-primary-500); }
+.photo-upload-progress::-moz-progress-bar { background: var(--color-primary-500); }
+.dark .photo-upload-progress, .dark .photo-upload-progress::-webkit-progress-bar { background: var(--color-zinc-700); }
+[data-photo-drop-type] { position: relative; }
+
+[data-photo-drop-type].is-photo-drag-over {
+  outline: 2px dashed var(--color-primary-500);
+  outline-offset: 3px;
+}
+
+.is-photo-drag-over > .photo-drop-hint {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 92%);
+  color: var(--color-primary-700);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+}
+
+.dark .is-photo-drag-over > .photo-drop-hint {
+  background: rgb(39 39 42 / 95%);
+  color: var(--color-primary-300);
+}
+
+.photo-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(1200px, calc(100vw - 48px));
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 16px;
+  background: white;
+  color: var(--color-zinc-900);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 18%);
+  color-scheme: light;
+}
+
+.dark .photo-dialog {
+  border-color: var(--color-zinc-700);
+  background: var(--color-zinc-950);
+  color: var(--color-zinc-50);
+  box-shadow: 0 24px 80px #0008;
+  color-scheme: dark;
+}
+
+.photo-dialog::backdrop {
+  background: rgb(244 244 245 / 90%);
+  backdrop-filter: blur(6px);
+}
+
+.dark .photo-dialog::backdrop { background: rgb(9 9 11 / 88%); }
+
+@media (min-width: 641px) {
+  .photo-dialog[data-empty="true"] { width: min(680px, calc(100vw - 48px)); }
+  .photo-dialog[data-empty="true"] .photo-gallery-shell { height: auto; }
+  .photo-dialog[data-empty="true"] .photo-gallery-shell > div { padding-block: 32px; }
+}
+
+.photo-gallery-shell {
+  display: flex;
+  flex-direction: column;
+  height: min(850px, calc(100dvh - 50px));
+  overflow: auto;
+}
+
+.photo-gallery-stage {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+}
+
+.photo-gallery-image-wrap {
+  position: absolute;
+  inset: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-gallery-image {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  touch-action: pan-y pinch-zoom;
+}
+
+.photo-gallery-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  color: var(--color-zinc-700);
+  background: rgb(244 244 245 / 92%);
+}
+
+.photo-gallery-control:hover { background: var(--color-zinc-200); }
+.photo-gallery-control:focus-visible { outline: 2px solid var(--color-primary-500); outline-offset: 3px; }
+.photo-gallery-remove:hover { color: var(--color-rose-600); }
+.dark .photo-gallery-control { color: var(--color-zinc-200); background: rgb(39 39 42 / 80%); }
+.dark .photo-gallery-control:hover { background: var(--color-zinc-700); }
+.dark .photo-gallery-remove:hover { color: var(--color-rose-300); }
+.photo-gallery-prev, .photo-gallery-next { position: absolute; top: calc(50% - 22px); }
+.photo-gallery-prev { left: 12px; }
+.photo-gallery-next { right: 12px; }
+.photo-gallery-loading, .photo-gallery-image-error { display: none; font-size: 14px; color: var(--color-zinc-600); }
+.dark .photo-gallery-loading, .dark .photo-gallery-image-error { color: var(--color-zinc-400); }
+[data-state="loading"] .photo-gallery-loading { display: block; position: absolute; }
+[data-state="loading"] .photo-gallery-image { opacity: 0; }
+[data-state="error"] .photo-gallery-image { display: none; }
+[data-state="error"] .photo-gallery-image-error { display: block; }
+
+@media (max-width: 640px) {
+  .photo-dialog { width: 100vw; max-height: 100dvh; border: 0; border-radius: 0; }
+  .photo-gallery-shell { height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .photo-gallery-image-wrap { inset-inline: 0; }
+  .photo-gallery-prev { left: 8px; }
+  .photo-gallery-next { right: 8px; }
+}

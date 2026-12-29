@@ -34,7 +34,7 @@ sudo ./scripts/refresh-dev-travel --replace
 The refresh removes all dev trips, deleted-trip history, and backpacks across all
 users. It gives Bunny ownership of the production trips Andrey Marchenko can open
 (including public trips) and of the backpacks owned by Andrey or his friends.
-Imported trips start with empty participant lists. The refresh skips trip covers
+Imported trips start with empty participant lists. The refresh skips trip covers and entity photo galleries
 and strips embedded images from rich text. MCP write receipts are cleared with the replaced data;
 OAuth credentials are not copied from production. Dev accounts and logins are preserved.
 The dev replacement runs in one transaction.

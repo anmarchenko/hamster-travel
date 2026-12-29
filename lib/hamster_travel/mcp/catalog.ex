@@ -3,7 +3,7 @@ defmodule HamsterTravel.Mcp.Catalog do
   alias HamsterTravel.Mcp.Schema, as: S
 
   @types ~w(destination accommodation transfer activity bookmarked_place note day_expense expense)
-  @sections ~w(destinations accommodations transfers activities bookmarked_places notes day_expenses expenses)
+  @sections ~w(destinations accommodations transfers activities bookmarked_places notes day_expenses expenses photos)
   @place_purposes ~w(activity accommodation airport train_station bus_station ferry_terminal transfer address)
 
   @spec types() :: [String.t()]
@@ -35,7 +35,7 @@ defmodule HamsterTravel.Mcp.Catalog do
         S.object(
           %{
             "trip_id" => S.string(36),
-            "sections" => S.array(S.enum(@sections), 8),
+            "sections" => S.array(S.enum(@sections), 9),
             "days" => S.array(S.integer(0, 29), 30),
             "detail" => S.enum(~w(summary full)),
             "offset" => S.integer(),
@@ -102,6 +102,7 @@ defmodule HamsterTravel.Mcp.Catalog do
         ),
         :update
       ),
+      photo_upload_tool(),
       tool(
         "delete_trip_items",
         "Delete explicitly requested items atomically. Linked expenses require delete_cost=true. Never infer removal from cleanup.",
@@ -126,6 +127,36 @@ defmodule HamsterTravel.Mcp.Catalog do
         :delete
       )
     ]
+  end
+
+  defp photo_upload_tool do
+    tool(
+      "upload_trip_photos",
+      "Upload 1–10 photo attachments to an existing activity, transfer or hotel. Each image can be up to 25 MB. Requires the latest revision; retries use request_id and stable file_id values.",
+      S.object(
+        Map.merge(edit_fields(), %{
+          "entity_type" => S.enum(~w(activity transfer accommodation)),
+          "entity_id" => S.integer(1),
+          "photos" =>
+            S.array(
+              S.object(
+                %{
+                  "download_url" => S.string(8_000),
+                  "file_id" => S.string(200),
+                  "mime_type" => S.string(100),
+                  "file_name" => S.string(255)
+                },
+                ~w(download_url file_id)
+              ),
+              10,
+              1
+            )
+        }),
+        ~w(request_id trip_id expected_revision entity_type entity_id photos)
+      ),
+      :write
+    )
+    |> Map.put("_meta", %{"openai/fileParams" => ["photos"]})
   end
 
   @spec data_fields(String.t()) :: map()
@@ -345,7 +376,7 @@ defmodule HamsterTravel.Mcp.Catalog do
         "readOnlyHint" => mode == :read,
         "destructiveHint" => mode in [:delete, :update],
         "idempotentHint" => true,
-        "openWorldHint" => name == "search_places"
+        "openWorldHint" => name in ~w(search_places upload_trip_photos)
       },
       "securitySchemes" => [%{"type" => "oauth2", "scopes" => [scope]}]
     }

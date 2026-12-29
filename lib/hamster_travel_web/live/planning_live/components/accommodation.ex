@@ -4,6 +4,9 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
   """
   use HamsterTravelWeb, :live_component
 
+  import HamsterTravelWeb.Planning.PhotoComponents,
+    only: [photo_drop_hint: 1, photo_strip: 1, photo_upload_button: 1]
+
   alias HamsterTravel.Planning
   alias HamsterTravel.Planning.Accommodation
 
@@ -12,6 +15,7 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
   attr :trip, HamsterTravel.Planning.Trip, required: true
   attr :accommodation, HamsterTravel.Planning.Accommodation, required: true
   attr :display_currency, :string, required: true
+  attr(:current_user, HamsterTravel.Accounts.User, default: nil)
   attr :can_edit, :boolean, default: false
   attr :edit, :boolean, default: false
 
@@ -37,7 +41,12 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
     assigns = assign(assigns, :price, Accommodation.price_per_night(assigns.accommodation))
 
     ~H"""
-    <div class="flex flex-col gap-y-2 p-0 sm:p-2">
+    <div
+      class="flex flex-col gap-y-2 p-0 sm:p-2"
+      data-photo-drop-type={@can_edit && "accommodation"}
+      data-photo-drop-id={@can_edit && @accommodation.id}
+    >
+      <.photo_drop_hint :if={@can_edit} />
       <div class="flex items-center justify-between gap-3">
         <div class="min-w-0 flex-1">
           <h2 class="text-md font-bold leading-tight wrap-break-word">
@@ -53,7 +62,11 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
               accommodation_name: @accommodation.name
             )
           }
-        />
+        >
+          <:before_edit>
+            <.photo_upload_button type="accommodation" entity={@accommodation} />
+          </:before_edit>
+        </.edit_delete_buttons>
       </div>
 
       <div class="text-left">
@@ -86,6 +99,17 @@ defmodule HamsterTravelWeb.Planning.Accommodation do
       <.note :if={formatted_text_present?(@accommodation.note)}>
         <.formatted_text text={@accommodation.note} />
       </.note>
+      <.photo_strip trip={@trip} entity={@accommodation} type="accommodation" />
+      <.live_component
+        :if={@can_edit}
+        module={HamsterTravelWeb.Planning.PhotoUpload}
+        id={"#{@id}-photo-upload"}
+        trip={@trip}
+        current_user={@current_user}
+        type="accommodation"
+        entity_id={@accommodation.id}
+        can_edit={@can_edit}
+      />
     </div>
     """
   end

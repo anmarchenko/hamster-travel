@@ -741,6 +741,101 @@ defmodule HamsterTravelWeb.BrowserTest do
     place |> Map.take(fields) |> Jason.encode!() |> Jason.decode!()
   end
 
+  test "Chromium entity and trip photo galleries" do
+    user = user_fixture()
+    trip = trip_fixture(user, %{name: "Family photo journal"})
+    activity = activity_fixture(%{trip_id: trip.id, name: "Morning walk"})
+
+    hotel =
+      accommodation_fixture(%{
+        trip_id: trip.id,
+        name: "Riverside hotel",
+        start_day: 0,
+        end_day: 0
+      })
+
+    transfer = transfer_fixture(%{trip_id: trip.id})
+    base_url = start_browser_server!()
+
+    {output, status} =
+      System.cmd("npm", ["test", "--", "photos.spec.cjs"],
+        cd: __DIR__,
+        stderr_to_stdout: true,
+        env: [
+          {"E2E_BASE_URL", base_url},
+          {"E2E_EMAIL", user.email},
+          {"E2E_PASSWORD", valid_user_password()},
+          {"E2E_PHOTOS_TRIP", trip.slug}
+        ]
+      )
+
+    assert status == 0, output
+    IO.write(output)
+    photos = Planning.list_photos(trip)
+    assert length(Planning.entity_photos(photos, "activity", activity.id)) == 5
+    assert length(Planning.entity_photos(photos, "accommodation", hotel.id)) == 2
+    assert length(Planning.entity_photos(photos, "transfer", transfer.id)) == 2
+  end
+
+  test "Chromium displays photos uploaded through MCP" do
+    user = user_fixture()
+    trip = trip_fixture(user, %{name: "MCP photo gallery"})
+    activity = activity_fixture(%{trip_id: trip.id, name: "Museum visit"})
+
+    hotel =
+      accommodation_fixture(%{trip_id: trip.id, name: "Canal hotel", start_day: 0, end_day: 0})
+
+    transfer = transfer_fixture(%{trip_id: trip.id})
+    base_url = start_browser_server!()
+
+    put_test_env(:hamster_travel, :mcp_photo_req_options,
+      plug: {Req.Test, HamsterTravel.Mcp.PhotoDownload}
+    )
+
+    Req.Test.stub(HamsterTravel.Mcp.PhotoDownload, fn conn ->
+      file = if conn.request_path == "/phone", do: "phone.HEIC", else: "rotated.jpg"
+      Plug.Conn.send_resp(conn, 200, File.read!(Path.join(__DIR__, "fixtures/#{file}")))
+    end)
+
+    for {type, entity, file, name} <- [
+          {"activity", activity, "phone", "phone.HEIC"},
+          {"accommodation", hotel, "hotel", "hotel.jpg"},
+          {"transfer", transfer, "train", "train.jpg"}
+        ] do
+      assert {:ok, _} =
+               Mcp.call(user, ~w(travel:read travel:write), "upload_trip_photos", %{
+                 "request_id" => Ecto.UUID.generate(),
+                 "trip_id" => trip.id,
+                 "expected_revision" =>
+                   HamsterTravel.Mcp.Records.revision(Planning.get_trip!(trip.id)),
+                 "entity_type" => type,
+                 "entity_id" => entity.id,
+                 "photos" => [
+                   %{
+                     "file_id" => file,
+                     "download_url" => "https://files.oaiusercontent.com/#{file}",
+                     "file_name" => name
+                   }
+                 ]
+               })
+    end
+
+    {output, status} =
+      System.cmd("npm", ["test", "--", "mcp_photos.spec.cjs"],
+        cd: __DIR__,
+        stderr_to_stdout: true,
+        env: [
+          {"E2E_BASE_URL", base_url},
+          {"E2E_EMAIL", user.email},
+          {"E2E_PASSWORD", valid_user_password()},
+          {"E2E_MCP_PHOTOS_TRIP", trip.slug}
+        ]
+      )
+
+    assert status == 0, output
+    IO.write(output)
+  end
+
   test "Chromium trip workflows" do
     user = user_fixture()
     cover_trip = trip_fixture(user, %{name: "Cover E2E"})
