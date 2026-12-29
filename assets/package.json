@@ -2,6 +2,8 @@
   "dependencies": {
     "@alpinejs/collapse": "^3.17.6",
     "@alpinejs/persist": "^3.17.6",
+    "@tailwindcss/cli": "4.3.5",
+    "@tailwindcss/forms": "0.5.11",
     "@tiptap/core": "^3.35.1",
     "@tiptap/extension-image": "^3.35.1",
     "@tiptap/extension-link": "^3.35.1",
@@ -17,6 +19,7 @@
     "flatpickr": "^4.6.13",
     "live_select": "file:../deps/live_select",
     "mapbox-gl": "^3.36.1",
-    "sortablejs": "^1.15.7"
+    "sortablejs": "^1.15.7",
+    "tailwindcss": "4.3.5"
   }
 }

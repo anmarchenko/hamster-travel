@@ -50,6 +50,8 @@ config :esbuild,
 
 config :tailwind,
   version: "4.3.5",
+  version_check: false,
+  path: Path.expand("../assets/node_modules/.bin/tailwindcss", __DIR__),
   default: [
     args: ~w(
             --input=css/app.css

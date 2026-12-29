@@ -147,7 +147,7 @@ defmodule HamsterTravel.MixProject do
         "ecto.migrate --quiet",
         "test"
       ],
-      "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
+      "assets.setup": ["assets.npm.install", "esbuild.install --if-missing"],
       "assets.npm.install": ["cmd --cd assets npm install"],
       "assets.npm.update": ["cmd --cd assets npm update"],
       "assets.build": ["assets.npm.install", "tailwind default", "esbuild default"],
