@@ -1,0 +1,1135 @@
+{
+  "checked": "2026-12-30",
+  "reports": {
+    "afghanistan": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "albania": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "algeria": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "american-samoa": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-06-22"
+    },
+    "andorra": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "angola": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "anguilla": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "antigua-and-barbuda": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "argentina": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-12-08"
+    },
+    "armenia": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-05-27"
+    },
+    "aruba": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "australia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "austria": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "azerbaijan": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-06-10"
+    },
+    "bahamas": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "bahrain": {
+      "level": "avoid_nonessential",
+      "regional": false,
+      "updated": "2026-08-21"
+    },
+    "bangladesh": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "barbados": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "belarus": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-07-02"
+    },
+    "belgium": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "belize": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-17"
+    },
+    "benin": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "bermuda": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "bhutan": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "bolivia": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "bosnia-and-herzegovina": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "botswana": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "brazil": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-17"
+    },
+    "british-virgin-islands": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "brunei": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "bulgaria": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "burkina-faso": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "burundi": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-08-25"
+    },
+    "cabo-verde": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "cambodia": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "cameroon": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "cayman-islands": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "central-african-republic": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "chad": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-11-02"
+    },
+    "chile": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-14"
+    },
+    "china": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "colombia": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "comoros": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "congo-brazzaville": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-09-08"
+    },
+    "congo-kinshasa": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-11-27"
+    },
+    "cook-islands": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-14"
+    },
+    "costa-rica": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-23"
+    },
+    "cote-d-ivoire-ivory-coast": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "croatia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "cuba": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-29"
+    },
+    "curacao": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-03"
+    },
+    "cyprus": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-08-11"
+    },
+    "czechia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-25"
+    },
+    "denmark": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "djibouti": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "dominica": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "dominican-republic": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-22"
+    },
+    "ecuador": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "egypt": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "el-salvador": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-17"
+    },
+    "equatorial-guinea": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-09-08"
+    },
+    "eritrea": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "estonia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-27"
+    },
+    "eswatini": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "ethiopia": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-10-29"
+    },
+    "falkland-islands": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-06-23"
+    },
+    "fiji": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-23"
+    },
+    "finland": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "france": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-25"
+    },
+    "french-guiana": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "french-polynesia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "gabon": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "gambia-the": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-09"
+    },
+    "georgia": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-12-18"
+    },
+    "germany": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "ghana": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-01"
+    },
+    "gibraltar": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-07-15"
+    },
+    "greece": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-05"
+    },
+    "greenland": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "grenada": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "guadeloupe": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "guam": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "guatemala": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-17"
+    },
+    "guinea": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "guinea-bissau": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-03"
+    },
+    "guyana": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-26"
+    },
+    "haiti": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-06-24"
+    },
+    "honduras": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-13"
+    },
+    "hong-kong": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "hungary": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "iceland": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "india": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-24"
+    },
+    "indonesia": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "iran": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "iraq": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-07-23"
+    },
+    "ireland": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-15"
+    },
+    "israel-and-palestine": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "italy": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-22"
+    },
+    "jamaica": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "japan": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-26"
+    },
+    "jordan": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-16"
+    },
+    "kazakhstan": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-19"
+    },
+    "kenya": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-23"
+    },
+    "kiribati": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "kosovo": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-09-23"
+    },
+    "kuwait": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-08-21"
+    },
+    "kyrgyzstan": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-19"
+    },
+    "laos": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-15"
+    },
+    "latvia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "lebanon": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-18"
+    },
+    "lesotho": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "liberia": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-01"
+    },
+    "libya": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-01"
+    },
+    "liechtenstein": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "lithuania": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "luxembourg": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "macao": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-09"
+    },
+    "madagascar": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-01"
+    },
+    "malawi": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-09"
+    },
+    "malaysia": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "maldives": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-29"
+    },
+    "mali": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-09"
+    },
+    "malta": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-18"
+    },
+    "marshall-islands": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-09"
+    },
+    "martinique": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-06-03"
+    },
+    "mauritania": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-10-09"
+    },
+    "mauritius": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-03"
+    },
+    "mayotte": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "mexico": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-03"
+    },
+    "micronesia-fsm": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-14"
+    },
+    "moldova": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-05-26"
+    },
+    "monaco": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "mongolia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "montenegro": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "montserrat": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "morocco": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "mozambique": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "myanmar": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "namibia": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "nauru": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "nepal": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-07"
+    },
+    "netherlands": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "new-caledonia": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "new-zealand": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "nicaragua": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-09"
+    },
+    "niger": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "nigeria": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-12-08"
+    },
+    "niue": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "north-korea": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "north-macedonia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "northern-marianas": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "norway": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "oman": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "pakistan": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-10"
+    },
+    "palau": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "panama": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-12-21"
+    },
+    "papua-new-guinea": {
+      "level": "avoid_nonessential",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "paraguay": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-09"
+    },
+    "peru": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-22"
+    },
+    "philippines": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-29"
+    },
+    "poland": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-09-09"
+    },
+    "portugal": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "puerto-rico": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "qatar": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-09"
+    },
+    "reunion": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "romania": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "russia": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-11-19"
+    },
+    "rwanda": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-11-19"
+    },
+    "saint-barthelemy": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-06-23"
+    },
+    "saint-kitts-and-nevis": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "saint-lucia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "saint-martin": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "saint-pierre-et-miquelon": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "saint-vincent-the-grenadines": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "samoa": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-02"
+    },
+    "san-marino": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "sao-tome-and-principe": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "saudi-arabia": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-12-06"
+    },
+    "senegal": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "serbia": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-12-12"
+    },
+    "seychelles": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-06-09"
+    },
+    "sierra-leone": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-01"
+    },
+    "singapore": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "sint-maarten": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "slovakia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "slovenia": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "solomon-islands": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "somalia": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-15"
+    },
+    "south-africa": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-10"
+    },
+    "south-korea": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "south-sudan": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-11-27"
+    },
+    "spain": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-17"
+    },
+    "sri-lanka": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-14"
+    },
+    "sudan": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "suriname": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "sweden": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-08-11"
+    },
+    "switzerland": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "syria": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-07-23"
+    },
+    "taiwan": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "tajikistan": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "tanzania": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-30"
+    },
+    "thailand": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-12-09"
+    },
+    "timor-leste-east-timor": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "togo": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-13"
+    },
+    "tokelau": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "tonga": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-23"
+    },
+    "trinidad-and-tobago": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-11-26"
+    },
+    "tunisia": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-05-26"
+    },
+    "turkiye": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-09-29"
+    },
+    "turkmenistan": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "turks-and-caicos-islands": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "tuvalu": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "uganda": {
+      "level": "avoid_nonessential",
+      "regional": true,
+      "updated": "2026-12-01"
+    },
+    "ukraine": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "united-arab-emirates": {
+      "level": "caution",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "united-kingdom": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-05-26"
+    },
+    "united-states": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-27"
+    },
+    "uruguay": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-10-13"
+    },
+    "uzbekistan": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-10-14"
+    },
+    "vanuatu": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "venezuela": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-12-29"
+    },
+    "vietnam": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-12-21"
+    },
+    "virgin-islands-u-s": {
+      "level": "normal",
+      "regional": false,
+      "updated": "2026-11-13"
+    },
+    "yemen": {
+      "level": "avoid",
+      "regional": false,
+      "updated": "2026-10-13"
+    },
+    "zambia": {
+      "level": "normal",
+      "regional": true,
+      "updated": "2026-10-13"
+    },
+    "zimbabwe": {
+      "level": "caution",
+      "regional": false,
+      "updated": "2026-12-01"
+    }
+  }
+}

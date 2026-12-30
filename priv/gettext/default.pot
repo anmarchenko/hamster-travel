@@ -3257,3 +3257,359 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Declared capital"
 msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:19
+#, elixir-autogen, elixir-format
+msgid "Book navigation"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:27
+#, elixir-autogen, elixir-format
+msgid "Overview"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:27
+#, elixir-autogen, elixir-format
+msgid "Essentials"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:62
+#, elixir-autogen, elixir-format
+msgid "Next page"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:62
+#, elixir-autogen, elixir-format
+msgid "Previous page"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:103
+#, elixir-autogen, elixir-format
+msgid "When to visit"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:111
+#, elixir-autogen, elixir-format
+msgid "Driest months with a mean of 12–23 °C."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:112
+#, elixir-autogen, elixir-format
+msgid "Driest months at this station."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:121
+#, elixir-autogen, elixir-format
+msgid "Practical details"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:125
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:149
+#, elixir-autogen, elixir-format
+msgid "Daily budget"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:132
+#, elixir-autogen, elixir-format
+msgid "Traveler-reported average per person for lodging, food, local transport and sightseeing."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:184
+#, elixir-autogen, elixir-format
+msgid "Month"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:185
+#, elixir-autogen, elixir-format
+msgid "Mean °C"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:186
+#, elixir-autogen, elixir-format
+msgid "Precipitation, mm"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:211
+#, elixir-autogen, elixir-format
+msgid "Tipping"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:214
+#, elixir-autogen, elixir-format
+msgid "Restaurants generally do not expect tips."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:217
+#, elixir-autogen, elixir-format
+msgid "In Vienna, allow 5–10% for good service unless already included."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:222
+#, elixir-autogen, elixir-format
+msgid "A restaurant tip of about 10% is appreciated and optional."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:232
+#, elixir-autogen, elixir-format
+msgid "Plugs and voltage"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:258
+#, elixir-autogen, elixir-format
+msgid "Entry requirements"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:260
+#, elixir-autogen, elixir-format
+msgid "Short tourist visits on ordinary passports. Check additional entry requirements before travel."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:267
+#, elixir-autogen, elixir-format
+msgid "Russian passport"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:267
+#, elixir-autogen, elixir-format
+msgid "German passport"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:271
+#, elixir-autogen, elixir-format
+msgid "Official guidance"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:272
+#, elixir-autogen, elixir-format
+msgid "Reviewed %{date}"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:278
+#, elixir-autogen, elixir-format
+msgid "Safety"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:280
+#, elixir-autogen, elixir-format
+msgid "Travel advisory"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:290
+#, elixir-autogen, elixir-format
+msgid "Separate regional warnings apply."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:292
+#, elixir-autogen, elixir-format
+msgid "Checked %{date}"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:294
+#, elixir-autogen, elixir-format
+msgid "Check the latest guidance at the source."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:300
+#, elixir-autogen, elixir-format
+msgid "Canada’s advice by region"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:301
+#, elixir-autogen, elixir-format
+msgid "Canada’s advice for travelers"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:302
+#, elixir-autogen, elixir-format
+msgid "UK travel advice"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:307
+#, elixir-autogen, elixir-format
+msgid "Emergency numbers"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:311
+#, elixir-autogen, elixir-format
+msgid "Police"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:312
+#, elixir-autogen, elixir-format
+msgid "Fire and ambulance"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:316
+#, elixir-autogen, elixir-format
+msgid "Emergency services"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:320
+#, elixir-autogen, elixir-format
+msgid "Local emergency contacts"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:329
+#, elixir-autogen, elixir-format
+msgid "Check your route and dates with the source below."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:330
+#, elixir-autogen, elixir-format
+msgid "Returning citizen"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:331
+#, elixir-autogen, elixir-format
+msgid "Apply for a visa before traveling to Japan."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:332
+#, elixir-autogen, elixir-format
+msgid "No visa. Bring a valid passport or national ID card."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:335
+#, elixir-autogen, elixir-format
+msgid "Schengen visa usually required. Check exemptions for residence permit holders."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:338
+#, elixir-autogen, elixir-format
+msgid "Schengen visa usually required. Check restrictions on tourist entry."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:342
+#, elixir-autogen, elixir-format
+msgid "Poland does not issue tourist visas to Russian citizens. Check entry restrictions and exemptions."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:347
+#, elixir-autogen, elixir-format
+msgid "Tourist entry is restricted. Check exceptions before traveling."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:349
+#, elixir-autogen, elixir-format
+msgid "A visa is generally required."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:350
+#, elixir-autogen, elixir-format
+msgid "Visa-free for short visits. Check the stay limit."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:353
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 60 days per visit. Check the cumulative limit."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:356
+#, elixir-autogen, elixir-format
+msgid "Visa-exempt visitors need ETA-IL approval before travel."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:358
+#, elixir-autogen, elixir-format
+msgid "Visa-free with prior electronic travel authorization."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:361
+#, elixir-autogen, elixir-format
+msgid "Usually visa-free for up to six months. Flying in requires an eTA."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:364
+#, elixir-autogen, elixir-format
+msgid "Up to three months with an NZeTA and a return or onward ticket."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:366
+#, elixir-autogen, elixir-format
+msgid "Get a visa or ETA before departure."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:369
+#, elixir-autogen, elixir-format
+msgid "Eligible visitors can stay up to 90 days with an e-passport and ESTA approval."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:373
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 30 days. Check whether your border crossing requires an ETA."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:376
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to three months. Check digital arrival card requirements."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:380
+#, elixir-autogen, elixir-format
+msgid "Up to 30 days visa-free with proof of onward travel. Land and sea entry limits apply."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:385
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 30 days per visit and 90 days per year."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:387
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 90 days in six months."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:390
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 30 days per visit and 90 days per calendar year."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:393
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 30 days per visit and 90 days in 180."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:396
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to %{days} days per calendar year."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:403
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to %{days} days in %{window} days."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:407
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to %{days} days."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:409
+#, elixir-autogen, elixir-format
+msgid "Safe · normal precautions"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:412
+#, elixir-autogen, elixir-format
+msgid "Regional warnings · normal precautions elsewhere"
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:414
+#, elixir-autogen, elixir-format
+msgid "Exercise a high degree of caution."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:415
+#, elixir-autogen, elixir-format
+msgid "Avoid non-essential travel."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:416
+#, elixir-autogen, elixir-format
+msgid "Avoid all travel."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/plug.ex:76
+#, elixir-autogen, elixir-format
+msgid "Type %{types}"
+msgstr ""

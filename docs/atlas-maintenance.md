@@ -32,6 +32,124 @@ predating GDP prints a coverage notice. Partial sources, country coverage change
 or missing profiles fail the audit. Investigate failures before publishing.
 Use only completed runs as history.
 
+## Essentials
+
+When the checkout includes `priv/atlas/essentials.json`, run this second check
+each week and keep its output in the same review directory.
+
+```bash
+python3 scripts/check-essentials.py > "$review_dir/essentials.jsonl"
+```
+
+The script compares published records, without changing them. Exit 1 with rows
+means review the differences. A download or decoding error means the check is
+incomplete. Keep the last reviewed facts and report the gap. A clean comparison
+still requires the visa review below. For an offline replay, use `--from-dir`
+with files named as in the script's SOURCES table. The weekly check needs fresh
+downloads. Track new coverage in the ten-country rotation.
+
+### Weekly travel advisories
+
+Use the [Canadian directory](https://data.international.gc.ca/travel-voyage/index-alpha-eng.json)
+for destination identifiers only. Verify changes in coverage, joint destinations
+and territorial boundaries against the [official risk table](https://travel.gc.ca/travelling/advisories).
+Stage a fresh candidate in the review directory every Sunday.
+
+```bash
+python3 -m unittest discover -s test/scripts
+python3 scripts/update_advisories.py "$review_dir/advisories.json"
+git diff --no-index priv/atlas/advisories.json "$review_dir/advisories.json"
+```
+
+A diff exits with status 1 when the candidate changed. Confirm every change to
+risk level or regional coverage on the corresponding destination page under
+**Risk level**, including any lifted warning. Spot-check an ordinary destination,
+a regional warning and an avoid-travel entry. The source update date belongs to
+each destination. The UTC check date records when the complete table was fetched.
+After review, copy the candidate over `priv/atlas/advisories.json` and include
+the new check date in the weekly release even if every risk level stayed the same.
+
+On download failure, missing destinations, changed labels or date discrepancies,
+retry and investigate before publishing. Retain the previous file and report
+any unresolved failure. The book displays a source link alone for unmapped
+destinations and checks more than seven days old. Only a verified normal level
+without a regional warning qualifies for the Safe label.
+
+### Weekly entry requirements
+
+Review the two ordinary passports in `priv/atlas/visas.json` independently.
+Check the German Foreign Office directory and entry guidance with
+
+```bash
+python3 scripts/check-visas.py "$review_dir/visas.json"
+```
+
+Append `--previous "$previous_visa_report"` after the first complete run.
+The helper checks the destination IDs and compares the text of the entry and
+current notices sections against the last report. Read every flagged page,
+including pages with missing sections. A changed rule, a new ID or an edit
+to the source needs human review. Keep the report outside the repository.
+An interrupted run creates no new baseline. A blocked request requires
+manual verification before renewing any affected guidance.
+
+- For Germany, review the [Foreign Office](https://www.auswaertiges-amt.de/de/reiseundsicherheit/reise-und-sicherheitshinweise)
+  under Einreise und Zoll. Each `office` value is the official numeric page ID.
+  Check [EU free movement](https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm)
+  separately. Check the [US Visa Waiver Program](https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html)
+  and local electronic authorizations, including travel by air and transit.
+- For Russia, open the [Russian consular department table](https://www.kdmid.ru/info-for-traveling-abroad/reference-information-for-traveling-abroad/list-of-countries-with-simplified-entry/)
+  every week and read the **Общегражданский паспорт** column, merged cells
+  and footnotes. Check the publication date and direction of travel. Use the
+  browser if a direct download is blocked. Confirm exceptions against the
+  receiving authority. For example, [Türkiye](https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa)
+  gives a 60-day individual limit for Russian tourists. Check restrictions in
+  [Poland](https://www.gov.pl/web/diplomacy/deputy-minister-marcin-bosacki-at-fac-meeting-in-Luxembourg),
+  [Finland](https://um.fi/current-affairs/-/asset_publisher/gc654PySnjTX/content/id/132113146),
+  [Norway](https://www.regjeringen.no/en/whats-new/restricting-the-possibilities-of-entry-for-russian-citizens/id3040398/),
+  the Baltic states and Czechia, including residence permit exceptions.
+- For both, check [Japan MOFA exemptions and footnotes](https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html),
+  [Japan MOFA for Russian citizens](https://www.mofa.go.jp/j_info/visit/visa/short/russia.html),
+  [Schengen membership](https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en)
+  and [the Commission's visa policy](https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en).
+  Check suspensions, registration, biometric conditions, single stays and
+  cumulative limits for short tourist visits. Keep unresolved rules absent.
+  Only advance the passport's UTC date in `@reviewed` in
+  `lib/hamster_travel/geo/tourist_visas.ex` after confirming all its retained
+  rules. Update both translations and source links with changed conditions.
+  The guide falls back to the source after seven days.
+- Check emergency numbers against [EU 112](https://digital-strategy.ec.europa.eu/en/policies/112),
+  [UK 999 and 112](https://www.gov.uk/guidance/999-and-112-the-uks-national-emergency-numbers)
+  and the destination's Getting help page in [FCDO advice](https://www.gov.uk/foreign-travel-advice).
+  Cross-check new numbers with local authorities. Preserve separate fire, ambulance
+  and police services, geographic limits and leading zeros.
+
+### Source changes and country rotation
+
+- Climate uses [WMO 1991–2020 normals via NOAA NCEI](https://www.ncei.noaa.gov/products/wmo-climate-normals),
+  accession 0253808, version 6.6. Check a new archive version before changing
+  VERSION. Match country, station name and station ID in both min24 TAVG and
+  PRCP files. Check coordinates, place and all twelve months. Use Celsius and
+  millimetres of total precipitation, including snow water equivalent. A null
+  place uses the localized first capital. Keep the station's name for other
+  locations. The reader selects up to three driest months with a mean of
+  12–23 °C or the driest months if none qualify.
+- Power entries store the [WorldStandards row name](https://www.worldstandards.eu/electricity/plug-voltage-by-country/),
+  common plug types, nominal household voltage and frequency. Check the
+  [country comparison table](https://en.wikipedia.org/wiki/Mains_electricity_by_country)
+  for discrepancies and resolve them with the local utility or standards body.
+  Check regional exceptions, multiple frequencies and supplies. Withhold
+  conflicting data. Preserve any qualifiers when reviewing changed rows.
+- Review traveler-reported daily averages at least monthly for
+  [Japan](https://www.budgetyourtrip.com/japan), [Austria](https://www.budgetyourtrip.com/austria)
+  and [Poland](https://www.budgetyourtrip.com/poland). Compare the same expense
+  categories per person in local currency, check sample size and flag anomalies.
+  Advance `@budget_reviewed` only after all published amounts are verified.
+  Estimates expire after 90 days. Check tipping separately with
+  [JNTO](https://www.japan.travel/en/gastronomy-tourism/faq/),
+  [Vienna Tourist Board](https://www.wien.info/en/travel-info/tourist-info/money-needs-352200)
+  and [Poland Travel](https://herway.poland.travel/travel-tips-for-poland/).
+  Keep city guidance local and update both languages.
+
 ## Review the findings
 
 Each row contains ISO code, field, atlas value, comparison value, source, status

@@ -3,7 +3,7 @@ defmodule HamsterTravelWeb.AtlasLive do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.{Geo, Planning}
-  alias HamsterTravelWeb.AtlasLive.Cover
+  alias HamsterTravelWeb.AtlasLive.{Cover, Reader}
 
   @featured_count 8
 
@@ -26,7 +26,12 @@ defmodule HamsterTravelWeb.AtlasLive do
       |> Enum.map(&book(&1, labels))
       |> Enum.sort_by(& &1.title)
 
-    {:ok, assign(socket, active_nav: atlas_nav_item(), continents: continents, books: books)}
+    {:ok,
+     assign(socket,
+       active_nav: atlas_nav_item(),
+       continents: continents,
+       books: books
+     )}
   end
 
   @impl true
@@ -35,7 +40,9 @@ defmodule HamsterTravelWeb.AtlasLive do
     continent = text_param(params["continent"])
     filters = query_params(q: q, continent: continent)
     books = filter_books(socket.assigns.books, q, continent)
-    socket = assign(socket, filters: filters, q: q, continent: continent)
+
+    socket =
+      assign(socket, filters: filters, q: q, continent: continent, requested_page: params["page"])
 
     case socket.assigns.live_action do
       :index -> library(socket, books)
@@ -111,8 +118,19 @@ defmodule HamsterTravelWeb.AtlasLive do
         home = socket.assigns.current_user.home_city
         differences = Geo.time_differences(profile, home, instant)
 
+        essentials = Geo.travel_essentials(iso)
+
+        pages =
+          if essentials.climate, do: ~w(overview planning arrival), else: ~w(overview arrival)
+
+        requested = socket.assigns.requested_page
+        page = if requested in pages, do: requested, else: "overview"
+
         {:noreply,
          assign(socket,
+           pages: pages,
+           page: page,
+           essentials: essentials,
            page_title: book.title,
            book: book,
            back: back,

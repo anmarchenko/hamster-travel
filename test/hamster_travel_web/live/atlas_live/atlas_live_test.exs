@@ -7,8 +7,99 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
   import HamsterTravel.PlanningFixtures
 
   alias HamsterTravel.{Geo, Planning}
+  alias HamsterTravel.Geo.TouristVisas
   alias HamsterTravel.Planning.Trip
-  alias HamsterTravelWeb.AtlasLive.Cover
+  alias HamsterTravelWeb.AtlasLive.{Cover, Reader}
+  alias HamsterTravelWeb.AtlasLive.Plug, as: PlugDiagram
+  alias HamsterTravelWeb.Cldr
+
+  test "daily budget shows the preferred currency and preserves the original amount on conversion" do
+    essentials = Geo.travel_essentials("AT")
+    book = %{title: "Austria", country: %{iso: "AT"}, cover: Cover.scene("AT")}
+    original = Cldr.format_money(100, :EUR)
+
+    for currency <- ["USD", "EUR", "JPY"] do
+      html =
+        render_component(&Reader.planning/1,
+          book: book,
+          essentials: %{essentials | budget: {Money.new!(:EUR, 100), "austria"}},
+          display_currency: currency
+        )
+
+      budget = html |> Floki.parse_fragment!() |> Floki.find("#atlas-budget .atlas-highlight")
+
+      if currency == "USD" do
+        assert Floki.text(budget, deep: false) |> String.trim() == Cldr.format_money(110, :USD)
+        assert Floki.text(Floki.find(budget, ".hidden")) |> String.trim() == original
+      else
+        # Test rates omit JPY, so that selection exercises the missing-rate fallback.
+        assert Floki.text(budget) |> String.trim() == original
+        assert Floki.find(budget, ".hidden") == []
+      end
+    end
+  end
+
+  test "all fifteen plug diagrams have distinct pin layouts and captions" do
+    drawings =
+      for letter <- ?A..?O do
+        type = <<letter>>
+        html = render_component(&PlugDiagram.diagram/1, type: type) |> Floki.parse_fragment!()
+        assert Floki.text(Floki.find(html, "figcaption")) == "Type " <> type
+        Floki.find(html, "svg") |> Floki.raw_html()
+      end
+
+    assert length(Enum.uniq(drawings)) == 15
+  end
+
+  test "only confirmed normal precautions without regional warnings show Safe" do
+    for {level, regional, expected} <- [
+          {"normal", false, "Safe · normal precautions"},
+          {"normal", true, "Regional warnings"},
+          {"caution", true, "Exercise a high degree of caution."},
+          {"avoid_nonessential", false, "Avoid non-essential travel."},
+          {"avoid", false, "Avoid all travel."},
+          {nil, false, "Check the latest guidance"}
+        ] do
+      report = if level, do: %{level: level, regional?: regional, checked: ~D[2026-12-30]}
+
+      html =
+        render_component(&Reader.arrival/1,
+          book: %{title: "Japan", country: %{iso: "JP"}, cover: Cover.scene("JP")},
+          essentials: %{Geo.travel_essentials("JP") | advisory: report}
+        )
+
+      advice = html |> Floki.parse_fragment!() |> Floki.find("#atlas-advice") |> Floki.text()
+      assert advice =~ expected
+      assert advice =~ "Safe" == (level == "normal" and not regional)
+      assert advice =~ "Canada’s advice by region" == regional
+      assert advice =~ "2026-12-30" == is_map(report)
+    end
+  end
+
+  test "every reviewed rule renders with the right passport and its source" do
+    entries = File.read!("priv/atlas/visas.json") |> Jason.decode!()
+
+    for iso <- Map.keys(entries) do
+      visas =
+        for code <- ~w(RU DE) do
+          TouristVisas.for_country(iso, TouristVisas.reviewed(code))
+          |> Enum.find(&(&1.passport == code))
+        end
+
+      essentials = %{Geo.travel_essentials(iso) | visas: visas}
+
+      html =
+        render_component(&Reader.arrival/1,
+          book: %{title: iso, country: %{iso: iso}, cover: Cover.scene(iso)},
+          essentials: essentials
+        )
+
+      for visa <- visas do
+        assert html =~ "atlas-visa-#{visa.passport}"
+        if visa.rule != "home", do: assert(html =~ visa.source)
+      end
+    end
+  end
 
   test "requires a login for both the shelves and a guide", %{conn: conn} do
     for path <- [~p"/atlas", ~p"/atlas/DE"] do
@@ -270,8 +361,70 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
              )
 
       assert has_element?(view, ".atlas-navigation a[href='/atlas/JO'][target='_blank']")
-      refute has_element?(view, "a[href^='/atlas/']:not([target='_blank'])")
+
+      refute has_element?(
+               view,
+               "a[href^='/atlas/']:not([data-phx-link='patch']):not([target='_blank'])"
+             )
+
       assert has_element?(view, ".atlas-navigation a[href='/atlas#book-JP']")
+    end
+
+    test "bookmarks preserve the search and show both passports on arrival", %{conn: conn} do
+      {:ok, view, _} = live(log_in_user(conn, user_fixture()), ~p"/atlas/JP?q=jap&page=invalid")
+
+      assert has_element?(view, "#reader-top button[disabled][aria-label='Previous page']")
+
+      for edge <- ["top", "bottom"] do
+        assert has_element?(view, "#reader-#{edge} .atlas-tab[title='Overview'] .hero-globe-alt")
+        assert has_element?(view, "#reader-#{edge} .atlas-tab[title='Essentials'] svg")
+      end
+
+      assert has_element?(view, "#reader-bottom .atlas-tab[aria-current][aria-label='Overview']")
+      view |> element("#reader-top [data-step=next]") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap&page=planning")
+      assert has_element?(view, "#reader-top .atlas-tab[aria-current][aria-label='Essentials']")
+      assert has_element?(view, "#atlas-power", "100 V")
+      assert has_element?(view, "#atlas-power figcaption", "Type A")
+      assert has_element?(view, "#atlas-power figcaption", "Type B")
+      assert length(Floki.find(Floki.parse_document!(render(view)), "#atlas-power svg")) == 2
+      assert has_element?(view, ".atlas-highlight", "Apr · May · Nov")
+
+      assert length(Floki.find(Floki.parse_document!(render(view)), ".atlas-weather tbody tr")) ==
+               12
+
+      view |> element("#reader-bottom [data-step=next]") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap&page=arrival")
+
+      assert has_element?(
+               view,
+               "#atlas-advice a[href='https://travel.gc.ca/destinations/japan#risk']"
+             )
+
+      assert has_element?(view, "#atlas-emergency", "119")
+      assert has_element?(view, "#reader-bottom button[disabled][aria-label='Next page']")
+      assert has_element?(view, "#atlas-visa-RU", "Russian passport")
+      assert has_element?(view, "#atlas-visa-DE", "German passport")
+      assert has_element?(view, "#atlas-visa-RU a[href='/atlas/RU'][target='_blank']")
+      assert has_element?(view, "#atlas-visa-DE a[href='/atlas/DE'][target='_blank']")
+      assert has_element?(view, "#atlas-visa-RU a[href$='russia.html']")
+      assert has_element?(view, "#atlas-visa-DE a[href$='novisa.html']")
+      view |> element("#reader-bottom .atlas-tab[aria-label='Overview']") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap")
+      assert has_element?(view, ".atlas-navigation a[href='/atlas?q=jap#book-JP']")
+      view |> element("#reader-top .atlas-tab[aria-label='Essentials']") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap&page=planning")
+      view |> element("#reader-top [data-step=prev]") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap")
+    end
+
+    test "guides without station data skip the climate page", %{conn: conn} do
+      {:ok, view, _} = live(log_in_user(conn, user_fixture()), ~p"/atlas/VA")
+      view |> element("#reader-bottom .atlas-tab[aria-label='Essentials']") |> render_click()
+      assert_patch(view, "/atlas/VA?page=arrival")
+      refute has_element?(view, ".atlas-weather")
+      assert has_element?(view, "#atlas-advice a")
+      assert has_element?(view, "#reader-top .atlas-folio", "2 / 2")
     end
 
     test "shows the role of each city in the guide", %{conn: conn} do

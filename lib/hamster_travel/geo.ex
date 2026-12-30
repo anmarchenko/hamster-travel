@@ -7,7 +7,16 @@ defmodule HamsterTravel.Geo do
 
   import Ecto.Query, warn: false
 
-  alias HamsterTravel.Geo.{Capitals, City, Country, CountryProfile, Gdp, Region}
+  alias HamsterTravel.Geo.{
+    Capitals,
+    City,
+    Country,
+    CountryProfile,
+    Essentials,
+    Gdp,
+    Region
+  }
+
   alias HamsterTravel.Repo
 
   @doc """
@@ -22,6 +31,9 @@ defmodule HamsterTravel.Geo do
   def list_countries do
     Repo.all(Country)
   end
+
+  @spec travel_essentials(String.t()) :: map()
+  def travel_essentials(iso), do: Essentials.for_country(iso, Date.utc_today())
 
   @spec country_profile(Country.t(), DateTime.t()) :: CountryProfile.t()
   def country_profile(%Country{iso: iso}, instant \\ DateTime.utc_now()) do
