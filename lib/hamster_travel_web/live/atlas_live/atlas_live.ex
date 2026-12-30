@@ -3,7 +3,7 @@ defmodule HamsterTravelWeb.AtlasLive do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.{Geo, Planning}
-  alias HamsterTravelWeb.AtlasLive.{Cover, Reader}
+  alias HamsterTravelWeb.AtlasLive.{Cover, Discovery, Reader}
 
   @featured_count 8
 
@@ -120,8 +120,7 @@ defmodule HamsterTravelWeb.AtlasLive do
 
         essentials = Geo.travel_essentials(iso)
 
-        pages =
-          if essentials.climate, do: ~w(overview planning arrival), else: ~w(overview arrival)
+        pages = guide_pages(iso, essentials)
 
         requested = socket.assigns.requested_page
         page = if requested in pages, do: requested, else: "overview"
@@ -148,6 +147,11 @@ defmodule HamsterTravelWeb.AtlasLive do
              profile.official_languages |> Enum.map(&language_name/1) |> Enum.reject(&is_nil/1)
          )}
     end
+  end
+
+  defp guide_pages(iso, essentials) do
+    pages = if essentials.climate, do: ~w(overview planning arrival), else: ~w(overview arrival)
+    pages ++ Discovery.pages(iso)
   end
 
   defp capital_rows(_, []), do: []

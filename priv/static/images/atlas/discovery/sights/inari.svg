@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round">
+  <defs>
+    <g id="gate">
+      <path fill="#612c22" d="M-39-55H-31L-33 0H-42ZM39-55H31L33 0H42Z"/>
+      <path fill="#d34223" d="M-38-55H-32L-34 0H-41ZM38-55H32L34 0H41Z"/>
+      <path stroke="#f67538" d="M-37-54L-40-7M33-54L35-7"/>
+      <path fill="#2b3030" d="M-42 0V-8H-33V0ZM42 0V-8H33V0Z"/>
+      <path fill="#96271e" d="M-44-44H44V-38H-44ZM-47-58Q0-54 47-58V-51Q0-48-47-51Z"/>
+      <path fill="#e84b24" d="M-44-44H44V-40H-44ZM-47-58Q0-54 47-58V-53Q0-50-47-53ZM-4-55H4V-42H-4Z"/>
+      <path fill="#253238" d="M-52-63Q0-57 52-63L48-57Q0-52-48-57Z"/>
+    </g>
+  </defs>
+  <path fill="#78915a" d="M2 62L7 28 21 17 42 21 57 7 87 13 112 22 119 61 80 74 35 74Z"/>
+  <path fill="#1e5042" d="M5 52L11 38 16 42 23 25 53 33 76 24 99 30 110 47 115 63 94 74H21L3 63Z"/>
+  <path fill="#3c372d" d="M16 20H103L94 78H23Z"/>
+  <path fill="#b9a489" d="M23 79L57 49H63L99 79Z"/>
+  <path fill="#f3d9aa" d="M36 72H84L92 78H47ZM45 64H75L81 68H51ZM52 57H68L71 60H55ZM56 52H64L66 54H58Z"/>
+  <path fill="#829749" d="M53 40H68V48L58 52 53 49Z"/>
+  <g transform="translate(60 0)">
+    <use href="#gate" transform="translate(0 51) scale(.12)"/>
+    <use href="#gate" transform="translate(0 53) scale(.19)"/>
+    <use href="#gate" transform="translate(0 55) scale(.27)"/>
+    <use href="#gate" transform="translate(0 58) scale(.37)"/>
+    <use href="#gate" transform="translate(0 62) scale(.49)"/>
+    <use href="#gate" transform="translate(0 66) scale(.63)"/>
+    <use href="#gate" transform="translate(0 71) scale(.80)"/>
+    <use href="#gate" transform="translate(0 78) scale(1.1)"/>
+  </g>
+</svg>

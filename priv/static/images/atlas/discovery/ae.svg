@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Arabian oryx -->
+  <g transform="translate(710 484) scale(1.22)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="68" cy="56" r="36" fill="#efb659"/>
+    <path d="M1 97Q36 77 65 86T135 86L100 99 33 103Z" fill="#da944a"/>
+    <path d="M8 99Q55 98 67 88L110 97 48 101Z" fill="#ab6236"/>
+    <path d="M36 53Q25 56 26 74L22 81M23 77L20 85" stroke="#24383a" stroke-width="2" fill="none"/>
+    <path d="M46 63L38 78 53 94H57L46 78 57 65ZM80 67L91 92H95L90 67Z" fill="#92644a"/>
+    <path d="M29 64Q31 44 54 46L78 47 99 32 107 38 95 69 83 75 58 70 42 70Z" fill="#fffae9"/>
+    <path d="M32 64L43 62 36 78 34 93H30L30 77ZM77 69L85 68 81 93H77Z" fill="#bb8654"/>
+    <path d="M79 73L83 72 81 94 76 94ZM30 79L35 75 34 93H29ZM97 35L89 30 88 34 98 40Z" fill="#413735"/>
+    <path d="M101 35L47 4M105 34L56 1" stroke="#24383a" stroke-width="1.9" fill="none"/>
+    <path d="M97 39L100 33 109 33 118 48 114 51 98 46Z" fill="#fff1cc"/>
+    <path d="M100 37L105 35 112 46 109 46ZM112 45L118 46 119 51 113 51Z" fill="#24383a"/>
+    <circle cx="105" cy="39" r="2" fill="#fff1cc"/>
+    <circle cx="105" cy="39" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

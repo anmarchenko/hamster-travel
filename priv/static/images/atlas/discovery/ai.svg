@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Zenaida dove -->
+  <g transform="translate(688 286) scale(1.32)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 64Q31 60 38 81Q20 83 7 64M51 94Q73 70 94 80Q74 99 51 94M97 78Q99 54 122 51Q118 77 97 78" fill="#28604d"/>
+    <path d="M9 96Q64 94 110 69" stroke="#714631" stroke-width="3" fill="none"/>
+    <path d="M70 73L76 85 84 85M83 69L86 82 92 81" stroke="#b36045" stroke-width="2" fill="none"/>
+    <path d="M3 73L52 50 66 67 8 86Z" fill="#4a5258"/>
+    <path d="M8 85L19 79 21 83 8 87Z" fill="#fff1cc"/>
+    <path d="M29 69Q53 44 73 42Q80 41 84 30Q87 12 103 20Q113 23 105 36Q107 65 86 74Q76 80 49 71Z" fill="#b87762"/>
+    <path d="M80 38Q85 10 103 20L109 28 99 25 90 35Z" fill="#896b65"/>
+    <path d="M25 67Q71 25 87 49Q72 74 25 67Z" fill="#716260"/>
+    <path d="M27 67L64 57 57 63 75 59Q62 71 27 67Z" fill="#453f48"/>
+    <path d="M41 65L51 62 54 65Z" fill="#e8dfc7"/>
+    <path d="M106 27L121 34 105 32ZM85 35L94 38 85 39Z" fill="#24383a"/>
+    <circle cx="56" cy="54" r="2" fill="#24383a"/>
+    <circle cx="63" cy="51" r="2" fill="#24383a"/>
+    <circle cx="72" cy="54" r="2" fill="#24383a"/>
+    <circle cx="99" cy="26" r="2" fill="#fff1cc"/>
+    <circle cx="99" cy="26" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

@@ -1,0 +1,160 @@
+iso,id,kind,en,ru,label_x,label_y,align,art
+JP,1850147,capital,Tokyo,Токио,580,412,start,
+JP,1853909,city,Osaka,Осака,395,509,end,
+JP,1856057,city,Nagoya,Нагоя,449,478,start,
+JP,2128295,city,Sapporo,Саппоро,511,119,end,
+JP,1863967,city,Fukuoka,Фукуока,217,450,end,
+JP,2111149,city,Sendai,Сендай,598,306,start,
+JP,2130188,city,Hakodate,Хакодате,483,184,end,
+JP,1860827,city,Kagoshima,Кагосима,249,575,end,
+JP,1856035,city,Naha,Наха,733,567,end,
+JP,12626196,park,Daisetsuzan,Дайсэцудзан,685,148,start,
+JP,1855392,park,Nikkō,Никко,600,347,start,
+JP,1864972,peak,Mount Aso,Асо,274,525,start,
+JP,1864094,peak,Mount Fuji,Фудзи,565,576,middle,fuji
+JP,8030107,sight,Tokyo Tower,Токийская башня,755,391,middle,tokyo
+JP,7116992,sight,Golden Pavilion,Золотой павильон,411,610,middle,kinkaku
+JP,6324543,sight,Himeji Castle,Замок Химэдзи,312,337,middle,himeji
+JP,11978837,sight,Itsukushima Shrine,Святилище Ицукусима,137,401,middle,itsukushima
+JP,12097384,sight,Jigokudani,Дзигокудани,356,158,middle,monkeys
+AT,2761369,capital,Vienna,Вена,786,226,start,
+AT,2778067,city,Graz,Грац,690,410,start,
+AT,2772400,city,Linz,Линц,532,195,end,
+AT,2766824,city,Salzburg,Зальцбург,402,254,end,
+AT,2775220,city,Innsbruck,Инсбрук,204,339,end,
+AT,2774326,city,Klagenfurt,Клагенфурт,590,506,start,
+AT,2762372,city,Villach,Филлах,479,527,end,
+AT,2781503,city,Bregenz,Брегенц,97,288,start,
+AT,7932506,park,Hohe Tauern,Высокий Тауэрн,321,468,end,
+AT,6354998,sight,Schönbrunn Palace,Дворец Шёнбрунн,746,189,middle,schonbrunn
+AT,6324597,sight,Hohensalzburg,Хоэнзальцбург,351,192,middle,salzburg
+AT,2776943,city,Hallstatt,Гальштат,555,331,middle,hallstatt
+AT,2777697,peak,Grossglockner,Гросглокнер,320,584,middle,grossglockner
+AT,6949522,sight,Golden Roof,Золотая крыша,257,318,middle,innsbruck
+AT,7536060,sight,Melk Abbey,Аббатство Мельк,564,126,middle,melk
+IS,3413829,capital,Reykjavík,Рейкьявик,214,474,end,
+IS,2633274,city,Akureyri,Акюрейри,503,170,end,
+IS,3413604,city,Selfoss,Сельфосс,314,498,end,
+IS,3415667,city,Ísafjörður,Исафьордюр,201,114,end,
+IS,2632132,city,Egilsstaðir,Эйильсстадир,773,242,start,
+IS,2630299,city,Höfn,Хёбн,752,421,start,
+IS,2625252,city,Vík,Вик,517,562,start,
+IS,3412645,park,Þingvellir,Тингведлир,311,391,end,
+IS,2630594,peak,Hekla,Гекла,445,464,start,
+IS,3415417,sight,Kirkjufell,Киркьюфетль,116,288,middle,kirkjufell
+IS,6935416,sight,Hallgrímskirkja,Хадльгримскиркья,122,426,middle,church
+IS,3416804,sight,Gullfoss,Гюдльфосс,380,343,middle,gullfoss
+IS,6945136,sight,Jökulsárlón,Йёкюльсаурлоун,763,513,middle,lagoon
+IS,2626883,sight,Skógafoss,Скоугафосс,356,610,middle,skogafoss
+IS,2628092,sight,Lake Mývatn,Озеро Миватн,646,207,middle,myvatn
+AD,3041563,capital,Andorra la Vella,Андорра-ла-Велья,303,408,end,
+AD,3040686,city,Encamp,Энкам,464,350,start,
+AD,3040132,city,La Massana,Ла-Масана,303,328,end,
+AD,3039163,city,Sant Julià de Lòria,Сан-Жулиа-де-Лория,293,523,start,
+AD,3039678,city,Ordino,Ордино,373,260,start,
+AD,3039604,city,Pas de la Casa,Пас-де-ла-Каса,720,344,start,
+AD,3040959,peak,Coma Pedrosa,Кома-Педроса,179,198,end,
+AD,3039166,sight,Sant Joan de Caselles,Сант-Жоан-де-Казельес,639,165,middle,caselles
+AD,12110474,sight,Madriu Valley,Долина Мадриу,662,522,middle,madriu
+AE,292968,capital,Abu Dhabi,Абу-Даби,449,347,end,
+AE,292223,city,Dubai,Дубай,648,241,start,
+AE,292672,city,Sharjah,Шарджа,692,170,start,
+AE,291074,city,Ras Al Khaimah,Рас-эль-Хайма,674,100,end,
+AE,292878,city,Fujairah,Фуджейра,784,223,start,
+AE,288172,peak,Jebel Hafeet,Джебель-Хафит,704,397,start,
+AE,11048854,city,Ghayathi,Гаяти,245,424,end,
+AE,6949499,sight,Burj Khalifa,Бурдж-Халифа,493,128,middle,khalifa
+AE,8057208,sight,Grand Mosque,Мечеть шейха Зайда,524,497,middle,zayed
+AE,8594741,sight,Burj Al Arab,Бурдж-эль-Араб,430,239,middle,burj-al-arab
+AE,11777660,sight,Louvre Abu Dhabi,Лувр Абу-Даби,283,306,middle,louvre-abudhabi
+AE,,sight,Al Ain Oasis,Оазис Эль-Айн,809,349,middle,al-ain
+AF,1138958,capital,Kabul,Кабул,570,270,start,
+AF,1140026,city,Herat,Герат,191,312,end,
+AF,1138336,city,Kandahar,Кандагар,391,473,start,
+AF,1133616,city,Mazar-i-Sharif,Мазари-Шариф,419,143,end,
+AF,1139715,city,Jalalabad,Джелалабад,632,317,start,
+AF,1135689,city,Kunduz,Кундуз,539,143,start,
+AF,1141269,city,Ghazni,Газни,528,363,start,
+AF,1134720,city,Lashkar Gah,Лашкаргах,285,477,end,
+AF,1131657,peak,Noshaq,Ношак,685,149,start,
+AF,12110451,sight,Bamiyan Valley,Бамианская долина,486,122,middle,bamiyan
+AF,12110450,sight,Minaret of Jam,Джамский минарет,269,261,middle,jam
+AF,1148766,park,Band-e Amir,Банде-Амир,357,408,middle,band-amir
+AG,3576022,capital,St John’s,Сент-Джонс,410,445,end,
+AG,3576311,city,Codrington,Кодрингтон,549,111,start,
+AG,3576397,city,All Saints,Олл-Сейнтс,564,500,start,
+AG,3576363,peak,Mount Obama,Гора Обама,412,538,end,
+AG,3575967,sight,Nelson’s Dockyard,Верфь Нельсона,619,606,middle,nelsons-dockyard
+AG,,sight,Devil’s Bridge,Мост Дьявола,731,428,middle,devils-bridge
+AG,,sight,Frigate Bird Sanctuary,Заповедник фрегатов,333,185,middle,frigate
+AI,3573374,capital,The Valley,Валли,490,352,start,
+AI,3573496,city,Blowing Point,Блоуинг-Пойнт,366,470,start,
+AI,3573473,city,East End,Ист-Энд,620,300,start,
+AI,3573407,city,Sandy Ground,Сэнди-Граунд,320,325,end,
+AI,3573456,city,Island Harbour,Айленд-Харбор,607,211,start,
+AI,3573364,city,West End,Уэст-Энд,241,477,start,
+AI,,sight,Shoal Bay East,Шол-Бей-Ист,444,152,middle,shoal-bay
+AI,,sight,Anguilla Arch,Арка Ангильи,108,392,middle,anguilla-arch
+AL,3183875,capital,Tirana,Тирана,437,279,start,
+AL,3185728,city,Durrës,Дуррес,323,314,end,
+AL,3183719,city,Vlorë,Влёра,322,450,end,
+AL,783263,city,Elbasan,Эльбасан,483,347,start,
+AL,3184081,city,Shkodër,Шкодер,341,154,end,
+AL,782756,city,Korçë,Корча,571,442,start,
+AL,363243,city,Sarandë,Саранда,397,552,end,
+AL,833555,peak,Korab,Кораб,539,194,start,
+AL,11287744,park,Llogara,Логара,338,499,end,
+AL,3186084,city,Berat,Берат,240,409,middle,berat
+AL,783148,city,Gjirokastër,Гирокастра,618,553,middle,gjirokaster
+AL,363394,sight,Butrint,Бутринт,271,608,middle,butrint
+AL,3183884,sight,Theth Valley,Долина Тет,573,146,middle,theth
+AM,616052,capital,Yerevan,Ереван,337,322,end,
+AM,616635,city,Gyumri,Гюмри,236,152,end,
+AM,616530,city,Vanadzor,Ванадзор,360,137,end,
+AM,174895,city,Goris,Горис,708,429,start,
+AM,174875,city,Kapan,Капан,720,515,start,
+AM,616752,city,Dilijan,Дилижан,430,141,start,
+AM,616943,peak,Aragats,Арагац,286,247,end,
+AM,7649120,sight,Khor Virap,Хор Вирап,275,477,middle,khor-virap
+AM,11336259,sight,Temple of Garni,Храм Гарни,457,507,middle,garni
+AM,13431438,sight,Geghard Monastery,Гегард,634,256,middle,geghard
+AM,11328425,sight,Tatev Monastery,Татев,532,597,middle,tatev
+AM,11343058,sight,Sevanavank,Севанаванк,568,127,middle,sevan
+AO,2240449,capital,Luanda,Луанда,250,238,end,
+AO,2243271,city,Cabinda,Кабинда,207,144,end,
+AO,3347762,city,Lubango,Лубанго,339,494,start,
+AO,3348313,city,Huambo,Уамбо,431,405,start,
+AO,3351663,city,Benguela,Бенгела,265,396,end,
+AO,3347719,city,Luena,Луэна,514,371,end,
+AO,2239862,city,Malanje,Маланже,448,238,start,
+AO,3348212,park,Iona,Иона,219,550,end,
+AO,876612,park,Cameia,Камея,653,368,start,
+AO,2242996,sight,Kalandula Falls,Водопад Каландула,494,153,middle,kalandula
+AO,9167350,sight,Serra da Leba Pass,Перевал Серра-да-Леба,138,518,middle,leba
+AO,2239063,sight,Pungo Andongo,Пунго-Андонго,267,358,middle,pungo
+AR,3435910,capital,Buenos Aires,Буэнос-Айрес,598,273,start,
+AR,3860259,city,Córdoba,Кордова,447,189,end,
+AR,3838583,city,Rosario,Росарио,537,210,start,
+AR,3430863,city,Mar del Plata,Мар-дель-Плата,578,337,start,
+AR,3838233,city,Salta,Сальта,474,111,start,
+AR,3844421,city,Mendoza,Мендоса,376,269,end,
+AR,3833367,city,Ushuaia,Ушуая,462,601,start,
+AR,3843123,city,Neuquén,Неукен,437,343,start,
+AR,3843470,park,Nahuel Huapi,Науэль-Уапи,326,374,end,
+AR,3433488,sight,Iguazú Falls,Водопады Игуасу,694,133,middle,iguazu
+AR,,sight,Perito Moreno Glacier,Ледник Перито-Морено,283,600,middle,perito-moreno
+AR,6285783,sight,The Obelisk,Обелиск,708,239,middle,obelisco
+AR,,sight,Caminito,Каминито,800,375,middle,caminito
+AR,,peak,Fitz Roy,Фицрой,179,502,middle,fitz-roy
+AR,3866949,peak,Aconcagua,Аконкагуа,167,281,middle,aconcagua
+AR,,sight,Seven Colours,Семь цветов,299,200,middle,purmamarca
+AR,3833273,sight,Península Valdés,Полуостров Вальдес,595,474,middle,valdes
+AS,5881576,capital,Pago Pago,Паго-Паго,415,272,end,
+AS,5881192,city,Tāfuna,Тафуна,427,441,end,
+AS,5881347,city,Leone,Леоне,271,434,end,
+AS,5881535,city,Nuʻuuli,Нууули,523,384,start,
+AS,5880881,city,Vatia,Ватиа,570,228,start,
+AS,5881165,city,Taʻū,Тау,807,584,start,
+AS,,sight,Ofu Lagoon,Лагуна Офу,463,576,middle,ofu
+AS,5881634,sight,Pola Island,Остров Пола,676,160,middle,pola
+AS,5880775,peak,Mount ʻAlava,Гора Алава,381,172,middle,alava

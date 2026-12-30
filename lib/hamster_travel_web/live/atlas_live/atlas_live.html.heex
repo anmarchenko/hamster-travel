@@ -238,6 +238,10 @@
               essentials={@essentials}
               display_currency={@current_user.default_currency || "EUR"}
             />
+          <% "discovery" -> %>
+            <Discovery.spread book={@book} />
+          <% "landmarks-" <> _ -> %>
+            <Discovery.landmarks book={@book} page={@page} />
           <% "arrival" -> %>
             <Reader.arrival
               book={@book}

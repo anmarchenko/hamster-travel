@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Hawksbill turtle -->
+  <g transform="translate(72 348) scale(1.39)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 40Q28 24 21 9Q14 2 13 19T31 54L8 62Q4 76 37 67L47 55ZM77 36Q96 14 114 13L100 43 86 50Z" fill="#387e82"/>
+    <path d="M72 59Q96 54 98 65Q101 76 118 94Q89 93 68 69ZM35 61Q26 85 9 84Q15 62 35 58Z" fill="#216069"/>
+    <path d="M76 45L100 29Q115 22 123 38L116 39 109 45 87 54Z" fill="#c9924a"/>
+    <path d="M109 30L115 32 112 36 107 35ZM98 35L99 41 93 40ZM121 34L124 39 118 38Z" fill="#24383a"/>
+    <circle cx="112" cy="33" r="2" fill="#fff1cc"/>
+    <circle cx="112" cy="33" r="1.35" fill="#24383a"/>
+    <path d="M16 61Q39 20 73 26Q91 27 96 49L79 67 54 73 30 69Z" fill="#edc680"/>
+    <path d="M21 60L34 45 44 48 44 60 33 65ZM36 43L49 32 57 34 56 42 45 46ZM52 31L71 28 78 34 63 41 59 40 60 32ZM46 48L60 43 72 51 64 62 47 59ZM46 62L62 65 58 70 36 66ZM74 52L91 47 83 60 62 69ZM65 42L80 35 90 44 74 49Z" fill="#396854"/>
+    <circle cx="24" cy="32" r="2.4" fill="#98c78f"/>
+    <circle cx="29" cy="38" r="2.4" fill="#98c78f"/>
+    <circle cx="20" cy="25" r="2.4" fill="#98c78f"/>
+    <circle cx="92" cy="28" r="2.4" fill="#98c78f"/>
+    <circle cx="98" cy="24" r="2.4" fill="#98c78f"/>
+    <circle cx="90" cy="74" r="2.4" fill="#98c78f"/>
+    <circle cx="97" cy="81" r="2.4" fill="#98c78f"/>
+    <circle cx="86" cy="68" r="2.4" fill="#98c78f"/>
+    <circle cx="19" cy="75" r="2.4" fill="#98c78f"/>
+  </g>
+</svg>

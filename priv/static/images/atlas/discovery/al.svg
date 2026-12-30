@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Dalmatian pelican -->
+  <g transform="translate(696 334) scale(1.22)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="62" cy="52" r="39" fill="#edbf77"/>
+    <path d="M2 85H120M18 90H55M68 96H92M95 90H126" stroke="#4e8386" stroke-width="2" fill="none"/>
+    <path d="M32 63L104 57 131 68 108 70 122 77 91 81Z" fill="#495a64"/>
+    <path d="M19 36Q21 12 41 16L37 12 50 18 49 12 58 22Q67 38 53 60Q86 39 115 68L99 71 113 78Q72 89 41 83Q19 78 39 47Q47 27 33 32Z" fill="#fffae9"/>
+    <path d="M45 79Q28 68 49 48L42 61 55 54 48 69 62 61ZM55 76Q66 48 103 66L89 65 100 72 77 70 88 77Z" fill="#c7d1ca"/>
+    <path d="M28 31L38 35Q30 68 2 72Z" fill="#d45931"/>
+    <path d="M28 30L34 31 1 74Z" fill="#eda548"/>
+    <circle cx="35" cy="26" r="2" fill="#fff1cc"/>
+    <circle cx="35" cy="26" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

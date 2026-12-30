@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round">
+  <defs>
+    <g id="stem">
+      <path d="M0 0L1-65H4L5 0Z" fill="currentColor"/>
+      <path d="M1 0L2-65" stroke="#bed58b" stroke-width=".7"/>
+      <path d="M0-12H5M0-28H5M.5-46H4.5M.5-59H4.5" stroke="#384d33" stroke-width="1"/>
+    </g>
+    <g id="grove">
+      <use href="#stem" transform="translate(3 63) rotate(5) scale(1 .65)" color="#49785a"/>
+      <use href="#stem" transform="translate(9 71) rotate(3) scale(1.6 .8)" color="#225844"/>
+      <use href="#stem" transform="translate(18 70) rotate(12) scale(.9 .95)" color="#689444"/>
+      <use href="#stem" transform="translate(25 70) rotate(-5) scale(1.2 .88)" color="#305c49"/>
+      <use href="#stem" transform="translate(33 66) rotate(6) scale(1 1)" color="#668439"/>
+      <use href="#stem" transform="translate(40 63) rotate(-6) scale(.85 .85)" color="#528858"/>
+      <use href="#stem" transform="translate(46 61) rotate(9) scale(.75 .86)" color="#799646"/>
+      <use href="#stem" transform="translate(52 59) rotate(-3) scale(.6 .72)" color="#9ab85e"/>
+      <path fill="#356243" d="M5 22Q14 5 31 16Q40 3 54 7L42 11 47 15 34 14 43 23 26 17 20 24 21 17ZM4 71L5 40 13 50 22 39 28 49 37 42 40 51 49 49 56 60Z"/>
+      <path fill="#7fa343" d="M3 42L7 24 15 34 23 27 19 38 9 34ZM25 20L40 19 58 31 44 27 45 32 35 22 30 31Z"/>
+      <path fill="#765238" d="M5 72V53L57 55V60L30 78Z"/>
+      <path d="M8 62L56 57M8 54L56 55M18 53V74M36 54V68M48 54V63" stroke="#cea769" fill="none"/>
+    </g>
+  </defs>
+  <path fill="#cbdb96" d="M3 64L8 22 36 11 82 10 110 21 117 64 77 76Z"/>
+  <path fill="#fff5cb" d="M47 49L65 24 77 43 66 64H51Z"/>
+  <path fill="#d8ae75" d="M19 76L57 58H64L100 76 59 82Z"/>
+  <path fill="#f6db98" d="M27 76L61 59 55 68 80 77 61 80Z"/>
+  <use href="#grove"/><use href="#grove" transform="translate(120 0) scale(-1 1)"/>
+</svg>

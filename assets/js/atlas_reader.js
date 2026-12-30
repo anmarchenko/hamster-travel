@@ -4,7 +4,7 @@ export default {
     this.onKey = (event) => {
       if (event.defaultPrevented || event.altKey || event.metaKey || event.ctrlKey ||
           event.shiftKey || event.isComposing || event.target.isContentEditable ||
-          event.target.closest('input, textarea, select, [role="slider"], [role="dialog"]')) return;
+          event.target.closest('input, textarea, select, [role="slider"], [role="dialog"], dialog')) return;
 
       const step = { ArrowLeft: 'prev', ArrowRight: 'next' }[event.key];
       if (!step) return;

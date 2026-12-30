@@ -13,7 +13,29 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
 
   def controls(assigns) do
     index = Enum.find_index(assigns.pages, &(&1 == assigns.page))
-    assigns = assign(assigns, index: index, first: Enum.at(assigns.pages, 1))
+    first = Enum.at(assigns.pages, 1)
+    sections = [{"overview", gettext("Overview")}, {first, gettext("Essentials")}]
+
+    discovery =
+      Enum.find(assigns.pages, &(&1 == "discovery" or String.starts_with?(&1, "landmarks-")))
+
+    sections = if discovery, do: sections ++ [{discovery, gettext("Discovery")}], else: sections
+
+    current =
+      case assigns.page do
+        "overview" -> "overview"
+        page when page in ["planning", "arrival"] -> first
+        _ -> discovery
+      end
+
+    assigns =
+      assign(assigns,
+        index: index,
+        first: first,
+        sections: sections,
+        current: current,
+        discovery: discovery
+      )
 
     ~H"""
     <nav id={"reader-#{@edge}"} class="atlas-controls" aria-label={gettext("Book navigation")}>
@@ -24,15 +46,16 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
         filters={@filters}
       />
       <.link
-        :for={{page, title} <- [{"overview", gettext("Overview")}, {@first, gettext("Essentials")}]}
+        :for={{page, title} <- @sections}
         class="atlas-tab"
         patch={page_path(@iso, page, @filters)}
         aria-label={title}
         title={title}
-        aria-current={if page == @page or (page == @first and @index > 0), do: "location"}
+        aria-current={if page == @current, do: "location"}
       >
         <span class="atlas-ribbon" aria-hidden="true">
           <.icon :if={page == "overview"} name="hero-globe-alt" class="size-6" />
+          <.icon :if={page == @discovery} name="hero-map" class="size-6" />
           <svg
             :if={page == @first}
             class="size-6"
@@ -149,7 +172,6 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
         <h3>{gettext("Daily budget")}</h3>
         <p>—</p>
       </div>
-      <.scene book={@book} />
     </section>
     """
   end
@@ -256,11 +278,6 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
     <section class="atlas-leaf">
       <h1>{@book.title}</h1>
       <h2>{gettext("Entry requirements")}</h2>
-      <p class="atlas-scope">
-        {gettext(
-          "Short tourist visits on ordinary passports. Check additional entry requirements before travel."
-        )}
-      </p>
       <div :for={visa <- @essentials.visas} id={"atlas-visa-#{visa.passport}"} class="atlas-visa">
         <h3>
           <.flag country={visa.passport} size={20} />
@@ -272,7 +289,6 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
           <span :if={visa.reviewed}> · {gettext("Reviewed %{date}", date: visa.reviewed)}</span>
         </.source>
       </div>
-      <.scene book={@book} />
     </section>
     <section class="atlas-leaf">
       <h2>{gettext("Safety")}</h2>
@@ -414,12 +430,6 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
   defp level(%{level: "caution"}), do: gettext("Exercise a high degree of caution.")
   defp level(%{level: "avoid_nonessential"}), do: gettext("Avoid non-essential travel.")
   defp level(%{level: "avoid"}), do: gettext("Avoid all travel.")
-
-  defp scene(assigns) do
-    ~H"""
-    <img class="atlas-scene" src={~p"/images/atlas/#{@book.cover <> ".svg"}"} alt="" />
-    """
-  end
 
   attr :href, :string, required: true
   slot :inner_block, required: true

@@ -15,7 +15,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
   test "daily budget shows the preferred currency and preserves the original amount on conversion" do
     essentials = Geo.travel_essentials("AT")
-    book = %{title: "Austria", country: %{iso: "AT"}, cover: Cover.scene("AT")}
+    book = %{title: "Austria", country: %{iso: "AT"}}
     original = Cldr.format_money(100, :EUR)
 
     for currency <- ["USD", "EUR", "JPY"] do
@@ -64,7 +64,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
       html =
         render_component(&Reader.arrival/1,
-          book: %{title: "Japan", country: %{iso: "JP"}, cover: Cover.scene("JP")},
+          book: %{title: "Japan", country: %{iso: "JP"}},
           essentials: %{Geo.travel_essentials("JP") | advisory: report}
         )
 
@@ -90,7 +90,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
       html =
         render_component(&Reader.arrival/1,
-          book: %{title: iso, country: %{iso: iso}, cover: Cover.scene(iso)},
+          book: %{title: iso, country: %{iso: iso}},
           essentials: essentials
         )
 
@@ -402,7 +402,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
              )
 
       assert has_element?(view, "#atlas-emergency", "119")
-      assert has_element?(view, "#reader-bottom button[disabled][aria-label='Next page']")
+      assert has_element?(view, "#reader-bottom a[data-step=next]")
       assert has_element?(view, "#atlas-visa-RU", "Russian passport")
       assert has_element?(view, "#atlas-visa-DE", "German passport")
       assert has_element?(view, "#atlas-visa-RU a[href='/atlas/RU'][target='_blank']")
@@ -416,6 +416,136 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert_patch(view, "/atlas/JP?q=jap&page=planning")
       view |> element("#reader-top [data-step=prev]") |> render_click()
       assert_patch(view, "/atlas/JP?q=jap")
+    end
+
+    test "illustrated guides turn from arrival to discovery and back", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+
+      for iso <- ~w(JP AT IS AD AE AF AG AI AL AM AO AR AS) do
+        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=arrival")
+        assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Essentials']")
+        view |> element("#reader-bottom [data-step=next]") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=discovery")
+        assert has_element?(view, "#reader-bottom .atlas-tab[aria-current][title='Discovery']")
+        assert has_element?(view, "#reader-top a[data-step=next][href$='page=landmarks-1']")
+        assert has_element?(view, ".discovery-plate .plate-capital[target='_blank']")
+        refute has_element?(view, ".discovery-key", "Water")
+        map = view |> render() |> Floki.parse_document!()
+        highlights = Floki.attribute(map, ".discovery-plate .plate-highlight", "data-sight")
+        assert highlights != []
+        assert Enum.uniq(highlights) == highlights
+        if iso in ~w(JP AT IS), do: assert(length(highlights) == 6)
+        assert highlights == Floki.attribute(map, ".discovery-index [data-sight]", "data-sight")
+
+        for id <- highlights do
+          assert has_element?(view, ".plate-highlight image[href$='/#{id}.svg']")
+          assert has_element?(view, "#sight-#{id} a[target='_blank']", "Visitor guide")
+          assert has_element?(view, "#sight-#{id} a[href^='https://www.google.com/maps/']")
+        end
+
+        for {kind, title} <- [{"park", "National park"}, {"peak", "Peak"}] do
+          assert has_element?(view, ".discovery-key span", title) ==
+                   has_element?(view, ".discovery-plate .plate-#{kind}")
+        end
+
+        for ext <- ~w(webp svg) do
+          path = "/images/atlas/discovery/#{String.downcase(iso)}.#{ext}"
+          assert has_element?(view, ".discovery-plate image[href='#{path}']")
+          assert File.exists?(Application.app_dir(:hamster_travel, "priv/static" <> path))
+        end
+
+        view |> element("#reader-top [data-step=prev]") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=arrival")
+        view |> element("#reader-top .atlas-tab[aria-label='Discovery']") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=discovery")
+      end
+    end
+
+    test "discovery turns through each country's landmark spreads", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+
+      for {iso, count} <- [{"JP", 10}, {"AT", 7}, {"IS", 8}, {"AD", 2}, {"AE", 5}, {"AR", 8}] do
+        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=discovery")
+
+        images =
+          for n <- 1..div(count + 1, 2), reduce: [] do
+            images ->
+              html = view |> element("#reader-bottom [data-step=next]") |> render_click()
+              assert_patch(view, "/atlas/#{iso}?page=landmarks-#{n}")
+              assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Discovery']")
+              assert has_element?(view, ".landmark-solo") == n * 2 > count
+              sights = html |> Floki.parse_document!() |> Floki.find(".atlas-landmark")
+              assert length(sights) == min(2, count - (n - 1) * 2)
+              images ++ Enum.map(sights, &check_landmark/1)
+          end
+
+        assert length(Enum.uniq(images)) == count
+        assert has_element?(view, "#reader-top button[disabled][aria-label='Next page']")
+        view |> element("#reader-bottom .atlas-tab[title='Discovery']") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=discovery")
+      end
+    end
+
+    test "every landmark has an illustration, a Maps query, a source and copy in both languages" do
+      atlas = Application.app_dir(:hamster_travel, "priv/atlas")
+      books = atlas |> Path.join("landmarks.json") |> File.read!() |> Jason.decode!()
+      notes = atlas |> Path.join("sights.json") |> File.read!() |> Jason.decode!()
+
+      maps = atlas |> Path.join("discovery.json") |> File.read!() |> Jason.decode!()
+      assert Map.keys(books) -- Geo.list_country_iso_codes() == []
+      assert Enum.sort(Map.keys(books)) == Enum.sort(Map.keys(maps))
+
+      for {iso, entries} <- books do
+        assert entries != [], "Empty landmark list for #{iso}"
+        assert Enum.uniq_by(entries, & &1["art"]) == entries
+
+        points = Map.fetch!(maps, iso)
+        assert Enum.count(points, &(&1["kind"] == "capital")) == 1
+        highlights = for point <- points, point["art"], do: point["art"]
+        assert highlights != []
+        assert Enum.uniq(highlights) == highlights
+
+        if iso in ~w(AD AE AF AG AI AL AM AO AR AS) do
+          assert Enum.sort(highlights) == Enum.sort(Enum.map(entries, & &1["art"]))
+        end
+
+        for %{"art" => art, "query" => query} = entry <- entries do
+          note = Map.fetch!(notes, art)
+          assert String.trim(query) != ""
+          assert String.starts_with?(note["source"], "https://")
+
+          assert File.exists?(
+                   Application.app_dir(
+                     :hamster_travel,
+                     "priv/static/images/atlas/discovery/sights/#{art}.svg"
+                   )
+                 )
+
+          for locale <- ~w(en ru),
+              text <- [entry[locale]["title"], entry[locale]["location"], note[locale]] do
+            assert is_binary(text) and String.trim(text) != "",
+                   "Missing #{locale} copy for #{iso}/#{art}"
+          end
+        end
+      end
+    end
+
+    test "landmark links preserve filters and reject pages outside the book", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+      {:ok, view, _} = live(conn, ~p"/atlas/JP?q=jap&page=landmarks-1")
+      assert has_element?(view, ".atlas-landmark h2", "Mount Fuji")
+      assert has_element?(view, ".atlas-landmark h2", "Fushimi Inari Taisha")
+      view |> element("#reader-top [data-step=prev]") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap&page=discovery")
+
+      {:ok, view, _} = live(conn, ~p"/atlas/JP?page=landmarks-6")
+      assert has_element?(view, ".atlas-frontispiece")
+    end
+
+    test "an unpublished map falls back to the overview", %{conn: conn} do
+      {:ok, view, _} = live(log_in_user(conn, user_fixture()), ~p"/atlas/FR?page=discovery")
+      assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Overview']")
+      refute has_element?(view, ".atlas-tab[title='Discovery']")
     end
 
     test "guides without station data skip the climate page", %{conn: conn} do
@@ -534,5 +664,21 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
     |> Floki.parse_document!()
     |> Floki.attribute("#atlas-featured a", "id")
     |> Enum.map(&String.replace_prefix(&1, "featured-", ""))
+  end
+
+  defp check_landmark(sight) do
+    assert Floki.text(Floki.find(sight, "h2")) != ""
+    assert Floki.text(Floki.find(sight, ".landmark-note")) != ""
+    assert [image] = Floki.attribute(sight, "img", "src")
+    assert File.exists?(Application.app_dir(:hamster_travel, "priv/static" <> image))
+
+    assert [url, url, guide] =
+             Floki.attribute(sight, "a[target='_blank'][rel='noopener noreferrer']", "href")
+
+    assert %URI{host: "www.google.com", path: "/maps/search/", query: query} = URI.parse(url)
+    assert %{"api" => "1", "query" => place} = URI.decode_query(query)
+    assert place != ""
+    assert String.starts_with?(guide, "https://")
+    image
   end
 end

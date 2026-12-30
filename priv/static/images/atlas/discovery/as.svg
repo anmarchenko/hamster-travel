@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Samoan flying fox -->
+  <g transform="translate(66 468) scale(1.3)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="85" cy="55" r="43" fill="#f7c666"/>
+    <path d="M2 6Q42 2 83 39Q118 8 173 4Q146 22 145 47Q126 38 111 65Q99 59 85 83Q72 59 56 68Q47 44 26 49Q24 21 2 6Z" fill="#203641"/>
+    <path d="M12 9L46 17 29 44 27 26ZM51 19L74 39 56 62 51 40 33 42ZM97 41L124 18 112 57 109 52ZM128 18L159 9 142 30 141 43 123 40Z" fill="#525056"/>
+    <path d="M67 43Q68 30 85 32Q102 29 103 44L96 55 91 49 84 66 75 52Z" fill="#965632"/>
+    <path d="M71 24L80 32H89L99 23 97 41 86 54 74 43Z" fill="#342b2a"/>
+    <path d="M85 39L94 45 85 52 78 45Z" fill="#b97d4a"/>
+    <circle cx="86" cy="46" r="3" fill="#24383a"/>
+    <circle cx="80" cy="39" r="2" fill="#fff1cc"/>
+    <circle cx="80" cy="39" r="1.35" fill="#24383a"/>
+    <circle cx="91" cy="39" r="2" fill="#fff1cc"/>
+    <circle cx="91" cy="39" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

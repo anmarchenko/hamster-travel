@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red-crowned cranes -->
+  <defs>
+    <g id="crane">
+      <path d="M66 51Q49 22 17 10L32 27 23 25 36 42 23 38 39 52Z" fill="#e9e9df"/>
+      <path d="M15 54L81 59M18 60L83 57" fill="none" stroke="#313c45" stroke-width="2.3"/>
+      <path d="M30 46Q66 44 91 56L151 45 95 63Q60 76 30 55Z" fill="#fffdf3"/>
+      <path d="M34 47L16 43 31 52 21 51 35 56 26 58 47 62 60 49Z" fill="#253b47"/>
+      <path d="M92 57Q119 58 151 42L156 48Q134 61 98 62Z" fill="#1e343f"/>
+      <path d="M47 61Q26 48 10 5Q58 26 80 46L91 61Z" fill="#fffdf1" />
+      <path d="M9 4L43 22 32 19 52 35 40 30 59 47 45 40 67 55 42 49 23 27 39 36Z" fill="#303e48"/>
+      <path d="M46 51Q55 59 78 61M55 32Q67 39 78 51" fill="none" stroke="#d6d9cd" stroke-width="2"/>
+      <path d="M143 47Q151 34 162 44L162 48Q151 51 143 47Z" fill="#fffbe7"/>
+      <path d="M146 42Q155 35 162 44Z" fill="#d53e26"/>
+      <path d="M159 44L186 42 160 48Z" fill="#645337"/>
+      <circle cx="156" cy="45" r="1.7" fill="#192c35"/>
+    </g>
+  </defs>
+  <circle cx="174" cy="91" r="57" fill="#d5583e"/>
+  <path d="M33 140H244M78 147H218M46 152H127M179 127H279M216 131H301M77 62H146M46 69H125" stroke="#fff1d2" stroke-width="3"/>
+  <use href="#crane" transform="translate(46 20) rotate(-5 80 52)"/>
+  <use href="#crane" transform="translate(109 75) scale(.8) rotate(7 80 52)"/>
+</svg>

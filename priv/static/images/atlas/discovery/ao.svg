@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Giant sable antelope -->
+  <g transform="translate(683 171) scale(1.36)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="57" cy="57" r="38" fill="#efb964"/>
+    <path d="M3 97L37 84 76 90 114 86 133 97 91 102 53 99Z" fill="#bf8545"/>
+    <path d="M34 47Q17 48 24 68L16 79" stroke="#24383a" stroke-width="2.4" fill="none"/>
+    <path d="M39 62L42 75 50 92H56L48 74 57 61ZM72 55L96 92H102L86 62Z" fill="#48403a"/>
+    <path d="M26 61Q26 47 39 44L68 42Q84 36 93 20L105 33 89 62 80 92H75L77 64 48 62 34 76 30 93H25L29 73Z" fill="#242f30"/>
+    <path d="M31 57L39 54Q64 68 79 60L75 66 50 64 41 59 33 72Z" fill="#e9d7b3"/>
+    <path d="M96 27Q54-3 32 34Q47-12 101 23L104 21Q73-9 47 18Q72-13 110 24L116 23 109 30 120 46 113 52 96 39 83 29Z" fill="#24383a"/>
+    <path d="M102 27L111 38 113 48 108 45 106 36 98 32ZM112 45L119 43 120 47 114 50Z" fill="#fff1cc"/>
+    <path d="M75 10L73 13M81 12L79 15M87 15L85 18M93 19L91 21" stroke="#ad8b59" stroke-width="1" fill="none"/>
+    <circle cx="108" cy="33" r="2" fill="#fff1cc"/>
+    <circle cx="108" cy="33" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

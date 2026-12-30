@@ -1,0 +1,109 @@
+# Discovery maps
+
+Run from the repository root with Python 3.13, uv and curl. Phoenix serves the
+finished maps from the release. All downloads happen during map generation.
+
+```bash
+cache="$(mktemp -d)"
+uv run --python 3.13 scripts/atlas_maps/terrain.py "$cache"
+```
+
+For a country batch, add both a map and the illustrated landmark spreads
+for each book. Choose the next codes from `Geo.list_country_iso_codes/0`
+after excluding the keys in `priv/atlas/landmarks.json`. The atlas omits
+some uninhabited territories that have cover art.
+
+Use `--only AD AE` to redraw selected terrain plates. The command still
+rebuilds the point index for every book. For label edits, keep that cache directory and append `--labels-only` to the
+second command. Use a fresh cache when updating source data, camera settings or
+map resolution. Inspect the result before committing changes. The script writes
+`priv/atlas/discovery.json` and the WebP files in `priv/static/images/atlas/discovery/`.
+The SVG vignettes are original drawings maintained separately.
+
+## Cartography
+
+Each map uses an azimuthal equidistant projection centered on the longitude
+and latitude in `PLATES`. The 920 × 640 drawing is rendered at 3× resolution.
+Keep the scale bar in `Discovery` in sync with the kilometres per unit.
+Japan shows the main islands and a separate Ryukyu inset at a different scale.
+American Samoa shows Tutuila and Aunuʻu with a separately scaled Manuʻa inset.
+The maps omit some remote outlying islands. Only the featured country has
+terrain shading. Adjacent mainland areas on coastal plates use a lighter wash. Tree and mountain symbols generalize
+the landscape at printed scale. Glaciated areas show approximate extents.
+
+* [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
+  supplies boundaries, selected rivers and lakes, and glaciated areas.
+* [geoBoundaries gbOpen](https://www.geoboundaries.org/) supplies the more
+  detailed ADM0 outlines for AD and AG (Wikimedia, public domain) and AI
+  and AS (Sentinel-2 land cover, CC BY 4.0). The generator pins the snapshot
+  and reprojects and rasterizes these boundaries. Check the source and
+  licence in the gbOpen API response when updating the snapshot.
+* [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) supply
+  relief shading and local high points. See the [provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+* [ESA WorldCover 2021 v200](https://zenodo.org/records/7254221), CC BY 4.0,
+  supplies the tree-cover class. Only overviews are sampled.
+* [GeoNames country files](https://download.geonames.org/export/dump/), CC BY 4.0,
+  supply coordinates and population for the IDs in `places.csv`. Cities are
+  a selection of major centres and regional destinations. The three dot sizes
+  use thresholds of 50,000 and 500,000 inhabitants.
+
+For a landmark without an accurate GeoNames record, leave its ID blank in
+`places.csv` and add a sourced coordinate to `coordinates.csv`, keyed by
+country and artwork. Some pins refer to a viewpoint or a point inside a
+larger feature. Check the geography against the visitor guide and confirm
+the longitude sign and Google Maps destination. Mapcarta coordinates
+include [OpenStreetMap data](https://www.openstreetmap.org/copyright).
+
+Choose label positions separately from the point coordinates. Verify park
+markers against the [Japanese park directory](https://www.japan.travel/national-parks/),
+[Hohe Tauern](https://hohetauern.at/en/) and [Þingvellir](https://www.thingvellir.is/en/).
+They identify a place within each park. Keep the sources panel current when
+adding layers. Inspect each guide at `/atlas/<ISO>?page=discovery`
+in English and Russian at book width and enlarged. Check for collisions and
+for lines crossing unrelated names, especially around bays and urban clusters.
+
+## Illustrated sights
+
+The original three maps feature six editorial picks each. For new maps,
+include all landmarks in the book and share their artwork and notes. The `art` column in `places.csv`
+identifies an original 120 × 84 SVG in `priv/static/images/atlas/discovery/sights/`
+and a bilingual entry in `priv/atlas/sights.json`. The latter includes a visitor
+guide from a tourism board, park or attraction. Review both descriptions
+against that link when changing a sight. Use the GeoNames ID for the place,
+and set label_x and label_y to the centre and baseline of its caption.
+The illustration occupies the 114 × 80 area 19 units above the caption.
+
+The wildlife vignettes are decorative. They depict [red-crowned cranes](https://www.japan.travel/en/spot/1868/),
+[Alpine ibex](https://hohetauern.at/en/nature/fauna.html), a whale and an
+[Atlantic puffin](https://www.visiticeland.com/article/meet-the-peculiar-puffins-in-iceland/).
+
+The first batch adds the [Pyrenean chamois](https://visitandorra.com/content/dam/visitandorra/en/assets/documents/cfs/itinerary/hiking-trail-cami-d-aixas/cami-aixas-eng.pdf),
+[Arabian oryx](https://visitabudhabi.ae/where-to-go/islands/sir-bani-yas-island),
+[snow leopard](https://cdn.wcs.org/2016/05/23/p3lna74wo_BigCats_Prog_Rpt1605.pdf#page=17),
+[hawksbill turtle](https://www.jbhp.org/about),
+[Zenaida dove](https://www.gov.ai/document/dyc/Culture_Policy_for_Anguilla.pdf),
+[Dalmatian pelican](https://ppnea.org/),
+[brown bear](https://support.wwf.am/hy/causes/brown-bear/),
+[giant sable antelope](https://www.unep.org/news-and-stories/story/un-environment-helps-conservationists-protect-endangered-angolan-antelopes),
+[guanaco](https://www.argentina.gob.ar/node/474517) and
+[Samoan flying fox](https://www.nps.gov/npsa/learn/nature/fruit-bats.htm).
+
+## Landmark pages
+
+The ordered lists in `priv/atlas/landmarks.json` determine the spreads after
+the map. Each entry has a matching `art` key in `priv/atlas/sights.json` and an
+SVG in the sights directory. The reader pairs consecutive entries. An unpaired
+entry uses both leaves, including when a country has just one landmark.
+The Discovery bookmark opens the first landmark spread if there is no map.
+
+Choose places with a strong association with the country, a distinctive
+landscape or national historical significance. Check the national tourism
+office, the site operator or the UNESCO World Heritage Centre. Describe a
+specific feature a visitor can see and verify the English and Russian copy
+against the source. Keep a working link to that page in `sights.json`.
+Changes to a shared note also appear in its map popup.
+
+Use a specific Google Maps search in `query`, including the locality and
+country. For a viewpoint, name the actual terrace or trail described in the
+text. Check the destination and both languages on desktop and a small phone.
+Turn the pages from the map, then use the Discovery bookmark to return.

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#efae4c" cx="35" cy="30" r="21"/>
+  <path fill="#939c94" d="M1 61L13 34 29 52 57 41 89 47 109 26 119 56 99 68H9Z"/>
+  <path fill="#4b6c66" d="M1 61L17 50 39 60 71 50 91 55 110 33 119 55 89 71H20Z"/>
+  <path fill="#9c804e" d="M6 69L28 55 83 57 113 66 89 77 29 76Z"/>
+  <path fill="#594840" d="M31 31h57v30h-57Z"/>
+  <path fill="#ad8c68" d="M27 28h8v33h-8Z"/>
+  <path fill="#ddbc8b" d="M27 28h4v33h-4Z"/>
+  <path fill="#f4dfb6" d="M26 28h10v3h-10Z"/>
+  <path fill="#edcb96" d="M26 59h10v3h-10Z"/>
+  <path fill="#ad8c68" d="M38 28h8v33h-8Z"/>
+  <path fill="#ddbc8b" d="M38 28h4v33h-4Z"/>
+  <path fill="#f4dfb6" d="M37 28h10v3h-10Z"/>
+  <path fill="#edcb96" d="M37 59h10v3h-10Z"/>
+  <path fill="#ad8c68" d="M49 28h8v33h-8Z"/>
+  <path fill="#ddbc8b" d="M49 28h4v33h-4Z"/>
+  <path fill="#f4dfb6" d="M48 28h10v3h-10Z"/>
+  <path fill="#edcb96" d="M48 59h10v3h-10Z"/>
+  <path fill="#ad8c68" d="M60 28h8v33h-8Z"/>
+  <path fill="#ddbc8b" d="M60 28h4v33h-4Z"/>
+  <path fill="#f4dfb6" d="M59 28h10v3h-10Z"/>
+  <path fill="#edcb96" d="M59 59h10v3h-10Z"/>
+  <path fill="#ad8c68" d="M71 28h8v33h-8Z"/>
+  <path fill="#ddbc8b" d="M71 28h4v33h-4Z"/>
+  <path fill="#f4dfb6" d="M70 28h10v3h-10Z"/>
+  <path fill="#edcb96" d="M70 59h10v3h-10Z"/>
+  <path fill="#ad8c68" d="M82 28h8v33h-8Z"/>
+  <path fill="#ddbc8b" d="M82 28h4v33h-4Z"/>
+  <path fill="#f4dfb6" d="M81 28h10v3h-10Z"/>
+  <path fill="#edcb96" d="M81 59h10v3h-10Z"/>
+  <path fill="#b58b62" d="M19 25L59 8 99 25V29H19Z"/>
+  <path fill="#74513b" d="M28 23L59 11 90 23Z"/>
+  <path fill="#e2bf8e" d="M37 22L59 14 81 22Z"/>
+  <path fill="#654836" d="M21.0 25h1.6v2h-1.6ZM24.2 25h1.6v2h-1.6ZM27.4 25h1.6v2h-1.6ZM30.6 25h1.6v2h-1.6ZM33.8 25h1.6v2h-1.6ZM37.0 25h1.6v2h-1.6ZM40.2 25h1.6v2h-1.6ZM43.400000000000006 25h1.6v2h-1.6ZM46.6 25h1.6v2h-1.6ZM49.8 25h1.6v2h-1.6ZM53.0 25h1.6v2h-1.6ZM56.2 25h1.6v2h-1.6ZM59.400000000000006 25h1.6v2h-1.6ZM62.6 25h1.6v2h-1.6ZM65.80000000000001 25h1.6v2h-1.6ZM69.0 25h1.6v2h-1.6ZM72.2 25h1.6v2h-1.6ZM75.4 25h1.6v2h-1.6ZM78.6 25h1.6v2h-1.6ZM81.80000000000001 25h1.6v2h-1.6ZM85.0 25h1.6v2h-1.6ZM88.2 25h1.6v2h-1.6ZM91.4 25h1.6v2h-1.6ZM94.60000000000001 25h1.6v2h-1.6Z"/>
+  <path fill="#dcb989" d="M24 62h69v2h-69Z"/>
+  <path fill="#82654c" d="M22 64h73v2h-73Z"/>
+  <path fill="#dcb989" d="M20 66h77v2h-77Z"/>
+  <path fill="#82654c" d="M18 68h81v2h-81Z"/>
+  <path fill="#dcb989" d="M16 70h85v2h-85Z"/>
+</svg>

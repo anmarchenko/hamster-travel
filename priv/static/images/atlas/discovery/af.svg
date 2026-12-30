@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Snow leopard -->
+  <g transform="translate(658 476) scale(1.26)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="62" cy="53" r="39" fill="#eabb7a"/>
+    <path d="M0 94L30 78 39 85 60 74 75 84 94 82 128 99 78 96 67 102 29 99Z" fill="#877967"/>
+    <path d="M2 94L34 89 58 99 87 90 108 96 66 103Z" fill="#575042"/>
+    <path d="M54 52Q24 35 13 54Q3 79 25 74Q40 69 28 59" stroke="#24383a" stroke-width="10" fill="none"/>
+    <path d="M54 52Q24 35 13 54Q3 79 25 74Q40 69 28 59" stroke="#d0c3a9" stroke-width="8" fill="none"/>
+    <circle cx="15" cy="52" r="2.5" fill="#413735"/>
+    <circle cx="11" cy="65" r="2.5" fill="#413735"/>
+    <circle cx="20" cy="74" r="2.5" fill="#413735"/>
+    <circle cx="30" cy="70" r="2.5" fill="#413735"/>
+    <circle cx="25" cy="46" r="2.5" fill="#413735"/>
+    <circle cx="35" cy="46" r="2.5" fill="#413735"/>
+    <path d="M58 62L42 82 44 89 56 89 52 83 69 69ZM89 59L72 80 77 87H90L82 81 103 63Z" fill="#726650"/>
+    <path d="M44 70Q32 37 66 42Q81 47 95 39L106 39 109 58 99 69 106 86 110 91 98 91 88 72 87 67 66 67 58 75 66 86 63 90H54L48 76Z" fill="#d3c8b3"/>
+    <path d="M59 60Q85 69 99 55L95 69 89 73 85 68H63ZM99 90L105 85 112 91Z" fill="#fffae9"/>
+    <circle cx="97" cy="36" r="5" fill="#24383a"/>
+    <circle cx="114" cy="36" r="5" fill="#24383a"/>
+    <circle cx="106" cy="45" r="13" fill="#c6baa9"/>
+    <path d="M95 43L105 47 116 42 116 54 106 60 96 54Z" fill="#fffae9"/>
+    <path d="M101 49H111L106 54Z" fill="#24383a"/>
+    <path d="M97 43L102 45M110 45L115 43" stroke="#24383a" stroke-width="2" fill="none"/>
+    <circle cx="98" cy="39" r="1.5" fill="#24383a"/>
+    <circle cx="103" cy="37" r="1.5" fill="#24383a"/>
+    <circle cx="110" cy="39" r="1.5" fill="#24383a"/>
+    <circle cx="104" cy="42" r="1.5" fill="#24383a"/>
+    <circle cx="109" cy="42" r="1.5" fill="#24383a"/>
+    <circle cx="52" cy="74" r="1.5" fill="#24383a"/>
+    <circle cx="96" cy="78" r="1.5" fill="#24383a"/>
+    <circle cx="101" cy="83" r="1.5" fill="#24383a"/>
+    <circle cx="55" cy="80" r="1.5" fill="#24383a"/>
+    <circle cx="47" cy="55" r="3.8" fill="#413735"/>
+    <circle cx="47" cy="55" r="2" fill="#b1a68d"/>
+    <circle cx="55" cy="49" r="3.8" fill="#413735"/>
+    <circle cx="55" cy="49" r="2" fill="#b1a68d"/>
+    <circle cx="67" cy="49" r="3.8" fill="#413735"/>
+    <circle cx="67" cy="49" r="2" fill="#b1a68d"/>
+    <circle cx="79" cy="52" r="3.8" fill="#413735"/>
+    <circle cx="79" cy="52" r="2" fill="#b1a68d"/>
+    <circle cx="87" cy="46" r="3.8" fill="#413735"/>
+    <circle cx="87" cy="46" r="2" fill="#b1a68d"/>
+    <circle cx="49" cy="66" r="3.8" fill="#413735"/>
+    <circle cx="49" cy="66" r="2" fill="#b1a68d"/>
+    <circle cx="59" cy="59" r="3.8" fill="#413735"/>
+    <circle cx="59" cy="59" r="2" fill="#b1a68d"/>
+    <circle cx="71" cy="58" r="3.8" fill="#413735"/>
+    <circle cx="71" cy="58" r="2" fill="#b1a68d"/>
+    <circle cx="90" cy="58" r="3.8" fill="#413735"/>
+    <circle cx="90" cy="58" r="2" fill="#b1a68d"/>
+    <circle cx="93" cy="68" r="3.8" fill="#413735"/>
+    <circle cx="93" cy="68" r="2" fill="#b1a68d"/>
+  </g>
+</svg>

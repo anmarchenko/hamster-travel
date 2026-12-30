@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round">
+  <defs>
+    <pattern id="tiles" width="12" height="9" patternUnits="userSpaceOnUse">
+      <path d="M0 0H12V9H0Z" fill="#46635d"/>
+      <path d="M0 0L6 4 12 0M0 4L6 8 12 4" stroke="#f4dc9f" stroke-width="2" fill="none"/>
+      <path d="M0 2L6 6 12 2" stroke="#996737" fill="none"/>
+    </pattern>
+    <g id="spire">
+      <path d="M-5 73V43L-3 40 0 21 3 40 5 43V73Z" fill="#c6a579" stroke="#775851"/>
+      <path d="M-2 60V47L0 44 2 47V60Z" fill="#48403a"/>
+    </g>
+  </defs>
+  <path d="M1 73H119L99 78H23Z" fill="#ae9a7f"/>
+  <path d="M9 73V52H108V73Z" fill="#e7c99b" stroke="#775d51"/>
+  <path d="M8 51L25 25H90L112 52Z" fill="url(#tiles)" stroke="#66493b"/>
+  <path d="M24 25H93" stroke="#816237" stroke-width="2"/>
+  <path d="M10 73V49L24 34 39 49V73Z" fill="#fff0cb" stroke="#80644d"/>
+  <use href="#spire" x="9"/><use href="#spire" x="38"/>
+  <path fill="#4a4140" d="M18 73V65Q24 54 30 65V73ZM19 56V50L21 47 23 50V56ZM25 56V50L27 47 29 50V56Z"/>
+  <path d="M44 62H109" stroke="#55474a" stroke-dasharray="4 3" stroke-width="13"/>
+  <path d="M44 59H109" stroke="#d3a776" stroke-width="1"/>
+  <path d="M64 74V45L67 35 69 37 75 5 81 37 83 35 86 45V74Z" fill="#f3d9a7" stroke="#856649"/>
+  <path d="M75 5L81 38 85 45V73H75Z" fill="#ac8359"/>
+  <path stroke="#785535" stroke-width="1" d="M75 1V9M73 4H77M70 31H80M68 38H82M65 45H85M64 58H86M64 61H86"/>
+  <path d="M69 56V49L71 46 73 49V56ZM77 56V49L79 46 81 49V56ZM71 73V66L75 62 79 66V73Z" fill="#48403a"/>
+  <path d="M62 72L64 32 67 72ZM83 72L86 32 89 72Z" fill="#ab8152"/>
+  <path d="M12 73H111" stroke="#735d47" stroke-width="1.5"/>
+</svg>

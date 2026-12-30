@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="60" cy="36" r="34" fill="#b9dbe1"/>
+<path fill="#809ca6" d="M2 69L23 34 36 43 46 24 65 34 83 21 118 68Z"/>
+<path fill="#435466" d="M3 65L36 38 50 16 55 18 65 5 79 30 85 33 104 61Z"/>
+<path fill="#aebfc2" d="M6 64L36 38 50 16 55 18 65 5 56 34 50 31 35 58Z"/>
+<path fill="#fffdfa" d="M19 54L50 16 55 18 65 5 79 30 85 33 100 54 74 32 70 35 64 19 51 52 52 28 44 30 31 54 35 40Z"/>
+<path fill="#779aaa" d="M24 64L71 37 58 56 82 48 52 65Z"/>
+<path fill="#fffcf0" d="M1 67L21 55 53 53 68 42 57 58 87 52 107 71Z"/>
+<path fill="#596b40" d="M0 66Q31 51 62 68Q78 53 103 57L119 71 63 79Z"/>
+<path d="M24 68Q87 58 65 66T92 71Q104 72 69 78" fill="none" stroke="#ebe0c2" stroke-width="3"/>
+<g fill="#285445"><path transform="translate(14 49) scale(0.55)" d="M0 0l-8 22 4-2-8 16h24l-8-16 4 2Z"/><path transform="translate(30 55) scale(0.32)" d="M0 0l-8 22 4-2-8 16h24l-8-16 4 2Z"/><path transform="translate(103 35) scale(0.93)" d="M0 0l-8 22 4-2-8 16h24l-8-16 4 2Z"/><path transform="translate(91 49) scale(0.5)" d="M0 0l-8 22 4-2-8 16h24l-8-16 4 2Z"/></g>
+</svg>

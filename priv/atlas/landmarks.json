@@ -1,0 +1,784 @@
+{
+  "JP": [
+    {
+      "art": "fuji",
+      "query": "Mount Fuji, Japan",
+      "en": {
+        "title": "Mount Fuji",
+        "location": "Honshu"
+      },
+      "ru": {
+        "title": "Фудзи",
+        "location": "Хонсю"
+      }
+    },
+    {
+      "art": "inari",
+      "query": "Fushimi Inari Taisha, Kyoto, Japan",
+      "en": {
+        "title": "Fushimi Inari Taisha",
+        "location": "Kyoto"
+      },
+      "ru": {
+        "title": "Фусими Инари",
+        "location": "Киото"
+      }
+    },
+    {
+      "art": "sensoji",
+      "query": "Senso-ji Temple, Asakusa, Tokyo, Japan",
+      "en": {
+        "title": "Sensō-ji",
+        "location": "Asakusa, Tokyo"
+      },
+      "ru": {
+        "title": "Сэнсо-дзи",
+        "location": "Асакуса, Токио"
+      }
+    },
+    {
+      "art": "tokyo",
+      "query": "Tokyo Tower, Minato, Tokyo, Japan",
+      "en": {
+        "title": "Tokyo Tower",
+        "location": "Minato, Tokyo"
+      },
+      "ru": {
+        "title": "Токийская башня",
+        "location": "Минато, Токио"
+      }
+    },
+    {
+      "art": "kinkaku",
+      "query": "Kinkaku-ji, Kyoto, Japan",
+      "en": {
+        "title": "Golden Pavilion",
+        "location": "Kyoto"
+      },
+      "ru": {
+        "title": "Золотой павильон",
+        "location": "Киото"
+      }
+    },
+    {
+      "art": "bamboo",
+      "query": "Arashiyama Bamboo Grove, Kyoto, Japan",
+      "en": {
+        "title": "Arashiyama Bamboo Grove",
+        "location": "Kyoto"
+      },
+      "ru": {
+        "title": "Бамбуковая роща Арасиямы",
+        "location": "Киото"
+      }
+    },
+    {
+      "art": "todaiji",
+      "query": "Todai-ji Temple, Nara, Japan",
+      "en": {
+        "title": "Tōdai-ji",
+        "location": "Nara"
+      },
+      "ru": {
+        "title": "Тодай-дзи",
+        "location": "Нара"
+      }
+    },
+    {
+      "art": "himeji",
+      "query": "Himeji Castle, Himeji, Japan",
+      "en": {
+        "title": "Himeji Castle",
+        "location": "Hyōgo"
+      },
+      "ru": {
+        "title": "Замок Химэдзи",
+        "location": "Хёго"
+      }
+    },
+    {
+      "art": "hiroshima",
+      "query": "Atomic Bomb Dome, Hiroshima, Japan",
+      "en": {
+        "title": "Hiroshima Peace Memorial",
+        "location": "Hiroshima"
+      },
+      "ru": {
+        "title": "Мемориал мира в Хиросиме",
+        "location": "Хиросима"
+      }
+    },
+    {
+      "art": "itsukushima",
+      "query": "Itsukushima Shrine, Miyajima, Hiroshima, Japan",
+      "en": {
+        "title": "Itsukushima Shrine",
+        "location": "Miyajima"
+      },
+      "ru": {
+        "title": "Святилище Ицукусима",
+        "location": "Миядзима"
+      }
+    }
+  ],
+  "AT": [
+    {
+      "art": "schonbrunn",
+      "query": "Schönbrunn Palace, Vienna, Austria",
+      "en": {
+        "title": "Schönbrunn Palace",
+        "location": "Vienna"
+      },
+      "ru": {
+        "title": "Дворец Шёнбрунн",
+        "location": "Вена"
+      }
+    },
+    {
+      "art": "stephansdom",
+      "query": "Stephansdom, Vienna, Austria",
+      "en": {
+        "title": "St. Stephen’s Cathedral",
+        "location": "Vienna"
+      },
+      "ru": {
+        "title": "Собор Святого Стефана",
+        "location": "Вена"
+      }
+    },
+    {
+      "art": "hallstatt",
+      "query": "Hallstatt, Austria",
+      "en": {
+        "title": "Hallstatt",
+        "location": "Salzkammergut"
+      },
+      "ru": {
+        "title": "Гальштат",
+        "location": "Зальцкаммергут"
+      }
+    },
+    {
+      "art": "salzburg",
+      "query": "Hohensalzburg Fortress, Salzburg, Austria",
+      "en": {
+        "title": "Hohensalzburg Fortress",
+        "location": "Salzburg"
+      },
+      "ru": {
+        "title": "Крепость Хоэнзальцбург",
+        "location": "Зальцбург"
+      }
+    },
+    {
+      "art": "innsbruck",
+      "query": "Golden Roof, Innsbruck, Austria",
+      "en": {
+        "title": "Golden Roof",
+        "location": "Innsbruck"
+      },
+      "ru": {
+        "title": "Золотая крыша",
+        "location": "Инсбрук"
+      }
+    },
+    {
+      "art": "melk",
+      "query": "Melk Abbey, Melk, Austria",
+      "en": {
+        "title": "Melk Abbey",
+        "location": "Wachau"
+      },
+      "ru": {
+        "title": "Аббатство Мельк",
+        "location": "Вахау"
+      }
+    },
+    {
+      "art": "grossglockner",
+      "query": "Kaiser-Franz-Josefs-Höhe, Grossglockner High Alpine Road, Austria",
+      "en": {
+        "title": "Grossglockner",
+        "location": "Hohe Tauern"
+      },
+      "ru": {
+        "title": "Гросглокнер",
+        "location": "Высокий Тауэрн"
+      }
+    }
+  ],
+  "IS": [
+    {
+      "art": "lagoon",
+      "query": "Jökulsárlón Glacier Lagoon, Iceland",
+      "en": {
+        "title": "Jökulsárlón",
+        "location": "Vatnajökull National Park"
+      },
+      "ru": {
+        "title": "Йёкюльсаурлоун",
+        "location": "Национальный парк Ватнайёкюдль"
+      }
+    },
+    {
+      "art": "kirkjufell",
+      "query": "Kirkjufell, Grundarfjörður, Iceland",
+      "en": {
+        "title": "Kirkjufell",
+        "location": "Snæfellsnes"
+      },
+      "ru": {
+        "title": "Киркьюфетль",
+        "location": "Снайфедльснес"
+      }
+    },
+    {
+      "art": "thingvellir",
+      "query": "Þingvellir National Park, Iceland",
+      "en": {
+        "title": "Þingvellir",
+        "location": "Golden Circle"
+      },
+      "ru": {
+        "title": "Тингведлир",
+        "location": "Золотое кольцо"
+      }
+    },
+    {
+      "art": "strokkur",
+      "query": "Strokkur, Geysir, Iceland",
+      "en": {
+        "title": "Strokkur",
+        "location": "Haukadalur"
+      },
+      "ru": {
+        "title": "Строккюр",
+        "location": "Хёйкадалюр"
+      }
+    },
+    {
+      "art": "gullfoss",
+      "query": "Gullfoss Waterfall, Iceland",
+      "en": {
+        "title": "Gullfoss",
+        "location": "Golden Circle"
+      },
+      "ru": {
+        "title": "Гюдльфосс",
+        "location": "Золотое кольцо"
+      }
+    },
+    {
+      "art": "skogafoss",
+      "query": "Skógafoss Waterfall, Iceland",
+      "en": {
+        "title": "Skógafoss",
+        "location": "South Coast"
+      },
+      "ru": {
+        "title": "Скоугафосс",
+        "location": "Южное побережье"
+      }
+    },
+    {
+      "art": "church",
+      "query": "Hallgrímskirkja, Reykjavík, Iceland",
+      "en": {
+        "title": "Hallgrímskirkja",
+        "location": "Reykjavík"
+      },
+      "ru": {
+        "title": "Хадльгримскиркья",
+        "location": "Рейкьявик"
+      }
+    },
+    {
+      "art": "myvatn",
+      "query": "Skútustaðagígar, Mývatn, Iceland",
+      "en": {
+        "title": "Lake Mývatn",
+        "location": "North Iceland"
+      },
+      "ru": {
+        "title": "Озеро Миватн",
+        "location": "Северная Исландия"
+      }
+    }
+  ],
+  "AD": [
+    {
+      "art": "caselles",
+      "query": "Església de Sant Joan de Caselles, Canillo, Andorra",
+      "en": {
+        "title": "Sant Joan de Caselles",
+        "location": "Canillo"
+      },
+      "ru": {
+        "title": "Сант-Жоан-де-Казельес",
+        "location": "Канильо"
+      }
+    },
+    {
+      "art": "madriu",
+      "query": "Vall del Madriu-Perafita-Claror, Andorra",
+      "en": {
+        "title": "Madriu Valley",
+        "location": "Eastern Pyrenees"
+      },
+      "ru": {
+        "title": "Долина Мадриу",
+        "location": "Восточные Пиренеи"
+      }
+    }
+  ],
+  "AE": [
+    {
+      "art": "khalifa",
+      "query": "Burj Khalifa, Downtown Dubai, UAE",
+      "en": {
+        "title": "Burj Khalifa",
+        "location": "Dubai"
+      },
+      "ru": {
+        "title": "Бурдж-Халифа",
+        "location": "Дубай"
+      }
+    },
+    {
+      "art": "zayed",
+      "query": "Sheikh Zayed Grand Mosque, Abu Dhabi, UAE",
+      "en": {
+        "title": "Sheikh Zayed Grand Mosque",
+        "location": "Abu Dhabi"
+      },
+      "ru": {
+        "title": "Мечеть шейха Зайда",
+        "location": "Абу-Даби"
+      }
+    },
+    {
+      "art": "burj-al-arab",
+      "query": "Jumeirah Burj Al Arab, Dubai, UAE",
+      "en": {
+        "title": "Burj Al Arab",
+        "location": "Jumeirah, Dubai"
+      },
+      "ru": {
+        "title": "Бурдж-эль-Араб",
+        "location": "Джумейра, Дубай"
+      }
+    },
+    {
+      "art": "louvre-abudhabi",
+      "query": "Louvre Abu Dhabi, Saadiyat Island, UAE",
+      "en": {
+        "title": "Louvre Abu Dhabi",
+        "location": "Saadiyat Island"
+      },
+      "ru": {
+        "title": "Лувр Абу-Даби",
+        "location": "Остров Саадият"
+      }
+    },
+    {
+      "art": "al-ain",
+      "query": "Al Ain Oasis, Al Ain, UAE",
+      "en": {
+        "title": "Al Ain Oasis",
+        "location": "Abu Dhabi Emirate"
+      },
+      "ru": {
+        "title": "Оазис Эль-Айн",
+        "location": "Эмират Абу-Даби"
+      }
+    }
+  ],
+  "AF": [
+    {
+      "art": "bamiyan",
+      "query": "Buddhas of Bamiyan, Bamyan, Afghanistan",
+      "en": {
+        "title": "Bamiyan Valley",
+        "location": "Bamiyan"
+      },
+      "ru": {
+        "title": "Бамианская долина",
+        "location": "Бамиан"
+      }
+    },
+    {
+      "art": "jam",
+      "query": "Minaret of Jam, Ghor, Afghanistan",
+      "en": {
+        "title": "Minaret of Jam",
+        "location": "Ghor"
+      },
+      "ru": {
+        "title": "Джамский минарет",
+        "location": "Гор"
+      }
+    },
+    {
+      "art": "band-amir",
+      "query": "Band-e Amir National Park, Afghanistan",
+      "en": {
+        "title": "Band-e Amir",
+        "location": "Bamiyan Province"
+      },
+      "ru": {
+        "title": "Банде-Амир",
+        "location": "Провинция Бамиан"
+      }
+    }
+  ],
+  "AG": [
+    {
+      "art": "nelsons-dockyard",
+      "query": "Nelson's Dockyard, English Harbour, Antigua",
+      "en": {
+        "title": "Nelson’s Dockyard",
+        "location": "English Harbour, Antigua"
+      },
+      "ru": {
+        "title": "Верфь Нельсона",
+        "location": "Инглиш-Харбор, Антигуа"
+      }
+    },
+    {
+      "art": "devils-bridge",
+      "query": "Devil's Bridge National Park, Antigua",
+      "en": {
+        "title": "Devil’s Bridge",
+        "location": "Willikies, Antigua"
+      },
+      "ru": {
+        "title": "Мост Дьявола",
+        "location": "Уилликис, Антигуа"
+      }
+    },
+    {
+      "art": "frigate",
+      "query": "Frigate Bird Sanctuary, Codrington Lagoon, Barbuda",
+      "en": {
+        "title": "Frigate Bird Sanctuary",
+        "location": "Codrington Lagoon, Barbuda"
+      },
+      "ru": {
+        "title": "Заповедник фрегатов",
+        "location": "Лагуна Кодрингтон, Барбуда"
+      }
+    }
+  ],
+  "AI": [
+    {
+      "art": "shoal-bay",
+      "query": "Shoal Bay East Beach, Anguilla",
+      "en": {
+        "title": "Shoal Bay East",
+        "location": "Northeast coast"
+      },
+      "ru": {
+        "title": "Шол-Бей-Ист",
+        "location": "Северо-восточное побережье"
+      }
+    },
+    {
+      "art": "anguilla-arch",
+      "query": "Anguilla Arch, West End, Anguilla",
+      "en": {
+        "title": "Anguilla Arch",
+        "location": "West End"
+      },
+      "ru": {
+        "title": "Арка Ангильи",
+        "location": "Уэст-Энд"
+      }
+    }
+  ],
+  "AL": [
+    {
+      "art": "berat",
+      "query": "Mangalem Quarter, Berat, Albania",
+      "en": {
+        "title": "Berat",
+        "location": "Mangalem"
+      },
+      "ru": {
+        "title": "Берат",
+        "location": "Мангалем"
+      }
+    },
+    {
+      "art": "gjirokaster",
+      "query": "Gjirokastra Castle, Gjirokaster, Albania",
+      "en": {
+        "title": "Gjirokastër",
+        "location": "Drino Valley"
+      },
+      "ru": {
+        "title": "Гирокастра",
+        "location": "Долина Дрино"
+      }
+    },
+    {
+      "art": "butrint",
+      "query": "Butrint National Archaeological Park, Albania",
+      "en": {
+        "title": "Butrint",
+        "location": "Lake Butrint"
+      },
+      "ru": {
+        "title": "Бутринт",
+        "location": "Озеро Бутринт"
+      }
+    },
+    {
+      "art": "theth",
+      "query": "Church of Theth, Albania",
+      "en": {
+        "title": "Theth Valley",
+        "location": "Albanian Alps"
+      },
+      "ru": {
+        "title": "Долина Тет",
+        "location": "Албанские Альпы"
+      }
+    }
+  ],
+  "AM": [
+    {
+      "art": "khor-virap",
+      "query": "Khor Virap Monastery, Armenia",
+      "en": {
+        "title": "Khor Virap",
+        "location": "Ararat Plain"
+      },
+      "ru": {
+        "title": "Хор Вирап",
+        "location": "Араратская равнина"
+      }
+    },
+    {
+      "art": "garni",
+      "query": "Garni Temple, Armenia",
+      "en": {
+        "title": "Temple of Garni",
+        "location": "Azat Gorge"
+      },
+      "ru": {
+        "title": "Храм Гарни",
+        "location": "Ущелье Азат"
+      }
+    },
+    {
+      "art": "geghard",
+      "query": "Geghard Monastery, Armenia",
+      "en": {
+        "title": "Geghard Monastery",
+        "location": "Upper Azat Valley"
+      },
+      "ru": {
+        "title": "Гегард",
+        "location": "Верховья Азата"
+      }
+    },
+    {
+      "art": "tatev",
+      "query": "Tatev Monastery, Syunik, Armenia",
+      "en": {
+        "title": "Tatev Monastery",
+        "location": "Syunik"
+      },
+      "ru": {
+        "title": "Татев",
+        "location": "Сюник"
+      }
+    },
+    {
+      "art": "sevan",
+      "query": "Sevanavank Monastery, Lake Sevan, Armenia",
+      "en": {
+        "title": "Sevanavank",
+        "location": "Lake Sevan"
+      },
+      "ru": {
+        "title": "Севанаванк",
+        "location": "Озеро Севан"
+      }
+    }
+  ],
+  "AO": [
+    {
+      "art": "kalandula",
+      "query": "Quedas de Kalandula, Malanje, Angola",
+      "en": {
+        "title": "Kalandula Falls",
+        "location": "Malanje"
+      },
+      "ru": {
+        "title": "Водопад Каландула",
+        "location": "Маланже"
+      }
+    },
+    {
+      "art": "leba",
+      "query": "Miradouro da Serra da Leba, Angola",
+      "en": {
+        "title": "Serra da Leba Pass",
+        "location": "Near Lubango"
+      },
+      "ru": {
+        "title": "Перевал Серра-да-Леба",
+        "location": "Окрестности Лубанго"
+      }
+    },
+    {
+      "art": "pungo",
+      "query": "Pedras Negras de Pungo Andongo, Angola",
+      "en": {
+        "title": "Black Rocks of Pungo Andongo",
+        "location": "Malanje"
+      },
+      "ru": {
+        "title": "Чёрные скалы Пунго-Андонго",
+        "location": "Маланже"
+      }
+    }
+  ],
+  "AR": [
+    {
+      "art": "iguazu",
+      "query": "Garganta del Diablo, Parque Nacional Iguazú, Misiones, Argentina",
+      "en": {
+        "title": "Iguazú Falls",
+        "location": "Misiones"
+      },
+      "ru": {
+        "title": "Водопады Игуасу",
+        "location": "Мисьонес"
+      }
+    },
+    {
+      "art": "perito-moreno",
+      "query": "Pasarelas Glaciar Perito Moreno, Santa Cruz, Argentina",
+      "en": {
+        "title": "Perito Moreno Glacier",
+        "location": "Santa Cruz"
+      },
+      "ru": {
+        "title": "Ледник Перито-Морено",
+        "location": "Санта-Крус"
+      }
+    },
+    {
+      "art": "obelisco",
+      "query": "Obelisco, Avenida 9 de Julio, Buenos Aires, Argentina",
+      "en": {
+        "title": "The Obelisk",
+        "location": "Buenos Aires"
+      },
+      "ru": {
+        "title": "Обелиск",
+        "location": "Буэнос-Айрес"
+      }
+    },
+    {
+      "art": "caminito",
+      "query": "Caminito, La Boca, Buenos Aires, Argentina",
+      "en": {
+        "title": "Caminito",
+        "location": "La Boca, Buenos Aires"
+      },
+      "ru": {
+        "title": "Каминито",
+        "location": "Ла-Бока, Буэнос-Айрес"
+      }
+    },
+    {
+      "art": "fitz-roy",
+      "query": "Cerro Fitz Roy, El Chaltén, Santa Cruz, Argentina",
+      "en": {
+        "title": "Fitz Roy",
+        "location": "El Chaltén"
+      },
+      "ru": {
+        "title": "Фицрой",
+        "location": "Эль-Чальтен"
+      }
+    },
+    {
+      "art": "aconcagua",
+      "query": "Parque Provincial Aconcagua, Horcones, Mendoza, Argentina",
+      "en": {
+        "title": "Aconcagua",
+        "location": "Mendoza"
+      },
+      "ru": {
+        "title": "Аконкагуа",
+        "location": "Мендоса"
+      }
+    },
+    {
+      "art": "purmamarca",
+      "query": "Cerro de los Siete Colores, Purmamarca, Argentina",
+      "en": {
+        "title": "Hill of Seven Colours",
+        "location": "Purmamarca, Jujuy"
+      },
+      "ru": {
+        "title": "Гора семи цветов",
+        "location": "Пурмамарка, Жужуй"
+      }
+    },
+    {
+      "art": "valdes",
+      "query": "Puerto Pirámides, Península Valdés, Chubut, Argentina",
+      "en": {
+        "title": "Península Valdés",
+        "location": "Chubut"
+      },
+      "ru": {
+        "title": "Полуостров Вальдес",
+        "location": "Чубут"
+      }
+    }
+  ],
+  "AS": [
+    {
+      "art": "ofu",
+      "query": "Ofu Beach, National Park of American Samoa, Ofu, American Samoa",
+      "en": {
+        "title": "Ofu Lagoon",
+        "location": "Manuʻa Islands"
+      },
+      "ru": {
+        "title": "Лагуна Офу",
+        "location": "Острова Мануа"
+      }
+    },
+    {
+      "art": "pola",
+      "query": "Pola Island Trail, Vatia, American Samoa",
+      "en": {
+        "title": "Pola Island",
+        "location": "Vatia, Tutuila"
+      },
+      "ru": {
+        "title": "Остров Пола",
+        "location": "Ватиа, Тутуила"
+      }
+    },
+    {
+      "art": "alava",
+      "query": "Mount Alava, Tutuila, American Samoa",
+      "en": {
+        "title": "Mount ʻAlava",
+        "location": "Tutuila"
+      },
+      "ru": {
+        "title": "Гора Алава",
+        "location": "Тутуила"
+      }
+    }
+  ]
+}

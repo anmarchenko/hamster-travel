@@ -1,0 +1,391 @@
+"""Generate the Discovery basemaps. Run from repository root with a local cache directory."""
+# /// script
+# requires-python = ">=3.12"
+# dependencies = ["numpy", "scipy", "rasterio", "shapely", "pyproj", "pyshp", "pillow"]
+# ///
+import argparse
+import csv
+import json
+import random
+import subprocess
+import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+import rasterio
+import shapefile
+from PIL import Image, ImageDraw
+from pyproj import Proj
+from scipy import ndimage as ndi
+from shapely.geometry import box, shape
+
+CACHE: Path
+OUT = Path("priv/static/images/atlas/discovery")
+# Central longitude, latitude, km per drawing unit and terrain zoom level.
+PLATES = {"JP": (137.5, 37.85, 3.17, 7), "AT": (13.35, 47.65, .735, 9),
+          "IS": (-19.1, 64.95, .775, 8),
+          "AD": (1.594, 42.54, .052, 12), "AE": (54.05, 24.36, .76, 9),
+          "AF": (67.5, 33.94, 1.99, 7), "AG": (-61.86, 17.326, .176, 11),
+          "AI": (-63.05, 18.215, .042, 12), "AL": (20.18, 41.15, .635, 9),
+          "AM": (45.02, 40.09, .53, 9), "AO": (17.7, -11.2, 2.92, 7),
+          "AR": (-64, -38.45, 6.72, 6), "AS": (-170.71, -14.3, .058, 12)}
+PEAKS = {"AT": 1450, "IS": 780, "JP": 750, "AD": 2450, "AE": 800,
+         "AF": 3500, "AG": 290, "AI": 100, "AL": 1550, "AM": 2400,
+         "AO": 1800, "AR": 2600, "AS": 380}
+DETAILED = {"AS": "ASM", "AG": "ATG", "AI": "AIA", "AD": "AND"}
+SNAPSHOT = "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc"
+S = 3
+W, H = 920*S, 640*S
+
+
+def download(url, filename):
+    target = CACHE / filename
+    if not target.exists():
+        temp = target.with_suffix(".part")
+        subprocess.run(["curl", "-fsSL", "--retry", "3", "--retry-all-errors", "--max-time", "75", "-o", temp, url], check=True)
+        temp.replace(target)
+    return target
+
+
+def layer(name):
+    folder = "cultural" if name == "admin_0_countries" else "physical"
+    file = f"ne_10m_{name}.zip"
+    return shapefile.Reader(str(download(f"https://naturalearth.s3.amazonaws.com/10m_{folder}/{file}", file)))
+
+
+def location(iso, lng, lat, inverse=False):
+    lon0, lat0, km, _ = PLATES[iso]
+    # The Manuʻa group is some 100 km east of Tutuila, outside the main plate.
+    if iso == "AS":
+        inset = (np.asarray(lat) > 445) & (np.asarray(lng) > 579) if inverse else np.asarray(lng) > -170
+        main = project(lng, lat, inverse, lon0, lat0, km)
+        manua = project(lng, lat, inverse, -169.55, -14.21, .12, 734, 521)
+        return tuple(np.where(inset, small, full) for small, full in zip(manua, main))
+    return project(lng, lat, inverse, lon0, lat0, km)
+
+
+def project(lng, lat, inverse, lon0, lat0, km, cx=460, cy=320):
+    proj = Proj(proj="aeqd", lon_0=lon0, lat_0=lat0, ellps="WGS84", units="km")
+    if inverse:
+        return proj((lng-cx)*km, (cy-lat)*km, inverse=True)
+    x, y = proj(lng, lat)
+    return cx+np.asarray(x)/km, cy-np.asarray(y)/km
+
+
+def terrain_tile(key):
+    z, x, y = key
+    url = f"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
+    tile = download(url, f"terrain-{z}-{x}-{y}.png")
+    r, g, b = np.asarray(Image.open(tile), dtype=np.float32).transpose(2, 0, 1)
+    return r*256 + g + b/256 - 32768
+
+
+def vegetation(key):
+    x, y = key
+    tile = f"{'S' if y < 0 else 'N'}{abs(y):02}{'W' if x < 0 else 'E'}{abs(x):03}"
+    path = CACHE / f"trees-{tile}.npy"
+    if not path.exists():
+        url = ("https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
+               f"ESA_WorldCover_10m_2021_v200_{tile}_Map.tif")
+        with rasterio.open(url) as f:
+            data = f.read(1, out_shape=(1125, 1125))
+            np.save(path, ndi.gaussian_filter((data == 10).astype('f'), 3))
+    return np.load(path)
+
+
+def sample(iso, mask):
+    """Sample terrain and tree cover only within national boundaries."""
+    y, x = np.where(mask)
+    lon, lat = location(iso, x/S, y/S, inverse=True)
+    z = PLATES[iso][3]
+    tx = (lon+180)/360 * 2**z
+    ty = (1-np.arcsinh(np.tan(np.deg2rad(lat)))/np.pi)*2**(z-1)
+    terrain = np.zeros_like(mask, dtype='f')
+    trees = np.zeros_like(terrain)
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        ids = np.floor(tx).astype(int)*10000 + np.floor(ty).astype(int)
+        tiles = [(z, i//10000, i%10000) for i in np.unique(ids)]
+        for (_, a, b), data in zip(tiles, pool.map(terrain_tile, tiles)):
+            idx = ids == a*10000+b
+            coords = ((ty[idx]-b)*256-.5, (tx[idx]-a)*256-.5)
+            terrain[y[idx], x[idx]] = ndi.map_coordinates(data, coords, order=1, mode='nearest')
+        ids = np.floor(lon/3).astype(int)*10000 + (np.floor(lat/3).astype(int) + 100)
+        tiles = [(3*(i//10000), 3*(i%10000-100)) for i in np.unique(ids)]
+        for (a, b), data in zip(tiles, pool.map(vegetation, tiles)):
+            idx = ids == (a//3)*10000+(b//3)+100
+            coords = ((b+3-lat[idx])*375-.5, (lon[idx]-a)*375-.5)
+            trees[y[idx], x[idx]] = ndi.map_coordinates(data, coords, order=1, mode='nearest')
+    return terrain, trees
+
+
+def land(iso):
+    if iso in DETAILED:
+        key = DETAILED[iso]
+        url = (f"https://www.geoboundaries.org/data/snapshots/{SNAPSHOT}/gbOpen/"
+               f"{key}/ADM0/geoBoundaries-{key}-ADM0.geojson")
+        data = json.loads(download(url, key+".geojson").read_text())
+        return shape(data["features"][0]["geometry"])
+    with layer("admin_0_countries") as f:
+        geom = next(shape(r.shape) for r in f.iterShapeRecords() if r.record.ISO_A2 == iso)
+    return geom.intersection(box(128, 30, 147, 46)) if iso == "JP" else geom
+
+
+def raster(geom, iso):
+    img = Image.new("L", (W, H))
+    draw = ImageDraw.Draw(img)
+    for poly in getattr(geom, 'geoms', [geom]):
+        if poly.geom_type == "Polygon" and not poly.is_empty:
+            for i, ring in enumerate([poly.exterior, *poly.interiors]):
+                points = np.column_stack(location(iso, *ring.xy))*S
+                draw.polygon([tuple(pt) for pt in points], fill=255 if i == 0 else 0)
+    return np.array(img) > 0
+
+
+def prepare(iso):
+    CACHE.mkdir(parents=True, exist_ok=True)
+    mask = raster(land(iso), iso)
+    path = CACHE / f"{iso}-terrain.npz"
+    if not path.exists():
+        h, trees = sample(iso, mask)
+        np.savez_compressed(path, height=h, trees=trees)
+    return mask, np.load(path)
+
+
+def physical(iso, name):
+    bounds = land(iso).bounds
+    clip = box(*bounds)
+    with layer(name) as f:
+        for record in f.iterShapeRecords(bbox=bounds):
+            geom = shape(record.shape)
+            if geom.intersects(clip):
+                yield geom.intersection(clip)
+
+
+def noise(rng, grid):
+    grain = rng.standard_normal((H//grid, W//grid)).astype("f")
+    if grid == 1:
+        return grain
+    return np.asarray(Image.fromarray(grain).resize((W, H), Image.Resampling.BICUBIC))
+
+
+def paint(canvas, colour, strength):
+    canvas += (np.array(colour, dtype='f')-canvas) * np.clip(strength, 0, 1)[:, :, None]
+
+
+def neighbors(iso):
+    # Clip before projection so distant continents cannot wrap into the picture.
+    x = [0, 460, 920] * 2
+    lng, lat = location(iso, np.array(x), np.repeat([0, 640], 3), inverse=True)
+    clip = box(min(lng)-2, min(lat)-2, max(lng)+2, max(lat)+2)
+    result = np.zeros((H, W), dtype=bool)
+    with layer("admin_0_countries") as f:
+        for record in f.iterShapeRecords(bbox=clip.bounds):
+            if record.record.ISO_A2 != iso:
+                result |= raster(shape(record.shape).intersection(clip), iso)
+    return result
+
+
+def base(iso, mask, h, trees, rng):
+    distance = ndi.distance_transform_edt(~mask).astype("f")/S
+    if iso in {"AT", "AD", "AF", "AM"}:
+        paper, coast, wash = (242, 231, 205), (168, 139, 102), (216, 199, 157)
+    elif iso in {"JP", "AI", "AG", "AS"}:
+        paper, coast, wash = (207, 228, 223), (69, 138, 146), (247, 248, 218)
+    else:
+        paper, coast, wash = (197, 221, 225), (74, 132, 157), (231, 244, 234)
+    art = np.full((H, W, 3), paper, dtype='f')
+    if iso in {"AE", "AL", "AO", "AR"}:
+        nearby = neighbors(iso)
+        art[nearby] = [240, 230, 205]
+        art[nearby & ~ndi.binary_erosion(nearby, iterations=2)] = [177, 163, 133]
+    paint(art, wash, np.exp(-distance/40))
+    paint(art, coast, .32*np.exp(-distance/4))
+    # Three engraved coastlines, with diminishing strength offshore.
+    for d, a in [(2.6, .48), (5.8, .35), (10, .25)]:
+        paint(art, coast, np.maximum(0, 1-abs(distance-d)*1.6)*a)
+    paint(art, (84, 82, 57), (distance < .8)*.9)
+
+    rock = ndi.gaussian_filter(np.maximum(0, h), 2)
+    terrain = np.full_like(art, (222, 214, 154) if iso != 'IS' else (202, 205, 155))
+    paint(terrain, (94, 146, 104), ndi.gaussian_filter(trees, 4)*1.06)
+    if iso == "IS":
+        paint(terrain, (171, 159, 122), rock/650)
+        paint(terrain, (123, 121, 106), (rock-500)/620)
+    else:
+        paint(terrain, (190, 160, 112), (rock-550)/1200)
+        paint(terrain, (146, 119, 89), (rock-1350)/1050)
+    paint(terrain, (255, 247, 219), (rock-1950)/880)
+    # Simulate northwest illumination at two scales.
+    for blur, amount in [(1.4, 36), (9, 20)]:
+        dy, dx = np.gradient(ndi.gaussian_filter(h, blur))
+        terrain += (np.tanh((dx+dy)/95)*amount)[:, :, None]
+    art[mask] = terrain[mask]
+    if iso in {"IS", "AR"}:
+        ice = np.zeros_like(mask)
+        for geom in physical(iso, "glaciated_areas"):
+            ice |= raster(geom, iso)
+        ice &= mask
+        paint(art, (91, 144, 164), ndi.binary_dilation(ice, iterations=2).astype('f'))
+        paint(art, (237, 248, 242), ice.astype('f'))
+        art[ice] += (terrain[ice]-154)*.28
+    else:
+        ice = np.zeros_like(mask)
+    for size, strength in [(156, 4), (38, 3), (9, 2)]:
+        art += (noise(rng, size)*strength)[:, :, None]
+    image = Image.fromarray(np.clip(art, 0, 255).astype('uint8'))
+    return image, ice
+
+
+def water(img, iso, mask):
+    streams = Image.new("RGBA", (W, H))
+    pen = ImageDraw.Draw(streams)
+    for r in physical(iso, "rivers_lake_centerlines"):
+        for segment in getattr(r, 'geoms', [r]):
+            if segment.geom_type != "LineString":
+                continue
+            pts = [tuple(p) for p in np.column_stack(location(iso, *segment.xy))*S]
+            pen.line(pts, fill="#ecf1ca", width=6, joint="curve")
+            pen.line(pts, fill="#317f9d", width=4, joint="curve")
+    img.paste(streams, mask=Image.fromarray(np.asarray(streams)[:, :, 3]*mask))
+    for lake in physical(iso, "lakes"):
+        inside = raster(lake, iso)
+        img.paste("#569bad", mask=Image.fromarray(((inside & ndi.binary_dilation(mask, iterations=12))*255).astype('uint8')))
+
+
+def symbols(img, h, trees, mask, ice, iso):
+    # At page scale each tree represents a patch of canopy. Peaks follow local relief maxima.
+    pen = ImageDraw.Draw(img, 'RGBA')
+    rng = random.Random(iso)
+    def poly(pts, color):
+        pen.polygon([(round(x*S), round(y*S)) for x, y in pts], fill=color)
+
+    forest = ndi.gaussian_filter(trees, 6)[::S, ::S]
+    for j in range(0, 636, 6):
+        for i in range(0, 916, 5):
+            x, y = i+rng.randrange(5), j+rng.randrange(5)
+            if forest[y,x] < .48 or rng.random() > forest[y,x]*.68:
+                continue
+            d = rng.uniform(3.2, 7.3)
+            if iso in {"AI", "AS", "AG", "AO"}:
+                pen.line((x*S, (y-d/2)*S, x*S, y*S), "#584632", width=2)
+                pen.ellipse(((x-.34*d)*S,(y-d)*S,(x+.34*d)*S,(y-.25*d)*S), "#27583ccc")
+                pen.ellipse(((x-.32*d)*S,(y-d)*S,x*S,(y-.5*d)*S), "#91a453")
+                continue
+            poly([(x-.22*d,y), (x,y-d), (x+.27*d,y), (x,y-.08*d)], "#214f3ad9")
+            if iso in {"AI", "AS", "AG", "AO"}:
+                pen.line((x*S, (y-d/2)*S, x*S, y*S), "#584632", width=2)
+                pen.ellipse(((x-.34*d)*S,(y-d)*S,(x+.34*d)*S,(y-.25*d)*S), "#27583ccc")
+                pen.ellipse(((x-.32*d)*S,(y-d)*S,x*S,(y-.5*d)*S), "#91a453")
+                continue
+            poly([(x-.22*d,y), (x,y-d), (x-.04*d,y-.15*d)], "#85a26d")
+            pen.line((x*S,y*S,x*S,y*S+3), "#584632", width=2)
+
+    tops = ndi.gaussian_filter(h, 6)[::S, ::S]
+    local = ndi.maximum_filter(tops, size=13)
+    threshold = PEAKS[iso]
+    for y, x in zip(*np.where((tops == local) & (tops > threshold))):
+        x, y = int(x), int(y)
+        if ice[y*S, x*S] or not mask[y*S, x*S]:
+            continue
+        d = min(23, tops[y,x]/threshold*rng.uniform(6, 11))
+        w = d*rng.uniform(.8, 1.24)
+        peak = (x, y-d*.8)
+        l, r = (x-w,y+.25*d), (x+w,y+.25*d)
+        foot = (x-.12*w, y+.1*d)
+        poly([l,peak,r,foot], "#524738df")
+        poly([(l[0]+1,l[1]-.3), (x,y-d*.72), foot], "#dcc59a")
+        poly([peak, (x+.34*w,y-.14*d), (x+.63*w,y), r,foot,(x+.1*w,y-.34*d)], "#79634dba")
+        for f in (.35,.52,.7):
+            pen.line(((x+w*f)*S,(peak[1]+d*f)*S,(x+w*(f-.23))*S,(peak[1]+d*(f+.18))*S), "#493d32aa",width=2)
+        if iso == "IS" or (d > 11 and iso not in {"AG", "AS", "AO", "AE"}):
+            poly([(x-w*.49,y-.26*d),peak,(x+w*.49,y-.26*d),(x+w*.19,y-.43*d),
+                  (x+w*.14,y-.24*d),(x-.03*w,y-.39*d),(x-.25*w,y-.27*d),(x-w*.23,y-.45*d)], "#fff9e8")
+
+
+
+def inset(lon, lat):
+    return 769 + (np.asarray(lon)-127)*19, 541 - (np.asarray(lat)-26.8)*21
+
+
+def ryukyu(img):
+    pen = ImageDraw.Draw(img, 'RGBA')
+    pen.rectangle((649*S, 462*S, 885*S, 607*S), fill="#ffffff38", outline="#456c72ad", width=3)
+    with layer("admin_0_countries") as f:
+        islands = next(shape(r.shape) for r in f.iterShapeRecords() if r.record.ISO_A2 == 'JP')
+    for island in islands.intersection(box(122, 23.8, 132, 30)).geoms:
+        pts = [tuple(p) for p in np.column_stack(inset(*island.exterior.xy))*S]
+        pen.line(pts, fill="#e1edd3", width=13, joint='curve')
+        pen.polygon(pts, fill="#79915e", outline="#3d654f", width=2)
+
+
+def places():
+    with Path(__file__).with_name("places.csv").open() as source:
+        layout = list(csv.DictReader(source))
+    with Path(__file__).with_name("coordinates.csv").open() as source:
+        landmarks = {(r["iso"], r["art"]): r for r in csv.DictReader(source)}
+    result = {}
+    for iso in PLATES:
+        rows = [r for r in layout if r["iso"] == iso]
+        wanted = {r["id"] for r in rows if r["id"]}
+        url = f"https://download.geonames.org/export/dump/{iso}.zip"
+        with zipfile.ZipFile(download(url, iso+".zip")) as f:
+            points = {}
+            for line in f.open(iso+".txt"):
+                cols = line.decode().split("\t")
+                if cols[0] in wanted:
+                    points[cols[0]] = cols
+        result[iso] = []
+        for r in rows:
+            if r["id"]:
+                c = points[r["id"]]
+                if c[8] != iso:
+                    raise ValueError(f"{r['en']} no longer belongs to {iso}")
+                lon, lat, population = float(c[5]), float(c[4]), int(c[14])
+            else:
+                point = landmarks[iso, r["art"]]
+                lon, lat, population = float(point["lon"]), float(point["lat"]), 0
+            x, y = inset(lon, lat) if iso == "JP" and lat < 30 else location(iso, lon, lat)
+            if not (0 < x < 920 and 0 < y < 640):
+                raise ValueError(f"{r['en']} outside {iso} map")
+            result[iso].append(dict(kind=r["kind"], art=r["art"] or None, en=r["en"], ru=r["ru"], lat=lat, lon=lon,
+                                    x=round(float(x),1), y=round(float(y),1),
+                                    tx=int(r["label_x"]), ty=int(r["label_y"]), align=r["align"],
+                                    radius=5 if population >= 500000 else 4 if population >= 50000 else 3))
+    with Path("priv/atlas/discovery.json").open("w") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def render(iso):
+    mask, fields = prepare(iso)
+    h, trees = fields['height'], fields['trees']
+    rng = np.random.default_rng(42)
+    img, ice = base(iso, mask, h, trees, rng)
+    symbols(img, h, trees, mask, ice, iso)
+    if iso not in {"AS", "AI", "AG"}:
+        water(img, iso, mask)
+    if iso == "JP":
+        ryukyu(img)
+    if iso == "AS":
+        pen = ImageDraw.Draw(img, 'RGBA')
+        pen.rectangle((579*S, 445*S, 888*S, 602*S), outline="#456c72ad", width=3)
+    art = np.asarray(img).astype("f")
+    art += (noise(rng, 1)*3)[:, :, None]
+    img = Image.fromarray(np.clip(art, 0, 255).astype('uint8'))
+    img.save(OUT / f'{iso.lower()}.webp', quality=82, method=5)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("cache", type=Path, help="directory outside the repository")
+    parser.add_argument("--labels-only", action="store_true", help="skip the terrain build")
+    parser.add_argument("--only", nargs="+", choices=PLATES, help="render selected terrain plates")
+    args = parser.parse_args()
+    CACHE = args.cache
+    OUT.mkdir(exist_ok=True, parents=True)
+    CACHE.mkdir(parents=True, exist_ok=True)
+    places()
+    if not args.labels_only:
+        for code in args.only or PLATES:
+            render(code)

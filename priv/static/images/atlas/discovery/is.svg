@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <g transform="translate(39 500) scale(.91)">
+    <path d="M8 80Q20 21 115 41Q166 59 187 35Q185 15 163 10Q187 4 197 18Q206 3 227 1Q206 17 200 39Q179 77 126 80Z" fill="#365568"/>
+    <path d="M17 61Q41 29 106 44Q47 42 30 59Z" fill="#72939d"/>
+    <path d="M10 72Q56 90 96 64Q72 89 47 88L8 80Z" fill="#f3edda"/>
+    <path d="M93 60Q107 84 154 83Q140 67 93 60Z" fill="#274254"/>
+    <circle cx="82" cy="58" r="3" fill="#fff3c9"/><circle cx="82" cy="58" r="1.7" fill="#132f3d"/>
+    <path d="M60 32Q53 10 36 17M65 30Q60 8 77 6M66 35Q79 14 92 24" fill="none" stroke="#59899c" stroke-width="3"/>
+    <path d="M0 84Q14 76 37 84T78 84T117 84T160 84T209 84M18 94H96M109 94H172M59 102H137" fill="none" stroke="#6595a4" stroke-width="3"/>
+    <path d="M130 14q8 -3 14 4q2 -7 12 -9M100 6q6 -3 12 3q2 -6 11 -7" fill="none" stroke="#385256" stroke-width="1.7"/>
+  </g>
+  <!-- Atlantic puffin -->
+  <g transform="translate(788 297) scale(.88)">
+    <path d="M0 94L30 81 60 87 81 78 110 96 42 100Z" fill="#526363"/>
+    <path d="M11 92L30 80 43 82 73 79 87 83 62 90Z" fill="#89913e"/>
+    <path d="M45 73L42 82 30 84 41 87 50 85 53 73ZM58 75L60 84 49 87 69 85 64 75Z" fill="#db5626"/>
+    <path d="M32 46Q21 19 46 12Q70 7 73 38L84 68 100 79 70 77Q35 88 28 62Z" fill="#172f40"/>
+    <path d="M35 44Q15 72 46 78Q62 82 71 71L51 48Z" fill="#fff9e6"/>
+    <path d="M42 20Q59 14 64 29Q66 42 46 43L32 33Z" fill="#f3ebd7"/>
+    <path d="M51 47Q69 37 84 71Q59 70 51 47Z" fill="#293f4c"/>
+    <path d="M59 50L74 65M64 49L79 65" stroke="#58707a" stroke-width="1.5"/>
+    <path d="M37 24Q22 25 11 46Q30 44 43 37Z" fill="#ea5d22" stroke="#613833"/>
+    <path d="M34 24L40 38 32 41 26 29Z" fill="#efb338"/>
+    <path d="M38 23L42 36 36 38 32 26Z" fill="#364759"/>
+    <path d="M45 27L50 22 51 36Z" fill="#c44829"/>
+    <circle cx="48" cy="28" r="3" fill="#192936"/><circle cx="47" cy="27" r="1" fill="#fff"/>
+  </g>
+</svg>
