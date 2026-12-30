@@ -592,6 +592,7 @@ defmodule HamsterTravelWeb.CoreComponents do
   attr(:size, :integer, required: true, values: [20, 40, 60, 160])
   attr(:class, :string, default: "")
   attr(:alt, :string, default: nil)
+  attr(:loading, :string, values: ["eager", "lazy"], default: "eager")
 
   def flag(assigns) do
     assigns =
@@ -602,6 +603,7 @@ defmodule HamsterTravelWeb.CoreComponents do
     <img
       src={"https://flagcdn.com/#{@country}.svg"}
       width={@size}
+      loading={@loading}
       alt={@alt || "Country flag #{@country}"}
       class={"rounded-xs shadow-md hover:shadow-lg transition-shadow duration-300 #{@class}"}
     />

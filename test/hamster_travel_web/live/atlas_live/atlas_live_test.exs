@@ -57,6 +57,15 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       end
 
       assert has_element?(view, "#continent-AS #book-JP .atlas-spine", "Japan")
+
+      flags =
+        Floki.attribute(doc, ".atlas-spine > img:first-child[loading='lazy'][alt='']", "src")
+
+      codes = Geo.list_country_iso_codes()
+
+      assert Enum.sort(flags) ==
+               Enum.sort(Enum.map(codes, &"https://flagcdn.com/#{String.downcase(&1)}.svg"))
+
       assert has_element?(view, "#book-JP img[src='/images/atlas/jp.svg']")
     end
 

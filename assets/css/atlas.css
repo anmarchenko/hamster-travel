@@ -147,6 +147,16 @@
     border-radius: 17% 17% 12% 12% / 2% 2% 1% 1%;
 }
 
+.atlas-spine img {
+    flex: none;
+    height: .95rem;
+    margin-bottom: .5rem;
+    object-fit: contain;
+    border-radius: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 1px 1px #160e0b66);
+}
+
 .atlas-spine span {
     display: grid;
     place-items: center;
@@ -173,10 +183,11 @@
 
 .atlas-upright .atlas-face {
     position: absolute;
-    bottom: .45rem;
+    /* Include the five-pixel page edge painted by the binding's shadow. */
+    bottom: calc(.45rem - 5px);
+    padding-bottom: 5px;
     left: var(--cover-left, 0);
     width: 10.75rem;
-    /* Each spine keeps its own hit area while the pointer moves along the row. */
     pointer-events: none;
     transform: rotateY(90deg);
     visibility: hidden;
@@ -196,6 +207,7 @@
 }
 
 .atlas-upright:is(:hover, :focus-visible) .atlas-face {
+    pointer-events: auto;
     visibility: visible;
     transform: rotateY(0);
 }

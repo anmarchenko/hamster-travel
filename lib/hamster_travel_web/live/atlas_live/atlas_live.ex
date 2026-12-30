@@ -163,6 +163,7 @@ defmodule HamsterTravelWeb.AtlasLive do
       style={Cover.style(@book)}
     >
       <div :if={@mode == :spine} class="atlas-spine" aria-hidden="true">
+        <.flag country={@book.country.iso} size={20} alt="" loading="lazy" />
         <span class={Cover.title_size(@book.title)}>{@book.title}</span>
         <small>{@book.country.iso}</small>
       </div>
