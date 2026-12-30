@@ -72,6 +72,8 @@ test('uploads entity photos and browses a labeled trip gallery on desktop and ph
   await expect(page.locator('[data-phx-main].phx-connected')).toBeAttached();
   await setDarkTheme(page, false);
   const dialog = page.locator('#trip-photo-dialog');
+  const counter = dialog.locator('header [aria-live="polite"]');
+  const currentPhoto = dialog.locator('nav [aria-current="true"]');
   await expect(page.locator('[data-photo-strip]')).toHaveCount(0);
   await page.locator('#trip-open-gallery').click();
   await expect(dialog).toBeVisible();
@@ -118,11 +120,14 @@ test('uploads entity photos and browses a labeled trip gallery on desktop and ph
   await activityStrip.locator('button').first().click();
   await expect(dialog).toContainText('Activity · Morning walk');
   await expect(dialog.getByRole('progressbar')).toHaveCount(0, { timeout: 20_000 });
-  await expect(dialog).toContainText('of 5');
+  await expect(counter).toHaveText('1 of 5');
+  await expect(currentPhoto).toHaveAccessibleName('Photo 1: Activity · Morning walk');
   await expect(dialog.locator('[data-gallery-image]')).toBeVisible();
   await expect.poll(() => dialog.locator('[data-gallery-image]').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await page.keyboard.press('ArrowRight');
-  await expect(dialog).toContainText('1 of 5');
+  await expect(counter).toHaveText('2 of 5');
+  await expect(currentPhoto).toHaveAccessibleName('Photo 2: Activity · Morning walk');
+  await expect(dialog.locator('[data-photo-image-wrap]')).toHaveAttribute('data-state', 'loaded');
   await page.screenshot({ path: testInfo.outputPath('desktop-gallery.png') });
   await dialog.getByRole('button', { name: 'Close gallery', exact: true }).click();
   await setDarkTheme(page, true);
@@ -139,6 +144,7 @@ test('uploads entity photos and browses a labeled trip gallery on desktop and ph
   await expect(activityStrip).not.toBeVisible();
 
   await page.goto(`/trips/${process.env.E2E_PHOTOS_TRIP}`);
+  await expect(page.locator('[data-phx-main].phx-connected')).toBeAttached();
   await dropPhotos(page, page.locator('[data-photo-drop-type="accommodation"]').first(), [{
     name: 'phone.HEIC', mimeType: 'image/heic', buffer: await readFile(join(__dirname, 'fixtures/phone.HEIC')),
   }], testInfo.outputPath('hotel-drop-target.png'));
@@ -157,13 +163,15 @@ test('uploads entity photos and browses a labeled trip gallery on desktop and ph
   await expect(dialog).toContainText('1 of 1');
   await dialog.getByRole('button', { name: 'Close gallery', exact: true }).click();
   await page.reload();
+  await expect(page.locator('[data-phx-main].phx-connected')).toBeAttached();
   await page.locator('#trip-open-gallery').click();
-  await expect(dialog).toContainText('of 7');
+  await expect(counter).toHaveText('1 of 7');
   await expect(dialog.getByRole('navigation', { name: 'Photos', exact: true }).getByRole('button')).toHaveCount(7);
   await dialog.getByRole('button', { name: /Photo 6: Hotel · Riverside hotel/ }).click();
   await expect(dialog.locator('[data-photo-label]')).toHaveText('Hotel · Riverside hotel');
   await page.keyboard.press('ArrowRight');
   await expect(dialog.locator('[data-photo-label]')).toContainText('Transfer · Berlin → Hamburg');
+  await expect(counter).toHaveText('7 of 7');
   await page.setViewportSize({ width: 390, height: 844 });
   await expect.poll(() => dialog.evaluate(el => Math.round(el.getBoundingClientRect().width))).toBe(390);
   await page.screenshot({ path: testInfo.outputPath('phone-gallery.png') });
@@ -177,7 +185,8 @@ test('uploads entity photos and browses a labeled trip gallery on desktop and ph
   await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 100, y }] });
   await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await client.detach();
-  await expect(dialog).toContainText('1 of 7');
+  await expect(counter).toHaveText('1 of 7');
+  await expect(currentPhoto).toHaveAccessibleName('Photo 1: Activity · Morning walk');
   page.once('dialog', confirmation => confirmation.accept());
   await dialog.getByRole('button', { name: 'Remove photo', exact: true }).click();
   await expect(dialog).toContainText('of 6');
@@ -187,6 +196,7 @@ test('uploads entity photos and browses a labeled trip gallery on desktop and ph
   await page.screenshot({ path: testInfo.outputPath('phone-previews.png') });
 
   await page.goto(`/trips/${process.env.E2E_PHOTOS_TRIP}?tab=activities`);
+  await expect(page.locator('[data-phx-main].phx-connected')).toBeAttached();
   await dropPhotos(page, page.locator('[data-photo-drop-type="activity"]').first(), [{
     name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('bad'),
   }]);

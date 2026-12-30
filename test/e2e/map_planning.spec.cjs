@@ -125,7 +125,7 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(page.locator('[data-map-activity].is-selected')).toContainText('Museum Island');
   await expectPlaceLinks(page.locator('.activity-map-popup'), 'Museum Island, Museum Island, Berlin');
   await page.locator('.mapboxgl-popup-close-button').click();
-  await pins(page, 'hotel').first().click();
+  await page.locator('[data-map-pin][data-kind="hotel"][aria-label="Berlin hotel"]').click();
   await expect(page.locator('.activity-map-popup')).toContainText('Checkout');
   await expectPlaceLinks(page.locator('.activity-map-popup'), 'Berlin hotel, Hotel street, Berlin');
   await page.locator('.mapboxgl-popup-close-button').click();
@@ -139,7 +139,7 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   const airportPin = page.locator('[data-map-pin][aria-label="BER — Berlin Brandenburg Airport"]');
   await expect(airportPin).toHaveCount(1);
   await expect(airportPin).not.toBeInViewport();
-  await expect(pins(page, 'activity').first()).toBeInViewport();
+  await expect(page.locator('[data-map-pin][aria-label$=": Museum Island"]')).toBeInViewport();
   await planner.locator('[data-map-fit]').click();
   await expect(airportPin).toBeInViewport();
   const cityTabs = page.getByRole('group', { name: 'Map city', exact: true });
