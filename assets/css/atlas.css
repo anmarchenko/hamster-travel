@@ -416,6 +416,30 @@
 
 .atlas-facts dt { min-width: min-content; overflow-wrap: normal; }
 .atlas-facts dd { text-align: right; text-wrap: pretty; }
+.atlas-facts :is(.atlas-seat, #atlas-gdp) { flex-wrap: wrap; row-gap: .125rem; }
+.atlas-facts :is(.atlas-seat, #atlas-gdp) dd { margin-inline-start: auto; }
+/* Let the rank line use the full width below the label and value. */
+.atlas-facts > div:has(.atlas-ranking) { display: block; }
+.atlas-facts div:has(.atlas-ranking) dt {
+    float: left;
+    max-width: calc(100% - 6.75rem);
+    margin-right: .5rem;
+}
+.atlas-page dd .atlas-ranking {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    column-gap: .85rem;
+    overflow: hidden;
+}
+/* Clip the separator at the right edge when the continent wraps. */
+.atlas-ranking span:first-child { position: relative; }
+.atlas-ranking span:first-child:not(:last-child)::after {
+    content: "·";
+    position: absolute;
+    right: -.53rem;
+}
 .atlas-facts .atlas-long-list { display: block; }
 .atlas-facts .atlas-long-list dd { text-align: start; margin-top: .25rem; }
 .atlas-page dd { font-weight: 500; }

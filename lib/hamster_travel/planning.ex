@@ -195,9 +195,9 @@ defmodule HamsterTravel.Planning do
     Trips.list_drafts(user)
   end
 
-  @doc "Distinct destination country codes for the user's drafts and trips starting in the given period."
-  @spec destination_country_codes(User.t(), Date.t(), Date.t()) :: [String.t()]
-  defdelegate destination_country_codes(user, first, last), to: Trips
+  @doc "Personal destinations by country code. Current, future and undated plans take priority over drafts."
+  @spec destination_country_codes(User.t(), Date.t()) :: %{String.t() => :planned | :draft}
+  defdelegate destination_country_codes(user, today), to: Trips
 
   @doc """
   Lists draft trips visible to the given user with pagination metadata.

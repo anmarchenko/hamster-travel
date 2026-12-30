@@ -76,7 +76,9 @@ defmodule HamsterTravel.Planning.Trips do
     |> trip_preloading()
   end
 
-  def destination_country_codes(%User{id: user_id}, first, last) do
+  def destination_country_codes(%User{id: user_id}, today) do
+    planned = Trip.planned()
+
     from(t in Trip,
       join: city in assoc(t, :cities),
       left_join: tp in assoc(t, :trip_participants),
@@ -84,11 +86,15 @@ defmodule HamsterTravel.Planning.Trips do
       where: t.author_id == ^user_id or not is_nil(tp.id),
       where:
         t.status == ^Trip.draft() or
-          (t.status == ^Trip.planned() and t.start_date >= ^first and t.start_date <= ^last),
+          (t.status == ^planned and (t.dates_unknown or t.end_date >= ^today)),
       distinct: true,
-      select: city.country_code
+      select: {city.country_code, t.status}
     )
     |> Repo.all()
+    |> Enum.reduce(%{}, fn
+      {iso, ^planned}, destinations -> Map.put(destinations, iso, :planned)
+      {iso, _draft}, destinations -> Map.put_new(destinations, iso, :draft)
+    end)
   end
 
   def list_drafts_paginated(user, page \\ 1, page_size \\ @default_page_size, search_query \\ nil) do

@@ -79,13 +79,31 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
       {:ok, view, html} = live(conn, ~p"/atlas")
       picks = html |> Floki.parse_document!() |> Floki.attribute("#atlas-featured a", "id")
-      assert Enum.sort(Enum.take(picks, 2)) == ["featured-DE", "featured-FR"]
+      assert Enum.take(picks, 2) == ["featured-DE", "featured-FR"]
       assert length(Enum.uniq(picks)) == 8
 
       {:ok, guide, _} = view |> element("#featured-DE") |> render_click() |> follow_redirect(conn)
       assert has_element?(guide, ".atlas-navigation a[href='/atlas#featured-DE']")
       {:ok, _, html} = live(conn, ~p"/atlas")
       assert Floki.attribute(Floki.parse_document!(html), "#atlas-featured a", "id") == picks
+    end
+
+    test "keeps all eight planned countries ahead of drafts even beyond 90 days", %{conn: conn} do
+      user = user_fixture()
+      conn = log_in_user(conn, user)
+      planned = ~w(JP AT PL ES GB CA US AU)
+      start = Date.add(Date.utc_today(), 180)
+      plan = trip_fixture(user, %{start_date: start, end_date: Date.add(start, 9)})
+      draft = trip_fixture(user, %{status: Trip.draft(), dates_unknown: true, duration: 10})
+
+      add_destinations(draft, ~w(FR IT CH GR BR FI PT IN KR))
+      add_destinations(plan, planned)
+      assert Enum.sort(featured_codes(conn)) == Enum.sort(planned)
+
+      add_destinations(plan, ["NZ"], 8)
+      picks = featured_codes(conn)
+      assert length(Enum.uniq(picks)) == 8
+      assert picks -- (planned ++ ["NZ"]) == []
     end
 
     test "browses covers and keeps the filters when returning from a book", %{conn: conn} do
@@ -110,9 +128,13 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(guide, ".atlas-frontispiece img[src='/images/atlas/de.svg']")
       assert has_element?(guide, "#atlas-guide dd", "EUR")
       assert has_element?(guide, "#atlas-guide dd", "German")
-      assert has_element?(guide, "#atlas-population small", "17th largest in the world")
+      assert has_element?(guide, "#atlas-population small", "17th in the world")
       assert has_element?(guide, "#atlas-area dd", "357,021 km²")
-      assert has_element?(guide, "#atlas-area small", "63rd largest in the world")
+      assert has_element?(guide, "#atlas-area small", "63rd in the world")
+      assert has_element?(guide, "#atlas-population small", "2nd in Europe")
+      assert has_element?(guide, "#atlas-area small", "6th in Europe")
+      assert has_element?(guide, "#atlas-density small", "13th in Europe")
+      assert has_element?(guide, "#atlas-gdp small", "15th in Europe")
 
       assert has_element?(
                guide,
@@ -149,17 +171,34 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
     test "ranks each measure independently and preserves fractional areas", %{conn: conn} do
       conn = log_in_user(conn, user_fixture())
       {:ok, view, _} = live(conn, ~p"/atlas/IS")
-      assert has_element?(view, "#atlas-population small", "180/246 in the world")
-      assert has_element?(view, "#atlas-area small", "108th largest in the world")
+      assert has_element?(view, "#atlas-population small", "180th in the world")
+      assert has_element?(view, "#atlas-area small", "108th in the world")
 
-      assert has_element?(view, "#atlas-density small", "235/246 in the world")
+      assert has_element?(view, "#atlas-density small", "235th in the world")
+
+      {:ok, view, _} = live(conn, ~p"/atlas/MT")
+      assert has_element?(view, "#atlas-population small", "174th in the world")
 
       {:ok, view, _} = live(conn, ~p"/atlas/GQ")
-      assert has_element?(view, "#atlas-area small", "146/246 in the world")
+      assert has_element?(view, "#atlas-area small", "146th in the world")
 
       {:ok, view, _} = live(conn, ~p"/atlas/VA")
       assert has_element?(view, "#atlas-area dd", "0.44 km²")
-      assert has_element?(view, "#atlas-area small", "246/246 in the world")
+      assert has_element?(view, "#atlas-area small", "246th in the world")
+    end
+
+    test "shows a global GDP rank even in search, and no rank for missing data", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+      {:ok, view, _} = live(conn, ~p"/atlas/DE?q=Germany")
+      assert has_element?(view, "#atlas-gdp dt", "GDP per capita (2024)")
+      assert has_element?(view, "#atlas-gdp dd", "US$55,113")
+      assert has_element?(view, "#atlas-gdp small", "25th in the world")
+      assert has_element?(view, ".atlas-source a[href*='unstats.un.org']", "UN Statistics")
+
+      {:ok, view, _} = live(conn, ~p"/atlas/VA")
+      assert has_element?(view, "#atlas-gdp dd", "Unavailable")
+      refute has_element?(view, "#atlas-gdp small")
+      refute has_element?(view, ".atlas-source a[href*='unstats.un.org']")
     end
 
     test "shows an empty state and clears the search", %{conn: conn} do
@@ -176,6 +215,9 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-continent", "Западная Европа")
       assert has_element?(view, ".atlas-local-name", "Deutschland")
       assert has_element?(view, "#atlas-density dd", "232 чел./км²")
+      assert has_element?(view, "#atlas-gdp dt", "ВВП на душу населения (2024)")
+      assert has_element?(view, "#atlas-gdp small", "25-е место в мире")
+      assert has_element?(view, "#atlas-gdp small", "15-е в Европе")
       assert has_element?(view, "#atlas-driving dd", "Правостороннее")
       assert has_element?(view, "#atlas-capital dt", "Столица")
       assert has_element?(view, "#atlas-capital dd", "Берлин")
@@ -187,7 +229,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-navigation", "Атлас мира")
 
       {:ok, view, _} = live(conn, ~p"/atlas/IS")
-      assert has_element?(view, "#atlas-population small", "180/246 в мире")
+      assert has_element?(view, "#atlas-population small", "180-е место в мире")
     end
 
     test "shows the flag above the facts and links to the next guide", %{conn: conn} do
@@ -195,7 +237,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-continent", "Eastern Asia")
       assert has_element?(view, ".atlas-local-name", "日本")
       assert has_element?(view, "#atlas-density dd", "335 people/km²")
-      assert has_element?(view, "#atlas-density small", "40th most densely populated")
+      assert has_element?(view, "#atlas-density small", "40th in the world")
+      assert has_element?(view, "#atlas-density small", "14th in Asia")
       assert has_element?(view, "#atlas-time-zones dd", "UTC+9")
       assert has_element?(view, "#atlas-driving dd", "Left")
       assert has_element?(view, ".atlas-codes dd", "+81")
@@ -206,6 +249,29 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-page img[src='https://flagcdn.com/jp.svg'] + dl")
       assert has_element?(view, ".atlas-navigation a[href='/atlas/JO']")
       assert has_element?(view, ".atlas-navigation a[href='/atlas#book-JP']")
+    end
+
+    test "shows the role of each city in the guide", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture())
+
+      for {iso, rows} <- [
+            {"GS", [{"Administrative center", "King Edward Point"}]},
+            {"EH", [{"Main city", "Laayoune"}]},
+            {"PS",
+             [{"Declared capital", "East Jerusalem"}, {"Administrative center", "Ramallah"}]},
+            {"LK",
+             [
+               {"Administrative capital", "Sri Jayewardenepura Kotte"},
+               {"Commercial capital", "Colombo"}
+             ]}
+          ] do
+        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}")
+
+        for {{label, name}, index} <- Enum.with_index(rows, 1) do
+          assert has_element?(view, ".atlas-seat:nth-child(#{index}) dt", label)
+          assert has_element?(view, ".atlas-seat:nth-child(#{index}) dd", name)
+        end
+      end
     end
 
     test "lists multiple capitals and omits the row when none are recorded", %{conn: conn} do
@@ -229,12 +295,62 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#atlas-time-zones dd", "UTC+2 to UTC+12")
       {:ok, view, _} = live(conn, ~p"/atlas/AU")
       assert has_element?(view, "#atlas-time-zones dd", "UTC+8:45")
+      refute has_element?(view, "#atlas-time-zones small")
       refute has_element?(view, ".atlas-local-name")
+    end
+
+    test "shows how far ahead or behind the saved home city a country is", %{conn: conn} do
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      conn = log_in_user(conn, user_fixture(%{home_city_id: berlin.id}))
+      {:ok, view, _} = live(conn, ~p"/atlas/NP")
+      assert has_element?(view, "#atlas-time-zones dd", "UTC+5:45")
+      assert has_element?(view, "#atlas-time-zones small", ~r/^Berlin \+[34]:45$/)
+
+      {:ok, view, _} = live(conn, ~p"/atlas/IS")
+      assert has_element?(view, "#atlas-time-zones small", ~r/^Berlin −[12] h$/)
+
+      {:ok, view, _} = live(conn, ~p"/atlas/DE")
+      assert has_element?(view, "#atlas-time-zones small", "Berlin ±0 h")
+
+      {:ok, view, _} = live(conn, ~p"/atlas/RU")
+
+      assert has_element?(
+               view,
+               "#atlas-time-zones small",
+               ~r/^Berlin (?:\+1…\+11|±0…\+10) h$/
+             )
+    end
+
+    test "uses the localized home city name", %{conn: conn} do
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      conn = log_in_user(conn, user_fixture(%{home_city_id: berlin.id, locale: "ru"}))
+      {:ok, view, _} = live(conn, ~p"/atlas/DE")
+      assert has_element?(view, "#atlas-time-zones small", "Берлин ±0 ч")
     end
 
     test "returns to the atlas for an unknown country", %{conn: conn} do
       assert {:error, {:live_redirect, %{to: "/atlas"}}} =
                live(log_in_user(conn, user_fixture()), ~p"/atlas/ZZ")
     end
+  end
+
+  defp add_destinations(trip, codes, first_day \\ 0) do
+    for {iso, day} <- Enum.with_index(codes, first_day) do
+      country = country_fixture(%{iso: iso})
+      region = region_fixture(country, %{geonames_id: "region-#{iso}"})
+      city = city_fixture(country, region, %{geonames_id: "city-#{iso}"})
+
+      {:ok, _} =
+        Planning.create_destination(trip, %{city_id: city.id, start_day: day, end_day: day})
+    end
+  end
+
+  defp featured_codes(conn) do
+    {:ok, _, html} = live(conn, ~p"/atlas")
+
+    html
+    |> Floki.parse_document!()
+    |> Floki.attribute("#atlas-featured a", "id")
+    |> Enum.map(&String.replace_prefix(&1, "featured-", ""))
   end
 end

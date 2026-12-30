@@ -17,6 +17,22 @@ defmodule HamsterTravel.GeoTest do
       assert Enum.count(Geo.list_countries()) == 246
     end
 
+    test "GDP ranks cover a single year across all sources and exclude missing entries" do
+      countries = Geo.list_countries()
+      values = countries |> Enum.map(&Geo.gdp_per_capita/1) |> Enum.reject(&is_nil/1)
+      assert length(values) == 213
+      assert Enum.all?(values, &match?(%{year: 2024, usd: usd} when usd > 0, &1))
+
+      for {iso, rank, source} <- [{"MC", 1, :un}, {"TW", 45, :imf}, {"TZ", 183, :world_bank}] do
+        country = Geo.find_country_by_iso(iso)
+        assert Geo.gdp_per_capita(country).source == source
+        assert Geo.country_rankings(country, countries).gdp == {rank, 213}
+      end
+
+      assert %{usd: 6621, source: :un} = Geo.gdp_per_capita(%Country{iso: "XK"})
+      assert Geo.gdp_per_capita(%Country{iso: "VA"}) == nil
+    end
+
     test "imports fractional square kilometres and population" do
       country = Geo.find_country_by_iso("VA")
       assert Decimal.equal?(country.area_km2, Decimal.new("0.44"))
@@ -38,14 +54,32 @@ defmodule HamsterTravel.GeoTest do
       assert Geo.country_rankings(country, countries) == %{
                population: {2, 5},
                density: {2, 5},
+               gdp: nil,
                area: {3, 5}
              }
 
       assert Geo.country_rankings(%Country{}, countries) == %{
+               gdp: nil,
                area: nil,
                population: nil,
                density: nil
              }
+    end
+
+    test "continent rankings include territories and skip missing values for each measure" do
+      countries = Geo.list_countries()
+      germany = Geo.find_country_by_iso("DE")
+      vatican = Geo.find_country_by_iso("VA")
+
+      assert Geo.continent_rankings(germany, countries) == %{
+               area: {6, 53},
+               density: {13, 53},
+               population: {2, 53},
+               gdp: {15, 46}
+             }
+
+      assert Geo.continent_rankings(vatican, countries).gdp == nil
+      assert Geo.continent_rankings(vatican, countries).area == {53, 53}
     end
 
     test "ranks unrounded densities and ignores zero or missing area" do
@@ -74,6 +108,43 @@ defmodule HamsterTravel.GeoTest do
       assert Geo.country_profile(%Country{iso: "NP"}).utc_offsets == [345]
       assert Geo.country_profile(%Country{iso: "GB"}).domain == ".uk"
       assert Geo.country_profile(%Country{iso: "XK"}).domain == nil
+    end
+
+    test "applies the 2026 winter changes to both destinations and home cities" do
+      cuba = %Country{iso: "CU"}
+      winnipeg = %City{country_code: "CA", time_zone: "America/Winnipeg"}
+
+      for {instant, havana_offset, winnipeg_offset} <- [
+            {~U[2026-01-15 12:00:00Z], -300, -360},
+            {~U[2026-11-01 07:00:00Z], -240, -300},
+            {~U[2026-12-30 12:00:00Z], -240, -300},
+            {~U[2027-03-14 05:00:00Z], -240, -300},
+            {~U[2027-11-07 05:00:00Z], -300, -300}
+          ] do
+        profile = Geo.country_profile(cuba, instant)
+        assert profile.utc_offsets == [havana_offset]
+
+        assert Geo.time_differences(profile, winnipeg, instant) == [
+                 havana_offset - winnipeg_offset
+               ]
+      end
+    end
+
+    test "compares the city and destination at the same instant, including daylight saving" do
+      winter = ~U[2026-01-15 12:00:00Z]
+      summer = ~U[2026-07-15 12:00:00Z]
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      assert berlin.time_zone == "Europe/Berlin"
+      nepal = %Country{iso: "NP"}
+      assert Geo.time_differences(Geo.country_profile(nepal, winter), berlin, winter) == [285]
+      assert Geo.time_differences(Geo.country_profile(nepal, summer), berlin, summer) == [225]
+
+      new_york = %City{country_code: "US", time_zone: "America/New_York"}
+      germany = Geo.country_profile(%Country{iso: "DE"}, winter)
+      assert Geo.time_differences(germany, new_york, winter) == [360]
+      assert Geo.time_differences(germany, %{berlin | time_zone: nil}, winter) == [0]
+      assert Geo.time_differences(germany, %{new_york | time_zone: nil}, winter) == []
+      assert Geo.time_differences(germany, nil, winter) == []
     end
 
     test "all imported countries have a local name, calling prefixes and UTC offsets" do

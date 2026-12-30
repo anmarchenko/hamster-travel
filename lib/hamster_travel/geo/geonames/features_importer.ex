@@ -66,6 +66,7 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
                 :lat,
                 :lon,
                 :population,
+                :time_zone,
                 :updated_at
               ]),
             conflict_target: :geonames_id
@@ -78,10 +79,16 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
     {:ok, %{regions: regions_count, cities: cities_count}}
   end
 
-  # A missing translation in a new dump must not erase a previously imported name.
+  # Retain saved names and time zones when a dump omits them.
   defp update_query(schema, fields) do
     replacements =
-      Enum.map(fields, &{&1, dynamic(fragment("EXCLUDED.?", identifier(^Atom.to_string(&1))))})
+      Enum.map(fields, fn
+        :time_zone ->
+          {:time_zone, dynamic([row], fragment("COALESCE(EXCLUDED.time_zone, ?)", row.time_zone))}
+
+        field ->
+          {field, dynamic(fragment("EXCLUDED.?", identifier(^Atom.to_string(field))))}
+      end)
 
     from(row in schema,
       update: [set: ^replacements],
@@ -108,7 +115,7 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
            population,
            _,
            _,
-           _,
+           time_zone,
            _
          ],
          %FeaturesImportData{} = import_data,
@@ -139,7 +146,9 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
         population = String.to_integer(population)
 
         if population >= 5 do
-          geo_map = Map.put(geo_map, :population, population)
+          geo_map =
+            Map.merge(geo_map, %{population: population, time_zone: blank_to_nil(time_zone)})
+
           Map.replace(import_data, :cities, [geo_map | import_data.cities])
         else
           import_data
@@ -153,6 +162,9 @@ defmodule HamsterTravel.Geo.Geonames.FeaturesImporter do
   defp parse_feature(_, import_data, _) do
     import_data
   end
+
+  defp blank_to_nil(""), do: nil
+  defp blank_to_nil(value), do: value
 
   defp collect_valid_region_codes(features) do
     features

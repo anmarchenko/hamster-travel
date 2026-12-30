@@ -26,20 +26,19 @@ defmodule HamsterTravel.PlanningTest do
   describe "trips" do
     alias HamsterTravel.Planning.{BudgetCategory, Trip}
 
-    test "destination_country_codes/3 includes only personal drafts and plans in the window", %{
+    test "destination_country_codes/2 prioritizes personal plans over drafts", %{
       user: user,
       friend: friend,
       city: city
     } do
-      first = ~D[2026-03-01]
-      last = ~D[2026-05-30]
+      today = ~D[2026-03-01]
+      later = Date.add(today, 180)
 
       for {owner, status, date} <- [
-            {friend, Trip.draft(), first},
-            {friend, Trip.planned(), first},
-            {user, Trip.finished(), first},
-            {user, Trip.planned(), Date.add(first, -1)},
-            {user, Trip.planned(), Date.add(last, 1)}
+            {friend, Trip.draft(), today},
+            {friend, Trip.planned(), today},
+            {user, Trip.finished(), today},
+            {user, Trip.planned(), Date.add(today, -2)}
           ] do
         trip =
           trip_fixture(owner, %{status: status, start_date: date, end_date: Date.add(date, 1)})
@@ -48,19 +47,28 @@ defmodule HamsterTravel.PlanningTest do
           Planning.create_destination(trip, %{city_id: city.id, start_day: 0, end_day: 1})
       end
 
-      assert Planning.destination_country_codes(user, first, last) == []
+      assert Planning.destination_country_codes(user, today) == %{}
 
-      shared = trip_fixture(friend, %{start_date: last, end_date: Date.add(last, 1)})
+      draft = trip_fixture(user, %{status: Trip.draft()})
+      {:ok, _} = Planning.create_destination(draft, %{city_id: city.id, start_day: 0, end_day: 1})
+      assert Planning.destination_country_codes(user, today) == %{"DE" => :draft}
+
+      shared = trip_fixture(friend, %{start_date: later, end_date: Date.add(later, 1)})
       {:ok, _} = Planning.add_trip_participant(shared, friend, user.id)
 
       {:ok, _} =
         Planning.create_destination(shared, %{city_id: city.id, start_day: 0, end_day: 1})
 
-      assert Planning.destination_country_codes(user, first, last) == ["DE"]
+      assert Planning.destination_country_codes(user, today) == %{"DE" => :planned}
+      assert Planning.destination_country_codes(user, shared.end_date) == %{"DE" => :planned}
+      assert Planning.destination_country_codes(user, Date.add(later, 2)) == %{"DE" => :draft}
+    end
 
-      draft = trip_fixture(user, %{status: Trip.draft()})
-      {:ok, _} = Planning.create_destination(draft, %{city_id: city.id, start_day: 0, end_day: 1})
-      assert Planning.destination_country_codes(user, first, last) == ["DE"]
+    test "includes planned trips with dates to be decided", %{user: user, city: city} do
+      trip = trip_fixture(user, %{dates_unknown: true, duration: 3})
+      {:ok, _} = Planning.create_destination(trip, %{city_id: city.id, start_day: 0, end_day: 1})
+
+      assert Planning.destination_country_codes(user, Date.utc_today()) == %{"DE" => :planned}
     end
 
     test "list_plans/1 returns all planned and finished trips including ones from friends", %{

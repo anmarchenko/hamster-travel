@@ -1,254 +1,287 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
-  <title>Saint Peter’s Basilica and colonnades</title>
-  <ellipse fill="#fff6d2" cx="137" cy="39" rx="28" ry="28"/>
-  <g opacity="0.49">
-    <g transform="translate(75 40) scale(0.69 0.69)">
-      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" preserveAspectRatio="xMidYMin slice">
+  <title>The pope blessing pilgrims in St. Peter’s Square, Vatican City</title>
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#f6d79d" stop-opacity="0"/>
+      <stop offset="1" stop-color="#f29967"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".8" y2="1">
+      <stop stop-color="#f5ba88"/>
+      <stop offset=".58" stop-color="#b97060"/>
+      <stop offset="1" stop-color="#674259"/>
+    </linearGradient>
+    <g id="cross">
+      <path d="M-2 0h4v8h6v4H2v14h-4V12h-6V8h6Z" fill="#604044"/>
     </g>
-    <g transform="translate(127 30) scale(0.74 0.74)">
-      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    <g id="saint">
+      <circle cy="-16" r="2.8"/>
+      <path d="M-5 0l2-7-2-3 2-4h5l4 4-2 3-2-1 2 8Z"/>
+      <path fill="#99604c" d="M1 0l-2-7 3-4 2 11Z"/>
+      <path d="M-6 0H6v3H-6Z"/>
     </g>
+    <g id="cupola">
+      <use href="#cross" transform="translate(0 0) scale(.5)"/>
+      <path fill="#6b5150" d="M-5 25V14L0 9l5 5v11Z"/>
+      <path fill="#ffe5ae" d="M-4 15h3v10h-3Z"/>
+      <path fill="#34465a" d="M-27 56Q-27 31 0 21q27 10 27 35Z"/>
+      <path fill="#69969b" d="M-26 56Q-25 30 0 21q10 10 10 35Z"/>
+      <path fill="none" stroke="#ffe0a2" stroke-width="2.5" d="M-15 56Q-15 31 0 21v35M17 56Q17 31 0 21"/>
+      <path fill="#ffe2a6" d="M-29 54h58v6h-58Z"/>
+    </g>
+    <g id="drum">
+      <path fill="#ffe5a9" d="M-6 0H6v5H4v32h2v4H-6v-4h2V5h-2Z"/>
+      <path fill="#ad6742" d="M1 5h3v32H1z"/>
+      <path fill="#433242" d="M8 32V16a4 4 0 0 1 8 0v16Z"/>
+      <path fill="#ffe9ba" d="M6 12l6-6 6 6Z"/>
+    </g>
+    <g id="clock">
+      <path fill="#fbe1a6" d="M-20 1v-8l7-1 6-7 7-6 7 6 6 7 7 1v8Z"/>
+      <circle cy="-6" r="11" fill="#734043"/>
+      <circle cy="-6" r="8" fill="#fff1ce"/>
+      <path d="M0-12v6l4 2" fill="none" stroke="#5a3941" stroke-width="2"/>
+      <circle cy="-20" r="3" fill="#9c5e3b"/>
+    </g>
+    <g id="column">
+      <path fill="#b2714e" d="M-3 0H10v77H-3Z"/>
+      <path fill="#fff0bf" d="M-9 0H9v5H6l-1 4 1 61h2v6H-8v-6h2l1-61-1-4h-3Z"/>
+      <path fill="#e2aa6a" d="M1 5h5l-1 4 1 61H1ZM-8 71H8v2H-8Z"/>
+    </g>
+    <g id="bay">
+      <path fill="#6e4341" d="M-11 0h22v-24a11 11 0 0 0-22 0Z"/>
+      <path fill="#342b3c" d="M-7 0V-22a9 9 0 0 1 16-6V0Z"/>
+      <path fill="#ffe2a1" d="M-13-41h26v4h-26ZM-10-44v-18h20v18ZM-13-63l13-8 13 8Z"/>
+      <path fill="#493043" d="M-6-44v-15H6v15Z"/>
+      <path fill="#c28352" d="M-7-106H8v12H-7Z"/>
+      <path fill="#71423e" d="M-4-104H7v10H-4Z"/>
+    </g>
+    <g id="portico">
+      <path d="M-6 0H6v4H4v51H6v4H-6v-4h2V4h-2Z" fill="#ffe9b8"/>
+      <path d="M1 4h3v51H1Z" fill="#c88657"/>
+    </g>
+    <g id="wing">
+      <path d="M-15 233Q56 276 182 291v49Q56 351-15 418Z" fill="#493443"/>
+      <path d="M-15 241Q56 282 182 295v25Q49 312-15 300Z" fill="#744547"/>
+      <use href="#portico" transform="translate(177 297) scale(0.58 0.78)"/>
+      <use href="#portico" transform="translate(152 296) scale(0.68 0.80)"/>
+      <use href="#portico" transform="translate(133 295) scale(0.77 0.84)"/>
+      <use href="#portico" transform="translate(117 293) scale(0.87 0.91)"/>
+      <use href="#portico" transform="translate(102 291) scale(0.96 0.99)"/>
+      <use href="#portico" transform="translate(88 288) scale(1.06 1.10)"/>
+      <use href="#portico" transform="translate(74 285) scale(1.15 1.22)"/>
+      <use href="#portico" transform="translate(61 281) scale(1.25 1.37)"/>
+      <use href="#portico" transform="translate(48 277) scale(1.35 1.54)"/>
+      <use href="#portico" transform="translate(36 272) scale(1.44 1.74)"/>
+      <use href="#portico" transform="translate(23 268) scale(1.54 1.93)"/>
+      <use href="#portico" transform="translate(12 262) scale(1.63 2.17)"/>
+      <use href="#portico" transform="translate(0 257) scale(1.73 2.41)"/>
+      <path fill="#b86748" d="M-10 224Q64 273 184 285v14Q61 290-10 256Z"/>
+      <path fill="#ffe4aa" d="M-10 221Q64 270 184 282v10Q61 278-10 240Z"/>
+      <path d="M-10 246Q61 283 184 295M-10 408Q56 351 184 342" fill="none" stroke="#ffd99d" stroke-width="5"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(10 236) scale(1.33)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(34 248) scale(1.23)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(58 258) scale(1.12)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(82 266) scale(1.02)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(106 272) scale(0.91)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(130 277) scale(0.81)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(154 281) scale(0.70)"/>
+      <use href="#saint" fill="#fff0bf" transform="translate(178 284) scale(0.60)"/>
+    </g>
+    <g id="fountain">
+      <path fill="#b1e6df" d="M-29 2Q-22-48-1-47Q23-48 29 2Z" opacity=".8"/>
+      <path d="M-30-1Q-19-60-1-45Q19-60 30-1M-15-30Q-15-60 0-61Q15-60 15-30M-8-50Q0-84 8-50" fill="none" stroke="#fff4cc" stroke-width="3"/>
+      <path fill="#724553" d="M-21 0l16-12v-8q-17-2-18-11h20v-11q-10-1-12-8h30q-2 7-12 8v11h20q-1 9-18 11v8L21 0Z"/>
+      <path fill="#fff1bd" d="M-9-4l4-8v-9q-13-2-17-9h9q2 5 12 7v12ZM-38-4h76v5h-76Z"/>
+      <path fill="#55374a" d="M-37 1h74l-7 6h-60Z"/>
+    </g>
+    <g id="pilgrim">
+      <circle cy="-10" r="2.1" fill="#513142"/>
+      <path d="M-3-1l1-7h4l1 7Z"/>
+      <path d="M-1 0v3M1 0v3" stroke="#593845" stroke-width="1.3"/>
+    </g>
+  </defs>
+
+  <!-- Evening sky and the Vatican skyline -->
+  <path fill="url(#sunset)" d="M0 0h600v300H0Z"/>
+  <circle cx="426" cy="111" r="80" fill="#fff4bf"/>
+  <path fill="#ffebbc" d="M0 125q29-10 54-7 25-35 65-19 33 0 46 20l64 6ZM400 155l55-8q19-28 62-18 41-47 83-23v49Z" opacity=".73"/>
+  <path d="M59 66q10-2 16 6 3-10 13-12M104 49q12-1 19 8 2-10 13-13M161 72q6-2 11 3 2-7 10-8" fill="none" stroke="#71424b" stroke-width="4" stroke-linecap="round"/>
+  <path fill="#bd6849" d="M0 196h42v-11h33v29h64v105H0Zm447 102V184l83-25 70 13v131Z"/>
+  <path fill="#e9a363" d="M0 212h57v-9h93v80H0Zm465-21 65-23v115h-65Z"/>
+  <path fill="#fdd398" d="M530 168l70 12v102h-70Z"/>
+  <path fill="none" stroke="#935047" stroke-width="9" stroke-dasharray="6 10" d="M473 211l56-20 71 11m-127 32 56-17 71 8m-127 30 56-12 71 6"/>
+  <use href="#cupola" transform="translate(185 150)"/>
+  <use href="#cupola" transform="translate(415 150)"/>
+
+  <!-- Lantern, ribbed dome and paired columns around the drum -->
+  <use href="#cross" x="300" y="7"/>
+  <circle cx="300" cy="32" r="6" fill="#a96c27"/>
+  <path fill="#324458" d="M279 80v-8h5V51h-3l19-16 19 16h-3v21h5v8Z"/>
+  <path fill="#ffdf91" d="M283 51h34v4h-34Zm4 4h5v17h-5Zm10 0h5v17h-5Zm10 0h4v17h-4ZM279 71h42v5h-42Z"/>
+  <path fill="#604044" d="M276 74h48v6h-48Z"/>
+  <path fill="#273c53" d="M207 171Q210 102 282 76h36q72 26 75 95Z"/>
+  <path fill="#436779" d="M209 170Q213 102 282 76h30q42 27 44 94Z"/>
+  <path fill="#79a2a3" d="M210 169q4-66 72-93h18v93Z"/>
+  <path fill="none" stroke="#f8d395" stroke-width="5" d="M216 167q3-58 66-90m-45 90q3-62 50-90m-22 90q3-63 28-90m7 90V77m35 90q-3-63-28-90m56 90q-3-62-50-90m71 90q-3-58-66-90"/>
+  <path fill="#28364a" stroke="#eac687" stroke-width="2" d="M223 157v-10a4 4 0 0 1 8 0v10Z"/>
+  <path fill="#28364a" stroke="#eac687" stroke-width="2" d="M247 157v-10a4 4 0 0 1 8 0v10Z"/>
+  <path fill="#28364a" stroke="#eac687" stroke-width="2" d="M278 157v-10a4 4 0 0 1 8 0v10Z"/>
+  <path fill="#28364a" stroke="#eac687" stroke-width="2" d="M314 157v-10a4 4 0 0 1 8 0v10Z"/>
+  <path fill="#28364a" stroke="#eac687" stroke-width="2" d="M345 157v-10a4 4 0 0 1 8 0v10Z"/>
+  <path fill="#28364a" stroke="#eac687" stroke-width="2" d="M369 157v-10a4 4 0 0 1 8 0v10Z"/>
+  <path fill="#ad6645" d="M211 165h178v49H211Z"/>
+  <path fill="#ffd797" d="M203 164h194v7H203Z"/>
+  <path fill="#553549" d="M207 171h186v6H207Z"/>
+  <use href="#drum" transform="translate(215 176) scale(0.71 1)"/>
+  <use href="#drum" transform="translate(232 176) scale(0.88 1)"/>
+  <use href="#drum" transform="translate(253 176) scale(0.96 1)"/>
+  <use href="#drum" transform="translate(276 176) scale(1 1)"/>
+  <use href="#drum" transform="translate(300 176) scale(1 1)"/>
+  <use href="#drum" transform="translate(324 176) scale(0.96 1)"/>
+  <use href="#drum" transform="translate(347 176) scale(0.88 1)"/>
+  <use href="#drum" transform="translate(368 176) scale(0.71 1)"/>
+  <path fill="#fee3ac" d="M381 176h8v41h-8Z"/>
+
+  <!-- St. Peter's façade and the Loggia of the Blessings -->
+  <path fill="#f3bd7a" d="M99 210h402v123H99Z"/>
+  <path fill="#cc8453" d="M99 238h402v94H99Z"/>
+  <path fill="#ffebba" d="M95 211h410v5H95Zm0 23h410v11H95Z"/>
+  <path fill="#99503d" d="M95 216h410v4H95Zm0 29h410v6H95Z"/>
+  <use href="#clock" x="122" y="211"/>
+  <use href="#clock" x="478" y="211"/>
+  <g fill="#fff1c4">
+    <use href="#saint" transform="translate(150 209) scale(1 1)" />
+    <use href="#saint" transform="translate(175 209) scale(1.05 1)" />
+    <use href="#saint" transform="translate(200 209) scale(1 1)" />
+    <use href="#saint" transform="translate(225 209) scale(1.05 1)" />
+    <use href="#saint" transform="translate(250 209) scale(1 1)" />
+    <use href="#saint" transform="translate(275 209) scale(1.05 1)" />
+    <use href="#saint" transform="translate(300 204) scale(1.38 1)" />
+    <use href="#saint" transform="translate(325 209) scale(1.05 1)" />
+    <use href="#saint" transform="translate(350 209) scale(1 1)" />
+    <use href="#saint" transform="translate(375 209) scale(1.05 1)" />
+    <use href="#saint" transform="translate(400 209) scale(1 1)" />
+    <use href="#saint" transform="translate(425 209) scale(1.05 1)" />
+    <use href="#saint" transform="translate(450 209) scale(1 1)" />
   </g>
-  <path fill="#ce9759" d="M-2 93Q77 84 105 105T202 93V240H-2Z"/>
-  <rect fill="#967037" x="-7" y="108" width="11" height="30"/>
-  <rect fill="#e4a038" x="-5" y="113" width="2" height="3"/>
-  <rect fill="#e4a038" x="-1" y="113" width="2" height="3"/>
-  <rect fill="#e4a038" x="-5" y="120" width="2" height="3"/>
-  <rect fill="#e4a038" x="-1" y="120" width="2" height="3"/>
-  <rect fill="#e4a038" x="-5" y="127" width="2" height="3"/>
-  <rect fill="#e4a038" x="-1" y="127" width="2" height="3"/>
-  <rect fill="#967037" x="3" y="92" width="14" height="46"/>
-  <path fill="#967037" d="M3 92l7 -7l7 7Z"/>
-  <rect fill="#665033" x="5" y="97" width="2" height="3"/>
-  <rect fill="#665033" x="9" y="97" width="2" height="3"/>
-  <rect fill="#665033" x="5" y="104" width="2" height="3"/>
-  <rect fill="#665033" x="9" y="104" width="2" height="3"/>
-  <rect fill="#665033" x="5" y="111" width="2" height="3"/>
-  <rect fill="#665033" x="9" y="111" width="2" height="3"/>
-  <rect fill="#665033" x="5" y="118" width="2" height="3"/>
-  <rect fill="#665033" x="9" y="118" width="2" height="3"/>
-  <rect fill="#665033" x="5" y="125" width="2" height="3"/>
-  <rect fill="#665033" x="9" y="125" width="2" height="3"/>
-  <rect fill="#967037" x="16" y="119" width="8" height="19"/>
-  <rect fill="#665033" x="18" y="124" width="2" height="3"/>
-  <rect fill="#967037" x="23" y="91" width="12" height="47"/>
-  <path fill="#967037" d="M23 91l6 -7l6 7Z"/>
-  <rect fill="#e4a038" x="25" y="96" width="2" height="3"/>
-  <rect fill="#e4a038" x="29" y="96" width="2" height="3"/>
-  <rect fill="#e4a038" x="25" y="103" width="2" height="3"/>
-  <rect fill="#e4a038" x="29" y="103" width="2" height="3"/>
-  <rect fill="#e4a038" x="25" y="110" width="2" height="3"/>
-  <rect fill="#e4a038" x="29" y="110" width="2" height="3"/>
-  <rect fill="#e4a038" x="25" y="117" width="2" height="3"/>
-  <rect fill="#e4a038" x="29" y="117" width="2" height="3"/>
-  <rect fill="#e4a038" x="25" y="124" width="2" height="3"/>
-  <rect fill="#e4a038" x="29" y="124" width="2" height="3"/>
-  <rect fill="#967037" x="34" y="112" width="11" height="26"/>
-  <rect fill="#665033" x="36" y="117" width="2" height="3"/>
-  <rect fill="#665033" x="40" y="117" width="2" height="3"/>
-  <rect fill="#665033" x="36" y="124" width="2" height="3"/>
-  <rect fill="#665033" x="40" y="124" width="2" height="3"/>
-  <rect fill="#967037" x="44" y="108" width="14" height="30"/>
-  <path fill="#967037" d="M44 108l7 -7l7 7Z"/>
-  <rect fill="#665033" x="46" y="113" width="2" height="3"/>
-  <rect fill="#665033" x="50" y="113" width="2" height="3"/>
-  <rect fill="#665033" x="46" y="120" width="2" height="3"/>
-  <rect fill="#665033" x="50" y="120" width="2" height="3"/>
-  <rect fill="#665033" x="46" y="127" width="2" height="3"/>
-  <rect fill="#665033" x="50" y="127" width="2" height="3"/>
-  <rect fill="#967037" x="57" y="117" width="10" height="21"/>
-  <rect fill="#e4a038" x="59" y="122" width="2" height="3"/>
-  <rect fill="#e4a038" x="63" y="122" width="2" height="3"/>
-  <rect fill="#e4a038" x="59" y="129" width="2" height="3"/>
-  <rect fill="#e4a038" x="63" y="129" width="2" height="3"/>
-  <rect fill="#967037" x="66" y="102" width="14" height="36"/>
-  <path fill="#967037" d="M66 102l7 -7l7 7Z"/>
-  <rect fill="#665033" x="68" y="107" width="2" height="3"/>
-  <rect fill="#665033" x="72" y="107" width="2" height="3"/>
-  <rect fill="#665033" x="68" y="114" width="2" height="3"/>
-  <rect fill="#665033" x="72" y="114" width="2" height="3"/>
-  <rect fill="#665033" x="68" y="121" width="2" height="3"/>
-  <rect fill="#665033" x="72" y="121" width="2" height="3"/>
-  <rect fill="#665033" x="68" y="128" width="2" height="3"/>
-  <rect fill="#665033" x="72" y="128" width="2" height="3"/>
-  <rect fill="#967037" x="79" y="104" width="9" height="34"/>
-  <rect fill="#665033" x="81" y="109" width="2" height="3"/>
-  <rect fill="#665033" x="81" y="116" width="2" height="3"/>
-  <rect fill="#665033" x="81" y="123" width="2" height="3"/>
-  <rect fill="#967037" x="87" y="114" width="13" height="24"/>
-  <path fill="#967037" d="M87 114l6.5 -7l6.5 7Z"/>
-  <rect fill="#e4a038" x="89" y="119" width="2" height="3"/>
-  <rect fill="#e4a038" x="93" y="119" width="2" height="3"/>
-  <rect fill="#e4a038" x="89" y="126" width="2" height="3"/>
-  <rect fill="#e4a038" x="93" y="126" width="2" height="3"/>
-  <rect fill="#967037" x="99" y="119" width="13" height="19"/>
-  <rect fill="#665033" x="101" y="124" width="2" height="3"/>
-  <rect fill="#665033" x="105" y="124" width="2" height="3"/>
-  <rect fill="#967037" x="111" y="115" width="11" height="23"/>
-  <path fill="#967037" d="M111 115l5.5 -7l5.5 7Z"/>
-  <rect fill="#665033" x="113" y="120" width="2" height="3"/>
-  <rect fill="#665033" x="117" y="120" width="2" height="3"/>
-  <rect fill="#665033" x="113" y="127" width="2" height="3"/>
-  <rect fill="#665033" x="117" y="127" width="2" height="3"/>
-  <rect fill="#967037" x="121" y="95" width="10" height="43"/>
-  <rect fill="#e4a038" x="123" y="100" width="2" height="3"/>
-  <rect fill="#e4a038" x="127" y="100" width="2" height="3"/>
-  <rect fill="#e4a038" x="123" y="107" width="2" height="3"/>
-  <rect fill="#e4a038" x="127" y="107" width="2" height="3"/>
-  <rect fill="#e4a038" x="123" y="114" width="2" height="3"/>
-  <rect fill="#e4a038" x="127" y="114" width="2" height="3"/>
-  <rect fill="#e4a038" x="123" y="121" width="2" height="3"/>
-  <rect fill="#e4a038" x="127" y="121" width="2" height="3"/>
-  <rect fill="#967037" x="130" y="97" width="9" height="41"/>
-  <path fill="#967037" d="M130 97l4.5 -7l4.5 7Z"/>
-  <rect fill="#665033" x="132" y="102" width="2" height="3"/>
-  <rect fill="#665033" x="132" y="109" width="2" height="3"/>
-  <rect fill="#665033" x="132" y="116" width="2" height="3"/>
-  <rect fill="#665033" x="132" y="123" width="2" height="3"/>
-  <rect fill="#967037" x="138" y="92" width="9" height="46"/>
-  <rect fill="#665033" x="140" y="97" width="2" height="3"/>
-  <rect fill="#665033" x="140" y="104" width="2" height="3"/>
-  <rect fill="#665033" x="140" y="111" width="2" height="3"/>
-  <rect fill="#665033" x="140" y="118" width="2" height="3"/>
-  <rect fill="#665033" x="140" y="125" width="2" height="3"/>
-  <rect fill="#967037" x="146" y="119" width="9" height="19"/>
-  <path fill="#967037" d="M146 119l4.5 -7l4.5 7Z"/>
-  <rect fill="#e4a038" x="148" y="124" width="2" height="3"/>
-  <rect fill="#967037" x="154" y="109" width="12" height="29"/>
-  <rect fill="#665033" x="156" y="114" width="2" height="3"/>
-  <rect fill="#665033" x="160" y="114" width="2" height="3"/>
-  <rect fill="#665033" x="156" y="121" width="2" height="3"/>
-  <rect fill="#665033" x="160" y="121" width="2" height="3"/>
-  <rect fill="#665033" x="156" y="128" width="2" height="3"/>
-  <rect fill="#665033" x="160" y="128" width="2" height="3"/>
-  <rect fill="#967037" x="165" y="92" width="14" height="46"/>
-  <path fill="#967037" d="M165 92l7 -7l7 7Z"/>
-  <rect fill="#665033" x="167" y="97" width="2" height="3"/>
-  <rect fill="#665033" x="171" y="97" width="2" height="3"/>
-  <rect fill="#665033" x="167" y="104" width="2" height="3"/>
-  <rect fill="#665033" x="171" y="104" width="2" height="3"/>
-  <rect fill="#665033" x="167" y="111" width="2" height="3"/>
-  <rect fill="#665033" x="171" y="111" width="2" height="3"/>
-  <rect fill="#665033" x="167" y="118" width="2" height="3"/>
-  <rect fill="#665033" x="171" y="118" width="2" height="3"/>
-  <rect fill="#665033" x="167" y="125" width="2" height="3"/>
-  <rect fill="#665033" x="171" y="125" width="2" height="3"/>
-  <rect fill="#967037" x="178" y="97" width="10" height="41"/>
-  <rect fill="#e4a038" x="180" y="102" width="2" height="3"/>
-  <rect fill="#e4a038" x="184" y="102" width="2" height="3"/>
-  <rect fill="#e4a038" x="180" y="109" width="2" height="3"/>
-  <rect fill="#e4a038" x="184" y="109" width="2" height="3"/>
-  <rect fill="#e4a038" x="180" y="116" width="2" height="3"/>
-  <rect fill="#e4a038" x="184" y="116" width="2" height="3"/>
-  <rect fill="#e4a038" x="180" y="123" width="2" height="3"/>
-  <rect fill="#e4a038" x="184" y="123" width="2" height="3"/>
-  <rect fill="#967037" x="187" y="98" width="14" height="40"/>
-  <path fill="#967037" d="M187 98l7 -7l7 7Z"/>
-  <rect fill="#665033" x="189" y="103" width="2" height="3"/>
-  <rect fill="#665033" x="193" y="103" width="2" height="3"/>
-  <rect fill="#665033" x="189" y="110" width="2" height="3"/>
-  <rect fill="#665033" x="193" y="110" width="2" height="3"/>
-  <rect fill="#665033" x="189" y="117" width="2" height="3"/>
-  <rect fill="#665033" x="193" y="117" width="2" height="3"/>
-  <rect fill="#665033" x="189" y="124" width="2" height="3"/>
-  <rect fill="#665033" x="193" y="124" width="2" height="3"/>
-  <path fill="#665033" d="M-2 130Q42 154 111 139T202 130V240H-2Z"/>
-  <path fill="#372c30" d="M-2 166Q56 148 112 156T202 166V240H-2Z"/>
-  <g transform="translate(99 124) scale(1.12 1.12)">
-    <rect fill="#fff2d6" x="-35" y="-50" width="70" height="50"/>
-    <rect fill="#665033" x="16.1" y="-50" width="18.9" height="50"/>
-    <path fill="#175849" d="M-36 -50q0 -78 72 0Z"/>
-    <rect fill="#e4a038" x="-38" y="-53" width="76" height="6"/>
-    <rect fill="#e4a038" x="-1" y="-100" width="2" height="14"/>
-    <ellipse fill="#e4a038" cx="0" cy="-98" rx="3" ry="3"/>
-    <path fill="#665033" d="M-29 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
-    <path fill="#665033" d="M-17 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
-    <path fill="#665033" d="M-5 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
-    <path fill="#665033" d="M7 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
-    <path fill="#665033" d="M19 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
-    <path fill="#372c30" d="M-7 0v-10a7 7 0 0 1 14 0V0Z"/>
+  <path d="M287 192l13 3 12-4" stroke="#fff1c4" fill="none" stroke-width="4"/>
+  <use href="#bay" x="122" y="327"/>
+  <use href="#bay" x="166" y="327"/>
+  <use href="#bay" x="210" y="327"/>
+  <use href="#bay" x="254" y="327"/>
+  <use href="#bay" x="300" y="327"/>
+  <use href="#bay" x="346" y="327"/>
+  <use href="#bay" x="390" y="327"/>
+  <use href="#bay" x="434" y="327"/>
+  <use href="#bay" x="478" y="327"/>
+  <use href="#column" x="144" y="250"/>
+  <use href="#column" x="188" y="250"/>
+  <use href="#column" x="230" y="250"/>
+  <use href="#column" x="278" y="250"/>
+  <use href="#column" x="322" y="250"/>
+  <use href="#column" x="370" y="250"/>
+  <use href="#column" x="412" y="250"/>
+  <use href="#column" x="456" y="250"/>
+  <path fill="#ffebbd" d="M202 239l98-33 98 33Z"/>
+  <path fill="#ad6742" d="M226 235l74-24 74 24Z"/>
+  <path fill="#edb570" d="M235 235l65-19 65 19Z"/>
+  <path fill="#fff1c4" d="M282 223l10 1 8-7 8 7 10-1-18 12Z"/>
+  <path fill="#583144" d="M289 284v-15a11 11 0 0 1 22 0v15Z"/>
+  <path fill="#b82729" d="M283 283h34v15h-34Z"/>
+  <path fill="#ffcd64" d="M285 294h30v2h-30Zm15-9 5 4-5 4-5-4Z"/>
+  <path fill="#e1a468" d="M99 327h402l31 33H68Z"/>
+  <path d="M99 327h402m-405 6h408m-416 6h424m-433 7h442" fill="none" stroke="#ffe0a2" stroke-width="3"/>
+
+  <!-- Stone paving and the two curved wings of Bernini's colonnade -->
+  <path fill="url(#stone)" d="M0 350h600v250H0Z"/>
+  <g fill="none" stroke="#ffdda5">
+    <ellipse cx="145" cy="407" rx="129" ry="24" stroke-width="3"/>
+    <ellipse cx="145" cy="407" rx="251" ry="50" stroke-width="4"/>
+    <path d="M-20 509A418 111 0 0 0 550 434" stroke-width="6"/>
   </g>
-  <g transform="translate(99 166) scale(0.84 0.84)">
-    <rect fill="#fff2d6" x="-62" y="-6" width="124" height="6"/>
-    <rect fill="#e4a038" x="-59" y="-13" width="118" height="7"/>
-    <g transform="translate(-48 0)">
-      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
-      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
-      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
-    </g>
-    <g transform="translate(-29 0)">
-      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
-      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
-      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
-    </g>
-    <g transform="translate(-10 0)">
-      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
-      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
-      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
-    </g>
-    <g transform="translate(9 0)">
-      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
-      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
-      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
-    </g>
-    <g transform="translate(28 0)">
-      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
-      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
-      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
-    </g>
-    <g transform="translate(47 0)">
-      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
-      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
-      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
-    </g>
-    <rect fill="#fff2d6" x="-61" y="-89" width="122" height="10"/>
-    <path fill="#e4a038" d="M-65 -89l65 -21l65 21Z"/>
-    <path fill="#b8462d" d="M-46 -90l46 -15l46 15Z"/>
+  <path fill="#ffdda5" d="M144 406l-20 194H94Zm0 0 336 194h-36Zm0 0 456 32v9Zm0 0 456-49v5Zm0 0 155-56h5Zm0 0L0 374v-4Zm0 0L0 470v-9Z"/>
+  <use href="#wing"/>
+  <use href="#wing" transform="translate(600 0) scale(-1 1)"/>
+  <use href="#fountain" transform="translate(51 390) scale(.93)"/>
+  <use href="#fountain" transform="translate(531 373) scale(.78)"/>
+
+  <!-- The Vatican obelisk -->
+  <path fill="#824552" d="M103 418h73l123 27h-67Z"/>
+  <use href="#cross" transform="translate(139 127) scale(1.05)"/>
+  <circle cx="139" cy="154" r="6" fill="#885038"/>
+  <path fill="#9e553e" d="M139 159l8 13 9 193h-34l9-193Z"/>
+  <path fill="#f8b364" d="M139 159l1 206h-18l9-193Z"/>
+  <path fill="#fff0b9" d="M139 159l-8 13h16Zm-8 13-9 193h5l7-193Z"/>
+  <path fill="#714043" d="M118 361h42v8h-42Zm-1 16h44v26h-44Zm-14 32h72v10h-72Z"/>
+  <path fill="#f1b275" d="M114 373h50v6h-50Zm4 6h23v21h-23Zm-8 21h58v9h-58Z"/>
+  <path fill="#ffe5ab" d="M114 373h50v3h-50Zm-4 27h58v4h-58Zm-7 9h72v4h-72Z"/>
+  <path fill="#462e3f" d="M117 373l6-9 7 9Zm32 0 5-9 7 9Z"/>
+  <g fill="#3c354c">
+    <use href="#pilgrim" transform="translate(12 431) scale(1.3)" fill="#ffe4aa"/>
+    <use href="#pilgrim" transform="translate(27 428) scale(1.2)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(65 459) scale(1.6)"/>
+    <use href="#pilgrim" transform="translate(80 458) scale(1.55)"/>
+    <use href="#pilgrim" transform="translate(91 460) scale(1.1)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(97 385) scale(0.85)"/>
+    <use href="#pilgrim" transform="translate(190 370) scale(0.8)"/>
+    <use href="#pilgrim" transform="translate(202 370) scale(0.75)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(211 369) scale(0.55)" fill="#ffe4aa"/>
+    <use href="#pilgrim" transform="translate(242 397) scale(1)"/>
+    <use href="#pilgrim" transform="translate(254 399) scale(0.98)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(263 400) scale(0.7)"/>
+    <use href="#pilgrim" transform="translate(377 365) scale(0.7)"/>
+    <use href="#pilgrim" transform="translate(387 366) scale(0.75)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(403 367) scale(0.7)"/>
+    <use href="#pilgrim" transform="translate(223 470) scale(1.8)"/>
+    <use href="#pilgrim" transform="translate(242 469) scale(1.85)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(256 472) scale(1.3)" fill="#ffe4aa"/>
+    <use href="#pilgrim" transform="translate(19 551) scale(2.4)"/>
+    <use href="#pilgrim" transform="translate(37 554) scale(2.5)" fill="#ad2c2e"/>
+    <use href="#pilgrim" transform="translate(53 552) scale(1.8)"/>
+    <use href="#pilgrim" transform="translate(159 498) scale(1.6)" fill="#ffe4aa"/>
+    <use href="#pilgrim" transform="translate(169 495) scale(1.6)" fill="#ad2c2e"/>
   </g>
-  <g transform="translate(12 171) scale(0.66 0.66)">
-    <g transform="translate(-48 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
+
+  <!-- White zucchetto, pellegrina and pectoral cross -->
+  <g id="pontiff">
+    <path fill="#d2c1b6" d="M347 486Q375 441 425 432l65-14 54 18q39 9 56 70v94H305Z"/>
+    <path fill="#fff8e4" d="M329 600l25-118q25-47 82-52l55-11 38 16 32 165Z"/>
+    <path fill="#c6b6ac" d="M365 514q83-12 177 18l-37-55-128 22Zm55 86 8-81 4 81Zm91 0-14-73 26 73Z"/>
+    <path fill="#fffdf1" d="M339 512q24-72 80-80l8-24 63-4 9 16c64 24 83 21 101 125-80-32-149-31-261-33Z"/>
+    <path fill="#e1d5ca" d="M501 422q57 33 65 97l-36-8q-8-64-29-89ZM412 442l-8 66h-44Z"/>
+    <path fill="#c4b5b2" d="M432 416l34 26-15 69Z"/>
+    <path fill="#c98a32" d="M434 429l17 30 36-36h5l-40 44h-3l-20-38Z"/>
+    <path d="M450 461v34m-11-24h22" stroke="#91572c" stroke-width="8"/>
+    <path d="M449 459v34m-12-24h24" stroke="#efb541" stroke-width="6"/>
+    <path fill="#e9a471" d="M432 401l1 20q10 16 27 16l25-18-1-32Z"/>
+    <path fill="#b36143" d="M435 421l20 12 28-28-9-13Z"/>
+    <path fill="#f3b27e" d="M417 351q1-35 42-35 45 4 45 41l-10 37-18 17q-16 16-36 13-16-3-19-24l-7-28Z"/>
+    <path fill="#ffcf96" d="M422 346q-12 19-4 46l7 17q6 13 20 11 22-4 27-29l-11-37-18-13Z"/>
+    <path fill="#db855c" d="M423 350q35 4 57 20l5 23 14-29-27-33Z"/>
+    <path fill="#fff5df" d="M414 368c-7-22 8-47 33-49 57-10 74 34 58 66l-10 11-2-29-9 12-10-13 1-13q-27-12-54-9Z"/>
+    <path fill="#c1b5b2" d="M475 350l29 8c5 9 0 26-10 34l-6-21-5 5Z"/>
+    <path fill="#f7b47a" d="M482 374q15-18 18-3 3 19-16 20Z"/>
+    <path d="M488 380q2-9 7-8" stroke="#c6724d" stroke-width="3" fill="none"/>
+    <path fill="#f7f2e7" d="M413 341q9-35 50-34 40 4 46 50-34-17-96-16Z"/>
+    <path fill="#fff" d="M413 336q14-32 52-28 25 6 36 38-41-15-88-10Z"/>
+    <path fill="#fff" d="M455 310l3-7 8 2-1 6Z"/>
+    <path d="M416 340q56-2 92 16" stroke="#ae9887" stroke-width="3" fill="none"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M420 361q6-5 12-1m15 2q10-6 18 2" stroke="#fff9e2" stroke-width="6"/>
+      <path d="M421 371q4-5 10 0m18 2q5-6 12 0" stroke="#553136" stroke-width="3.5"/>
+      <path d="M439 370l-5 13 6 2m25-8 5-1" stroke="#c16a4a" stroke-width="3"/>
+      <path d="M435 394q10 9 23-2" stroke="#843e37" stroke-width="3.5"/>
+      <path d="M441 406l8-1" stroke="#dc8d60" stroke-width="2.5"/>
     </g>
-    <g transform="translate(-24 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(0 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(24 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(48 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <rect fill="#b8462d" x="-66" y="-53" width="132" height="5"/>
-  </g>
-  <g transform="translate(189 171) scale(0.66 0.66)">
-    <g transform="translate(-48 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(-24 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(0 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(24 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <g transform="translate(48 0)">
-      <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
-      <path fill="#372c30" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
-    </g>
-    <rect fill="#b8462d" x="-66" y="-53" width="132" height="5"/>
+    <!-- Raised hand in greeting -->
+    <path fill="#b0a7ab" d="M318 422l44-9 18 38 29 62-27 87h-84l-2-77Z"/>
+    <path fill="#fff9e9" d="M278 511l30-97 58-5c1 31 26 64 29 106l-6 44-16 22-54-2q-58-9-41-68Z"/>
+    <path fill="#d7ccc1" d="M314 442q-15 57-7 100l-16-13Zm44 8 24 74-11 24Z"/>
+    <path fill="#ffbf86" stroke="#a75442" stroke-width="2.8" stroke-linejoin="round" d="M315 418l-5-26-16-25q-8-14 2-14l15 15-10-30q-2-10 7-8l13 28-6-34q-1-9 8-7l10 37-1-29q1-9 8-5l5 43 9-17q11-12 11 1l-9 32-8 12 4 24Z"/>
+    <path fill="#ce7852" d="M311 369q19-7 28-2l14-20-12 28q-8 9-7 20-7-16 0-23Z"/>
+    <path d="M308 354l10-4" stroke="#ad6428" stroke-width="7"/>
+    <path d="M308 353l10-4" stroke="#ffd76a" stroke-width="4"/>
+    <path fill="#fffdf0" d="M301 408l60-8 7 34-65 11Z"/>
+    <path d="M302 433l64-10" stroke="#db9a3f" stroke-width="5"/>
+    <path fill="#d2bdaf" d="M303 445l65-11-37 14Z"/>
   </g>
 </svg>

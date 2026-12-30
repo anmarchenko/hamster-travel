@@ -7,7 +7,7 @@ defmodule HamsterTravel.Geo do
 
   import Ecto.Query, warn: false
 
-  alias HamsterTravel.Geo.{Capitals, City, Country, CountryProfile, Region}
+  alias HamsterTravel.Geo.{Capitals, City, Country, CountryProfile, Gdp, Region}
   alias HamsterTravel.Repo
 
   @doc """
@@ -28,6 +28,20 @@ defmodule HamsterTravel.Geo do
     CountryProfile.for_country(iso, instant)
   end
 
+  @doc "Minutes ahead of or behind the home city for each destination offset."
+  @spec time_differences(CountryProfile.t(), City.t() | nil, DateTime.t()) :: [integer()]
+  def time_differences(profile, %City{} = city, instant) do
+    case CountryProfile.city_offset(city.time_zone, city.country_code, instant) do
+      nil -> []
+      home -> Enum.map(profile.utc_offsets, &(&1 - home))
+    end
+  end
+
+  def time_differences(_profile, nil, _instant), do: []
+
+  @spec gdp_per_capita(Country.t()) :: Gdp.t() | nil
+  defdelegate gdp_per_capita(country), to: Gdp, as: :for_country
+
   @doc "People per square kilometre of total area, before display rounding."
   @spec population_density(Country.t()) :: Decimal.t() | nil
   def population_density(%Country{population: population, area_km2: %Decimal{} = area})
@@ -39,18 +53,28 @@ defmodule HamsterTravel.Geo do
 
   @type country_rank :: {position :: pos_integer(), total :: pos_integer()} | nil
 
-  @doc "Ranks each measure highest first. Ties share a position and missing values are excluded."
-  @spec country_rankings(Country.t(), [Country.t()]) :: %{
+  @type country_rankings :: %{
           area: country_rank(),
           population: country_rank(),
-          density: country_rank()
+          density: country_rank(),
+          gdp: country_rank()
         }
+
+  @doc "Ranks each measure highest first. Ties share a position and missing values are excluded."
+  @spec country_rankings(Country.t(), [Country.t()]) :: country_rankings()
   def country_rankings(country, countries) do
     %{
       area: rank(country.area_km2, countries, & &1.area_km2),
       population: rank(country.population, countries, & &1.population),
-      density: rank(population_density(country), countries, &population_density/1)
+      density: rank(population_density(country), countries, &population_density/1),
+      gdp: rank(Gdp.cents(country), countries, &Gdp.cents/1)
     }
+  end
+
+  @doc "Ranks a country against all atlas entries on its continent."
+  @spec continent_rankings(Country.t(), [Country.t()]) :: country_rankings()
+  def continent_rankings(country, countries) do
+    country_rankings(country, Enum.filter(countries, &(&1.continent == country.continent)))
   end
 
   defp rank(nil, _countries, _measure), do: nil

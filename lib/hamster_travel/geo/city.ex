@@ -9,6 +9,7 @@ defmodule HamsterTravel.Geo.City do
     field :lat, :float
     field :lon, :float
     field :population, :integer
+    field :time_zone, :string
 
     belongs_to :country, HamsterTravel.Geo.Country,
       foreign_key: :country_code,
@@ -31,6 +32,8 @@ defmodule HamsterTravel.Geo.City do
     timestamps()
   end
 
+  @type t :: %__MODULE__{}
+
   @doc false
   def changeset(city, attrs) do
     city
@@ -42,7 +45,8 @@ defmodule HamsterTravel.Geo.City do
       :country_code,
       :lat,
       :lon,
-      :population
+      :population,
+      :time_zone
     ])
     |> validate_required([
       :name,

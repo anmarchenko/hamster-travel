@@ -56,9 +56,10 @@ SELECT r.name, r.name_ru, r.region_code, r.geonames_id, r.country_code, r.lat, r
 FROM refresh_snapshot, jsonb_populate_recordset(NULL::regions, payload->'regions') r
 ON CONFLICT (country_code, region_code) DO NOTHING;
 
-INSERT INTO cities (name, name_ru, region_code, geonames_id, country_code, lat, lon, population, inserted_at, updated_at)
+INSERT INTO cities (name, name_ru, region_code, geonames_id, country_code, lat, lon, population,
+                    time_zone, inserted_at, updated_at)
 SELECT c.name, c.name_ru, c.region_code, c.geonames_id, c.country_code, c.lat, c.lon, c.population,
-       c.inserted_at, c.updated_at
+       c.time_zone, c.inserted_at, c.updated_at
 FROM refresh_snapshot, jsonb_populate_recordset(NULL::cities, payload->'cities') c
 ON CONFLICT (geonames_id) DO NOTHING;
 

@@ -209,7 +209,7 @@ defmodule HamsterTravel.Geo.CountryProfile do
     "PK" => {"پاکستان", ["+92"], :left},
     "PL" => {"Polska", ["+48"], :right},
     "PM" => {"Saint-Pierre-et-Miquelon", ["+508"], :right},
-    "PN" => {"Pitcairn Islands", ["+64"], nil},
+    "PN" => {"Pitcairn Islands", ["+64"], :left},
     "PR" => {"Puerto Rico", ["+1 787", "+1 939"], :right},
     "PS" => {"فلسطين", ["+970"], :right},
     "PT" => {"Portugal", ["+351"], :right},
@@ -351,13 +351,47 @@ defmodule HamsterTravel.Geo.CountryProfile do
   defp domain(iso) when is_map_key(@profiles, iso), do: "." <> String.downcase(iso)
   defp domain(_), do: nil
 
-  # Offsets in minutes, including daylight saving at the time the guide opens.
-  defp utc_offsets(iso, instant) do
-    for zone <- zone_names(iso),
-        {:ok, local} <- [DateTime.shift_zone(instant, zone, Tz.TimeZoneDatabase)],
-        uniq: true do
-      div(local.utc_offset + local.std_offset, 60)
+  @doc "Current offset in minutes, using a shared country offset until GeoNames supplies the city zone."
+  @spec city_offset(String.t() | nil, String.t(), DateTime.t()) :: integer() | nil
+  def city_offset(zone, iso, instant) do
+    zone_offset(zone, instant) || single_offset(utc_offsets(iso, instant))
+  end
+
+  defp single_offset([offset]), do: offset
+  defp single_offset(_), do: nil
+
+  defp zone_offset(zone, instant) when is_binary(zone) and zone != "" do
+    case DateTime.shift_zone(instant, zone, Tz.TimeZoneDatabase) do
+      {:ok, local} -> current_offset(zone, instant, div(local.utc_offset + local.std_offset, 60))
+      {:error, _} -> nil
     end
+  end
+
+  defp zone_offset(_zone, _instant), do: nil
+
+  # Retire these two corrections when tz ships IANA 2026f or newer.
+  defp current_offset(zone, instant, offset) when zone in ~w(America/Havana Cuba) do
+    if Tz.iana_version() in ~w(2026d 2026e) and
+         DateTime.compare(instant, ~U[2026-11-01 05:00:00Z]) != :lt and
+         DateTime.compare(instant, ~U[2027-03-14 05:00:00Z]) == :lt,
+       do: -240,
+       else: offset
+  end
+
+  defp current_offset(zone, instant, offset)
+       when zone in ~w(America/Winnipeg America/Rainy_River Canada/Central) do
+    if Tz.iana_version() == "2026d" and DateTime.compare(instant, ~U[2026-11-01 07:00:00Z]) != :lt,
+      do: -300,
+      else: offset
+  end
+
+  defp current_offset(_zone, _instant, offset), do: offset
+
+  defp utc_offsets(iso, instant) do
+    zone_names(iso)
+    |> Enum.map(&zone_offset(&1, instant))
+    |> Enum.reject(&is_nil/1)
+    |> Enum.uniq()
     |> Enum.sort()
   end
 

@@ -6,7 +6,6 @@ defmodule HamsterTravelWeb.AtlasLive do
   alias HamsterTravelWeb.AtlasLive.Cover
 
   @featured_count 8
-  @upcoming_days 90
 
   @impl true
   def mount(_params, _session, socket) do
@@ -66,16 +65,19 @@ defmodule HamsterTravelWeb.AtlasLive do
   defp featured_books(books, user) do
     today = Date.utc_today()
 
-    destinations =
-      Planning.destination_country_codes(user, today, Date.add(today, @upcoming_days))
+    destinations = Planning.destination_country_codes(user, today)
 
     # Keep the daily shuffle stable across LiveView mounts and return visits.
     books
     |> Enum.sort_by(fn %{country: %{iso: iso}} ->
-      {iso not in destinations, :erlang.phash2({user.id, today, iso})}
+      {priority(destinations[iso]), :erlang.phash2({user.id, today, iso})}
     end)
     |> Enum.take(@featured_count)
   end
+
+  defp priority(:planned), do: 0
+  defp priority(:draft), do: 1
+  defp priority(nil), do: 2
 
   defp guide(%{assigns: %{filters: []}} = socket, books, iso, "featured") do
     featured = featured_books(books, socket.assigns.current_user)
@@ -103,7 +105,11 @@ defmodule HamsterTravelWeb.AtlasLive do
 
       index ->
         book = Enum.at(books, index)
-        profile = Geo.country_profile(book.country)
+        countries = Enum.map(socket.assigns.books, & &1.country)
+        instant = DateTime.utc_now()
+        profile = Geo.country_profile(book.country, instant)
+        home = socket.assigns.current_user.home_city
+        differences = Geo.time_differences(profile, home, instant)
 
         {:noreply,
          assign(socket,
@@ -111,18 +117,35 @@ defmodule HamsterTravelWeb.AtlasLive do
            book: book,
            back: back,
            next: if(length(books) > 1, do: Enum.at(books, index + 1, hd(books))),
-           capitals: Geo.capital_names(book.country),
+           capital_rows: capital_rows(iso, Geo.capital_names(book.country)),
            profile: profile,
+           time_difference: time_difference(differences, Geo.city_name(home)),
            region: region_name(iso) || book.continent,
            density: Geo.population_density(book.country),
+           gdp: Geo.gdp_per_capita(book.country),
            currency: currency(book.country),
-           rankings:
-             Geo.country_rankings(book.country, Enum.map(socket.assigns.books, & &1.country)),
+           rankings: Geo.country_rankings(book.country, countries),
+           continent_rankings: Geo.continent_rankings(book.country, countries),
            languages:
              profile.official_languages |> Enum.map(&language_name/1) |> Enum.reject(&is_nil/1)
          )}
     end
   end
+
+  defp capital_rows(_, []), do: []
+  defp capital_rows("EH", names), do: [{gettext("Main city"), names}]
+  defp capital_rows("GS", names), do: [{gettext("Administrative center"), names}]
+
+  defp capital_rows("LK", [kotte, colombo]) do
+    [{gettext("Administrative capital"), [kotte]}, {gettext("Commercial capital"), [colombo]}]
+  end
+
+  defp capital_rows("PS", [jerusalem, ramallah]) do
+    [{gettext("Declared capital"), [jerusalem]}, {gettext("Administrative center"), [ramallah]}]
+  end
+
+  defp capital_rows(_, [name]), do: [{gettext("Capital"), [name]}]
+  defp capital_rows(_, names), do: [{gettext("Capitals"), names}]
 
   attr :book, :map, required: true
   attr :mode, :atom, values: [:featured, :spine, :result], required: true
@@ -214,9 +237,32 @@ defmodule HamsterTravelWeb.AtlasLive do
 
   defp time_zones(offsets), do: Enum.map_join(offsets, ", ", &utc_offset/1)
 
-  defp utc_offset(0), do: "UTC"
+  defp time_difference([], _city), do: nil
 
-  defp utc_offset(minutes) do
+  defp time_difference(offsets, city) do
+    first = hd(offsets)
+    last = List.last(offsets)
+
+    interval =
+      if first == last do
+        signed_offset(first)
+      else
+        signed_offset(first) <> "…" <> signed_offset(last)
+      end
+
+    if rem(first, 60) == 0 and rem(last, 60) == 0 do
+      gettext("%{city} %{offset} h", city: city, offset: interval)
+    else
+      gettext("%{city} %{offset}", city: city, offset: interval)
+    end
+  end
+
+  defp utc_offset(0), do: "UTC"
+  defp utc_offset(minutes), do: "UTC" <> signed_offset(minutes)
+
+  defp signed_offset(0), do: "±0"
+
+  defp signed_offset(minutes) do
     sign = if minutes < 0, do: "−", else: "+"
     hours = div(abs(minutes), 60)
     remainder = rem(abs(minutes), 60)
@@ -224,8 +270,17 @@ defmodule HamsterTravelWeb.AtlasLive do
     suffix =
       if remainder == 0, do: "", else: ":" <> String.pad_leading(to_string(remainder), 2, "0")
 
-    "UTC#{sign}#{hours}#{suffix}"
+    "#{sign}#{hours}#{suffix}"
   end
+
+  defp gdp_source(:un),
+    do: {gettext("UN Statistics"), "https://unstats.un.org/unsd/snaama/downloads"}
+
+  defp gdp_source(:world_bank),
+    do: {gettext("World Bank"), "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD"}
+
+  defp gdp_source(:imf),
+    do: {gettext("IMF"), "https://www.imf.org/external/datamapper/NGDPDPC@WEO"}
 
   defp density_label(density) do
     places =
@@ -239,21 +294,28 @@ defmodule HamsterTravelWeb.AtlasLive do
     gettext("%{density} people/km²", density: value)
   end
 
-  defp rank_label({position, total}, _measure) when position > div(total + 1, 2) do
-    gettext("%{rank}/%{total} in the world", rank: position, total: total)
+  attr :world, :any, required: true
+  attr :regional, :any, required: true
+  attr :continent, :string, required: true
+
+  defp ranking(assigns) do
+    ~H"""
+    <small :if={@world} class="atlas-ranking">
+      <span>{gettext("%{rank} in the world", rank: ordinal(@world))}</span>
+      <span :if={@regional}>{continent_rank(@continent, ordinal(@regional))}</span>
+    </small>
+    """
   end
 
-  defp rank_label({1, _}, :density), do: gettext("Most densely populated")
-  defp rank_label({1, _}, _measure), do: gettext("Largest in the world")
+  defp ordinal({position, _total}), do: Formatter.Number.to_string!(position, format: :ordinal)
 
-  defp rank_label({position, _}, measure) do
-    ordinal = Formatter.Number.to_string!(position, format: :ordinal)
-
-    case measure do
-      :density -> gettext("%{rank} most densely populated", rank: ordinal)
-      _ -> gettext("%{rank} largest in the world", rank: ordinal)
-    end
-  end
+  defp continent_rank("AF", rank), do: gettext("%{rank} in Africa", rank: rank)
+  defp continent_rank("AN", rank), do: gettext("%{rank} in Antarctica", rank: rank)
+  defp continent_rank("AS", rank), do: gettext("%{rank} in Asia", rank: rank)
+  defp continent_rank("EU", rank), do: gettext("%{rank} in Europe", rank: rank)
+  defp continent_rank("NA", rank), do: gettext("%{rank} in North America", rank: rank)
+  defp continent_rank("OC", rank), do: gettext("%{rank} in Oceania", rank: rank)
+  defp continent_rank("SA", rank), do: gettext("%{rank} in South America", rank: rank)
 
   # Language names missing from one or both supported locales in CLDR.
   defp language_name("bbo"), do: gettext("Bobo")

@@ -94,12 +94,14 @@
           alt={gettext("Flag of %{country}", country: @book.title)}
         />
         <dl class="atlas-facts">
-          <div :if={@capitals != []} id="atlas-capital">
-            <dt>
-              {if length(@capitals) == 1, do: gettext("Capital"), else: gettext("Capitals")}
-            </dt>
+          <div
+            :for={{{label, names}, index} <- Enum.with_index(@capital_rows)}
+            id={if index == 0, do: "atlas-capital", else: "atlas-capital-#{index}"}
+            class="atlas-seat"
+          >
+            <dt>{label}</dt>
             <dd>
-              <span :for={name <- @capitals} class="block">{name}</span>
+              <span :for={name <- names} class="block">{name}</span>
             </dd>
           </div>
           <div :if={@currency}>
@@ -110,22 +112,48 @@
             <dt>{gettext("Population")}</dt>
             <dd>
               {Formatter.Number.to_string!(@book.country.population)}
-              <small :if={@rankings.population}>{rank_label(@rankings.population, :population)}</small>
+              <.ranking
+                world={@rankings.population}
+                regional={@continent_rankings.population}
+                continent={@book.country.continent}
+              />
             </dd>
           </div>
           <div :if={@book.country.area_km2} id="atlas-area">
             <dt>{gettext("Area")}</dt>
             <dd>
               {gettext("%{area} km²", area: Formatter.Number.to_string!(@book.country.area_km2))}
-              <small :if={@rankings.area}>{rank_label(@rankings.area, :area)}</small>
+              <.ranking
+                world={@rankings.area}
+                regional={@continent_rankings.area}
+                continent={@book.country.continent}
+              />
             </dd>
           </div>
           <div :if={@density} id="atlas-density">
             <dt>{gettext("Population density")}</dt>
             <dd>
               {density_label(@density)}
-              <small :if={@rankings.density}>{rank_label(@rankings.density, :density)}</small>
+              <.ranking
+                world={@rankings.density}
+                regional={@continent_rankings.density}
+                continent={@book.country.continent}
+              />
             </dd>
+          </div>
+          <div id="atlas-gdp">
+            <dt>
+              {gettext("GDP per capita")} <span :if={@gdp}>({@gdp.year})</span>
+            </dt>
+            <dd :if={@gdp}>
+              {gettext("US$%{amount}", amount: Formatter.Number.to_string!(@gdp.usd))}
+              <.ranking
+                world={@rankings.gdp}
+                regional={@continent_rankings.gdp}
+                continent={@book.country.continent}
+              />
+            </dd>
+            <dd :if={is_nil(@gdp)}>{gettext("Unavailable")}</dd>
           </div>
           <div
             :if={@languages != []}
@@ -145,7 +173,10 @@
                 do: gettext("Time zone"),
                 else: gettext("Time zones")}
             </dt>
-            <dd>{time_zones(@profile.utc_offsets)}</dd>
+            <dd>
+              {time_zones(@profile.utc_offsets)}
+              <small :if={@time_difference}>{@time_difference}</small>
+            </dd>
           </div>
           <div :if={@profile.driving_side} id="atlas-driving">
             <dt>{gettext("Driving side")}</dt>
@@ -170,8 +201,12 @@
             <dd>{@profile.domain}</dd>
           </div>
         </dl>
-        <p :if={@rankings.area || @rankings.population} class="atlas-source">
+        <p class="atlas-source">
           <a href="https://www.geonames.org/countries/" class="underline underline-offset-2">GeoNames</a>
+          <%= if @gdp do %>
+            <% {label, url} = gdp_source(@gdp.source) %> ·
+            <a href={url} class="underline underline-offset-2">{label}</a>
+          <% end %>
         </p>
       </div>
     </article>

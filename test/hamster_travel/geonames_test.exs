@@ -44,6 +44,7 @@ defmodule HamsterTravel.GeonamesTest do
     geonames_fixture()
     berlin = Geo.find_city_by_geonames_id("2950159")
     region = Geo.find_region_by_geonames_id("2950157")
+    Repo.update!(Ecto.Changeset.change(berlin, time_zone: nil))
     before_ids = Repo.all(from(city in City, select: city.id))
 
     # Keep only Berlin and the region rows; previously imported cities remain valid.
@@ -57,9 +58,19 @@ defmodule HamsterTravel.GeonamesTest do
     assert {:ok, _counts} = Features.import("DE")
 
     assert Geo.find_city_by_geonames_id("2950159").id == berlin.id
+    assert Repo.get!(City, berlin.id).time_zone == "Europe/Berlin"
     assert Repo.get!(City, berlin.id).name_ru == berlin.name_ru
     assert Repo.get!(Region, region.id).name_ru == region.name_ru
     assert Repo.all(from(city in City, select: city.id)) |> Enum.sort() == Enum.sort(before_ids)
+  end
+
+  test "a blank zone in a refresh preserves the city's previous time zone" do
+    geonames_fixture()
+    features = String.replace(fixture("features_de.txt"), "\tEurope/Berlin\t", "\t\t")
+    stub_germany(features, fixture("alternate_names_de.txt"))
+
+    assert {:ok, _counts} = Features.import("DE")
+    assert Geo.find_city_by_geonames_id("2950159").time_zone == "Europe/Berlin"
   end
 
   test "a translation download failure leaves that country's geography untouched" do

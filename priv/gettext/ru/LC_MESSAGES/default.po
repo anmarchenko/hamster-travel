@@ -3005,26 +3005,6 @@ msgstr "Площадь"
 msgid "%{area} km²"
 msgstr "%{area} км²"
 
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:247
-#, elixir-autogen, elixir-format
-msgid "Largest in the world"
-msgstr "1-е место в мире"
-
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:254
-#, elixir-autogen, elixir-format
-msgid "%{rank} largest in the world"
-msgstr "%{rank}-е место в мире"
-
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:99
-#, elixir-autogen, elixir-format
-msgid "Capital"
-msgstr "Столица"
-
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:99
-#, elixir-autogen, elixir-format
-msgid "Capitals"
-msgstr "Столицы"
-
 #: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:124
 #, elixir-autogen, elixir-format
 msgid "Population density"
@@ -3034,16 +3014,6 @@ msgstr "Плотность населения"
 #, elixir-autogen, elixir-format
 msgid "%{density} people/km²"
 msgstr "%{density} чел./км²"
-
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:246
-#, elixir-autogen, elixir-format
-msgid "Most densely populated"
-msgstr "1-е место в мире"
-
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:253
-#, elixir-autogen, elixir-format
-msgid "%{rank} most densely populated"
-msgstr "%{rank}-е место в мире"
 
 #: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:145
 #, elixir-autogen, elixir-format
@@ -3084,11 +3054,6 @@ msgstr "Домен"
 #, elixir-autogen, elixir-format
 msgid "%{first} to %{last}"
 msgstr "от %{first} до %{last}"
-
-#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:243
-#, elixir-autogen, elixir-format
-msgid "%{rank}/%{total} in the world"
-msgstr "%{rank}/%{total} в мире"
 
 #: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:37
 #, elixir-autogen, elixir-format
@@ -3179,3 +3144,114 @@ msgstr "южноафриканский жестовый язык"
 #, elixir-autogen, elixir-format
 msgid "Songhay"
 msgstr "сонгайский"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:235
+#, elixir-autogen, elixir-format
+msgid "%{city} %{offset} h"
+msgstr "%{city} %{offset} ч"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:237
+#, elixir-autogen, elixir-format
+msgid "%{city} %{offset}"
+msgstr "%{city} %{offset}"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:131
+#, elixir-autogen, elixir-format
+msgid "GDP per capita"
+msgstr "ВВП на душу населения"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:133
+#, elixir-autogen, elixir-format
+msgid "US$%{amount}"
+msgstr "%{amount} USD"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:259
+#, elixir-autogen, elixir-format
+msgid "UN Statistics"
+msgstr "Статистика ООН"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:262
+#, elixir-autogen, elixir-format
+msgid "World Bank"
+msgstr "Всемирный банк"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:265
+#, elixir-autogen, elixir-format
+msgid "IMF"
+msgstr "МВФ"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:295
+#, elixir-autogen, elixir-format
+msgid "%{rank} in Africa"
+msgstr "%{rank}-е в Африке"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:296
+#, elixir-autogen, elixir-format
+msgid "%{rank} in Antarctica"
+msgstr "%{rank}-е в Антарктиде"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:297
+#, elixir-autogen, elixir-format
+msgid "%{rank} in Asia"
+msgstr "%{rank}-е в Азии"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:298
+#, elixir-autogen, elixir-format
+msgid "%{rank} in Europe"
+msgstr "%{rank}-е в Европе"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:299
+#, elixir-autogen, elixir-format
+msgid "%{rank} in North America"
+msgstr "%{rank}-е в Северной Америке"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:300
+#, elixir-autogen, elixir-format
+msgid "%{rank} in Oceania"
+msgstr "%{rank}-е в Океании"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:301
+#, elixir-autogen, elixir-format
+msgid "%{rank} in South America"
+msgstr "%{rank}-е в Южной Америке"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:287
+#, elixir-autogen, elixir-format
+msgid "%{rank} in the world"
+msgstr "%{rank}-е место в мире"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:145
+#, elixir-autogen, elixir-format
+msgid "Capital"
+msgstr "Столица"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:146
+#, elixir-autogen, elixir-format
+msgid "Capitals"
+msgstr "Столицы"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:134
+#, elixir-autogen, elixir-format
+msgid "Main city"
+msgstr "Главный город"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:135
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:142
+#, elixir-autogen, elixir-format
+msgid "Administrative center"
+msgstr "Административный центр"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:138
+#, elixir-autogen, elixir-format
+msgid "Administrative capital"
+msgstr "Административная столица"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:138
+#, elixir-autogen, elixir-format
+msgid "Commercial capital"
+msgstr "Деловая столица"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:142
+#, elixir-autogen, elixir-format
+msgid "Declared capital"
+msgstr "Заявленная столица"
