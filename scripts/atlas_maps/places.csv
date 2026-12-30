@@ -158,3 +158,128 @@ AS,5881165,city,Taʻū,Тау,807,584,start,
 AS,,sight,Ofu Lagoon,Лагуна Офу,463,576,middle,ofu
 AS,5881634,sight,Pola Island,Остров Пола,676,160,middle,pola
 AS,5880775,peak,Mount ʻAlava,Гора Алава,381,172,middle,alava
+AU,2172517,capital,Canberra,Канберра,641,477,end,
+AU,2147714,city,Sydney,Сидней,673,446,end,
+AU,2158177,city,Melbourne,Мельбурн,584,511,end,
+AU,2174003,city,Brisbane,Брисбен,714,355,end,
+AU,2063523,city,Perth,Перт,207,424,end,
+AU,2078025,city,Adelaide,Аделаида,509,452,end,
+AU,2073124,city,Darwin,Дарвин,399,101,end,
+AU,2163355,city,Hobart,Хобарт,603,591,end,
+AU,2172797,city,Cairns,Кэрнс,626,175,end,
+AU,2077895,city,Alice Springs,Алис-Спрингс,471,274,start,
+AU,6615558,sight,Opera House,Оперный театр,822,507,middle,opera
+AU,7645281,sight,Uluṟu,Улуру,324,314,middle,uluru
+AU,,sight,Heart Reef,Риф Сердце,800,249,middle,heart
+AU,8577682,sight,Twelve Apostles,Двенадцать апостолов,397,566,middle,apostles
+AU,2208291,sight,Harbour Bridge,Харбор-Бридж,814,397,middle,harbour
+AU,,sight,Three Sisters,Три сестры,561,388,middle,sisters
+AU,11791419,park,Ubirr,Убирр,505,126,middle,ubirr
+AU,2143395,sight,Wineglass Bay,Бухта Уайнгласс,724,609,middle,wineglass
+AW,3577154,capital,Oranjestad,Ораньестад,307,319,end,
+AW,3577159,city,Noord,Норд,328,215,start,
+AW,3577102,city,Santa Cruz,Санта-Крус,445,355,start,
+AW,3577089,city,San Nicolas,Сан-Николас,625,525,start,
+AW,3577107,city,Savaneta,Саванета,521,495,end,
+AW,3577199,peak,Hooiberg,Хойберг,386,360,end,
+AW,,sight,Eagle Beach,Игл-Бич,119,242,middle,eagle
+AW,12719784,sight,Conchi,Кончи,716,314,middle,conchi
+AW,,sight,California Lighthouse,Маяк Калифорния,435,136,middle,california
+AX,3041732,capital,Mariehamn,Мариехамн,348,397,end,
+AX,3041760,city,Jomala,Йомала,386,360,start,
+AX,659823,city,Godby,Годбю,375,294,end,
+AX,3041675,city,Storby,Стурбю,210,301,end,
+AX,3041792,city,Geta,Гета,318,184,end,
+AX,650395,city,Kumlinge,Кумлинге,701,269,start,
+AX,660415,city,Degerby,Дегербю,554,451,start,
+AX,850195,sight,Kastelholm,Кастельхольм,458,171,middle,kastelholm
+AX,,sight,Pommern,«Поммерн»,253,540,middle,pommern
+AX,,sight,Bomarsund,Бомарсунд,627,230,middle,bomarsund
+AZ,587084,capital,Baku,Баку,717,317,start,
+AZ,584923,city,Sumqayıt,Сумгаит,657,263,end,
+AZ,586523,city,Ganja,Гянджа,295,251,end,
+AZ,585514,city,Mingachevir,Мингечевир,396,240,start,
+AZ,147429,city,Nakhchivan,Нахичевань,216,465,start,
+AZ,147622,city,Lankaran,Ленкорань,572,535,end,
+AZ,585221,city,Quba,Губа,557,155,start,
+AZ,,sight,Maiden Tower,Девичья башня,812,441,middle,maiden
+AZ,,sight,Aliyev Centre,Центр Алиева,811,277,middle,heydar
+AZ,,sight,Gobustan,Гобустан,539,418,middle,gobustan
+AZ,,sight,Khan’s Palace,Ханский дворец,322,184,middle,sheki
+AZ,,sight,Yanar Dag,Янардаг,686,133,middle,yanar
+BA,3191281,capital,Sarajevo,Сараево,541,346,end,
+BA,3204541,city,Banja Luka,Баня-Лука,387,168,end,
+BA,3186573,city,Zenica,Зеница,480,278,end,
+BA,3188582,city,Tuzla,Тузла,612,216,start,
+BA,3204222,city,Bihać,Бихач,207,161,end,
+BA,3203521,city,Brčko,Брчко,629,149,start,
+BA,3195940,peak,Maglić,Маглич,627,451,start,
+BA,,sight,Old Bridge,Старый мост,329,428,middle,mostar
+BA,11776635,sight,Sebilj,Себиль,711,319,middle,bascarsija
+BA,,sight,Blagaj Tekke,Текия в Благае,501,602,middle,blagaj
+BA,3289294,sight,Kravica,Кравица,302,564,middle,kravica
+BA,,sight,Višegrad Bridge,Мост в Вишеграде,785,459,middle,visegrad
+BB,3374036,capital,Bridgetown,Бриджтаун,305,467,end,
+BB,3373505,city,Speightstown,Спайтстаун,274,226,end,
+BB,3373652,city,Oistins,Ойстинс,460,547,start,
+BB,3373790,city,Holetown,Холтаун,282,334,end,
+BB,3373515,city,Six Cross Roads,Сикс-Кросс-Роудс,552,449,end,
+BB,3373793,peak,Mount Hillaby,Хиллаби,375,292,end,
+BB,11894010,sight,Harrison’s Cave,Пещера Харрисона,470,215,middle,harrison
+BB,9342438,sight,Bathsheba,Батшиба,682,308,middle,bathsheba
+BB,,sight,Parliament,Парламент,207,577,middle,bridgetown
+BB,3373940,sight,Crane Beach,Пляж Крейн,775,508,middle,crane
+BD,1185241,capital,Dhaka,Дакка,447,326,end,
+BD,1205733,city,Chattogram,Чаттограм,568,464,end,
+BD,1336135,city,Khulna,Кхулна,381,408,end,
+BD,1185188,city,Rangpur,Рангпур,384,144,start,
+BD,1185128,city,Rajshahi,Раджшахи,304,264,end,
+BD,1185186,city,Cumilla,Кумилла,542,350,start,
+BD,1185099,city,Sylhet,Силхет,598,217,start,
+BD,1336137,city,Barishal,Баришал,474,415,start,
+BD,7486595,sight,The Sundarbans,Сундарбан,318,565,middle,sundarbans
+BD,,sight,Sixty Dome Mosque,Мечеть 60 куполов,178,455,middle,bagerhat
+BD,,sight,Paharpur,Пахарпур,202,212,middle,paharpur
+BD,,sight,Ahsan Manzil,Ахсан-Манзил,681,314,middle,ahsan
+BD,,sight,Cox’s Bazar,Кокс-Базар,763,544,middle,cox
+BE,2800866,capital,Brussels,Брюссель,459,251,start,
+BE,2803138,city,Antwerp,Антверпен,465,146,start,
+BE,2797656,city,Ghent,Гент,333,188,end,
+BE,2800481,city,Charleroi,Шарлеруа,447,348,end,
+BE,2792413,city,Liège,Льеж,622,292,end,
+BE,2800931,city,Bruges,Брюгге,255,145,end,
+BE,2790471,city,Namur,Намюр,541,333,start,
+BE,2801311,peak,Botrange,Ботранж,735,320,start,
+BE,2797215,sight,Grand-Place,Гран-Плас,318,331,middle,grandplace
+BE,,sight,Belfry,Белфорт,121,231,middle,bruges
+BE,6948602,sight,Atomium,Атомиум,391,127,middle,atomium
+BE,,sight,Gravensteen,Гравенстен,147,365,middle,gravensteen
+BE,,sight,Central Station,Вокзал Антверпена,650,129,middle,antwerp
+BE,,sight,Dinant Citadel,Цитадель Динана,468,507,middle,dinant
+BF,2357048,capital,Ouagadougou,Уагадугу,485,312,start,
+BF,2362344,city,Bobo-Dioulasso,Бобо-Диуласо,220,415,end,
+BF,2358946,city,Koudougou,Кудугу,383,325,end,
+BF,2357043,city,Ouahigouya,Уахигуя,378,213,end,
+BF,2359608,city,Kaya,Кая,515,253,start,
+BF,2362909,city,Banfora,Банфора,209,461,start,
+BF,2360886,city,Fada N’Gourma,Фада-Нгурма,637,341,start,
+BF,2361082,city,Dori,Дори,603,172,start,
+BF,2363170,park,Arly,Арли,731,380,start,
+BF,,sight,Tiébélé,Тьебеле,571,558,middle,tieb
+BF,12493091,sight,Grand Mosque,Большая мечеть,134,302,middle,bobo
+BF,2355546,sight,Sindou Peaks,Пики Синду,98,543,middle,sindou
+BF,,sight,Loropéni,Лоропени,349,603,middle,loro
+BG,727011,capital,Sofia,София,270,331,start,
+BG,728193,city,Plovdiv,Пловдив,376,403,end,
+BG,726050,city,Varna,Варна,701,257,start,
+BG,732770,city,Burgas,Бургас,662,369,start,
+BG,726848,city,Stara Zagora,Стара-Загора,484,364,start,
+BG,727523,city,Ruse,Русе,516,184,start,
+BG,725993,city,Veliko Tarnovo,Велико-Тырново,484,285,start,
+BG,728902,peak,Musala,Мусала,294,377,start,
+BG,727623,sight,Rila Monastery,Рильский монастырь,169,520,middle,rila
+BG,,sight,Nevsky Cathedral,Собор Невского,136,345,middle,nevsky
+BG,,sight,Roman Theatre,Римский театр,400,561,middle,plovdiv
+BG,,sight,Nessebar,Несебр,810,338,middle,nessebar
+BG,11837562,sight,Belogradchik,Белоградчик,241,186,middle,rocks
+BG,,sight,Tsarevets,Царевец,388,164,middle,tsarevets

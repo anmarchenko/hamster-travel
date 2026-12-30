@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Shoco, Aruban burrowing owl -->
+  <g transform="translate(568 62) scale(1.18)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 94L30 78 39 85 60 74 75 84 94 82 128 99 78 96 67 102 29 99Z" fill="#877967"/>
+    <path d="M2 94L34 89 58 99 87 90 108 96 66 103Z" fill="#575042"/>
+    <circle cx="61" cy="44" r="40" fill="#efb659"/>
+    <path d="M42 70Q21 39 44 22Q69 3 86 32L85 63 102 84 78 76Q50 91 42 70Z" fill="#714631"/>
+    <path d="M49 45Q39 83 69 80Q87 73 76 44Z" fill="#fff1cc"/>
+    <path d="M52 57l2 2 2-2" stroke="#714631" stroke-width="2" fill="none"/>
+    <path d="M61 56l2 2 2-2" stroke="#714631" stroke-width="2" fill="none"/>
+    <path d="M70 57l2 2 2-2" stroke="#714631" stroke-width="2" fill="none"/>
+    <path d="M57 64l2 2 2-2" stroke="#714631" stroke-width="2" fill="none"/>
+    <path d="M66 64l2 2 2-2" stroke="#714631" stroke-width="2" fill="none"/>
+    <path d="M61 71l2 2 2-2" stroke="#714631" stroke-width="2" fill="none"/>
+    <path d="M34 41Q26 10 60 11Q92 9 88 43Q70 58 61 48Q40 56 34 41Z" fill="#a77346"/>
+    <circle cx="46" cy="33" r="12" fill="#fff1cc"/>
+    <circle cx="46" cy="34" r="10" fill="#413735"/>
+    <circle cx="46" cy="34" r="7" fill="#efb659"/>
+    <circle cx="46" cy="34" r="4.7" fill="#24383a"/>
+    <circle cx="47" cy="32" r="1.5" fill="#fffae9"/>
+    <circle cx="75" cy="33" r="12" fill="#fff1cc"/>
+    <circle cx="75" cy="34" r="10" fill="#413735"/>
+    <circle cx="75" cy="34" r="7" fill="#efb659"/>
+    <circle cx="75" cy="34" r="4.7" fill="#24383a"/>
+    <circle cx="76" cy="32" r="1.5" fill="#fffae9"/>
+    <path d="M33 21L59 29M88 21L63 29" stroke="#fff1cc" stroke-width="3" fill="none"/>
+    <path d="M56 39L65 39 61 48Z" fill="#efb659"/>
+    <path d="M55 78L52 88 45 90M69 78L71 88 77 90" stroke="#714631" stroke-width="3" fill="none"/>
+  </g>
+</svg>

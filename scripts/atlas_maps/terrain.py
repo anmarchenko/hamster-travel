@@ -29,11 +29,18 @@ PLATES = {"JP": (137.5, 37.85, 3.17, 7), "AT": (13.35, 47.65, .735, 9),
           "AF": (67.5, 33.94, 1.99, 7), "AG": (-61.86, 17.326, .176, 11),
           "AI": (-63.05, 18.215, .042, 12), "AL": (20.18, 41.15, .635, 9),
           "AM": (45.02, 40.09, .53, 9), "AO": (17.7, -11.2, 2.92, 7),
-          "AR": (-64, -38.45, 6.72, 6), "AS": (-170.71, -14.3, .058, 12)}
+          "AR": (-64, -38.45, 6.72, 6), "AS": (-170.71, -14.3, .058, 12),
+          "AU": (134, -26.9, 7.08, 6), "AW": (-69.97, 12.52, .046, 12),
+          "AX": (20.18, 60.19, .145, 10), "AZ": (47.74, 40.18, .77, 9),
+          "BA": (17.65, 43.94, .59, 9), "BB": (-59.54, 13.19, .065, 12),
+          "BD": (90.36, 23.7, 1.24, 8), "BE": (4.45, 50.49, .448, 9),
+          "BF": (-1.6, 12.24, 1.3, 8), "BG": (25.5, 42.73, .86, 9)}
 PEAKS = {"AT": 1450, "IS": 780, "JP": 750, "AD": 2450, "AE": 800,
          "AF": 3500, "AG": 290, "AI": 100, "AL": 1550, "AM": 2400,
-         "AO": 1800, "AR": 2600, "AS": 380}
-DETAILED = {"AS": "ASM", "AG": "ATG", "AI": "AIA", "AD": "AND"}
+         "AO": 1800, "AR": 2600, "AS": 380,
+         "AU": 1150, "AW": 145, "AX": 160, "AZ": 2200, "BA": 1550,
+         "BB": 285, "BD": 560, "BE": 625, "BF": 515, "BG": 1650}
+DETAILED = {"AS": "ASM", "AG": "ATG", "AI": "AIA", "AD": "AND", "AW": "ABW", "BB": "BRB"}
 SNAPSHOT = "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc"
 S = 3
 W, H = 920*S, 640*S
@@ -120,6 +127,11 @@ def sample(iso, mask):
 
 
 def land(iso):
+    if iso == "AX":
+        url = (f"https://www.geoboundaries.org/data/snapshots/{SNAPSHOT}/gbOpen/"
+               "FIN/ADM1/geoBoundaries-FIN-ADM1.geojson")
+        data = json.loads(download(url, "FIN.geojson").read_text())
+        return next(shape(f["geometry"]) for f in data["features"] if f["properties"]["shapeISO"] == "FI-01")
     if iso in DETAILED:
         key = DETAILED[iso]
         url = (f"https://www.geoboundaries.org/data/snapshots/{SNAPSHOT}/gbOpen/"
@@ -128,7 +140,11 @@ def land(iso):
         return shape(data["features"][0]["geometry"])
     with layer("admin_0_countries") as f:
         geom = next(shape(r.shape) for r in f.iterShapeRecords() if r.record.ISO_A2 == iso)
-    return geom.intersection(box(128, 30, 147, 46)) if iso == "JP" else geom
+    if iso == "JP":
+        return geom.intersection(box(128, 30, 147, 46))
+    if iso == "AU":
+        return geom.intersection(box(111, -44, 154.5, -9))
+    return geom
 
 
 def raster(geom, iso):
@@ -188,14 +204,14 @@ def neighbors(iso):
 
 def base(iso, mask, h, trees, rng):
     distance = ndi.distance_transform_edt(~mask).astype("f")/S
-    if iso in {"AT", "AD", "AF", "AM"}:
+    if iso in {"AT", "AD", "AF", "AM", "BF"}:
         paper, coast, wash = (242, 231, 205), (168, 139, 102), (216, 199, 157)
-    elif iso in {"JP", "AI", "AG", "AS"}:
+    elif iso in {"JP", "AI", "AG", "AS", "AW", "BB", "AU", "BD"}:
         paper, coast, wash = (207, 228, 223), (69, 138, 146), (247, 248, 218)
     else:
         paper, coast, wash = (197, 221, 225), (74, 132, 157), (231, 244, 234)
     art = np.full((H, W, 3), paper, dtype='f')
-    if iso in {"AE", "AL", "AO", "AR"}:
+    if iso in {"AE", "AL", "AO", "AR", "BA", "BG", "BE", "BD", "AZ", "AU"}:
         nearby = neighbors(iso)
         art[nearby] = [240, 230, 205]
         art[nearby & ~ndi.binary_erosion(nearby, iterations=2)] = [177, 163, 133]
@@ -208,6 +224,8 @@ def base(iso, mask, h, trees, rng):
 
     rock = ndi.gaussian_filter(np.maximum(0, h), 2)
     terrain = np.full_like(art, (222, 214, 154) if iso != 'IS' else (202, 205, 155))
+    if iso == "AU":
+        paint(terrain, (214, 146, 87), (rock-60)/400)
     paint(terrain, (94, 146, 104), ndi.gaussian_filter(trees, 4)*1.06)
     if iso == "IS":
         paint(terrain, (171, 159, 122), rock/650)
@@ -267,17 +285,12 @@ def symbols(img, h, trees, mask, ice, iso):
             if forest[y,x] < .48 or rng.random() > forest[y,x]*.68:
                 continue
             d = rng.uniform(3.2, 7.3)
-            if iso in {"AI", "AS", "AG", "AO"}:
+            if iso in {"AI", "AS", "AG", "AO", "AW", "AU", "BB", "BD", "BF"}:
                 pen.line((x*S, (y-d/2)*S, x*S, y*S), "#584632", width=2)
                 pen.ellipse(((x-.34*d)*S,(y-d)*S,(x+.34*d)*S,(y-.25*d)*S), "#27583ccc")
                 pen.ellipse(((x-.32*d)*S,(y-d)*S,x*S,(y-.5*d)*S), "#91a453")
                 continue
             poly([(x-.22*d,y), (x,y-d), (x+.27*d,y), (x,y-.08*d)], "#214f3ad9")
-            if iso in {"AI", "AS", "AG", "AO"}:
-                pen.line((x*S, (y-d/2)*S, x*S, y*S), "#584632", width=2)
-                pen.ellipse(((x-.34*d)*S,(y-d)*S,(x+.34*d)*S,(y-.25*d)*S), "#27583ccc")
-                pen.ellipse(((x-.32*d)*S,(y-d)*S,x*S,(y-.5*d)*S), "#91a453")
-                continue
             poly([(x-.22*d,y), (x,y-d), (x-.04*d,y-.15*d)], "#85a26d")
             pen.line((x*S,y*S,x*S,y*S+3), "#584632", width=2)
 
@@ -298,7 +311,7 @@ def symbols(img, h, trees, mask, ice, iso):
         poly([peak, (x+.34*w,y-.14*d), (x+.63*w,y), r,foot,(x+.1*w,y-.34*d)], "#79634dba")
         for f in (.35,.52,.7):
             pen.line(((x+w*f)*S,(peak[1]+d*f)*S,(x+w*(f-.23))*S,(peak[1]+d*(f+.18))*S), "#493d32aa",width=2)
-        if iso == "IS" or (d > 11 and iso not in {"AG", "AS", "AO", "AE"}):
+        if iso == "IS" or (d > 11 and iso not in {"AG", "AS", "AO", "AE", "AW", "BB", "BD", "BF", "BE"}):
             poly([(x-w*.49,y-.26*d),peak,(x+w*.49,y-.26*d),(x+w*.19,y-.43*d),
                   (x+w*.14,y-.24*d),(x-.03*w,y-.39*d),(x-.25*w,y-.27*d),(x-w*.23,y-.45*d)], "#fff9e8")
 
@@ -363,7 +376,7 @@ def render(iso):
     rng = np.random.default_rng(42)
     img, ice = base(iso, mask, h, trees, rng)
     symbols(img, h, trees, mask, ice, iso)
-    if iso not in {"AS", "AI", "AG"}:
+    if iso not in {"AS", "AI", "AG", "AW", "AX", "BB"}:
         water(img, iso, mask)
     if iso == "JP":
         ryukyu(img)

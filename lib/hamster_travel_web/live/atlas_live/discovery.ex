@@ -254,11 +254,23 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
       <details class="discovery-sources">
         <summary>{gettext("Map sources")}</summary>
         <p>
-          <span :if={@file in ~w(ad ag ai as)}>
+          <span :if={@file in ~w(ad ag ai as aw)}>
             <.credit href="https://www.geoboundaries.org/">geoBoundaries</.credit>
             (<.credit href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</.credit>) ·
           </span>
-          <span :if={@file in ~w(ae ai ar)}>
+          <span :if={@file == "ax"}>
+            <.credit href="https://www.geoboundaries.org/">geoBoundaries · Wambacher</.credit>
+            ·
+          </span>
+          <span :if={@file == "bb"}>
+            <.credit href="https://www.geoboundaries.org/">geoBoundaries</.credit>
+            · {gettext("Outline adapted from")}
+            <.credit href="https://commons.wikimedia.org/wiki/File:Barbados_parishes_blank.png">
+              Golbez · Wikimedia Commons
+            </.credit>
+            (<.credit href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</.credit>) ·
+          </span>
+          <span :if={@file in ~w(ae ai ar au aw ax az ba bb bd be bf bg)}>
             <.credit href="https://www.openstreetmap.org/copyright">
               © OpenStreetMap contributors
             </.credit>
@@ -282,6 +294,7 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
           <.credit href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
             Mapzen Terrain Tiles
           </.credit>
+          <span :if={@file == "au"}> · © Commonwealth of Australia (Geoscience Australia) 2017</span>
           · GMTED2010, SRTM © U.S. Geological Survey · ETOPO1, NOAA · EU-DEM, Copernicus data and information funded by the European Union · © offene Daten Österreichs, Digitales Geländemodell Österreich · ArcticDEM, DigitalGlobe imagery, NSF awards 1043681, 1559691, 1542736
         </p>
       </details>
@@ -337,7 +350,7 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   defp maps_url(point),
     do: "https://www.google.com/maps/search/?api=1&query=#{point["lat"]},#{point["lon"]}"
 
-  defp title_lines(iso, title) when iso in ~w(AE AG AS) do
+  defp title_lines(iso, title) when iso in ~w(AE AG AS AX BA BF) do
     case String.split(title, " ") do
       [one, two, last] -> [one <> " " <> two, last]
       words -> words
@@ -359,6 +372,17 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   defp scale("AO"), do: %{x: 41, km: 300, width: 300 / 2.92}
   defp scale("AR"), do: %{x: 41, km: 600, width: 600 / 6.72}
   defp scale("AS"), do: %{x: 41, km: 5, width: 5 / 0.058}
+
+  defp scale("AU"), do: %{x: 41, km: 700, width: 700 / 7.08}
+  defp scale("AW"), do: %{x: 41, km: 5, width: 5 / 0.046}
+  defp scale("AX"), do: %{x: 41, km: 15, width: 15 / 0.145}
+  defp scale("AZ"), do: %{x: 41, km: 100, width: 100 / 0.77}
+  defp scale("BA"), do: %{x: 41, km: 60, width: 60 / 0.59}
+  defp scale("BB"), do: %{x: 41, km: 5, width: 5 / 0.065}
+  defp scale("BD"), do: %{x: 41, km: 120, width: 120 / 1.24}
+  defp scale("BE"), do: %{x: 41, km: 50, width: 50 / 0.448}
+  defp scale("BF"), do: %{x: 41, km: 150, width: 150 / 1.3}
+  defp scale("BG"), do: %{x: 41, km: 100, width: 100 / 0.86}
 
   defp labels("JP") do
     [
@@ -482,6 +506,89 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
       {gettext("South Pacific Ocean"), 206, 202, -15, "sea"},
       {gettext("Tutuila"), 357, 335, -14, "region"},
       {gettext("Manuʻa Islands"), 792, 481, 0, "region"}
+    ]
+  end
+
+  defp labels("AU") do
+    [
+      {gettext("Indian Ocean"), 151, 507, -12, "sea"},
+      {gettext("Coral Sea"), 698, 114, 19, "sea"},
+      {gettext("Great Victoria Desert"), 336, 373, 2, "region"}
+    ]
+  end
+
+  defp labels("AW") do
+    [
+      {gettext("Caribbean Sea"), 257, 484, 13, "sea"},
+      {gettext("Arikok"), 539, 400, 28, "region"}
+    ]
+  end
+
+  defp labels("AX") do
+    [
+      {gettext("Sea of Åland"), 154, 466, -13, "sea"},
+      {gettext("Archipelago Sea"), 589, 565, -10, "sea"},
+      {gettext("Fasta Åland"), 368, 235, -6, "region"}
+    ]
+  end
+
+  defp labels("AZ") do
+    [
+      {gettext("Caspian Sea"), 731, 536, -16, "sea"},
+      {gettext("Greater Caucasus"), 458, 103, 26, "region"},
+      {gettext("Iran"), 398, 534, 0, "neighbor"},
+      {gettext("Kura"), 475, 314, 28, "river"}
+    ]
+  end
+
+  defp labels("BA") do
+    [
+      {gettext("Croatia"), 421, 66, 0, "neighbor"},
+      {gettext("Serbia"), 792, 214, 0, "neighbor"},
+      {gettext("Montenegro"), 691, 531, 0, "neighbor"},
+      {gettext("Dinaric Alps"), 322, 267, 30, "region"}
+    ]
+  end
+
+  defp labels("BB") do
+    [
+      {gettext("Atlantic Ocean"), 686, 173, 17, "sea"},
+      {gettext("Caribbean Sea"), 154, 393, -8, "sea"}
+    ]
+  end
+
+  defp labels("BD") do
+    [
+      {gettext("India"), 125, 510, 0, "neighbor"},
+      {gettext("Bay of Bengal"), 489, 577, -13, "sea"},
+      {gettext("Jamuna"), 404, 243, 71, "river"}
+    ]
+  end
+
+  defp labels("BE") do
+    [
+      {gettext("France"), 279, 470, 0, "neighbor"},
+      {gettext("Netherlands"), 736, 176, 0, "neighbor"},
+      {gettext("Germany"), 827, 394, 0, "neighbor"},
+      {gettext("Ardennes"), 622, 452, 28, "region"}
+    ]
+  end
+
+  defp labels("BF") do
+    [
+      {gettext("Mali"), 178, 182, 0, "neighbor"},
+      {gettext("Niger"), 736, 238, 0, "neighbor"},
+      {gettext("Ghana"), 473, 589, 0, "neighbor"},
+      {gettext("Sahel"), 508, 142, -8, "region"}
+    ]
+  end
+
+  defp labels("BG") do
+    [
+      {gettext("Romania"), 578, 86, 0, "neighbor"},
+      {gettext("Greece"), 592, 562, 0, "neighbor"},
+      {gettext("Black Sea"), 814, 447, -21, "sea"},
+      {gettext("Balkan Mountains"), 442, 244, -3, "region"}
     ]
   end
 

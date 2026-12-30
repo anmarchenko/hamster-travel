@@ -318,5 +318,250 @@
     "en": "The rainforest opens up at the summit to reveal Pago Pago Harbour. From here you can trace the curve of the flooded volcanic crater around the port.",
     "ru": "На вершине тропический лес расступается, и внизу открывается гавань Паго-Паго. Отсюда хорошо видно, как вокруг порта изгибается край затопленного вулканического кратера.",
     "source": "https://www.nps.gov/npsa/planyourvisit/mt-alava-trail-aualasopo-i-alava.htm"
+  },
+  "opera": {
+    "en": "From across the harbour, Jørn Utzon’s white shells look like sails catching the wind. Up close, the curve of each one resolves into a pattern of glossy and matt tiles.",
+    "ru": "С другого берега гавани белые своды Йорна Утзона похожи на надутые ветром паруса. Вблизи на каждом виден узор из глянцевых и матовых плиток.",
+    "source": "https://whc.unesco.org/en/list/166/"
+  },
+  "uluru": {
+    "en": "As the sun sinks, shadows pick out deep folds in the sandstone and the whole rock turns a fiery red. Uluṟu is sacred to the Aṉangu people.",
+    "ru": "На закате тени очерчивают глубокие складки песчаника, и вся скала становится огненно-красной. Для народа анангу Улуру — священное место.",
+    "source": "https://uluru.gov.au/things-do/activities/sunrise-sunset/uluru-car-sunset-viewing-area/"
+  },
+  "heart": {
+    "en": "From the air, a small patch of coral draws a remarkably precise heart in the turquoise shallows of Hardy Reef. The dark blue channels around it give a sense of the reef’s scale.",
+    "ru": "С воздуха видно, как посреди бирюзового мелководья рифа Харди кораллы складываются в почти идеальное сердце. По тёмно-синим протокам вокруг можно оценить размах рифа.",
+    "source": "https://www.tourismwhitsundays.com.au/blog/how-to-see-heart-reef"
+  },
+  "apostles": {
+    "en": "Waves have carved caves and arches into this stretch of limestone coast. Where the arches collapsed, great golden pillars now stand on their own in the surf.",
+    "ru": "Волны выточили в известняковом берегу пещеры и арки. Там, где своды обрушились, посреди белой пены прибоя остались золотистые столбы.",
+    "source": "https://www.visitvictoria.com/Regions/Great-Ocean-Road/see-and-do/Nature-and-wildlife/Beaches-and-coastlines/12-Apostles.aspx"
+  },
+  "harbour": {
+    "en": "Between the granite-faced pylons, a single steel arch spans the harbour. From the pedestrian walkway you can watch ferries criss-cross the water below the Opera House.",
+    "ru": "Между пилонами, облицованными гранитом, через гавань перекинута стальная арка. С пешеходной дорожки видно, как у подножия оперного театра расходятся паромы.",
+    "source": "https://www.sydney.com/destinations/sydney/sydney-city/sydney-harbour/sydney-harbour-bridge"
+  },
+  "sisters": {
+    "en": "At Echo Point the cliff edge breaks into three sandstone pinnacles. Beyond them, layer upon layer of wooded ridges fades into the blue haze of the Jamison Valley.",
+    "ru": "У смотровой площадки Эко-Пойнт край обрыва распадается на три каменные башни. За ними в голубой дымке долины Джемисон один за другим исчезают лесистые хребты.",
+    "source": "https://www.nationalparks.nsw.gov.au/things-to-do/lookouts/echo-point-lookout-three-sisters/visitor-info"
+  },
+  "ubirr": {
+    "en": "On the rock walls, Aboriginal artists painted fish in such detail that you can trace their bones. Above the galleries the view opens out over the Nadab floodplain.",
+    "ru": "На стенах скальных навесов художники-аборигены изобразили рыб так подробно, что видны даже косточки. Над галереями открывается вид на пойму Надаб.",
+    "source": "https://kakadu.gov.au/discover/regions/east-alligator-erre/"
+  },
+  "wineglass": {
+    "en": "A saddle between pink granite peaks frames the bay from above. A narrow arc of white sand separates the deep blue water from the forest.",
+    "ru": "Из седловины между вершинами розового гранита видна вся бухта. От густого леса её отделяет тонкая дуга белоснежного пляжа.",
+    "source": "https://parks.tas.gov.au/explore-our-parks/freycinet-national-park/wineglass-bay-lookout"
+  },
+  "eagle": {
+    "en": "Two fofoti trees have become the signature of this long white beach. Their trunks twist almost horizontally over the sand before opening into green umbrellas.",
+    "ru": "Два дерева фофоти стали символом этого длинного белого пляжа. Их изогнутые стволы стелются почти параллельно песку, а кроны раскрываются зелёными зонтами.",
+    "source": "https://www.aruba.com/us/explore/eagle-beach"
+  },
+  "conchi": {
+    "en": "A ring of volcanic rock encloses a pocket of clear water on Aruba’s rugged coast. Waves breaking against the outer wall send spray high above the pool.",
+    "ru": "На скалистом берегу Арубы кольцо вулканических скал окружает чашу прозрачной воды. Волны разбиваются о внешнюю стенку, и над бассейном взлетают брызги.",
+    "source": "https://www.aruba.com/us/explore/natural-pool"
+  },
+  "california": {
+    "en": "The white tower above the dunes takes its name from a ship wrecked offshore. Here the island turns a corner from sheltered beaches to a rocky, wave-battered coast.",
+    "ru": "Белая башня над дюнами названа в честь затонувшего у берега судна. Здесь у мыса на смену тихим пляжам приходят открытые волнам скалы.",
+    "source": "https://www.aruba.com/us/explore/california-lighthouse"
+  },
+  "kastelholm": {
+    "en": "A narrow inlet reaches right to the foot of the castle. Its heavy stone towers recall the days when Swedish kings stayed here on their journeys through the archipelago.",
+    "ru": "Узкий залив подходит к самому подножию замка. Массивные каменные башни помнят времена, когда здесь останавливались шведские короли.",
+    "source": "https://book.visitaland.com/en/kastelholm-castle-prison-museum-vita-bjorn-entrance"
+  },
+  "pommern": {
+    "en": "Four masts rise over the western harbour. Below deck, the cavernous hold gives a feel for the cargoes of Australian grain this sailing ship once carried to Europe.",
+    "ru": "Над западной гаванью возвышаются четыре мачты. В огромном трюме легко представить, сколько зерна этот парусник перевозил из Австралии в Европу.",
+    "source": "https://www.pommern.ax/en/tall-ship-pommern/"
+  },
+  "bomarsund": {
+    "en": "Curving walls of red granite follow the shore. Their sweep reveals the scale of the Russian fortress destroyed in 1854 during the Crimean War.",
+    "ru": "Стены из красного гранита тянутся дугой вдоль берега. По длине этой дуги можно представить размеры русской крепости, разрушенной в 1854 году во время Крымской войны.",
+    "source": "https://book.visitaland.com/en/fortress-bomarsund"
+  },
+  "maiden": {
+    "en": "A great stone buttress runs out from the round tower like the prow of a ship. From the roof, the lanes of the walled city unfold beside the Caspian Sea.",
+    "ru": "От круглой башни отходит каменный выступ, похожий на нос корабля. С крыши видны переулки старого города за крепостными стенами и Каспийское море.",
+    "source": "https://whc.unesco.org/en/list/958"
+  },
+  "heydar": {
+    "en": "Zaha Hadid’s design folds the paving of the plaza up into a white wave. Walk around the building to see the same surface become a wall, a canopy and a roof.",
+    "ru": "По замыслу Захи Хадид поверхность площади вздымается белой волной. Если обойти здание, можно проследить, как эта волна переходит в стену, навес и крышу.",
+    "source": "https://www.archdaily.com/448774/heydar-aliyev-center-zaha-hadid-architects"
+  },
+  "gobustan": {
+    "en": "Look for slender boats and lines of human figures cut into the stone. Thousands of engravings record how people lived and hunted here across millennia.",
+    "ru": "Среди выбитых на камне рисунков можно разглядеть узкие лодки и цепочки людей. Тысячи изображений рассказывают, как на протяжении тысячелетий здесь жили и охотились.",
+    "source": "https://whc.unesco.org/en/list/1076/"
+  },
+  "sheki": {
+    "en": "Sunlight pours through shabaka windows made of tiny pieces of coloured glass fitted into wooden lattices. Patches of colour move across the painted rooms as the day goes on.",
+    "ru": "Свет проникает в залы через окна шебеке, где кусочки цветного стекла собраны в ажурной деревянной решётке. В течение дня по расписным комнатам скользят разноцветные блики.",
+    "source": "https://azerbaijan.travel/take-tour-khans-palace-sheki"
+  },
+  "yanar": {
+    "en": "Natural gas seeping through the hillside feeds a ribbon of flame along the foot of the slope. At dusk the individual tongues of fire stand out against the dark earth.",
+    "ru": "Природный газ просачивается сквозь породу, и у подножия холма горит целая полоса огня. В сумерках на фоне тёмной земли особенно хорошо виден каждый язык пламени.",
+    "source": "https://www.heritage.org.az/en/news/yanardagh-flaming-mountain-one-of-most-famous-and-popular-tourist-destinations-in-azerbaijan"
+  },
+  "mostar": {
+    "en": "One pale arch leaps high over the green Neretva. Rebuilt after its destruction in 1993, the bridge once again joins the stone lanes of Mostar’s two banks.",
+    "ru": "Над зелёной Неретвой взлетает светлая каменная арка. Мост, разрушенный в 1993 году, восстановили, и он снова соединяет мощёные улочки двух берегов Мостара.",
+    "source": "https://whc.unesco.org/en/list/946"
+  },
+  "bascarsija": {
+    "en": "Pigeons gather around the carved wooden fountain at the heart of the old bazaar. From here, narrow lanes lead to the workshops of Sarajevo’s coppersmiths.",
+    "ru": "В самом сердце старого базара у резного деревянного фонтана собираются голуби. Отсюда узкие улочки ведут к мастерским сараевских медников.",
+    "source": "https://tourismbih.com/location/sebilj/"
+  },
+  "blagaj": {
+    "en": "The white walls of a dervish lodge fit into a recess beneath a sheer cliff. Just beside it, the Buna flows out of a dark cave as a fully formed river.",
+    "ru": "Белая обитель дервишей укрылась в нише у подножия отвесной скалы. Рядом из тёмной пещеры вытекает уже полноводная река Буна.",
+    "source": "https://tourismbih.com/location/blagaj-tekke/"
+  },
+  "kravica": {
+    "en": "The Trebižat splits into dozens of white streams as it tumbles over a broad crescent of tufa. Trees grow between the cascades almost to the water’s edge.",
+    "ru": "Река Требижат падает с широкой дуги известкового туфа, разделяясь на десятки белых струй. Деревья между каскадами подступают к самой воде.",
+    "source": "https://tourismbih.com/location/kravica-vodopadi/"
+  },
+  "visegrad": {
+    "en": "Eleven stone arches carry the road across the Drina. Seen from the riverbank, the repeated pointed arches give the Ottoman architect Sinan’s bridge its distinctive rhythm.",
+    "ru": "Одиннадцать каменных арок несут дорогу через Дрину. С берега особенно хорошо виден ритм стрельчатых пролётов моста, который спроектировал османский зодчий Синан.",
+    "source": "https://whc.unesco.org/en/list/1260/"
+  },
+  "harrison": {
+    "en": "A tram descends into a limestone world of flowing water and dripstone. In the tall chambers, stalactites and stalagmites meet to form columns.",
+    "ru": "Трамвайчик спускается в известняковые пещеры с подземными ручьями. В высоких залах сталактиты и сталагмиты срастаются в колонны.",
+    "source": "https://www.visitbarbados.org/things-to-do/parishes/saint-thomas"
+  },
+  "bathsheba": {
+    "en": "Huge pieces of an ancient coral reef stand in the Atlantic surf. Waves have worn away their bases, leaving some balanced like giant mushrooms.",
+    "ru": "В атлантическом прибое стоят глыбы древнего кораллового рифа. Волны подточили их основания, и теперь некоторые похожи на огромные грибы.",
+    "source": "https://www.visitbarbados.org/things-to-do/parishes/saint-joseph?pageindex=1"
+  },
+  "bridgetown": {
+    "en": "A clock tower rises over the Careenage, Bridgetown’s sheltered inner harbour. The pointed windows and battlements of Parliament are cut from local coral limestone.",
+    "ru": "Над внутренней гаванью Бриджтауна возвышается часовая башня. Стрельчатые окна и зубцы стен парламента высечены из местного кораллового известняка.",
+    "source": "https://www.visitbarbados.org/key-buildings"
+  },
+  "crane": {
+    "en": "The view from the cliff takes in a sweep of pale pink sand, a fringe of palms and the long lines of Atlantic breakers rolling into the bay.",
+    "ru": "С обрыва видны и нежно-розовая полоса песка, и кайма пальм, и длинные гребни атлантических волн, которые один за другим входят в бухту.",
+    "source": "https://www.visitbarbados.org/the-crane-resort"
+  },
+  "sundarbans": {
+    "en": "Tidal creeks thread through a vast mangrove forest. From a boat at low tide you can see thousands of root tips rising out of the mud in this Bengal tiger habitat.",
+    "ru": "Приливные протоки пронизывают огромный мангровый лес, где обитает бенгальский тигр. В отлив с лодки видно, как из ила поднимаются тысячи дыхательных корней.",
+    "source": "https://whc.unesco.org/en/list/798/"
+  },
+  "bagerhat": {
+    "en": "Low domes march in rows across the roof of the brick mosque. Inside, a forest of stone pillars divides the prayer hall into a grid of arches.",
+    "ru": "Низкие купола выстроились ровными рядами на крыше кирпичной мечети. Внутри каменные столбы делят молитвенный зал на целую сеть аркад.",
+    "source": "https://whc.unesco.org/en/list/321"
+  },
+  "paharpur": {
+    "en": "The great brick shrine at the centre of this Buddhist monastery rises in the shape of a cross. Terracotta plaques bring its walls to life with animals and human figures.",
+    "ru": "В центре буддийского монастыря возвышается огромное кирпичное святилище в форме креста. На терракотовых плитках, украшающих стены, можно разглядеть людей и животных.",
+    "source": "https://whc.unesco.org/en/list/322"
+  },
+  "ahsan": {
+    "en": "Above the busy Buriganga waterfront, a broad staircase leads to the pink palace of Dhaka’s nawabs. The central dome makes it easy to spot from the river.",
+    "ru": "От шумной набережной Буриганги широкая лестница ведёт к розовому дворцу навабов Дакки. По центральному куполу дворец легко узнать с реки.",
+    "source": "https://beautifulbangladesh.gov.bd/cat/heritage/3"
+  },
+  "cox": {
+    "en": "At Laboni Point you can look south along a beach that seems to run to the horizon. At low tide the wet sand mirrors the sunset over the Bay of Bengal.",
+    "ru": "От мыса Лабони на юг до самого горизонта тянется песчаный пляж. Во время отлива мокрый песок отражает закат над Бенгальским заливом.",
+    "source": "https://beautifulbangladesh.gov.bd/cat/sea-beaches/12"
+  },
+  "grandplace": {
+    "en": "The slender spire of the Town Hall rises above a ring of gilded guild houses. Look up at the gables to find the boat and other emblems that identify the houses.",
+    "ru": "Над позолоченными домами гильдий возвышается тонкий шпиль ратуши. На фронтонах можно отыскать корабль и другие эмблемы, по которым узнавали дома.",
+    "source": "https://whc.unesco.org/en/list/857"
+  },
+  "bruges": {
+    "en": "The climb up the medieval belfry takes you past the carillon mechanism. From the top, the red roofs and narrow streets of Bruges spread out below the bells.",
+    "ru": "По пути на средневековую башню можно увидеть механизм карильона. Наверху, прямо под колоколами, открывается панорама черепичных крыш и узких улиц Брюгге.",
+    "source": "https://www.museabrugge.be/en/visit/locations/belfort"
+  },
+  "atomium": {
+    "en": "Nine gleaming spheres reproduce the structure of an iron crystal on a gigantic scale. Built for the 1958 World’s Fair, the Atomium has passages inside its connecting tubes.",
+    "ru": "Девять блестящих сфер повторяют структуру кристалла железа в гигантском масштабе. Внутри труб, соединяющих сферы павильона выставки 1958 года, проложены переходы.",
+    "source": "https://atomium.be/the_atomium_in_figures?lang=en"
+  },
+  "gravensteen": {
+    "en": "The Counts of Flanders planted a stone keep and a ring of turrets right in the city. From across the water you can see the castle walls reflected almost to the battlements.",
+    "ru": "Графы Фландрии возвели каменный донжон и кольцо башен прямо в городе. С противоположного берега видно, как в воде отражаются крепостные стены до самых зубцов.",
+    "source": "https://visit.gent.be/en/see-do/castle-counts"
+  },
+  "antwerp": {
+    "en": "A monumental staircase rises beneath the dome of the station hall. Beyond it, the iron and glass train shed opens onto platforms stacked on several levels.",
+    "ru": "Под куполом вокзала поднимается парадная лестница. За ней под сводом из стекла и металла открывается вид сразу на несколько ярусов платформ.",
+    "source": "https://press.visitantwerpen.be/a-culinary-stroll-through-antwerp"
+  },
+  "dinant": {
+    "en": "From the opposite bank of the Meuse, three landmarks line up in a single view. The church’s bulbous spire stands against a sheer rock face crowned by the citadel.",
+    "ru": "С другого берега Мааса в один кадр попадают сразу три символа Динана. За луковичным куполом церкви поднимается отвесная скала, а на её вершине стоит цитадель.",
+    "source": "https://www.citadellededinant.be/en/histoire"
+  },
+  "tieb": {
+    "en": "Kassena women paint the earthen walls with bold geometric patterns. Each turn through the courtyards reveals a different arrangement of diamonds, bands and stylised figures.",
+    "ru": "Женщины народа кассена расписывают глинобитные стены геометрическими узорами. За каждым поворотом во дворах открывается новое сочетание ромбов, полос и фигур.",
+    "source": "https://whc.unesco.org/en/list/1713/"
+  },
+  "bobo": {
+    "en": "Tapering earthen towers rise above the old quarter. Rows of wooden beams project from the walls, forming permanent scaffolding for repairs to the plaster.",
+    "ru": "Над старым кварталом возвышаются сужающиеся кверху глинобитные башни. Из стен рядами выступают деревянные балки, которые служат лесами при обновлении штукатурки.",
+    "source": "https://burkinatourism.com/La-vielle-mosquee-de-Dioulassoba-a-Bobo-Dioulasso.html"
+  },
+  "sindou": {
+    "en": "Erosion has split the sandstone into a maze of narrow passages and slender towers. From higher ground their jagged silhouettes stretch across the plain.",
+    "ru": "Эрозия превратила массив песчаника в лабиринт узких проходов и тонких башен. С высоты видно, как далеко по равнине тянется их зубчатый гребень.",
+    "source": "https://burkinatourism.com/Les-Pics-de-Sindou.html"
+  },
+  "loro": {
+    "en": "Tall walls of rough red stone enclose a patch of woodland. These fortifications are a rare surviving trace of the gold trade that once linked the region to distant markets.",
+    "ru": "Высокие стены из грубого красного камня окружают участок леса. Эти укрепления — один из немногих уцелевших следов торговли золотом, которая связывала здешние земли с далёкими рынками.",
+    "source": "https://whc.unesco.org/en/list/1225"
+  },
+  "rila": {
+    "en": "Tier upon tier of wooden galleries encloses a courtyard high in the mountains. Follow the striped arches around the church to see frescoes spilling across the vaults.",
+    "ru": "Высоко в горах деревянные галереи в несколько ярусов окружают монастырский двор. Под полосатыми арками церкви фрески со стен переходят на своды.",
+    "source": "https://whc.unesco.org/en/list/216/"
+  },
+  "nevsky": {
+    "en": "The cathedral’s green half-domes rise in steps towards the gilded central dome. The open square lets you follow the changing outline all the way around.",
+    "ru": "Зелёные полукупола ступенями поднимаются к главному золочёному куполу. По открытой площади можно обойти собор кругом и увидеть, как меняется его силуэт.",
+    "source": "https://visitsofia.bg/en/cityinfrastructure/what-to-see/temples/st-alexander-nevsky-cathedral"
+  },
+  "plovdiv": {
+    "en": "Marble seats follow the hillside in a great semicircle. Through the columns of the Roman stage you can see the modern city stretching towards the Rhodope Mountains.",
+    "ru": "Мраморные скамьи огромным полукругом огибают склон холма. Сквозь колонны римской сцены виден современный город, раскинувшийся до самых Родоп.",
+    "source": "https://visitplovdiv.com/en/node/522"
+  },
+  "nessebar": {
+    "en": "A narrow causeway leads to a small peninsula of overhanging wooden houses and medieval churches. At the roofless basilica of Saint Sophia, brick arches frame the sky.",
+    "ru": "Узкий перешеек ведёт на полуостров с нависающими над улицами деревянными домами и средневековыми храмами. Сквозь арки базилики Святой Софии под открытым небом видны облака.",
+    "source": "https://whc.unesco.org/en/list/217/"
+  },
+  "rocks": {
+    "en": "Enormous red rock pillars form part of the fortress itself. The builders only had to close the gaps between them to turn the ridge into a line of defence.",
+    "ru": "Часть крепостной стены образуют огромные столбы красного камня. Чтобы превратить гребень в линию обороны, строителям оставалось заложить проходы между скалами.",
+    "source": "https://visitbelogradchik.com/en/destination-item/belogradchik-fortress/"
+  },
+  "tsarevets": {
+    "en": "Stone ramparts follow the contours of a hill caught in a bend of the Yantra. Inside are the remains of the palaces of Bulgaria’s medieval capital.",
+    "ru": "Крепостные стены повторяют очертания холма в излучине Янтры. За ними сохранились остатки дворцов средневековой столицы Болгарии.",
+    "source": "https://tickets.museumvt.com/en/sites-tickets/tsarevets-architectural-reserve-?ulo=true"
   }
 }

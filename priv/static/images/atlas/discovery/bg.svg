@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- White stork -->
+  <g transform="translate(565 407) scale(1.12)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="69" cy="46" r="37" fill="#efb659"/>
+    <path d="M47 48L36 91 45 91M59 49L72 77 70 95 81 95" stroke="#ae4026" stroke-width="3" fill="none"/>
+    <path d="M67 47L20 46 8 72 22 66 21 71 52 63Z" fill="#24383a"/>
+    <path d="M21 53Q38 26 75 42L71 20Q67 7 82 8L94 16 81 20Q107 78 21 53Z" fill="#fffae9"/>
+    <path d="M24 49Q41 35 67 46L60 57 54 54 54 60 47 56 46 61 34 58 12 70Z" fill="#24383a"/>
+    <path d="M88 13L127 22 90 19Z" fill="#c93f25"/>
+    <circle cx="84" cy="13" r="2" fill="#fff1cc"/>
+    <circle cx="84" cy="13" r="1.35" fill="#24383a"/>
+    <path d="M32 98H101M45 94H57" stroke="#52754a" stroke-width="2" fill="none"/>
+  </g>
+</svg>

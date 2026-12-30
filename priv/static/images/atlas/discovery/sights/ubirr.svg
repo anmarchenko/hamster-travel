@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <path fill="#9bb96f" d="M3 59L48 35 93 47 116 44 110 68 43 74Z"/>
+  <path fill="#478887" d="M62 64L97 53 81 50 113 48 94 50 107 54 83 63Z"/>
+  <path fill="#96422f" d="M4 54L9 16 42 7 98 16 79 26 73 64 19 70Z"/>
+  <path fill="#cf7a48" d="M8 48L15 28 38 19 82 22 70 58 30 64Z"/>
+  <path fill="#f2b779" d="M5 25L9 15 43 6 97 14 37 15Z"/>
+  <path fill="#f4dfb6" d="M15 42Q37 17 58 37L69 30 68 50 58 44Q31 60 15 42"/>
+  <path stroke="#96422f" stroke-width="1.5" fill="none" d="M23 42L56 40M30 33L34 41 31 48M36 32L40 41 37 48M42 33L46 40 43 47M48 35L52 40 49 46"/>
+  <circle fill="#734336" cx="23" cy="39" r="1.5"/>
+  <path stroke="#734336" stroke-width="3" fill="none" d="M98 64L96 44 91 34M96 48L105 33"/>
+  <g transform="translate(94 32) scale(0.8)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(105 30) scale(0.9)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(99 23) scale(0.7)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(32 68) scale(0.65)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(18 66) scale(0.85)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+</svg>

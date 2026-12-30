@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Bengal tiger -->
+  <g transform="translate(703 331) scale(1)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="64" cy="51" r="43" fill="#edbf67"/>
+    <circle cx="32" cy="24" r="14" fill="#24383a"/>
+    <circle cx="32" cy="24" r="8" fill="#fff1cc"/>
+    <circle cx="96" cy="24" r="14" fill="#24383a"/>
+    <circle cx="96" cy="24" r="8" fill="#fff1cc"/>
+    <path d="M64 11Q28 9 23 43L16 61 24 60 22 70 43 84 54 94H74L86 85 105 72 102 59 112 61 104 43Q102 10 64 11" fill="#da6c24"/>
+    <path d="M23 56L40 61Q47 75 57 61L72 61Q86 75 92 59L107 57 101 73 79 86 74 94H54L46 84 22 70Z" fill="#fff1cc"/>
+    <path d="M62 10H67L64 34ZM33 20L57 25 54 31ZM94 20L72 25 75 31ZM22 40L42 52 21 47ZM104 40L87 52 108 47ZM26 64L43 76 25 71ZM103 64L87 76 104 71ZM41 13L58 17 58 22ZM87 13L70 17 70 22Z" fill="#24383a"/>
+    <circle cx="45" cy="46" r="9" fill="#fff1cc"/>
+    <circle cx="45" cy="47" r="6" fill="#24383a"/>
+    <circle cx="45" cy="47" r="3.8" fill="#efb659"/>
+    <circle cx="45" cy="47" r="2" fill="#24383a"/>
+    <circle cx="83" cy="46" r="9" fill="#fff1cc"/>
+    <circle cx="83" cy="47" r="6" fill="#24383a"/>
+    <circle cx="83" cy="47" r="3.8" fill="#efb659"/>
+    <circle cx="83" cy="47" r="2" fill="#24383a"/>
+    <path d="M33 35L51 44 55 55M95 35L77 44 73 55M57 35H70M54 78L64 74 74 78M64 72V77" stroke="#24383a" stroke-width="3" fill="none"/>
+    <path d="M55 64H73L64 74Z" fill="#24383a"/>
+    <path d="M44 69L15 63M44 73L14 76M84 69L114 63M84 73L114 76" stroke="#413735" stroke-width="1" fill="none"/>
+  </g>
+</svg>

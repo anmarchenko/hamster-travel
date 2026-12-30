@@ -34,9 +34,12 @@ the landscape at printed scale. Glaciated areas show approximate extents.
 * [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
   supplies boundaries, selected rivers and lakes, and glaciated areas.
 * [geoBoundaries gbOpen](https://www.geoboundaries.org/) supplies the more
-  detailed ADM0 outlines for AD and AG (Wikimedia, public domain) and AI
-  and AS (Sentinel-2 land cover, CC BY 4.0). The generator pins the snapshot
-  and reprojects and rasterizes these boundaries. Check the source and
+  detailed ADM0 outlines for AD and AG (Wikimedia, public domain) and AI,
+  AS and AW (Sentinel-2 land cover, CC BY 4.0). The generator pins the snapshot
+  and reprojects and rasterizes these boundaries.
+  AX uses Finland’s ADM1 FI-01 (OpenStreetMap, Wambacher, ODbL). BB uses the
+  [Barbados outline](https://commons.wikimedia.org/wiki/File:Barbados_parishes_blank.png)
+  by Golbez via gbOpen ADM0 (CC BY 2.5). Check the source and
   licence in the gbOpen API response when updating the snapshot.
 * [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) supply
   relief shading and local high points. See the [provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
@@ -87,6 +90,17 @@ The first batch adds the [Pyrenean chamois](https://visitandorra.com/content/dam
 [giant sable antelope](https://www.unep.org/news-and-stories/story/un-environment-helps-conservationists-protect-endangered-angolan-antelopes),
 [guanaco](https://www.argentina.gob.ar/node/474517) and
 [Samoan flying fox](https://www.nps.gov/npsa/learn/nature/fruit-bats.htm).
+
+The second batch shows the [red kangaroo](https://australian.museum/learn/animals/mammals/red-kangaroo/),
+[Aruban burrowing owl](https://www.aruba.com/us/our-island/island-facts/wildlife),
+[white-tailed eagle](https://visitaland.com/en/practical-info/sustainability/ten-sustainable-activities/),
+[Karabakh horse](https://azerbaijan.travel/azerbaycan-haqqinda-maraqli-faktlar),
+[brown bear](https://tourismbih.com/location/drina-canyon/),
+[flying fish](https://www.visitbarbados.org/whats-in-a-town-oistins),
+[Bengal tiger](https://www.unesco.org/en/articles/sundarbans),
+[red deer](https://visitwallonia.com/en-gb/generate/pdf?source=https%3A%2F%2Fvisitwallonia.com%2Fen-gb%2Fcible%2Fexport%2Fpdf%3Fnids%5B%5D%3D3713#page=1),
+[African elephant](https://www.unesco.org/en/mab/arly),
+[white stork](https://bspb.org/en/activities/conservation-of-species/white-stork/).
 
 ## Landmark pages
 

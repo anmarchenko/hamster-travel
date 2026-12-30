@@ -421,7 +421,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
     test "illustrated guides turn from arrival to discovery and back", %{conn: conn} do
       conn = log_in_user(conn, user_fixture())
 
-      for iso <- ~w(JP AT IS AD AE AF AG AI AL AM AO AR AS) do
+      for iso <- ~w(JP AT IS AD AE AF AG AI AL AM AO AR AS AU AW AX AZ BA BB BD BE BF BG) do
         {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=arrival")
         assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Essentials']")
         view |> element("#reader-bottom [data-step=next]") |> render_click()
@@ -464,7 +464,16 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
     test "discovery turns through each country's landmark spreads", %{conn: conn} do
       conn = log_in_user(conn, user_fixture())
 
-      for {iso, count} <- [{"JP", 10}, {"AT", 7}, {"IS", 8}, {"AD", 2}, {"AE", 5}, {"AR", 8}] do
+      for {iso, count} <- [
+            {"JP", 10},
+            {"AT", 7},
+            {"IS", 8},
+            {"AD", 2},
+            {"AE", 5},
+            {"AR", 8},
+            {"AU", 8},
+            {"BA", 5}
+          ] do
         {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=discovery")
 
         images =
@@ -505,7 +514,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
         assert highlights != []
         assert Enum.uniq(highlights) == highlights
 
-        if iso in ~w(AD AE AF AG AI AL AM AO AR AS) do
+        if iso not in ~w(JP AT IS) do
           assert Enum.sort(highlights) == Enum.sort(Enum.map(entries, & &1["art"]))
         end
 

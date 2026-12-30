@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="53" cy="29" r="25"/>
+  <path fill="#428d9f" d="M4 37L116 36 114 62 83 73 24 71 8 63Z"/>
+  <path fill="#205649" d="M3 55L20 26 35 35 54 32 72 38 82 28 102 23 117 47 108 66 44 77 16 67Z"/>
+  <path fill="#59b6bb" d="M28 42Q44 39 69 44L101 37C92 62 31 68 28 42"/>
+  <path stroke="#fff9e7" stroke-width="3.8" fill="none" d="M29 43C31 64 86 60 99 40"/>
+  <g transform="translate(11 35) scale(0.76)">
+  <path fill="#d89b7d" d="M-13 22L-7 4 0 0 7 2 15 26Z"/>
+  <path fill="#875c59" d="M-4 23L2 15 1 0 7 2 15 26Z"/>
+  </g>
+  <g transform="translate(85 18) scale(0.67)">
+  <path fill="#d89b7d" d="M-13 22L-7 4 0 0 7 2 15 26Z"/>
+  <path fill="#875c59" d="M-4 23L2 15 1 0 7 2 15 26Z"/>
+  </g>
+  <g transform="translate(98 23) scale(0.86)">
+  <path fill="#d89b7d" d="M-13 22L-7 4 0 0 7 2 15 26Z"/>
+  <path fill="#875c59" d="M-4 23L2 15 1 0 7 2 15 26Z"/>
+  </g>
+  <g transform="translate(56 60) scale(0.5)">
+  <path fill="#d89b7d" d="M-13 22L-7 4 0 0 7 2 15 26Z"/>
+  <path fill="#875c59" d="M-4 23L2 15 1 0 7 2 15 26Z"/>
+  </g>
+  <g transform="translate(89 63) scale(1)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(70 68) scale(0.78)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(25 57) scale(0.8)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(12 61) scale(0.7)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(27 20) scale(0.75)">
+  <path stroke="#263e46" stroke-width="1.4" fill="none" d="M0 4Q5 3 8 8Q10 3 16 3M17 0Q22 0 24 4Q26 0 31 0"/>
+  </g>
+</svg>

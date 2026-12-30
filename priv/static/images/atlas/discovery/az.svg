@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Karabakh horse -->
+  <g transform="translate(304 332) scale(0.92)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="70" cy="50" r="37" fill="#eabb68"/>
+    <path d="M40 43Q20 29 15 61L4 81 21 73 25 67 23 76Q33 74 33 56L49 55ZM65 49Q64 16 101 18L82 46Z" fill="#413735"/>
+    <path d="M50 54L39 72 54 93 49 95 30 74 34 53ZM77 56L99 62 105 85 100 83 93 67 74 70Z" fill="#714631"/>
+    <path d="M16 90L38 61C25 39 43 32 56 40Q73 46 84 25L97 18 95 8 103 17 110 9 108 22 118 42 113 47 101 40 97 31Q92 62 78 62L90 97H83L70 66 53 61 42 72 19 95Z" fill="#b9582b"/>
+    <path d="M38 52Q41 39 55 45L70 50 91 28Q85 57 68 55L48 49 43 64Z" fill="#e29346"/>
+    <path d="M106 25L115 41" stroke="#fff1cc" stroke-width="2" fill="none"/>
+    <circle cx="104" cy="26" r="2" fill="#fff1cc"/>
+    <circle cx="104" cy="26" r="1.35" fill="#24383a"/>
+    <circle cx="115" cy="41" r="2" fill="#24383a"/>
+    <path d="M83 94H89L93 100H84ZM20 85L24 90 18 97 14 92Z" fill="#413735"/>
+  </g>
+</svg>

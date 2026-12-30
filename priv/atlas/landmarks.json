@@ -780,5 +780,613 @@
         "location": "Тутуила"
       }
     }
+  ],
+  "AU": [
+    {
+      "art": "opera",
+      "query": "Sydney Opera House, Sydney, Australia",
+      "en": {
+        "title": "Sydney Opera House",
+        "location": "Bennelong Point"
+      },
+      "ru": {
+        "title": "Сиднейский оперный театр",
+        "location": "Мыс Беннелонг"
+      }
+    },
+    {
+      "art": "uluru",
+      "query": "Uluru, Northern Territory, Australia",
+      "en": {
+        "title": "Uluṟu",
+        "location": "Northern Territory"
+      },
+      "ru": {
+        "title": "Улуру",
+        "location": "Северная территория"
+      }
+    },
+    {
+      "art": "heart",
+      "query": "Heart Reef, Queensland, Australia",
+      "en": {
+        "title": "Heart Reef",
+        "location": "Great Barrier Reef"
+      },
+      "ru": {
+        "title": "Риф Сердце",
+        "location": "Большой Барьерный риф"
+      }
+    },
+    {
+      "art": "apostles",
+      "query": "Twelve Apostles, Victoria, Australia",
+      "en": {
+        "title": "Twelve Apostles",
+        "location": "Great Ocean Road, Victoria"
+      },
+      "ru": {
+        "title": "Двенадцать апостолов",
+        "location": "Великая океанская дорога, Виктория"
+      }
+    },
+    {
+      "art": "harbour",
+      "query": "Sydney Harbour Bridge, Sydney, Australia",
+      "en": {
+        "title": "Sydney Harbour Bridge",
+        "location": "Sydney"
+      },
+      "ru": {
+        "title": "Харбор-Бридж",
+        "location": "Сидней"
+      }
+    },
+    {
+      "art": "sisters",
+      "query": "Echo Point Lookout, Katoomba, NSW, Australia",
+      "en": {
+        "title": "Three Sisters",
+        "location": "Blue Mountains"
+      },
+      "ru": {
+        "title": "Три сестры",
+        "location": "Голубые горы"
+      }
+    },
+    {
+      "art": "ubirr",
+      "query": "Ubirr, Kakadu National Park, Australia",
+      "en": {
+        "title": "Ubirr",
+        "location": "Kakadu National Park"
+      },
+      "ru": {
+        "title": "Убирр",
+        "location": "Национальный парк Какаду"
+      }
+    },
+    {
+      "art": "wineglass",
+      "query": "Wineglass Bay Lookout, Tasmania, Australia",
+      "en": {
+        "title": "Wineglass Bay",
+        "location": "Freycinet National Park, Tasmania"
+      },
+      "ru": {
+        "title": "Бухта Уайнгласс",
+        "location": "Национальный парк Фрейсине, Тасмания"
+      }
+    }
+  ],
+  "AW": [
+    {
+      "art": "eagle",
+      "query": "Eagle Beach, Aruba",
+      "en": {
+        "title": "Eagle Beach",
+        "location": "West coast"
+      },
+      "ru": {
+        "title": "Игл-Бич",
+        "location": "Западное побережье"
+      }
+    },
+    {
+      "art": "conchi",
+      "query": "Conchi Natural Pool, Arikok, Aruba",
+      "en": {
+        "title": "Conchi Natural Pool",
+        "location": "Arikok National Park"
+      },
+      "ru": {
+        "title": "Природный бассейн Кончи",
+        "location": "Национальный парк Арикок"
+      }
+    },
+    {
+      "art": "california",
+      "query": "California Lighthouse, Noord, Aruba",
+      "en": {
+        "title": "California Lighthouse",
+        "location": "Hudishibana"
+      },
+      "ru": {
+        "title": "Маяк Калифорния",
+        "location": "Худишибана"
+      }
+    }
+  ],
+  "AX": [
+    {
+      "art": "kastelholm",
+      "query": "Kastelholm Castle, Sund, Åland",
+      "en": {
+        "title": "Kastelholm Castle",
+        "location": "Sund"
+      },
+      "ru": {
+        "title": "Замок Кастельхольм",
+        "location": "Сунд"
+      }
+    },
+    {
+      "art": "pommern",
+      "query": "Museum Ship Pommern, Mariehamn, Åland",
+      "en": {
+        "title": "Museum ship Pommern",
+        "location": "Mariehamn"
+      },
+      "ru": {
+        "title": "Парусник «Поммерн»",
+        "location": "Мариехамн"
+      }
+    },
+    {
+      "art": "bomarsund",
+      "query": "Bomarsund Fortress, Sund, Åland",
+      "en": {
+        "title": "Bomarsund Fortress",
+        "location": "Sund"
+      },
+      "ru": {
+        "title": "Крепость Бомарсунд",
+        "location": "Сунд"
+      }
+    }
+  ],
+  "AZ": [
+    {
+      "art": "maiden",
+      "query": "Maiden Tower, Baku, Azerbaijan",
+      "en": {
+        "title": "Maiden Tower",
+        "location": "Old City, Baku"
+      },
+      "ru": {
+        "title": "Девичья башня",
+        "location": "Ичери-шехер, Баку"
+      }
+    },
+    {
+      "art": "heydar",
+      "query": "Heydar Aliyev Center, Baku, Azerbaijan",
+      "en": {
+        "title": "Heydar Aliyev Centre",
+        "location": "Baku"
+      },
+      "ru": {
+        "title": "Центр Гейдара Алиева",
+        "location": "Баку"
+      }
+    },
+    {
+      "art": "gobustan",
+      "query": "Gobustan Rock Art Cultural Landscape, Azerbaijan",
+      "en": {
+        "title": "Gobustan Rock Art",
+        "location": "Gobustan Reserve"
+      },
+      "ru": {
+        "title": "Петроглифы Гобустана",
+        "location": "Гобустанский заповедник"
+      }
+    },
+    {
+      "art": "sheki",
+      "query": "Palace of Shaki Khans, Sheki, Azerbaijan",
+      "en": {
+        "title": "Palace of the Sheki Khans",
+        "location": "Sheki"
+      },
+      "ru": {
+        "title": "Дворец шекинских ханов",
+        "location": "Шеки"
+      }
+    },
+    {
+      "art": "yanar",
+      "query": "Yanar Dag, Mammadli, Azerbaijan",
+      "en": {
+        "title": "Yanar Dag",
+        "location": "Absheron Peninsula"
+      },
+      "ru": {
+        "title": "Янардаг",
+        "location": "Апшеронский полуостров"
+      }
+    }
+  ],
+  "BA": [
+    {
+      "art": "mostar",
+      "query": "Stari Most, Mostar, Bosnia and Herzegovina",
+      "en": {
+        "title": "Old Bridge",
+        "location": "Mostar"
+      },
+      "ru": {
+        "title": "Старый мост",
+        "location": "Мостар"
+      }
+    },
+    {
+      "art": "bascarsija",
+      "query": "Sebilj, Baščaršija, Sarajevo, Bosnia and Herzegovina",
+      "en": {
+        "title": "Baščaršija and Sebilj",
+        "location": "Sarajevo"
+      },
+      "ru": {
+        "title": "Башчаршия и Себиль",
+        "location": "Сараево"
+      }
+    },
+    {
+      "art": "blagaj",
+      "query": "Blagaj Tekija, Blagaj, Bosnia and Herzegovina",
+      "en": {
+        "title": "Blagaj Tekke",
+        "location": "Buna spring"
+      },
+      "ru": {
+        "title": "Текия в Благае",
+        "location": "Исток Буны"
+      }
+    },
+    {
+      "art": "kravica",
+      "query": "Kravica Waterfall, Ljubuški, Bosnia and Herzegovina",
+      "en": {
+        "title": "Kravica Waterfall",
+        "location": "Ljubuški"
+      },
+      "ru": {
+        "title": "Водопад Кравица",
+        "location": "Любушки"
+      }
+    },
+    {
+      "art": "visegrad",
+      "query": "Mehmed Paša Sokolović Bridge, Višegrad, Bosnia and Herzegovina",
+      "en": {
+        "title": "Mehmed Paša Sokolović Bridge",
+        "location": "Višegrad"
+      },
+      "ru": {
+        "title": "Мост Мехмеда-паши Соколовича",
+        "location": "Вишеград"
+      }
+    }
+  ],
+  "BB": [
+    {
+      "art": "harrison",
+      "query": "Harrison's Cave, Saint Thomas, Barbados",
+      "en": {
+        "title": "Harrison’s Cave",
+        "location": "Saint Thomas"
+      },
+      "ru": {
+        "title": "Пещера Харрисона",
+        "location": "Сент-Томас"
+      }
+    },
+    {
+      "art": "bathsheba",
+      "query": "Bathsheba Beach, Saint Joseph, Barbados",
+      "en": {
+        "title": "Bathsheba",
+        "location": "Saint Joseph"
+      },
+      "ru": {
+        "title": "Батшиба",
+        "location": "Сент-Джозеф"
+      }
+    },
+    {
+      "art": "bridgetown",
+      "query": "Parliament Buildings, Bridgetown, Barbados",
+      "en": {
+        "title": "Parliament Buildings",
+        "location": "Bridgetown"
+      },
+      "ru": {
+        "title": "Здания парламента",
+        "location": "Бриджтаун"
+      }
+    },
+    {
+      "art": "crane",
+      "query": "Crane Beach, Saint Philip, Barbados",
+      "en": {
+        "title": "Crane Beach",
+        "location": "Saint Philip"
+      },
+      "ru": {
+        "title": "Пляж Крейн",
+        "location": "Сент-Филип"
+      }
+    }
+  ],
+  "BD": [
+    {
+      "art": "sundarbans",
+      "query": "Sundarbans Reserved Forest, Khulna, Bangladesh",
+      "en": {
+        "title": "The Sundarbans",
+        "location": "Khulna Division"
+      },
+      "ru": {
+        "title": "Сундарбан",
+        "location": "Область Кхулна"
+      }
+    },
+    {
+      "art": "bagerhat",
+      "query": "Sixty Dome Mosque, Bagerhat, Bangladesh",
+      "en": {
+        "title": "Sixty Dome Mosque",
+        "location": "Bagerhat"
+      },
+      "ru": {
+        "title": "Мечеть шестидесяти куполов",
+        "location": "Багерхат"
+      }
+    },
+    {
+      "art": "paharpur",
+      "query": "Somapura Mahavihara, Paharpur, Bangladesh",
+      "en": {
+        "title": "Somapura Mahavihara",
+        "location": "Paharpur"
+      },
+      "ru": {
+        "title": "Сомапура Махавихара",
+        "location": "Пахарпур"
+      }
+    },
+    {
+      "art": "ahsan",
+      "query": "Ahsan Manzil Museum, Dhaka, Bangladesh",
+      "en": {
+        "title": "Ahsan Manzil",
+        "location": "Old Dhaka"
+      },
+      "ru": {
+        "title": "Ахсан-Манзил",
+        "location": "Старая Дакка"
+      }
+    },
+    {
+      "art": "cox",
+      "query": "Laboni Beach, Cox's Bazar, Bangladesh",
+      "en": {
+        "title": "Cox’s Bazar Beach",
+        "location": "Bay of Bengal"
+      },
+      "ru": {
+        "title": "Пляж Кокс-Базара",
+        "location": "Бенгальский залив"
+      }
+    }
+  ],
+  "BE": [
+    {
+      "art": "grandplace",
+      "query": "Grand Place, Brussels, Belgium",
+      "en": {
+        "title": "Grand-Place",
+        "location": "Brussels"
+      },
+      "ru": {
+        "title": "Гран-Плас",
+        "location": "Брюссель"
+      }
+    },
+    {
+      "art": "bruges",
+      "query": "Belfort, Markt, Bruges, Belgium",
+      "en": {
+        "title": "Belfry of Bruges",
+        "location": "Markt, Bruges"
+      },
+      "ru": {
+        "title": "Дозорная башня Брюгге",
+        "location": "Рыночная площадь, Брюгге"
+      }
+    },
+    {
+      "art": "atomium",
+      "query": "Atomium, Brussels, Belgium",
+      "en": {
+        "title": "Atomium",
+        "location": "Heysel, Brussels"
+      },
+      "ru": {
+        "title": "Атомиум",
+        "location": "Хейзел, Брюссель"
+      }
+    },
+    {
+      "art": "gravensteen",
+      "query": "Gravensteen, Ghent, Belgium",
+      "en": {
+        "title": "Gravensteen",
+        "location": "Ghent"
+      },
+      "ru": {
+        "title": "Замок графов Фландрии",
+        "location": "Гент"
+      }
+    },
+    {
+      "art": "antwerp",
+      "query": "Antwerpen-Centraal, Antwerp, Belgium",
+      "en": {
+        "title": "Antwerp Central Station",
+        "location": "Antwerp"
+      },
+      "ru": {
+        "title": "Центральный вокзал Антверпена",
+        "location": "Антверпен"
+      }
+    },
+    {
+      "art": "dinant",
+      "query": "Citadelle de Dinant, Dinant, Belgium",
+      "en": {
+        "title": "Citadel of Dinant",
+        "location": "Meuse Valley"
+      },
+      "ru": {
+        "title": "Цитадель Динана",
+        "location": "Долина Мааса"
+      }
+    }
+  ],
+  "BF": [
+    {
+      "art": "tieb",
+      "query": "Cour royale de Tiébélé, Burkina Faso",
+      "en": {
+        "title": "Royal Court of Tiébélé",
+        "location": "Kassena country"
+      },
+      "ru": {
+        "title": "Королевский двор Тьебеле",
+        "location": "Земли народа кассена"
+      }
+    },
+    {
+      "art": "bobo",
+      "query": "Grande Mosquée de Dioulassoba, Bobo-Dioulasso, Burkina Faso",
+      "en": {
+        "title": "Grand Mosque of Bobo-Dioulasso",
+        "location": "Dioulassoba"
+      },
+      "ru": {
+        "title": "Большая мечеть Бобо-Диуласо",
+        "location": "Диулассоба"
+      }
+    },
+    {
+      "art": "sindou",
+      "query": "Pics de Sindou, Sindou, Burkina Faso",
+      "en": {
+        "title": "Sindou Peaks",
+        "location": "Léraba"
+      },
+      "ru": {
+        "title": "Пики Синду",
+        "location": "Лераба"
+      }
+    },
+    {
+      "art": "loro",
+      "query": "Ruins of Loropéni, Burkina Faso",
+      "en": {
+        "title": "Ruins of Loropéni",
+        "location": "Poni"
+      },
+      "ru": {
+        "title": "Руины Лоропени",
+        "location": "Пони"
+      }
+    }
+  ],
+  "BG": [
+    {
+      "art": "rila",
+      "query": "Rila Monastery, Bulgaria",
+      "en": {
+        "title": "Rila Monastery",
+        "location": "Rila Mountains"
+      },
+      "ru": {
+        "title": "Рильский монастырь",
+        "location": "Рильские горы"
+      }
+    },
+    {
+      "art": "nevsky",
+      "query": "Saint Alexander Nevsky Cathedral, Sofia, Bulgaria",
+      "en": {
+        "title": "Alexander Nevsky Cathedral",
+        "location": "Sofia"
+      },
+      "ru": {
+        "title": "Собор Александра Невского",
+        "location": "София"
+      }
+    },
+    {
+      "art": "plovdiv",
+      "query": "Ancient Theatre of Philippopolis, Plovdiv, Bulgaria",
+      "en": {
+        "title": "Ancient Theatre of Plovdiv",
+        "location": "Old Town, Plovdiv"
+      },
+      "ru": {
+        "title": "Античный театр Пловдива",
+        "location": "Старый город, Пловдив"
+      }
+    },
+    {
+      "art": "nessebar",
+      "query": "Church of Saint Sophia, Nessebar, Bulgaria",
+      "en": {
+        "title": "Ancient Nessebar",
+        "location": "Black Sea coast"
+      },
+      "ru": {
+        "title": "Старый Несебр",
+        "location": "Черноморское побережье"
+      }
+    },
+    {
+      "art": "rocks",
+      "query": "Belogradchik Fortress, Bulgaria",
+      "en": {
+        "title": "Belogradchik Fortress",
+        "location": "Balkan Mountains"
+      },
+      "ru": {
+        "title": "Крепость Белоградчик",
+        "location": "Стара-Планина"
+      }
+    },
+    {
+      "art": "tsarevets",
+      "query": "Tsarevets Fortress, Veliko Tarnovo, Bulgaria",
+      "en": {
+        "title": "Tsarevets Fortress",
+        "location": "Veliko Tarnovo"
+      },
+      "ru": {
+        "title": "Крепость Царевец",
+        "location": "Велико-Тырново"
+      }
+    }
   ]
 }

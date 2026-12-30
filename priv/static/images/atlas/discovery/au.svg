@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red kangaroo -->
+  <g transform="translate(368 146) scale(0.92)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="69" cy="53" r="40" fill="#edb551"/>
+    <path d="M51 69Q67 54 74 68L58 85 76 94 74 97 48 90Z" fill="#714631"/>
+    <path d="M2 91Q36 82 44 59C56 34 71 60 88 17L103 16 117 26 113 31 96 29 89 51 77 63Q81 78 54 86L55 93 86 98 85 102 46 100 48 79Q27 92 2 91" fill="#b8572e"/>
+    <path d="M58 57Q41 73 18 88Q46 83 63 71L77 74Q90 57 88 52L99 26 113 30 100 20 85 44Z" fill="#e8a467"/>
+    <path d="M50 78Q41 59 59 54Q76 55 74 68L54 86ZM89 22Q77 11 80 1Q91 5 94 19Q94 4 101 1L98 21Z" fill="#b8572e"/>
+    <path d="M89 46L88 69 102 72 102 77 82 74 80 56ZM87 18L82 5 92 16Z" fill="#714631"/>
+    <path d="M113 25H119L116 30 112 29ZM77 97L89 100 82 103 75 102Z" fill="#24383a"/>
+    <circle cx="102" cy="21" r="2" fill="#fff1cc"/>
+    <circle cx="102" cy="21" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

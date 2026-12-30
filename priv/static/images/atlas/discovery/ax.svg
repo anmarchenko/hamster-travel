@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- White-tailed eagle -->
+  <g transform="translate(675 345) scale(1.18)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="73" cy="55" r="34" fill="#efb659"/>
+    <path d="M64 49Q85 38 93 18L128 7 115 19 126 16 106 29 118 26 93 46 80 59Z" fill="#784d31"/>
+    <path d="M61 60L45 81 20 67 52 52Z" fill="#fffae9"/>
+    <path d="M54 68L38 53 24 47 2 13 19 26 11 6 30 24 24 3 40 22 38 7 51 27 52 14Q67 24 77 50L93 49 103 55 89 63 79 65Z" fill="#694a31"/>
+    <path d="M55 66L41 49 24 36 2 13 25 30 11 6 33 32 24 3 45 30 38 7 52 32 53 17 61 38 45 34Z" fill="#413735"/>
+    <path d="M78 53Q94 37 108 55L95 61 76 62 86 56Z" fill="#c19762"/>
+    <path d="M101 51Q118 52 113 62L110 58 101 58Z" fill="#efb659"/>
+    <circle cx="98" cy="51" r="2" fill="#fff1cc"/>
+    <circle cx="98" cy="51" r="1.35" fill="#24383a"/>
+    <path d="M61 74L53 79M67 77L60 82" stroke="#714631" stroke-width="1.6" fill="none"/>
+  </g>
+</svg>

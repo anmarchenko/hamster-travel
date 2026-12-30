@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red deer -->
+  <g transform="translate(662 485) scale(1.11)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 94L30 78 39 85 60 74 75 84 94 82 128 99 78 96 67 102 29 99Z" fill="#877967"/>
+    <path d="M2 94L34 89 58 99 87 90 108 96 66 103Z" fill="#575042"/>
+    <path d="M81 36L67 26 60 10M74 31L61 29 53 21M67 25L71 11M63 15L54 11M89 36L103 27 114 8M107 20L120 15M97 30L94 18M103 25L105 8" stroke="#714631" stroke-width="2.7" fill="none"/>
+    <path d="M55 60L39 75 43 94H38L32 75 37 58ZM73 59L72 92H67L64 62Z" fill="#413735"/>
+    <path d="M28 52Q34 42 55 48L71 48 78 35 89 30 109 43 105 48 92 45 85 67 83 92 78 93 76 67 47 62 38 68 23 92 18 92 31 65 21 50Z" fill="#9c4e29"/>
+    <path d="M33 56L39 49 69 52 72 60 44 58Z" fill="#cd8044"/>
+    <path d="M71 56L80 35 66 37 76 44 78 64 87 69 93 42Z" fill="#714631"/>
+    <circle cx="92" cy="37" r="2" fill="#fff1cc"/>
+    <circle cx="92" cy="37" r="1.35" fill="#24383a"/>
+    <circle cx="108" cy="43" r="2.2" fill="#24383a"/>
+  </g>
+</svg>
