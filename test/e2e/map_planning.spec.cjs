@@ -129,7 +129,7 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(page.locator('.activity-map-popup')).toContainText('Checkout');
   await expectPlaceLinks(page.locator('.activity-map-popup'), 'Berlin hotel, Hotel street, Berlin');
   await page.locator('.mapboxgl-popup-close-button').click();
-  await pins(page, 'station').first().click();
+  await page.locator('[data-map-pin][data-kind="station"][aria-label="Berlin Central"]').click();
   await expect(page.locator('.activity-map-popup')).not.toContainText('PRIVATE STATION ADDRESS');
   await expectPlaceLinks(page.locator('.activity-map-popup'), 'Berlin Central, Berlin');
   await page.locator('.mapboxgl-popup-close-button').click();
