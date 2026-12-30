@@ -8,6 +8,8 @@ defmodule HamsterTravel.Geo.Country do
     field :iso, :string
     field :geonames_id, :string
     field :continent, :string
+    field :area_km2, :decimal
+    field :population, :integer
     field :currency_code, :string
     field :currency_name, :string
     field :iso3, :string
@@ -27,11 +29,15 @@ defmodule HamsterTravel.Geo.Country do
       :iso,
       :geonames_id,
       :continent,
+      :area_km2,
+      :population,
       :currency_code,
       :currency_name,
       :iso3,
       :ison
     ])
+    |> validate_number(:area_km2, greater_than: 0)
+    |> validate_number(:population, greater_than: 0)
     |> validate_required([
       :name,
       :iso,

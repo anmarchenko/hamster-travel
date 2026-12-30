@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+<circle fill="#fff2be" cx="57" cy="50" r="31"/>
+<g transform="translate(143 43) scale(1)">
+<path d="M0 0q5 -2 9 3q2 -6 8 -6M21 7q4 -2 7 2q2 -4 6 -4M-13 9q3 -2 6 1q2 -4 5 -4" fill="none" stroke="#a3543d" stroke-width="1.8"/>
+</g>
+<path fill="#e7905e" d="M0 100Q50 61 114 94T202 79V200H0Z"/>
+<path fill="#ac5740" d="M0 91Q78 101 200 147V200H0Z"/>
+<path fill="#7a853d" d="M0 147Q81 106 200 75V200H0Z"/>
+<rect fill="#fff1bd" x="83" y="93" width="42" height="29"/>
+<path fill="#b5492e" d="M78 94L90 82H119L132 94Z"/>
+<rect fill="#ffde93" x="110" y="72" width="13" height="35"/>
+<path fill="#9e4023" d="M107 73L116 58 126 73Z"/>
+<rect fill="#54362c" x="115" y="79" width="3" height="7"/>
+<rect fill="#5d3823" x="89" y="99" width="4" height="8"/>
+<rect fill="#5d3823" x="98" y="99" width="4" height="8"/>
+<rect fill="#5d3823" x="107" y="99" width="4" height="8"/>
+<rect fill="#5d3823" x="116" y="99" width="4" height="8"/>
+<path fill="#cea443" d="M0 113Q73 104 202 175V202H0Z"/>
+<path fill="#546534" d="M0 189Q100 135 200 125V201H0Z"/>
+<path fill="#f8df99" d="M94 118Q152 129 102 150T95 200H132Q64 180 119 150T94 118Z"/>
+<g transform="translate(11 32) scale(1)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<g transform="translate(23 41) scale(0.93)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<g transform="translate(35 50) scale(0.86)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<g transform="translate(47 59) scale(0.78)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<g transform="translate(59 68) scale(0.71)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<g transform="translate(71 77) scale(0.64)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<g transform="translate(83 86) scale(0.57)">
+<path fill="#203f31" d="M0 0Q-16 82 0 81Q15 82 0 0Z"/>
+<rect fill="#2e3627" x="-1" y="70" width="3" height="21"/>
+</g>
+<path fill="#213f31" d="M0 156Q52 167 78 200H0ZM200 153Q148 172 142 200H200Z"/>
+</svg>

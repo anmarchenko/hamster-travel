@@ -1,0 +1,179 @@
+<div class={["atlas", @live_action == :index && "atlas-library"]}>
+  <%= if @live_action == :index do %>
+    <div class="atlas-tools">
+      <h1>{gettext("World atlas")}</h1>
+      <form id="atlas-filter" phx-change="filter" phx-submit="filter">
+        <label>
+          <.icon name="hero-magnifying-glass" class="size-5" />
+          <input
+            type="search"
+            name="q"
+            maxlength="100"
+            placeholder={gettext("Search")}
+            aria-label={gettext("Find a country")}
+            value={@q}
+            phx-debounce="180"
+          />
+        </label>
+        <select name="continent" aria-label={gettext("Continent")}>
+          <option value="">{gettext("All continents")}</option>
+          <option :for={{code, label} <- @continents} value={code} selected={code == @continent}>
+            {label}
+          </option>
+        </select>
+      </form>
+    </div>
+
+    <div id="atlas-shelves" phx-hook="AtlasShelves">
+      <%= cond do %>
+        <% @results == [] -> %>
+          <div class="py-16 text-center" role="status">
+            <p>{gettext("No countries found.")}</p>
+            <.link :if={@filters != []} patch={~p"/atlas"} class="inline-block py-3 underline">
+              {gettext("Show all countries")}
+            </.link>
+          </div>
+        <% @filters == [] -> %>
+          <section id="atlas-featured" aria-label={gettext("Selected for you")}>
+            <.country_book
+              :for={book <- @featured}
+              book={book}
+              mode={:featured}
+              filters={[shelf: "featured"]}
+            />
+          </section>
+          <section
+            :for={[first | _] = shelf <- @shelves}
+            class="atlas-section"
+            id={"continent-#{first.country.continent}"}
+          >
+            <h2>{first.continent}</h2>
+            <div class="atlas-stacks">
+              <.country_book :for={book <- shelf} book={book} mode={:spine} />
+            </div>
+          </section>
+        <% true -> %>
+          <div id="atlas-results" aria-live="polite">
+            <div :for={row <- Enum.chunk_every(@results, 4)} class="atlas-shelf">
+              <.country_book :for={book <- row} book={book} mode={:result} filters={@filters} />
+            </div>
+          </div>
+      <% end %>
+    </div>
+  <% else %>
+    <nav class="atlas-navigation" aria-label={gettext("World atlas")}>
+      <.link navigate={@back}>
+        <.icon name="hero-arrow-left" class="size-4 shrink-0" />
+        {gettext("World atlas")}
+      </.link>
+      <.link :if={@next} navigate={~p"/atlas/#{@next.country.iso}?#{@filters}"}>
+        {@next.title}
+        <.icon name="hero-arrow-right" class="size-4 shrink-0" />
+      </.link>
+    </nav>
+    <article id="atlas-guide" style={Cover.style(@book)}>
+      <div class="atlas-frontispiece">
+        <div>
+          <span class="atlas-continent">{@region}</span>
+          <h1>{@book.title}</h1>
+          <p
+            :if={@profile.local_name && @profile.local_name != @book.title}
+            class="atlas-local-name"
+            dir="auto"
+          >
+            {@profile.local_name}
+          </p>
+        </div>
+        <img src={~p"/images/atlas/#{@book.cover <> ".svg"}"} alt="" />
+      </div>
+      <div class="atlas-page">
+        <.flag
+          class="atlas-flag"
+          country={@book.country.iso}
+          size={160}
+          alt={gettext("Flag of %{country}", country: @book.title)}
+        />
+        <dl class="atlas-facts">
+          <div :if={@capitals != []} id="atlas-capital">
+            <dt>
+              {if length(@capitals) == 1, do: gettext("Capital"), else: gettext("Capitals")}
+            </dt>
+            <dd>
+              <span :for={name <- @capitals} class="block">{name}</span>
+            </dd>
+          </div>
+          <div :if={@currency}>
+            <dt>{gettext("Currency")}</dt>
+            <dd>{@currency}</dd>
+          </div>
+          <div :if={@book.country.population} id="atlas-population">
+            <dt>{gettext("Population")}</dt>
+            <dd>
+              {Formatter.Number.to_string!(@book.country.population)}
+              <small :if={@rankings.population}>{rank_label(@rankings.population, :population)}</small>
+            </dd>
+          </div>
+          <div :if={@book.country.area_km2} id="atlas-area">
+            <dt>{gettext("Area")}</dt>
+            <dd>
+              {gettext("%{area} km²", area: Formatter.Number.to_string!(@book.country.area_km2))}
+              <small :if={@rankings.area}>{rank_label(@rankings.area, :area)}</small>
+            </dd>
+          </div>
+          <div :if={@density} id="atlas-density">
+            <dt>{gettext("Population density")}</dt>
+            <dd>
+              {density_label(@density)}
+              <small :if={@rankings.density}>{rank_label(@rankings.density, :density)}</small>
+            </dd>
+          </div>
+          <div
+            :if={@languages != []}
+            id="atlas-languages"
+            class={length(@languages) > 4 && "atlas-long-list"}
+          >
+            <dt>
+              {if length(@languages) == 1,
+                do: gettext("Official language"),
+                else: gettext("Official languages")}
+            </dt>
+            <dd>{Enum.join(@languages, ", ")}</dd>
+          </div>
+          <div :if={@profile.utc_offsets != []} id="atlas-time-zones">
+            <dt>
+              {if length(@profile.utc_offsets) == 1,
+                do: gettext("Time zone"),
+                else: gettext("Time zones")}
+            </dt>
+            <dd>{time_zones(@profile.utc_offsets)}</dd>
+          </div>
+          <div :if={@profile.driving_side} id="atlas-driving">
+            <dt>{gettext("Driving side")}</dt>
+            <dd>
+              {if @profile.driving_side == :left, do: gettext("Left"), else: gettext("Right")}
+            </dd>
+          </div>
+        </dl>
+        <dl class="atlas-codes">
+          <div>
+            <dt>{gettext("Country code")}</dt>
+            <dd>{@book.country.iso} · {@book.country.iso3}</dd>
+          </div>
+          <div :if={@profile.calling_codes != []}>
+            <dt>{gettext("Calling code")}</dt>
+            <dd>
+              <span :for={code <- @profile.calling_codes} class="block">{code}</span>
+            </dd>
+          </div>
+          <div :if={@profile.domain}>
+            <dt>{gettext("Domain")}</dt>
+            <dd>{@profile.domain}</dd>
+          </div>
+        </dl>
+        <p :if={@rankings.area || @rankings.population} class="atlas-source">
+          <a href="https://www.geonames.org/countries/" class="underline underline-offset-2">GeoNames</a>
+        </p>
+      </div>
+    </article>
+  <% end %>
+</div>

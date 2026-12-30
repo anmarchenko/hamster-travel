@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>A butterfly over Guadeloupe’s forests</title>
+  <ellipse fill="#fff6ca" cx="45" cy="37" rx="29" ry="29"/>
+  <g opacity="0.49">
+    <g transform="translate(175 82) scale(1.05 1.05)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(10 91) scale(0.97 0.97)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#8fbb72" d="M-3 100L6 88L31 118L52 106L69 100L90 115L119 102L139 76L156 103L185 103L208 83V240H-3Z"/>
+  <path fill="#459464" d="M-2 116Q57 92 111 114T202 116V240H-2Z"/>
+  <path fill="#17625a" d="M-2 135Q54 161 111 134T202 135V240H-2Z"/>
+  <path fill="#0e3542" d="M-2 174Q38 164 119 170T202 174V240H-2Z"/>
+  <g transform="translate(142 127) scale(1.05 1.05)">
+    <path fill="#17625a" d="M-117 0Q-46 -14 -12 -91H10Q33 -33 126 0Z"/>
+    <path fill="#459464" d="M-117 0Q-46 -16 -12 -91H10L-16 -46L-13 -63L-42 -12Z"/>
+    <path fill="#8fbb72" d="M-38 -45L-12 -91H10L-13 -72L-12 -78Z"/>
+  </g>
+  <g transform="translate(77 80) rotate(-21) scale(0.97 0.97)">
+    <g transform="translate(0 0) scale(-1 1)">
+      <path fill="#0e3542" d="M0 -7C16 -39 65 -52 56 -25Q50 -8 33 0Q52 36 21 32Q8 30 0 7Z"/>
+      <path fill="#f9be45" d="M6 -5Q20 -25 49 -32Q40 -10 6 -5M8 3Q36 -1 33 22Q20 36 8 3Z"/>
+      <path stroke="#0e3542" stroke-width="1.8" fill="none" d="M0 -1Q0 -16 7 -21"/>
+    </g>
+    <g transform="translate(0 0)">
+      <path fill="#0e3542" d="M0 -7C16 -39 65 -52 56 -25Q50 -8 33 0Q52 36 21 32Q8 30 0 7Z"/>
+      <path fill="#f9be45" d="M6 -5Q20 -25 49 -32Q40 -10 6 -5M8 3Q36 -1 33 22Q20 36 8 3Z"/>
+      <path stroke="#0e3542" stroke-width="1.8" fill="none" d="M0 -1Q0 -16 7 -21"/>
+    </g>
+    <ellipse fill="#0e3542" cx="0" cy="0" rx="3" ry="14"/>
+  </g>
+  <g transform="translate(177 154) scale(1.16 1.16)">
+    <g transform="translate(0 0) scale(0.76 0.76)">
+      <path fill="#0e3542" d="M0 0Q11 -69 73 -48L63 -41L54 -43L52 -36L38 -37L41 -31L24 -29L23 -22L11 -18Z"/>
+    </g>
+    <g transform="translate(0 0) rotate(59)">
+      <path fill="#175849" d="M0 0Q11 -69 73 -48L63 -41L54 -43L52 -36L38 -37L41 -31L24 -29L23 -22L11 -18Z"/>
+    </g>
+    <g transform="translate(0 0) rotate(118) scale(0.76 0.76)">
+      <path fill="#0e3542" d="M0 0Q11 -69 73 -48L63 -41L54 -43L52 -36L38 -37L41 -31L24 -29L23 -22L11 -18Z"/>
+    </g>
+    <g transform="translate(0 0) rotate(177)">
+      <path fill="#175849" d="M0 0Q11 -69 73 -48L63 -41L54 -43L52 -36L38 -37L41 -31L24 -29L23 -22L11 -18Z"/>
+    </g>
+    <g transform="translate(0 0) rotate(236) scale(0.76 0.76)">
+      <path fill="#0e3542" d="M0 0Q11 -69 73 -48L63 -41L54 -43L52 -36L38 -37L41 -31L24 -29L23 -22L11 -18Z"/>
+    </g>
+    <g transform="translate(0 0) rotate(295)">
+      <path fill="#175849" d="M0 0Q11 -69 73 -48L63 -41L54 -43L52 -36L38 -37L41 -31L24 -29L23 -22L11 -18Z"/>
+    </g>
+  </g>
+  <g transform="translate(55 216) scale(1.14 1.14)">
+    <ellipse fill="#175849" cx="18" cy="-24" rx="12" ry="12"/>
+    <ellipse fill="#0e3542" cx="-12" cy="0" rx="16" ry="16"/>
+    <ellipse fill="#0e3542" cx="3" cy="-13" rx="13" ry="13"/>
+    <ellipse fill="#0e3542" cx="22" cy="18" rx="13" ry="13"/>
+    <ellipse fill="#175849" cx="15" cy="2" rx="18" ry="18"/>
+    <ellipse fill="#0e3542" cx="-35" cy="5" rx="21" ry="21"/>
+    <ellipse fill="#0e3542" cx="-37" cy="-22" rx="16" ry="16"/>
+    <ellipse fill="#0e3542" cx="1" cy="6" rx="17" ry="17"/>
+    <ellipse fill="#175849" cx="18" cy="-22" rx="16" ry="16"/>
+    <ellipse fill="#0e3542" cx="1" cy="-5" rx="12" ry="12"/>
+    <ellipse fill="#0e3542" cx="25" cy="-13" rx="22" ry="22"/>
+    <ellipse fill="#0e3542" cx="-37" cy="14" rx="13" ry="13"/>
+    <ellipse fill="#175849" cx="-33" cy="-9" rx="20" ry="20"/>
+    <ellipse fill="#0e3542" cx="25" cy="19" rx="21" ry="21"/>
+    <ellipse fill="#0e3542" cx="36" cy="-8" rx="15" ry="15"/>
+    <ellipse fill="#f9be45" cx="9" cy="-24" rx="3" ry="3"/>
+    <ellipse fill="#e55d41" cx="-7" cy="-16" rx="5" ry="5"/>
+    <ellipse fill="#e55d41" cx="7" cy="-11" rx="5" ry="5"/>
+    <ellipse fill="#f9be45" cx="-13" cy="-20" rx="4" ry="4"/>
+    <ellipse fill="#e55d41" cx="-12" cy="-34" rx="6" ry="6"/>
+    <ellipse fill="#e55d41" cx="-9" cy="-26" rx="4" ry="4"/>
+    <ellipse fill="#f9be45" cx="-22" cy="-27" rx="3" ry="3"/>
+    <ellipse fill="#e55d41" cx="26" cy="-32" rx="5" ry="5"/>
+    <ellipse fill="#e55d41" cx="27" cy="-31" rx="4" ry="4"/>
+    <ellipse fill="#f9be45" cx="23" cy="-13" rx="4" ry="4"/>
+    <ellipse fill="#e55d41" cx="-23" cy="-21" rx="2" ry="2"/>
+    <ellipse fill="#e55d41" cx="-27" cy="-31" rx="6" ry="6"/>
+    <ellipse fill="#f9be45" cx="-16" cy="-31" rx="6" ry="6"/>
+    <ellipse fill="#e55d41" cx="0" cy="-15" rx="4" ry="4"/>
+    <ellipse fill="#e55d41" cx="-2" cy="-25" rx="5" ry="5"/>
+    <ellipse fill="#f9be45" cx="-24" cy="-36" rx="4" ry="4"/>
+    <ellipse fill="#e55d41" cx="-6" cy="-10" rx="3" ry="3"/>
+    <ellipse fill="#e55d41" cx="34" cy="-19" rx="4" ry="4"/>
+    <ellipse fill="#f9be45" cx="-12" cy="-34" rx="2" ry="2"/>
+    <ellipse fill="#e55d41" cx="32" cy="-23" rx="3" ry="3"/>
+    <ellipse fill="#e55d41" cx="3" cy="-30" rx="3" ry="3"/>
+  </g>
+</svg>

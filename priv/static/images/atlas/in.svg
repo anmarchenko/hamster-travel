@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>The Taj Mahal reflected in the garden pool</title>
+  <ellipse fill="#fffad7" cx="49" cy="49" rx="32" ry="32"/>
+  <g opacity="0.49">
+    <g transform="translate(119 58) scale(0.77 0.77)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(68 65) scale(0.67 0.67)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(105 38) scale(0.91 0.91)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#79b7ae" d="M-2 99Q35 77 105 97T202 99V240H-2Z"/>
+  <path fill="#378b8d" d="M-2 121Q87 93 101 127T202 121V240H-2Z"/>
+  <path fill="#579452" d="M-2 141Q42 122 117 152T202 141V240H-2Z"/>
+  <path fill="#175849" d="M-2 173Q79 198 104 176T202 173V240H-2Z"/>
+  <g transform="translate(102 141) scale(0.9 0.9)">
+    <g transform="translate(-72 0) scale(1.08 1.08)">
+      <rect fill="#fff2d6" x="-6.5" y="-88" width="13" height="88"/>
+      <rect fill="#226477" x="2.99" y="-88" width="3.51" height="88"/>
+      <rect fill="#f7b747" x="-10" y="-67" width="20" height="5"/>
+      <rect fill="#f7b747" x="-9" y="-86" width="18" height="5"/>
+      <path fill="#175849" d="M-9 -88l9 -24l9 24Z"/>
+      <rect fill="#15344c" x="-0.8" y="-117" width="1.6" height="12"/>
+      <rect fill="#226477" x="-3" y="-79" width="2" height="8"/>
+      <rect fill="#226477" x="1" y="-79" width="2" height="8"/>
+    </g>
+    <g transform="translate(72 0) scale(1.08 1.08)">
+      <rect fill="#fff2d6" x="-6.5" y="-88" width="13" height="88"/>
+      <rect fill="#226477" x="2.99" y="-88" width="3.51" height="88"/>
+      <rect fill="#f7b747" x="-10" y="-67" width="20" height="5"/>
+      <rect fill="#f7b747" x="-9" y="-86" width="18" height="5"/>
+      <path fill="#175849" d="M-9 -88l9 -24l9 24Z"/>
+      <rect fill="#15344c" x="-0.8" y="-117" width="1.6" height="12"/>
+      <rect fill="#226477" x="-3" y="-79" width="2" height="8"/>
+      <rect fill="#226477" x="1" y="-79" width="2" height="8"/>
+    </g>
+    <rect fill="#fff2d6" x="-60" y="-56" width="120" height="56"/>
+    <rect fill="#fff8e6" x="-29" y="-72" width="58" height="72"/>
+    <rect fill="#226477" x="13.34" y="-72" width="15.66" height="72"/>
+    <path fill="#fff8e6" d="M-23 -72C-48 -103 -7 -112 0 -138C7 -112 48 -103 23 -72Z"/>
+    <path fill="#dfac96" d="M7 -124Q40 -98 17 -72H7Q25 -94 7 -124Z"/>
+    <rect fill="#f7b747" x="-1" y="-148" width="2" height="20"/>
+    <rect fill="#f7b747" x="-30" y="-76" width="60" height="6"/>
+    <path fill="#226477" d="M-17 0v-40.2q0 -13.6 17 -23.8q17 10.2 17 23.8V0Z"/>
+    <path fill="#15344c" d="M-11 0v-28.6q0 -8.8 11 -15.4q11 6.6 11 15.4V0Z"/>
+    <g transform="translate(-42 0)">
+      <path fill="#fff2d6" d="M-15 -56q0 -32 30 0Z"/>
+      <rect fill="#f7b747" x="-16" y="-56" width="32" height="3"/>
+      <path fill="#378b8d" d="M-10 -8v-13.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-8Z"/>
+      <path fill="#378b8d" d="M-10 -32v-10.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-32Z"/>
+      <path fill="#378b8d" d="M2 -8v-13.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-8Z"/>
+      <path fill="#378b8d" d="M2 -32v-10.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-32Z"/>
+    </g>
+    <g transform="translate(42 0)">
+      <path fill="#fff2d6" d="M-15 -56q0 -32 30 0Z"/>
+      <rect fill="#f7b747" x="-16" y="-56" width="32" height="3"/>
+      <path fill="#378b8d" d="M-10 -8v-13.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-8Z"/>
+      <path fill="#378b8d" d="M-10 -32v-10.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-32Z"/>
+      <path fill="#378b8d" d="M2 -8v-13.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-8Z"/>
+      <path fill="#378b8d" d="M2 -32v-10.4q0 -3.2 4 -5.6q4 2.4 4 5.6V-32Z"/>
+    </g>
+    <rect fill="#fff2d6" x="-83" y="-5" width="166" height="6"/>
+  </g>
+  <g transform="translate(102 141)">
+    <path fill="#175849" d="M-120 0H120V70H-120Z"/>
+    <path fill="#fff2d6" d="M-14 0L-73 69H73L14 0Z"/>
+    <path fill="#3c9b9b" d="M-9 0L-57 69H57L9 0Z"/>
+    <rect fill="#addebe" x="-3" y="5" width="10" height="1.6"/>
+    <rect fill="#addebe" x="-14" y="13" width="15" height="1.6"/>
+    <rect fill="#addebe" x="-8" y="21" width="20" height="1.6"/>
+    <rect fill="#addebe" x="-16" y="29" width="25" height="1.6"/>
+    <rect fill="#addebe" x="-24" y="37" width="30" height="1.6"/>
+    <rect fill="#addebe" x="-17" y="45" width="35" height="1.6"/>
+  </g>
+  <g transform="translate(19 158) scale(0.81 0.81)">
+    <rect fill="#15344c" x="-2" y="-44" width="4" height="44"/>
+    <path fill="#175849" d="M0 -100Q-26 -4 0 -7Q22 -7 0 -100"/>
+    <path fill="#15344c" d="M0 -100Q22 -7 0 -7Z"/>
+  </g>
+  <g transform="translate(182 158) scale(0.81 0.81)">
+    <rect fill="#15344c" x="-2" y="-44" width="4" height="44"/>
+    <path fill="#175849" d="M0 -100Q-26 -4 0 -7Q22 -7 0 -100"/>
+    <path fill="#15344c" d="M0 -100Q22 -7 0 -7Z"/>
+  </g>
+  <g transform="translate(161 23) scale(0.68 0.68)">
+    <g transform="translate(0 0)">
+      <path stroke="#226477" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+</svg>

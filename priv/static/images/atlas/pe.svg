@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+<circle fill="#fbd488" cx="140" cy="44" r="28"/>
+<circle fill="#f8d399" cx="0" cy="0" r="0.8"/>
+<circle fill="#f8d399" cx="73" cy="19" r="0.8"/>
+<circle fill="#f8d399" cx="146" cy="38" r="0.8"/>
+<circle fill="#f8d399" cx="29" cy="57" r="0.8"/>
+<circle fill="#f8d399" cx="102" cy="11" r="0.8"/>
+<circle fill="#f8d399" cx="175" cy="30" r="0.8"/>
+<circle fill="#f8d399" cx="58" cy="49" r="0.8"/>
+<circle fill="#f8d399" cx="131" cy="3" r="0.8"/>
+<circle fill="#f8d399" cx="14" cy="22" r="0.8"/>
+<circle fill="#f8d399" cx="87" cy="41" r="0.8"/>
+<circle fill="#f8d399" cx="160" cy="60" r="0.8"/>
+<circle fill="#f8d399" cx="43" cy="14" r="0.8"/>
+<circle fill="#f8d399" cx="116" cy="33" r="0.8"/>
+<circle fill="#f8d399" cx="189" cy="52" r="0.8"/>
+<circle fill="#f8d399" cx="72" cy="6" r="0.8"/>
+<circle fill="#f8d399" cx="145" cy="25" r="0.8"/>
+<circle fill="#f8d399" cx="28" cy="44" r="0.8"/>
+<circle fill="#f8d399" cx="101" cy="63" r="0.8"/>
+<circle fill="#f8d399" cx="174" cy="17" r="0.8"/>
+<circle fill="#f8d399" cx="57" cy="36" r="0.8"/>
+<path fill="#7c9eac" d="M0 103L28 63 59 82 106 27 163 89 200 45V180H0Z"/>
+<path fill="#f5e4c3" d="M54 88L106 27 146 71 117 56 119 66 101 51 86 68 87 58Z"/>
+<path fill="#387472" d="M0 70L57 112 86 89 153 125 200 89V200H0Z"/>
+<path fill="#134c4c" d="M0 120L23 126 55 104 72 77 84 74 96 96 112 124 147 153 200 137V200H0Z"/>
+<path fill="#617943" d="M0 116L100 158L200 106V205H0Z"/>
+<path fill="#b4b054" d="M0 128L100 167L200 119V205H0Z"/>
+<path fill="#617943" d="M0 140L100 176L200 132V205H0Z"/>
+<path fill="#b4b054" d="M0 152L100 185L200 145V205H0Z"/>
+<path fill="#617943" d="M0 164L100 194L200 158V205H0Z"/>
+<path fill="#b4b054" d="M0 176L100 203L200 171V205H0Z"/>
+<path fill="#617943" d="M0 188L100 212L200 184V205H0Z"/>
+<g transform="translate(19 123) scale(0.85)">
+<rect fill="#f3c889" x="0" y="0" width="16" height="15"/>
+<path fill="#ac673b" d="M0 0L7 -9 16 0Z"/>
+<rect fill="#684539" x="5" y="4" width="4" height="11"/>
+</g>
+<g transform="translate(33 129) scale(0.85)">
+<rect fill="#f3c889" x="0" y="0" width="16" height="15"/>
+<path fill="#ac673b" d="M0 0L7 -9 16 0Z"/>
+<rect fill="#684539" x="5" y="4" width="4" height="11"/>
+</g>
+<g transform="translate(47 135) scale(0.85)">
+<rect fill="#f3c889" x="0" y="0" width="16" height="15"/>
+<path fill="#ac673b" d="M0 0L7 -9 16 0Z"/>
+<rect fill="#684539" x="5" y="4" width="4" height="11"/>
+</g>
+<g transform="translate(61 141) scale(0.85)">
+<rect fill="#f3c889" x="0" y="0" width="16" height="15"/>
+<path fill="#ac673b" d="M0 0L7 -9 16 0Z"/>
+<rect fill="#684539" x="5" y="4" width="4" height="11"/>
+</g>
+<g transform="translate(75 147) scale(0.85)">
+<rect fill="#f3c889" x="0" y="0" width="16" height="15"/>
+<path fill="#ac673b" d="M0 0L7 -9 16 0Z"/>
+<rect fill="#684539" x="5" y="4" width="4" height="11"/>
+</g>
+<g transform="translate(89 153) scale(0.85)">
+<rect fill="#f3c889" x="0" y="0" width="16" height="15"/>
+<path fill="#ac673b" d="M0 0L7 -9 16 0Z"/>
+<rect fill="#684539" x="5" y="4" width="4" height="11"/>
+</g>
+<path fill="#123d40" d="M0 158L65 200H0ZM200 142L119 200H200Z"/>
+</svg>

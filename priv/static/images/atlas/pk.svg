@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Lahore’s Badshahi Mosque</title>
+  <ellipse fill="#fff2b2" cx="124" cy="38" rx="24" ry="24"/>
+  <g opacity="0.49">
+    <g transform="translate(57 29) scale(0.73 0.73)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#69a6a0" d="M-3 86L4 97L32 91L52 102L73 84L91 100L112 90L137 58L159 112L185 55L206 88V240H-3Z"/>
+  <path fill="#387e73" d="M-3 114L4 111L26 104L51 125L72 106L95 101L119 94L139 124L162 105L181 105L205 111V240H-3Z"/>
+  <path fill="#215459" d="M-2 129Q88 102 120 136T202 129V240H-2Z"/>
+  <path fill="#579452" d="M-2 149Q73 179 114 137T202 149V240H-2Z"/>
+  <g transform="translate(96 135) scale(1.07 1.07)">
+    <g transform="translate(-54 0) scale(0.95 0.95)">
+      <rect fill="#fff2d6" x="-6.5" y="-88" width="13" height="88"/>
+      <rect fill="#215459" x="2.99" y="-88" width="3.51" height="88"/>
+      <rect fill="#f5b648" x="-10" y="-67" width="20" height="5"/>
+      <rect fill="#f5b648" x="-9" y="-86" width="18" height="5"/>
+      <path fill="#175849" d="M-9 -88l9 -24l9 24Z"/>
+      <rect fill="#102f40" x="-0.8" y="-117" width="1.6" height="12"/>
+      <rect fill="#215459" x="-3" y="-79" width="2" height="8"/>
+      <rect fill="#215459" x="1" y="-79" width="2" height="8"/>
+    </g>
+    <g transform="translate(54 0)">
+      <rect fill="#fff2d6" x="-6.5" y="-88" width="13" height="88"/>
+      <rect fill="#215459" x="2.99" y="-88" width="3.51" height="88"/>
+      <rect fill="#f5b648" x="-10" y="-67" width="20" height="5"/>
+      <rect fill="#f5b648" x="-9" y="-86" width="18" height="5"/>
+      <path fill="#175849" d="M-9 -88l9 -24l9 24Z"/>
+      <rect fill="#102f40" x="-0.8" y="-117" width="1.6" height="12"/>
+      <rect fill="#215459" x="-3" y="-79" width="2" height="8"/>
+      <rect fill="#215459" x="1" y="-79" width="2" height="8"/>
+    </g>
+    <rect fill="#fff2d6" x="-35" y="-50" width="70" height="50"/>
+    <rect fill="#215459" x="16.1" y="-50" width="18.9" height="50"/>
+    <path fill="#175849" d="M-36 -50q0 -78 72 0Z"/>
+    <rect fill="#f5b648" x="-38" y="-53" width="76" height="6"/>
+    <rect fill="#f5b648" x="-1" y="-100" width="2" height="14"/>
+    <ellipse fill="#f5b648" cx="0" cy="-98" rx="3" ry="3"/>
+    <path fill="#215459" d="M-29 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
+    <path fill="#215459" d="M-17 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
+    <path fill="#215459" d="M-5 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
+    <path fill="#215459" d="M7 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
+    <path fill="#215459" d="M19 -20v-15.5a3.5 3.5 0 0 1 7 0V-20Z"/>
+    <path fill="#102f40" d="M-7 0v-10a7 7 0 0 1 14 0V0Z"/>
+    <g transform="translate(0 0) scale(0.9 0.9)">
+      <g transform="translate(-48 0)">
+        <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
+        <path fill="#102f40" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
+      </g>
+      <g transform="translate(-24 0)">
+        <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
+        <path fill="#102f40" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
+      </g>
+      <g transform="translate(0 0)">
+        <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
+        <path fill="#102f40" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
+      </g>
+      <g transform="translate(24 0)">
+        <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
+        <path fill="#102f40" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
+      </g>
+      <g transform="translate(48 0)">
+        <rect fill="#fff2d6" x="-13" y="-50" width="26" height="50"/>
+        <path fill="#102f40" d="M-9 0v-26.4q0 -7.2 9 -12.6q9 5.4 9 12.6V0Z"/>
+      </g>
+      <rect fill="#d75037" x="-66" y="-53" width="132" height="5"/>
+    </g>
+  </g>
+  <g transform="translate(98 154) scale(0.87 0.87)">
+    <rect fill="#f5b648" x="-55" y="-72" width="110" height="72"/>
+    <rect fill="#d75037" x="32" y="-72" width="23" height="72"/>
+    <rect fill="#fff2d6" x="-60" y="-82" width="120" height="11"/>
+    <path fill="#102f40" d="M-21 0v-31.6q0 -16.8 21 -29.4q21 12.6 21 29.4V0Z"/>
+    <rect fill="#102f40" x="-48" y="-54" width="9" height="16"/>
+    <rect fill="#102f40" x="32" y="-54" width="9" height="16"/>
+    <rect fill="#fff2d6" x="-55" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="-46" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="-37" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="-28" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="-19" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="-10" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="-1" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="8" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="17" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="26" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="35" y="-87" width="6" height="7"/>
+    <rect fill="#fff2d6" x="44" y="-87" width="6" height="7"/>
+  </g>
+  <g transform="translate(98 154) scale(0.72 0.72)">
+    <path fill="#fff2d6" d="M0 0Q62 14 12 27T38 84H-22Q-39 44 5 26T0 0Z"/>
+  </g>
+  <g transform="translate(201 155) scale(0.76 0.76)">
+    <path fill="#102f40" d="M-4 0L-1 -45L-11 -68L3 -55L13 -69L3 -43L4 0Z"/>
+    <ellipse fill="#175849" cx="0" cy="-66" rx="26" ry="34"/>
+    <path fill="#102f40" d="M0 -32Q35 -37 23 -83Q18 -55 0 -32"/>
+  </g>
+  <g transform="translate(2 151) scale(0.63 0.63)">
+    <path fill="#102f40" d="M-4 0L-1 -45L-11 -68L3 -55L13 -69L3 -43L4 0Z"/>
+    <ellipse fill="#175849" cx="0" cy="-66" rx="26" ry="34"/>
+    <path fill="#102f40" d="M0 -32Q35 -37 23 -83Q18 -55 0 -32"/>
+  </g>
+</svg>

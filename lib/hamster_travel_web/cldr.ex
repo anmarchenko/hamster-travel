@@ -8,7 +8,7 @@ defmodule HamsterTravelWeb.Cldr do
   use Cldr,
     default_locale: "en",
     locales: ["en", "ru"],
-    precompile_number_formats: [@money_input_format],
+    precompile_number_formats: [@money_input_format, "#,##0"],
     providers: [Cldr.Number, Cldr.Calendar, Cldr.DateTime]
 
   alias HamsterTravel.Planning

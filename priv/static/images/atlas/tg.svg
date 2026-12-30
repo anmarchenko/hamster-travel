@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Earthen houses of Koutammakou</title>
+  <ellipse fill="#fff6ca" cx="143" cy="43" rx="26" ry="26"/>
+  <g opacity="0.49">
+    <g transform="translate(159 50) scale(0.87 0.87)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#8fbb72" d="M-2 90Q86 115 102 90T202 90V240H-2Z"/>
+  <path fill="#459464" d="M-2 112Q71 117 102 103T202 112V240H-2Z"/>
+  <path fill="#579452" d="M-2 132Q63 107 102 129T202 132V240H-2Z"/>
+  <path fill="#175849" d="M-2 164Q89 185 115 177T202 164V240H-2Z"/>
+  <g transform="translate(50 143) scale(0.83 0.83)">
+    <rect fill="#f9be45" x="-28" y="-32" width="56" height="32"/>
+    <rect fill="#17625a" x="12.88" y="-32" width="15.12" height="32"/>
+    <path fill="#0e3542" d="M-41 -27Q-22 -35 0 -74Q18 -44 43 -28Q14 -21 -41 -27"/>
+    <path fill="#0e3542" d="M-6 0v-15.5a6.5 6.5 0 0 1 13 0V0Z"/>
+    <path stroke="#f39d55" stroke-width="2" fill="none" d="M-21 -31L-8 -50M-13 -32L-5 -54"/>
+  </g>
+  <g transform="translate(104 142) scale(0.78 0.78)">
+    <rect fill="#fff2d6" x="-22" y="-76" width="44" height="76"/>
+    <rect fill="#17625a" x="10.12" y="-76" width="11.88" height="76"/>
+    <rect fill="#fff2d6" x="-22" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-12" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-2" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="8" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="18" y="-84" width="6" height="9"/>
+    <rect fill="#0e3542" x="-15" y="-58" width="4" height="12"/>
+    <rect fill="#0e3542" x="-5" y="-58" width="4" height="12"/>
+    <rect fill="#0e3542" x="5" y="-58" width="4" height="12"/>
+    <rect fill="#0e3542" x="-15" y="-39" width="4" height="12"/>
+    <rect fill="#0e3542" x="-5" y="-39" width="4" height="12"/>
+    <rect fill="#0e3542" x="5" y="-39" width="4" height="12"/>
+    <path fill="#0e3542" d="M-8 0v-17a7 7 0 0 1 14 0V0Z"/>
+  </g>
+  <g transform="translate(147 141) scale(0.87 0.87)">
+    <rect fill="#f9be45" x="-28" y="-32" width="56" height="32"/>
+    <rect fill="#17625a" x="12.88" y="-32" width="15.12" height="32"/>
+    <path fill="#0e3542" d="M-41 -27Q-22 -35 0 -74Q18 -44 43 -28Q14 -21 -41 -27"/>
+    <path fill="#0e3542" d="M-6 0v-15.5a6.5 6.5 0 0 1 13 0V0Z"/>
+    <path stroke="#f39d55" stroke-width="2" fill="none" d="M-21 -31L-8 -50M-13 -32L-5 -54"/>
+  </g>
+  <g transform="translate(182 144) scale(0.72 0.72)">
+    <path fill="#0e3542" d="M-21 0Q-9 -19 -12 -66L-32 -81L-31 -89L-25 -81L-24 -98L-20 -87L-8 -73L-10 -98L0 -77L13 -93L9 -76L27 -86L33 -96L32 -83L13 -63Q10 -12 23 0Z"/>
+    <ellipse fill="#0e3542" cx="-31" cy="-92" rx="9" ry="5"/>
+    <ellipse fill="#0e3542" cx="-25" cy="-92" rx="9" ry="6"/>
+    <ellipse fill="#0e3542" cx="-19" cy="-92" rx="9" ry="4"/>
+    <ellipse fill="#0e3542" cx="-13" cy="-93" rx="10" ry="4"/>
+    <ellipse fill="#0e3542" cx="-7" cy="-92" rx="10" ry="3"/>
+    <ellipse fill="#0e3542" cx="-1" cy="-94" rx="10" ry="3"/>
+    <ellipse fill="#0e3542" cx="5" cy="-90" rx="6" ry="4"/>
+    <ellipse fill="#0e3542" cx="11" cy="-94" rx="6" ry="5"/>
+    <ellipse fill="#0e3542" cx="17" cy="-93" rx="11" ry="8"/>
+    <ellipse fill="#0e3542" cx="23" cy="-94" rx="10" ry="7"/>
+    <ellipse fill="#0e3542" cx="29" cy="-90" rx="7" ry="6"/>
+    <ellipse fill="#0e3542" cx="35" cy="-91" rx="6" ry="5"/>
+  </g>
+  <g transform="translate(107 142) scale(0.96 0.96)">
+    <path fill="#fff2d6" d="M0 0Q62 14 12 27T38 84H-22Q-39 44 5 26T0 0Z"/>
+  </g>
+</svg>

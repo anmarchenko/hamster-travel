@@ -85,6 +85,7 @@ defmodule HamsterTravel.MixProject do
       {:ex_cldr, "~> 2.23"},
       {:ex_cldr_dates_times, "~> 2.0"},
       {:ex_cldr_numbers, "~> 2.0"},
+      {:tz, "~> 0.28.4"},
 
       # (de)serialization
       {:jason, "~> 1.2"},

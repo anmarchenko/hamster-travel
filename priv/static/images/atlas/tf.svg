@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>A whale off the Kerguelen Islands</title>
+  <ellipse fill="#fff5d4" cx="144" cy="34" rx="24" ry="24"/>
+  <g opacity="0.49">
+    <g transform="translate(152 53) scale(0.72 0.72)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(106 44) scale(0.93 0.93)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#6c9dbc" d="M-3 85L8 94L28 50L53 57L73 99L94 120L118 115L135 108L157 108L177 92L202 100V240H-3Z"/>
+  <g transform="translate(95 20)">
+    <path fill="#6c9dbc" d="M-120 102L-31 34L-24 32L-9 12L0 0L17 23L24 25L120 110V220H-120Z"/>
+    <path fill="#3e7294" d="M0 0L17 23L24 25L120 110H-28L-4 64L-18 71L5 35L-5 41L12 27Z"/>
+    <path fill="#fff8e6" d="M-39 40L-31 34L-24 32L-9 12L0 0L17 23L24 25L40 39L22 32L28 42L7 22L5 35L-5 24L-21 48L-18 32Z"/>
+  </g>
+  <path fill="#284468" d="M-3 122L2 133L31 148L45 140L71 106L91 147L118 133L138 98L158 98L182 146L206 136V240H-3Z"/>
+  <rect fill="#3187a6" x="-2" y="124" width="204" height="81"/>
+  <g opacity="0.65">
+    <rect fill="#a3dce2" x="161" y="189" width="12" height="1"/>
+    <rect fill="#a3dce2" x="119" y="153" width="28" height="2"/>
+    <rect fill="#a3dce2" x="104" y="171" width="16" height="1"/>
+    <rect fill="#a3dce2" x="23" y="163" width="13" height="2"/>
+    <rect fill="#a3dce2" x="-9" y="154" width="28" height="1"/>
+    <rect fill="#a3dce2" x="109" y="155" width="20" height="2"/>
+    <rect fill="#a3dce2" x="147" y="189" width="11" height="2"/>
+    <rect fill="#a3dce2" x="-8" y="172" width="5" height="2"/>
+    <rect fill="#a3dce2" x="108" y="197" width="26" height="2"/>
+    <rect fill="#a3dce2" x="131" y="148" width="7" height="1"/>
+    <rect fill="#a3dce2" x="17" y="138" width="10" height="2"/>
+    <rect fill="#a3dce2" x="143" y="153" width="4" height="2"/>
+    <rect fill="#a3dce2" x="8" y="169" width="23" height="1"/>
+    <rect fill="#a3dce2" x="162" y="137" width="9" height="2"/>
+    <rect fill="#a3dce2" x="-3" y="151" width="7" height="2"/>
+    <rect fill="#a3dce2" x="189" y="158" width="28" height="1"/>
+    <rect fill="#a3dce2" x="104" y="132" width="5" height="2"/>
+    <rect fill="#a3dce2" x="58" y="166" width="5" height="2"/>
+    <rect fill="#a3dce2" x="72" y="180" width="23" height="1"/>
+    <rect fill="#a3dce2" x="30" y="134" width="15" height="2"/>
+    <rect fill="#a3dce2" x="111" y="136" width="9" height="2"/>
+    <rect fill="#a3dce2" x="174" y="169" width="12" height="1"/>
+    <rect fill="#a3dce2" x="144" y="194" width="14" height="2"/>
+  </g>
+  <g opacity="0.7">
+    <rect fill="#fbb748" x="149" y="124" width="20" height="0.7"/>
+    <rect fill="#fff5d4" x="143.3" y="127" width="15" height="0.82"/>
+    <rect fill="#fff5d4" x="139.6" y="130" width="12" height="0.94"/>
+    <rect fill="#fbb748" x="142.9" y="133" width="19" height="1.06"/>
+    <rect fill="#fff5d4" x="144.2" y="136" width="19" height="1.18"/>
+    <rect fill="#fff5d4" x="134.5" y="139" width="21" height="1.3"/>
+    <rect fill="#fbb748" x="134.8" y="142" width="21" height="1.42"/>
+    <rect fill="#fff5d4" x="136.1" y="145" width="17" height="1.54"/>
+    <rect fill="#fff5d4" x="138.4" y="148" width="23" height="1.66"/>
+    <rect fill="#fbb748" x="138.7" y="151" width="17" height="1.78"/>
+  </g>
+  <g transform="translate(75 121) scale(1.26 1.26)">
+    <path fill="#122a46" d="M-87 -3L-78 -29L-63 -36L-40 -30L-25 -64L3 -32L17 -58L45 -23L68 -38L75 -16L96 0Z"/>
+    <path fill="#a3dce2" d="M-70 -30L-40 -30L-25 -64L0 -36L-24 -47L-27 -25L-44 -17ZM12 -51L17 -59L42 -25L22 -37Z"/>
+  </g>
+  <g transform="translate(103 163) scale(0.88 0.88)">
+    <path fill="#122a46" d="M-76 -13Q-32 -54 8 -25L45 -16L63 -37L59 -19L77 -13L53 -10L35 2H-76Z"/>
+    <ellipse fill="#fff2d6" cx="-62" cy="-15" rx="2" ry="2"/>
+    <path stroke="#fff8e6" stroke-width="3" fill="none" d="M-45 -34Q-52 -66 -68 -62M-46 -34Q-44 -74 -31 -83M-46 -34Q-40 -58 -26 -56"/>
+  </g>
+  <g transform="translate(68 35) scale(0.74 0.74)">
+    <g transform="translate(0 0)">
+      <path stroke="#284468" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+  <g transform="translate(164 187)">
+    <g transform="translate(0 6) scale(1.23 1.23)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(13 2) scale(0.53 0.53)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(26 6)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(39 5) scale(1.06 1.06)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(52 6) scale(0.46 0.46)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(65 6) scale(1.29 1.29)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(78 0) scale(0.99 0.99)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(91 4) scale(1.04 1.04)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(104 5) scale(0.84 0.84)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+  </g>
+</svg>

@@ -9,15 +9,15 @@ defmodule HamsterTravelWeb.Layouts do
 
   def navbar(assigns) do
     ~H"""
-    <.container nomargin full class="px-6 h-20 flex items-center justify-between">
+    <.container nomargin full class="px-4 md:px-6 h-20 flex items-center justify-between">
       <.link href={~p"/"}>
         <h1 class="font-medium dark:text-white">
           Hamster Travel
         </h1>
       </.link>
-      <nav class="flex items-center gap-6">
+      <nav class="flex items-center gap-3 md:gap-6">
         <div class="hidden sm:block">
-          <div class="flex items-center gap-6">
+          <div class="flex items-center gap-3 md:gap-6">
             <%= if @current_user do %>
               <.nav_link to={plans_url()} active={@active_nav == plans_nav_item()}>
                 {gettext("Plans")}
@@ -28,10 +28,13 @@ defmodule HamsterTravelWeb.Layouts do
               <.nav_link to={backpacks_url()} active={@active_nav == backpacks_nav_item()}>
                 {gettext("Backpacks")}
               </.nav_link>
+              <.nav_link to={~p"/atlas"} active={@active_nav == atlas_nav_item()}>
+                {gettext("World atlas")}
+              </.nav_link>
             <% end %>
           </div>
         </div>
-        <div class="flex items-center gap-3.5">
+        <div class="flex items-center gap-1 md:gap-3.5">
           <button
             type="button"
             data-theme-toggle
@@ -73,7 +76,7 @@ defmodule HamsterTravelWeb.Layouts do
     </.container>
     <div class="sm:hidden">
       <nav class="w-full border-t bg-orange-50 dark:bg-zinc-900 dark:border-zinc-800 fixed bottom-0 z-40">
-        <div class="mx-auto px-6 max-w-md h-16 flex items-center justify-around">
+        <div class="mx-auto px-2 min-[375px]:px-6 max-w-md h-16 flex items-center justify-around">
           <.mobile_nav
             current_user={@current_user}
             mobile_menu={@mobile_menu}
@@ -161,6 +164,14 @@ defmodule HamsterTravelWeb.Layouts do
       active={@active_nav == backpacks_nav_item()}
     >
       <.icon name="hero-briefcase" class="w-6 h-6" />
+    </.mobile_nav_link>
+    <.mobile_nav_link
+      :if={@current_user}
+      label={gettext("Atlas")}
+      to={~p"/atlas"}
+      active={@active_nav == atlas_nav_item()}
+    >
+      <.icon name="hero-globe-alt" class="w-6 h-6" />
     </.mobile_nav_link>
     """
   end

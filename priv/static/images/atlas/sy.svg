@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Palmyra’s desert colonnade</title>
+  <ellipse fill="#fff6d2" cx="49" cy="36" rx="30" ry="30"/>
+  <path fill="#ce9759" d="M-3 111L7 122L29 101L54 108L68 108L92 114L112 116L138 117L160 120L182 109L204 101V240H-3Z"/>
+  <path fill="#967037" d="M-2 144Q31 134 102 133T202 127V240H-2Z"/>
+  <path fill="#f39d55" d="M-2 155Q41 135 103 150T202 176V240H-2Z"/>
+  <path fill="#665033" d="M-2 205Q84 187 114 194T202 160V240H-2Z"/>
+  <g transform="translate(116 132) scale(1.09 1.09)">
+    <rect fill="#fff2d6" x="-62" y="-6" width="124" height="6"/>
+    <rect fill="#e4a038" x="-59" y="-13" width="118" height="7"/>
+    <g transform="translate(-48 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(-29 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(-10 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(9 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(28 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(47 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <rect fill="#fff2d6" x="-61" y="-89" width="122" height="10"/>
+    <path fill="#e4a038" d="M-65 -89l65 -21l65 21Z"/>
+    <path fill="#b8462d" d="M-46 -90l46 -15l46 15Z"/>
+  </g>
+  <g transform="translate(17 121) scale(0.59 0.59)">
+    <rect fill="#fff2d6" x="-62" y="-6" width="124" height="6"/>
+    <rect fill="#e4a038" x="-59" y="-13" width="118" height="7"/>
+    <g transform="translate(-48 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(-29 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(-10 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(9 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(28 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <g transform="translate(47 0)">
+      <rect fill="#fff2d6" x="-6" y="-77" width="12" height="64"/>
+      <rect fill="#f39d55" x="1" y="-77" width="5" height="64"/>
+      <rect fill="#fff8e6" x="-9" y="-81" width="18" height="7"/>
+    </g>
+    <rect fill="#fff2d6" x="-61" y="-89" width="122" height="10"/>
+    <path fill="#e4a038" d="M-65 -89l65 -21l65 21Z"/>
+    <path fill="#b8462d" d="M-46 -90l46 -15l46 15Z"/>
+  </g>
+  <g transform="translate(66 167) scale(0.49 0.49)">
+    <path fill="#372c30" d="M-51 -32Q-50 -54 -36 -53C-17 -53 -25 -78 -10 -74Q-5 -73 2 -63Q8 -58 17 -58Q24 -57 27 -47Q39 -43 34 -76L31 -83L36 -80L41 -83L45 -78L56 -75L54 -68L43 -70Q50 -27 22 -32L22 -14L29 -2L33 1H24L15 -19L13 -31L7 -14L1 -3L5 0H-5L5 -25L5 -31Q-10 -25 -24 -34L-24 -19L-16 -2L-12 0H-20L-31 -26L-38 -19L-41 -3L-36 0H-46L-43 -23L-36 -36L-40 -46L-49 -26Z"/>
+    <path fill="#665033" d="M-25 -53L-8 -57L10 -53L6 -42L-20 -41Z"/>
+    <rect fill="#f39d55" x="-21" y="-49" width="26" height="2"/>
+  </g>
+  <g transform="translate(160 39)">
+    <g transform="translate(0 0)">
+      <path stroke="#665033" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+  <g transform="translate(134 192)">
+    <g transform="translate(0 1) scale(0.85 0.85)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(13 5) scale(0.59 0.59)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(26 5) scale(0.64 0.64)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(39 1) scale(0.72 0.72)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(52 1) scale(0.5 0.5)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(65 5) scale(0.84 0.84)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(78 1) scale(1.12 1.12)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(91 3) scale(0.95 0.95)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(104 2) scale(1.06 1.06)">
+      <path fill="#372c30" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+  </g>
+</svg>

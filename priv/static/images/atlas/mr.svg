@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Chinguetti’s historic tower and dunes</title>
+  <ellipse fill="#fff3ae" cx="55" cy="36" rx="24" ry="24"/>
+  <g opacity="0.49">
+    <g transform="translate(61 52) scale(0.71 0.71)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#da7531" d="M-3 111L1 115L30 118L51 101L69 101L98 123L111 110L139 123L159 119L183 102L204 121V240H-3Z"/>
+  <path fill="#a34432" d="M-2 134Q53 107 120 128T202 117V240H-2Z"/>
+  <path fill="#f39d55" d="M-2 145Q81 163 102 149T202 166V240H-2Z"/>
+  <path fill="#6c2934" d="M-2 195Q62 188 102 202T202 150V240H-2Z"/>
+  <g transform="translate(133 146) scale(1.15 1.15)">
+    <path fill="#e04423" d="M-133 4Q-43 -28 -9 -101Q33 -73 123 0Z"/>
+    <path fill="#6c2934" d="M-133 4Q-43 -28 -9 -101Q-7 -61 19 -50Q6 -4 88 0Z"/>
+  </g>
+  <g transform="translate(65 116) scale(0.64 0.64)">
+    <rect fill="#fff2d6" x="-22" y="-76" width="44" height="76"/>
+    <rect fill="#6c2934" x="10.12" y="-76" width="11.88" height="76"/>
+    <rect fill="#fff2d6" x="-22" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-12" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-2" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="8" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="18" y="-84" width="6" height="9"/>
+    <rect fill="#341c2c" x="-15" y="-58" width="4" height="12"/>
+    <rect fill="#341c2c" x="-5" y="-58" width="4" height="12"/>
+    <rect fill="#341c2c" x="5" y="-58" width="4" height="12"/>
+    <rect fill="#341c2c" x="-15" y="-39" width="4" height="12"/>
+    <rect fill="#341c2c" x="-5" y="-39" width="4" height="12"/>
+    <rect fill="#341c2c" x="5" y="-39" width="4" height="12"/>
+    <path fill="#341c2c" d="M-8 0v-17a7 7 0 0 1 14 0V0Z"/>
+  </g>
+  <g transform="translate(75 137) scale(0.51 0.51)">
+    <g transform="translate(-71 9) scale(0.5 0.5)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+    <g transform="translate(-47 -12) scale(0.37 0.37)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+    <g transform="translate(-23 -8) scale(0.36 0.36)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+    <g transform="translate(1 -2) scale(0.39 0.39)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+    <g transform="translate(25 3) scale(0.38 0.38)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+    <g transform="translate(49 9) scale(0.43 0.43)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+    <g transform="translate(73 1) scale(0.4 0.4)">
+      <rect fill="#fff2d6" x="-34.5" y="-39" width="69" height="39"/>
+      <rect fill="#6c2934" x="15.87" y="-39" width="18.63" height="39"/>
+      <path fill="#e04423" d="M-41 -39l41 -27l41 27Z"/>
+      <rect fill="#341c2c" x="-4" y="-27" width="10" height="27"/>
+      <rect fill="#6c2934" x="-28" y="-29" width="10" height="14"/>
+      <rect fill="#6c2934" x="11" y="-29" width="10" height="14"/>
+      <ellipse fill="#fff2d6" cx="0" cy="-49" rx="4" ry="4"/>
+    </g>
+  </g>
+  <g transform="translate(122 171) scale(0.67 0.67)">
+    <path fill="#341c2c" d="M-51 -32Q-50 -54 -36 -53C-17 -53 -25 -78 -10 -74Q-5 -73 2 -63Q8 -58 17 -58Q24 -57 27 -47Q39 -43 34 -76L31 -83L36 -80L41 -83L45 -78L56 -75L54 -68L43 -70Q50 -27 22 -32L22 -14L29 -2L33 1H24L15 -19L13 -31L7 -14L1 -3L5 0H-5L5 -25L5 -31Q-10 -25 -24 -34L-24 -19L-16 -2L-12 0H-20L-31 -26L-38 -19L-41 -3L-36 0H-46L-43 -23L-36 -36L-40 -46L-49 -26Z"/>
+    <path fill="#6c2934" d="M-25 -53L-8 -57L10 -53L6 -42L-20 -41Z"/>
+    <rect fill="#f39d55" x="-21" y="-49" width="26" height="2"/>
+  </g>
+</svg>

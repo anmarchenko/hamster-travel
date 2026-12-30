@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>A red train over an Alpine viaduct</title>
+  <ellipse fill="#fff5d4" cx="141" cy="31" rx="25" ry="25"/>
+  <g opacity="0.49">
+    <g transform="translate(205 33) scale(0.51 0.51)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(169 58) scale(0.66 0.66)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(125 63) scale(0.58 0.58)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#6c9dbc" d="M-3 83L4 100L25 56L53 81L68 75L97 98L113 61L140 74L158 106L181 70L207 79V240H-3Z"/>
+  <g transform="translate(92 22)">
+    <path fill="#6c9dbc" d="M-120 102L-31 34L-24 32L-9 12L0 0L17 23L24 25L120 110V220H-120Z"/>
+    <path fill="#3e7294" d="M0 0L17 23L24 25L120 110H-28L-4 64L-18 71L5 35L-5 41L12 27Z"/>
+    <path fill="#fff8e6" d="M-39 40L-31 34L-24 32L-9 12L0 0L17 23L24 25L40 39L22 32L28 42L7 22L5 35L-5 24L-21 48L-18 32Z"/>
+  </g>
+  <path fill="#284468" d="M-3 120L9 113L24 114L54 111L73 113L94 99L114 139L135 131L161 143L178 117L205 123V240H-3Z"/>
+  <path fill="#175849" d="M-2 139Q88 115 110 138T202 139V240H-2Z"/>
+  <path fill="#579452" d="M-2 155Q54 182 115 153T202 155V240H-2Z"/>
+  <g transform="translate(99 179) scale(0.91 0.91)">
+    <g transform="translate(0 0) scale(1.15 1.15)">
+      <rect fill="#284468" x="-163" y="-38" width="326" height="6.2"/>
+      <g transform="translate(-138 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+      <g transform="translate(-92 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+      <g transform="translate(-46 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+      <g transform="translate(0 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+      <g transform="translate(46 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+      <g transform="translate(92 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+      <g transform="translate(138 0)">
+        <path fill="#122a46" d="M-24 0V-32H24V0H20A20 25 0 0 0 -20 0Z"/>
+      </g>
+    </g>
+    <g transform="translate(-9 -42) scale(0.81 0.81)">
+      <rect fill="#c83e36" x="-98" y="-36" width="195" height="32"/>
+      <rect fill="#122a46" x="-99" y="-39" width="195" height="4"/>
+      <rect fill="#fff2d6" x="-93" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-80" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-67" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-54" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-41" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-28" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-15" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="-2" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="11" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="24" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="37" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="50" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="63" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="76" y="-31" width="9" height="15"/>
+      <rect fill="#fff2d6" x="89" y="-31" width="9" height="15"/>
+      <rect fill="#122a46" x="-97" y="-7" width="195" height="4"/>
+      <ellipse fill="#122a46" cx="-91" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="-69" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="-47" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="-25" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="-3" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="19" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="41" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="63" cy="-3" rx="4" ry="4"/>
+      <ellipse fill="#122a46" cx="85" cy="-3" rx="4" ry="4"/>
+    </g>
+  </g>
+  <g transform="translate(16 199) scale(1.18 1.18)">
+    <rect fill="#122a46" x="-2" y="-67" width="4" height="67"/>
+    <path fill="#175849" d="M0 -100L-17 -57H-11L-21 -31H-14L-25 -9H25L14 -31H21L11 -57H17Z"/>
+    <path fill="#fff8e6" d="M0 -100L-13 -67L-1 -73L10 -74ZM-9 -60L-18 -38L-8 -46L9 -44ZM-11 -30L-22 -15L6 -25Z"/>
+  </g>
+  <g transform="translate(194 201) scale(0.95 0.95)">
+    <rect fill="#122a46" x="-2" y="-67" width="4" height="67"/>
+    <path fill="#175849" d="M0 -100L-17 -57H-11L-21 -31H-14L-25 -9H25L14 -31H21L11 -57H17Z"/>
+    <path fill="#fff8e6" d="M0 -100L-13 -67L-1 -73L10 -74ZM-9 -60L-18 -38L-8 -46L9 -44ZM-11 -30L-22 -15L6 -25Z"/>
+  </g>
+  <g transform="translate(209 211) scale(-0.81 0.81)">
+    <path fill="#122a46" d="M-5 75V-48Q40 -47 71 -16T160 13L235 64Z"/>
+  </g>
+</svg>

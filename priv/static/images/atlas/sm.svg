@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>San Marino’s towers on Monte Titano</title>
+  <ellipse fill="#fff0b6" cx="52" cy="48" rx="38" ry="38"/>
+  <g opacity="0.49">
+    <g transform="translate(114 45) scale(0.71 0.71)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(46 32) scale(0.86 0.86)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#ee9445" d="M-2 90Q51 93 118 102T202 108V240H-2Z"/>
+  <path fill="#bb5638" d="M-2 118Q53 110 120 126T202 99V240H-2Z"/>
+  <path fill="#7c3540" d="M-2 133Q32 129 114 126T202 159V240H-2Z"/>
+  <path fill="#f7ba43" d="M-2 162Q48 189 119 170T202 139V240H-2Z"/>
+  <g transform="translate(204 182) scale(-1.21 1.21)">
+    <path fill="#7c3540" d="M-5 0V-97L39 -87L46 -60L97 -53L103 -17L151 -9L160 0Z"/>
+    <path fill="#579452" d="M-5 -104L47 -90L70 -60L109 -55L110 -47L58 -51L39 -81L-5 -87Z"/>
+    <path fill="#bb5638" d="M19 -84L36 -79L41 -33L31 -49L28 -20ZM66 -49L94 -45L95 -8L82 -23L73 -10Z"/>
+  </g>
+  <g transform="translate(137 112) scale(0.82 0.82)">
+    <rect fill="#fff2d6" x="-22" y="-76" width="44" height="76"/>
+    <rect fill="#7c3540" x="10.12" y="-76" width="11.88" height="76"/>
+    <rect fill="#fff2d6" x="-22" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-12" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-2" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="8" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="18" y="-84" width="6" height="9"/>
+    <rect fill="#382938" x="-15" y="-58" width="4" height="12"/>
+    <rect fill="#382938" x="-5" y="-58" width="4" height="12"/>
+    <rect fill="#382938" x="5" y="-58" width="4" height="12"/>
+    <rect fill="#382938" x="-15" y="-39" width="4" height="12"/>
+    <rect fill="#382938" x="-5" y="-39" width="4" height="12"/>
+    <rect fill="#382938" x="5" y="-39" width="4" height="12"/>
+    <path fill="#382938" d="M-8 0v-17a7 7 0 0 1 14 0V0Z"/>
+  </g>
+  <g transform="translate(180 87) scale(0.6 0.6)">
+    <rect fill="#fff2d6" x="-22" y="-76" width="44" height="76"/>
+    <rect fill="#7c3540" x="10.12" y="-76" width="11.88" height="76"/>
+    <rect fill="#fff2d6" x="-22" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-12" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="-2" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="8" y="-84" width="6" height="9"/>
+    <rect fill="#fff2d6" x="18" y="-84" width="6" height="9"/>
+    <rect fill="#382938" x="-15" y="-58" width="4" height="12"/>
+    <rect fill="#382938" x="-5" y="-58" width="4" height="12"/>
+    <rect fill="#382938" x="5" y="-58" width="4" height="12"/>
+    <rect fill="#382938" x="-15" y="-39" width="4" height="12"/>
+    <rect fill="#382938" x="-5" y="-39" width="4" height="12"/>
+    <rect fill="#382938" x="5" y="-39" width="4" height="12"/>
+    <path fill="#382938" d="M-8 0v-17a7 7 0 0 1 14 0V0Z"/>
+  </g>
+  <g transform="translate(72 147) scale(0.4 0.4)">
+    <rect fill="#f7ba43" x="-54" y="-43" width="108" height="43"/>
+    <rect fill="#7c3540" x="24.84" y="-43" width="29.16" height="43"/>
+    <rect fill="#fff2d6" x="-54" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="-44" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="-34" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="-24" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="-14" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="-4" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="6" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="16" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="26" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="36" y="-49" width="7" height="8"/>
+    <rect fill="#fff2d6" x="46" y="-49" width="7" height="8"/>
+    <g transform="translate(-47 0) scale(0.79 0.79)">
+      <rect fill="#fff2d6" x="-22" y="-76" width="44" height="76"/>
+      <rect fill="#7c3540" x="10.12" y="-76" width="11.88" height="76"/>
+      <rect fill="#fff2d6" x="-22" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="-12" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="-2" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="8" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="18" y="-84" width="6" height="9"/>
+      <rect fill="#382938" x="-15" y="-58" width="4" height="12"/>
+      <rect fill="#382938" x="-5" y="-58" width="4" height="12"/>
+      <rect fill="#382938" x="5" y="-58" width="4" height="12"/>
+      <rect fill="#382938" x="-15" y="-39" width="4" height="12"/>
+      <rect fill="#382938" x="-5" y="-39" width="4" height="12"/>
+      <rect fill="#382938" x="5" y="-39" width="4" height="12"/>
+      <path fill="#382938" d="M-8 0v-17a7 7 0 0 1 14 0V0Z"/>
+    </g>
+    <g transform="translate(46 0) scale(0.85 0.85)">
+      <rect fill="#fff2d6" x="-22" y="-76" width="44" height="76"/>
+      <rect fill="#7c3540" x="10.12" y="-76" width="11.88" height="76"/>
+      <rect fill="#fff2d6" x="-22" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="-12" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="-2" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="8" y="-84" width="6" height="9"/>
+      <rect fill="#fff2d6" x="18" y="-84" width="6" height="9"/>
+      <rect fill="#382938" x="-15" y="-58" width="4" height="12"/>
+      <rect fill="#382938" x="-5" y="-58" width="4" height="12"/>
+      <rect fill="#382938" x="5" y="-58" width="4" height="12"/>
+      <rect fill="#382938" x="-15" y="-39" width="4" height="12"/>
+      <rect fill="#382938" x="-5" y="-39" width="4" height="12"/>
+      <rect fill="#382938" x="5" y="-39" width="4" height="12"/>
+      <path fill="#382938" d="M-8 0v-17a7 7 0 0 1 14 0V0Z"/>
+    </g>
+    <path fill="#7c3540" d="M-12 0v-20a12 12 0 0 1 24 0V0Z"/>
+  </g>
+  <g transform="translate(84 38) scale(0.75 0.75)">
+    <g transform="translate(0 0)">
+      <path stroke="#7c3540" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+  <g transform="translate(29 181) scale(0.87 0.87)">
+    <rect fill="#382938" x="-2" y="-44" width="4" height="44"/>
+    <path fill="#175849" d="M0 -100Q-26 -4 0 -7Q22 -7 0 -100"/>
+    <path fill="#382938" d="M0 -100Q22 -7 0 -7Z"/>
+  </g>
+</svg>

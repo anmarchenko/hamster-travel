@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>The coral rings of the Marshall Islands</title>
+  <ellipse fill="#fff0bf" cx="44" cy="32" rx="19" ry="19"/>
+  <g opacity="0.49">
+    <g transform="translate(-7 85) scale(0.61 0.61)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <rect fill="#1c749d" x="-2" y="72" width="204" height="133"/>
+  <g opacity="0.65">
+    <rect fill="#80c7dc" x="11" y="150" width="29" height="1"/>
+    <rect fill="#80c7dc" x="185" y="137" width="12" height="1"/>
+    <rect fill="#80c7dc" x="132" y="77" width="6" height="1"/>
+    <rect fill="#80c7dc" x="95" y="122" width="24" height="2"/>
+    <rect fill="#80c7dc" x="-1" y="152" width="11" height="2"/>
+    <rect fill="#80c7dc" x="77" y="83" width="10" height="2"/>
+    <rect fill="#80c7dc" x="25" y="110" width="9" height="1"/>
+    <rect fill="#80c7dc" x="116" y="192" width="9" height="1"/>
+    <rect fill="#80c7dc" x="83" y="179" width="8" height="1"/>
+    <rect fill="#80c7dc" x="132" y="159" width="29" height="2"/>
+    <rect fill="#80c7dc" x="180" y="193" width="9" height="2"/>
+    <rect fill="#80c7dc" x="162" y="165" width="7" height="2"/>
+    <rect fill="#80c7dc" x="44" y="77" width="8" height="1"/>
+    <rect fill="#80c7dc" x="48" y="114" width="17" height="1"/>
+    <rect fill="#80c7dc" x="30" y="132" width="27" height="1"/>
+    <rect fill="#80c7dc" x="45" y="156" width="14" height="1"/>
+    <rect fill="#80c7dc" x="117" y="138" width="23" height="1"/>
+    <rect fill="#80c7dc" x="134" y="138" width="11" height="1"/>
+    <rect fill="#80c7dc" x="31" y="77" width="15" height="2"/>
+    <rect fill="#80c7dc" x="44" y="195" width="5" height="1"/>
+    <rect fill="#80c7dc" x="92" y="166" width="23" height="2"/>
+    <rect fill="#80c7dc" x="6" y="165" width="10" height="2"/>
+    <rect fill="#80c7dc" x="147" y="193" width="28" height="2"/>
+  </g>
+  <g opacity="0.7">
+    <rect fill="#efac49" x="35" y="72" width="14" height="0.7"/>
+    <rect fill="#fff0bf" x="34.3" y="75" width="19" height="0.82"/>
+    <rect fill="#fff0bf" x="36.6" y="78" width="15" height="0.94"/>
+    <rect fill="#efac49" x="33.9" y="81" width="11" height="1.06"/>
+    <rect fill="#fff0bf" x="41.2" y="84" width="21" height="1.18"/>
+    <rect fill="#fff0bf" x="45.5" y="87" width="25" height="1.3"/>
+    <rect fill="#efac49" x="44.8" y="90" width="15" height="1.42"/>
+    <rect fill="#fff0bf" x="44.1" y="93" width="16" height="1.54"/>
+    <rect fill="#fff0bf" x="32.4" y="96" width="27" height="1.66"/>
+    <rect fill="#efac49" x="36.7" y="99" width="21" height="1.78"/>
+  </g>
+  <g transform="translate(56 95) scale(0.68 0.68)">
+    <ellipse fill="#80c7dc" cx="0" cy="0" rx="101" ry="39"/>
+    <ellipse fill="#fff2d6" cx="0" cy="0" rx="92" ry="34"/>
+    <ellipse fill="#175849" cx="0" cy="1" rx="90" ry="32"/>
+    <ellipse fill="#80c7dc" cx="6" cy="6" rx="81" ry="27"/>
+    <ellipse fill="#1c749d" cx="11" cy="8" rx="66" ry="21"/>
+    <path fill="#80c7dc" d="M-27 21L-83 43H-42L-12 22Z"/>
+  </g>
+  <g transform="translate(144 148) scale(0.84 0.84)">
+    <ellipse fill="#80c7dc" cx="0" cy="0" rx="101" ry="39"/>
+    <ellipse fill="#fff2d6" cx="0" cy="0" rx="92" ry="34"/>
+    <ellipse fill="#175849" cx="0" cy="1" rx="90" ry="32"/>
+    <ellipse fill="#80c7dc" cx="6" cy="6" rx="81" ry="27"/>
+    <ellipse fill="#1c749d" cx="11" cy="8" rx="66" ry="21"/>
+    <path fill="#80c7dc" d="M-27 21L-83 43H-42L-12 22Z"/>
+  </g>
+  <g transform="translate(95 142) scale(0.44 0.44)">
+    <path fill="#133245" d="M-31 -11H33L21 0H-21Z"/>
+    <rect fill="#133245" x="-3" y="-85" width="2" height="76"/>
+    <path fill="#fff8e6" d="M-6 -78L-6 -17H-31Z"/>
+    <path fill="#ce4938" d="M2 -71Q32 -46 30 -17H2Z"/>
+    <path fill="#fff0bf" d="M-3 -85L-19 -79L-3 -77"/>
+  </g>
+  <g transform="translate(136 35) scale(0.79 0.79)">
+    <g transform="translate(0 0)">
+      <path stroke="#245273" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+</svg>

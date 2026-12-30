@@ -26,6 +26,43 @@ defmodule HamsterTravel.PlanningTest do
   describe "trips" do
     alias HamsterTravel.Planning.{BudgetCategory, Trip}
 
+    test "destination_country_codes/3 includes only personal drafts and plans in the window", %{
+      user: user,
+      friend: friend,
+      city: city
+    } do
+      first = ~D[2026-03-01]
+      last = ~D[2026-05-30]
+
+      for {owner, status, date} <- [
+            {friend, Trip.draft(), first},
+            {friend, Trip.planned(), first},
+            {user, Trip.finished(), first},
+            {user, Trip.planned(), Date.add(first, -1)},
+            {user, Trip.planned(), Date.add(last, 1)}
+          ] do
+        trip =
+          trip_fixture(owner, %{status: status, start_date: date, end_date: Date.add(date, 1)})
+
+        {:ok, _} =
+          Planning.create_destination(trip, %{city_id: city.id, start_day: 0, end_day: 1})
+      end
+
+      assert Planning.destination_country_codes(user, first, last) == []
+
+      shared = trip_fixture(friend, %{start_date: last, end_date: Date.add(last, 1)})
+      {:ok, _} = Planning.add_trip_participant(shared, friend, user.id)
+
+      {:ok, _} =
+        Planning.create_destination(shared, %{city_id: city.id, start_day: 0, end_day: 1})
+
+      assert Planning.destination_country_codes(user, first, last) == ["DE"]
+
+      draft = trip_fixture(user, %{status: Trip.draft()})
+      {:ok, _} = Planning.create_destination(draft, %{city_id: city.id, start_day: 0, end_day: 1})
+      assert Planning.destination_country_codes(user, first, last) == ["DE"]
+    end
+
     test "list_plans/1 returns all planned and finished trips including ones from friends", %{
       user: user,
       friend: friend

@@ -32,6 +32,7 @@ defmodule HamsterTravelWeb.CoreComponents do
   def plans_nav_item, do: :plans
   def drafts_nav_item, do: :drafts
   def backpacks_nav_item, do: :backpacks
+  def atlas_nav_item, do: :atlas
   def home_nav_item, do: :home
 
   def trip_url(slug, action \\ :show, return_to \\ nil)
@@ -588,8 +589,9 @@ defmodule HamsterTravelWeb.CoreComponents do
   end
 
   attr(:country, :string, required: true)
-  attr(:size, :integer, required: true, values: [20, 40, 60])
+  attr(:size, :integer, required: true, values: [20, 40, 60, 160])
   attr(:class, :string, default: "")
+  attr(:alt, :string, default: nil)
 
   def flag(assigns) do
     assigns =
@@ -600,7 +602,7 @@ defmodule HamsterTravelWeb.CoreComponents do
     <img
       src={"https://flagcdn.com/#{@country}.svg"}
       width={@size}
-      alt={"Country flag #{@country}"}
+      alt={@alt || "Country flag #{@country}"}
       class={"rounded-xs shadow-md hover:shadow-lg transition-shadow duration-300 #{@class}"}
     />
     """

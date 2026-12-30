@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Tiger’s Nest above the Paro valley</title>
+  <ellipse fill="#ffe49b" cx="54" cy="47" rx="26" ry="26"/>
+  <g opacity="0.49">
+    <g transform="translate(201 76) scale(0.56 0.56)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(101 47) scale(0.86 0.86)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(97 81) scale(0.37 0.37)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#df7148" d="M-3 86L8 98L28 73L54 56L73 92L94 116L112 63L136 60L164 118L184 94L201 82V240H-3Z"/>
+  <path fill="#b2483d" d="M-3 114L5 98L31 106L51 113L70 126L95 103L112 121L139 98L155 97L180 107L206 132V240H-3Z"/>
+  <path fill="#792d3c" d="M-2 129Q61 116 119 131T202 129V240H-2Z"/>
+  <path fill="#579452" d="M-2 149Q88 119 101 161T202 149V240H-2Z"/>
+  <g transform="translate(202 166) scale(-1.43 1.43)">
+    <path fill="#792d3c" d="M-5 0V-97L39 -87L46 -60L97 -53L103 -17L151 -9L160 0Z"/>
+    <path fill="#579452" d="M-5 -104L47 -90L70 -60L109 -55L110 -47L58 -51L39 -81L-5 -87Z"/>
+    <path fill="#b2483d" d="M19 -84L36 -79L41 -33L31 -49L28 -20ZM66 -49L94 -45L95 -8L82 -23L73 -10Z"/>
+  </g>
+  <g transform="translate(132 89) scale(0.71 0.71)">
+    <rect fill="#fff2d6" x="-67" y="-49" width="134" height="49"/>
+    <rect fill="#792d3c" x="30.82" y="-49" width="36.18" height="49"/>
+    <rect fill="#d14730" x="-63" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="-52" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="-41" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="-30" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="-19" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="-8" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="3" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="14" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="25" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="36" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="47" y="-49" width="7" height="10"/>
+    <rect fill="#d14730" x="58" y="-49" width="7" height="10"/>
+    <rect fill="#3c2334" x="-60" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="-48" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="-36" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="-24" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="-12" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="0" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="12" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="24" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="36" y="-30" width="4" height="8"/>
+    <rect fill="#3c2334" x="48" y="-30" width="4" height="8"/>
+    <g transform="translate(-38 -41) scale(0.53 0.53)">
+      <rect fill="#d14730" x="-49" y="-49" width="98" height="49"/>
+      <rect fill="#792d3c" x="22.54" y="-49" width="26.46" height="49"/>
+      <rect fill="#3c2334" x="-42" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-29" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-16" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-3" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="10" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="23" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="36" y="-37" width="8" height="37"/>
+      <path fill="#f5ab48" d="M-66 -53q39.6 1 66 -24q26.4 25 66 24l-8 6H-58Z"/>
+      <path fill="#d14730" d="M-65 -57q39 1 65 -24q26 25 65 24l-8 6H-57Z"/>
+      <path fill="#3c2334" d="M-48 -74q28.8 1 48 -24q19.2 25 48 24l-8 6H-40Z"/>
+      <path stroke="#f5ab48" stroke-width="3" fill="none" d="M0 -119V-95"/>
+    </g>
+    <g transform="translate(19 -41) scale(0.68 0.68)">
+      <rect fill="#d14730" x="-49" y="-49" width="98" height="49"/>
+      <rect fill="#792d3c" x="22.54" y="-49" width="26.46" height="49"/>
+      <rect fill="#3c2334" x="-42" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-29" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-16" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-3" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="10" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="23" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="36" y="-37" width="8" height="37"/>
+      <path fill="#f5ab48" d="M-66 -53q39.6 1 66 -24q26.4 25 66 24l-8 6H-58Z"/>
+      <path fill="#d14730" d="M-65 -57q39 1 65 -24q26 25 65 24l-8 6H-57Z"/>
+      <path fill="#3c2334" d="M-48 -74q28.8 1 48 -24q19.2 25 48 24l-8 6H-40Z"/>
+      <path stroke="#f5ab48" stroke-width="3" fill="none" d="M0 -119V-95"/>
+    </g>
+    <g transform="translate(58 -39) scale(0.42 0.42)">
+      <rect fill="#d14730" x="-49" y="-49" width="98" height="49"/>
+      <rect fill="#792d3c" x="22.54" y="-49" width="26.46" height="49"/>
+      <rect fill="#3c2334" x="-42" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-29" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-16" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="-3" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="10" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="23" y="-37" width="8" height="37"/>
+      <rect fill="#3c2334" x="36" y="-37" width="8" height="37"/>
+      <path fill="#f5ab48" d="M-66 -53q39.6 1 66 -24q26.4 25 66 24l-8 6H-58Z"/>
+      <path fill="#d14730" d="M-65 -57q39 1 65 -24q26 25 65 24l-8 6H-57Z"/>
+      <path fill="#3c2334" d="M-48 -74q28.8 1 48 -24q19.2 25 48 24l-8 6H-40Z"/>
+      <path stroke="#f5ab48" stroke-width="3" fill="none" d="M0 -119V-95"/>
+    </g>
+  </g>
+  <g transform="translate(24 189) scale(1.26 1.26)">
+    <path fill="#3c2334" d="M-2 0V-12H-24L-9 -44H-18L-6 -69H-11L0 -100L11 -69H6L18 -44H9L24 -12H2V0Z"/>
+  </g>
+  <g transform="translate(41 194) scale(0.86 0.86)">
+    <path fill="#3c2334" d="M-2 0V-12H-24L-9 -44H-18L-6 -69H-11L0 -100L11 -69H6L18 -44H9L24 -12H2V0Z"/>
+  </g>
+  <g transform="translate(48 143) scale(0.93 0.93)">
+    <path stroke="#3c2334" stroke-width="1.8" fill="none" d="M-62 -14Q8 14 112 -29"/>
+    <g transform="translate(-58 -13) rotate(-15)">
+      <rect fill="#f5ab48" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(-46 -10.57) rotate(-13)">
+      <rect fill="#d14730" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(-34 -8.68) rotate(-11)">
+      <rect fill="#579452" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(-22 -7.33) rotate(-9)">
+      <rect fill="#fff8e6" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(-10 -6.52) rotate(-7)">
+      <rect fill="#38747b" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(2 -6.25) rotate(-5)">
+      <rect fill="#f5ab48" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(14 -6.52) rotate(-3)">
+      <rect fill="#d14730" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(26 -7.33) rotate(-1)">
+      <rect fill="#579452" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(38 -8.68) rotate(1)">
+      <rect fill="#fff8e6" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(50 -10.57) rotate(3)">
+      <rect fill="#38747b" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(62 -13) rotate(5)">
+      <rect fill="#f5ab48" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(74 -15.97) rotate(7)">
+      <rect fill="#d14730" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(86 -19.48) rotate(9)">
+      <rect fill="#579452" x="0" y="0" width="9" height="13"/>
+    </g>
+    <g transform="translate(98 -23.53) rotate(11)">
+      <rect fill="#fff8e6" x="0" y="0" width="9" height="13"/>
+    </g>
+  </g>
+</svg>

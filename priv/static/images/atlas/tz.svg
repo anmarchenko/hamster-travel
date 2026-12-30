@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Giraffes below Kilimanjaro</title>
+  <ellipse fill="#fff2bf" cx="137" cy="47" rx="33" ry="33"/>
+  <g opacity="0.49">
+    <g transform="translate(75 54) scale(0.92 0.92)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#cc7e73" d="M-3 83L4 77L27 65L54 95L75 80L95 93L116 111L135 111L156 81L186 63L202 74V240H-3Z"/>
+  <g transform="translate(98 13)">
+    <path fill="#cc7e73" d="M-120 102L-31 34L-24 32L-9 12L0 0L17 23L24 25L120 110V220H-120Z"/>
+    <path fill="#885063" d="M0 0L17 23L24 25L120 110H-28L-4 64L-18 71L5 35L-5 41L12 27Z"/>
+    <path fill="#fff8e6" d="M-39 40L-31 34L-24 32L-9 12L0 0L17 23L24 25L40 39L22 32L28 42L7 22L5 35L-5 24L-21 48L-18 32Z"/>
+  </g>
+  <path fill="#563657" d="M-3 120L3 102L27 100L49 134L74 137L95 115L112 136L139 110L161 109L186 142L204 134V240H-3Z"/>
+  <path fill="#175849" d="M-2 139Q56 139 104 146T202 139V240H-2Z"/>
+  <path fill="#579452" d="M-2 155Q56 158 108 157T202 155V240H-2Z"/>
+  <g transform="translate(73 162) scale(1.13 1.13)">
+    <ellipse fill="#2e2644" cx="0" cy="-49" rx="21" ry="11"/>
+    <path fill="#2e2644" d="M7 -51L16 -102L14 -112L21 -107L25 -116L25 -106L37 -99L36 -94H23L19 -46Z"/>
+    <rect fill="#2e2644" x="13" y="-47" width="3" height="47"/>
+    <rect fill="#2e2644" x="-16" y="-47" width="3" height="47"/>
+    <rect fill="#2e2644" x="-11" y="-47" width="3" height="47"/>
+    <rect fill="#2e2644" x="6" y="-47" width="3" height="47"/>
+    <path stroke="#2e2644" stroke-width="2" fill="none" d="M-16 -54Q-27 -53 -26 -33"/>
+    <ellipse fill="#563657" cx="0" cy="-47" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="-7" cy="-47" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="-12" cy="-47" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="-10" cy="-46" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="9" cy="-52" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="-5" cy="-49" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="-11" cy="-50" rx="3" ry="3"/>
+  </g>
+  <g transform="translate(122 167) scale(0.75 0.75)">
+    <ellipse fill="#2e2644" cx="0" cy="-49" rx="21" ry="11"/>
+    <path fill="#2e2644" d="M7 -51L16 -102L14 -112L21 -107L25 -116L25 -106L37 -99L36 -94H23L19 -46Z"/>
+    <rect fill="#2e2644" x="13" y="-47" width="3" height="47"/>
+    <rect fill="#2e2644" x="-16" y="-47" width="3" height="47"/>
+    <rect fill="#2e2644" x="-11" y="-47" width="3" height="47"/>
+    <rect fill="#2e2644" x="6" y="-47" width="3" height="47"/>
+    <path stroke="#2e2644" stroke-width="2" fill="none" d="M-16 -54Q-27 -53 -26 -33"/>
+    <ellipse fill="#563657" cx="12" cy="-48" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="-12" cy="-51" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="5" cy="-51" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="4" cy="-52" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="5" cy="-52" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="0" cy="-50" rx="3" ry="3"/>
+    <ellipse fill="#563657" cx="1" cy="-48" rx="3" ry="3"/>
+  </g>
+  <g transform="translate(178 161) scale(0.72 0.72)">
+    <path fill="#2e2644" d="M-5 1L0 -45L-36 -76L-5 -58L-12 -80L7 -57L37 -86L26 -65L53 -78L9 -46L4 1Z"/>
+    <ellipse fill="#2e2644" cx="-54" cy="-76" rx="16" ry="9"/>
+    <ellipse fill="#2e2644" cx="-47" cy="-80" rx="13" ry="10"/>
+    <ellipse fill="#2e2644" cx="-40" cy="-74" rx="13" ry="10"/>
+    <ellipse fill="#2e2644" cx="-33" cy="-78" rx="19" ry="6"/>
+    <ellipse fill="#2e2644" cx="-26" cy="-80" rx="21" ry="13"/>
+    <ellipse fill="#2e2644" cx="-19" cy="-81" rx="18" ry="13"/>
+    <ellipse fill="#2e2644" cx="-12" cy="-78" rx="22" ry="8"/>
+    <ellipse fill="#2e2644" cx="-5" cy="-79" rx="18" ry="11"/>
+    <ellipse fill="#2e2644" cx="2" cy="-86" rx="18" ry="10"/>
+    <ellipse fill="#2e2644" cx="9" cy="-84" rx="14" ry="14"/>
+    <ellipse fill="#2e2644" cx="16" cy="-78" rx="21" ry="12"/>
+    <ellipse fill="#2e2644" cx="23" cy="-76" rx="10" ry="7"/>
+    <ellipse fill="#2e2644" cx="30" cy="-81" rx="17" ry="7"/>
+    <ellipse fill="#2e2644" cx="37" cy="-74" rx="22" ry="12"/>
+    <ellipse fill="#2e2644" cx="44" cy="-77" rx="19" ry="8"/>
+    <ellipse fill="#2e2644" cx="51" cy="-77" rx="22" ry="8"/>
+    <ellipse fill="#2e2644" cx="58" cy="-80" rx="18" ry="7"/>
+  </g>
+  <g transform="translate(4 206) scale(1.46 1.46)">
+    <g transform="translate(0 0) rotate(7) scale(0.48 0.48)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(4 0) rotate(20) scale(0.69 0.69)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(8 0) rotate(33) scale(0.93 0.93)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(12 0) rotate(1) scale(0.84 0.84)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(16 0) rotate(13) scale(0.43 0.43)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(20 0) rotate(30) scale(0.61 0.61)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(24 0) rotate(1) scale(0.76 0.76)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(28 0) rotate(31) scale(0.65 0.65)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(32 0) rotate(21) scale(0.96 0.96)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(36 0) rotate(13) scale(0.69 0.69)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(40 0) rotate(25) scale(0.48 0.48)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(44 0) rotate(-7) scale(0.79 0.79)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(48 0) rotate(37) scale(0.71 0.71)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(52 0) rotate(-3) scale(0.84 0.84)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(56 0) rotate(33) scale(0.6 0.6)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(60 0) rotate(8) scale(0.72 0.72)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(64 0) rotate(-1) scale(0.6 0.6)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(68 0) rotate(-9) scale(0.45 0.45)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(72 0) rotate(29) scale(0.69 0.69)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(76 0) rotate(-1) scale(0.44 0.44)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(80 0) rotate(31) scale(0.51 0.51)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(84 0) rotate(32) scale(0.48 0.48)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(88 0) rotate(14) scale(0.76 0.76)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(92 0) rotate(-2) scale(0.77 0.77)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+    <g transform="translate(96 0) rotate(23) scale(0.94 0.94)">
+      <path fill="#2e2644" d="M-6 2Q-8 -31 -22 -42Q0 -32 5 2Z"/>
+    </g>
+  </g>
+</svg>

@@ -55,6 +55,9 @@ defmodule HamsterTravelWeb.Router do
       live "/backpacks/:backpack_slug", Packing.ShowBackpack
       live "/backpacks/:backpack_slug/edit", Packing.EditBackpack
 
+      live "/atlas", AtlasLive, :index
+      live "/atlas/:iso", AtlasLive, :show
+
       live "/profile", Accounts.Profile, :index
       live "/profiles/:user_id", Accounts.Profile, :show
       live "/users/settings", UserSettingsLive, :edit

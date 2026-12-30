@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Raouché sea arch off Beirut</title>
+  <ellipse fill="#fffad7" cx="61" cy="46" rx="33" ry="33"/>
+  <g opacity="0.49">
+    <g transform="translate(80 52) scale(0.74 0.74)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(149 63) scale(0.54 0.54)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(198 26) scale(0.45 0.45)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <rect fill="#3c9b9b" x="-2" y="122" width="204" height="83"/>
+  <g opacity="0.65">
+    <rect fill="#addebe" x="-1" y="137" width="14" height="1"/>
+    <rect fill="#addebe" x="9" y="129" width="24" height="2"/>
+    <rect fill="#addebe" x="180" y="139" width="12" height="2"/>
+    <rect fill="#addebe" x="87" y="154" width="8" height="2"/>
+    <rect fill="#addebe" x="149" y="185" width="13" height="1"/>
+    <rect fill="#addebe" x="91" y="145" width="4" height="1"/>
+    <rect fill="#addebe" x="62" y="147" width="25" height="1"/>
+    <rect fill="#addebe" x="32" y="162" width="14" height="1"/>
+    <rect fill="#addebe" x="98" y="173" width="10" height="2"/>
+    <rect fill="#addebe" x="67" y="188" width="5" height="1"/>
+    <rect fill="#addebe" x="30" y="126" width="6" height="2"/>
+    <rect fill="#addebe" x="-7" y="182" width="6" height="1"/>
+    <rect fill="#addebe" x="172" y="155" width="4" height="2"/>
+    <rect fill="#addebe" x="127" y="181" width="10" height="1"/>
+    <rect fill="#addebe" x="59" y="150" width="16" height="1"/>
+    <rect fill="#addebe" x="120" y="156" width="8" height="2"/>
+    <rect fill="#addebe" x="136" y="167" width="13" height="1"/>
+    <rect fill="#addebe" x="169" y="189" width="9" height="1"/>
+    <rect fill="#addebe" x="154" y="186" width="12" height="1"/>
+    <rect fill="#addebe" x="155" y="192" width="14" height="1"/>
+    <rect fill="#addebe" x="176" y="188" width="6" height="2"/>
+    <rect fill="#addebe" x="172" y="170" width="29" height="1"/>
+    <rect fill="#addebe" x="112" y="133" width="10" height="2"/>
+  </g>
+  <g opacity="0.7">
+    <rect fill="#f7b747" x="52" y="122" width="15" height="0.7"/>
+    <rect fill="#fffad7" x="63.3" y="125" width="13" height="0.82"/>
+    <rect fill="#fffad7" x="53.6" y="128" width="22" height="0.94"/>
+    <rect fill="#f7b747" x="53.9" y="131" width="13" height="1.06"/>
+    <rect fill="#fffad7" x="61.2" y="134" width="19" height="1.18"/>
+    <rect fill="#fffad7" x="56.5" y="137" width="22" height="1.3"/>
+    <rect fill="#f7b747" x="54.8" y="140" width="19" height="1.42"/>
+    <rect fill="#fffad7" x="50.1" y="143" width="19" height="1.54"/>
+    <rect fill="#fffad7" x="53.4" y="146" width="29" height="1.66"/>
+    <rect fill="#f7b747" x="57.7" y="149" width="25" height="1.78"/>
+  </g>
+  <g transform="translate(123 136) scale(1.13 1.13)">
+    <path fill="#fff2d6" d="M-79 0L-76 -53Q-28 -49 -10 -87L7 -75L32 -67L35 -11L78 0H13Q-9 -62 -45 0Z"/>
+    <path fill="#378b8d" d="M-14 -71L-2 -83L8 -72L31 -65L35 -13L11 -22Z M-76 -44L-49 -38L-54 -7H-79Z"/>
+  </g>
+  <g transform="translate(42 128) scale(0.48 0.48)">
+    <path fill="#378b8d" d="M-70 0Q-42 -4 -28 -75Q-11 -121 12 -90C41 -51 26 -18 66 0Z"/>
+    <path fill="#226477" d="M-31 -61Q-18 -91 -6 -96Q-11 -38 3 -18L-11 -33L-10 0H-70Q-44 -9 -31 -61"/>
+  </g>
+  <g transform="translate(73 170) scale(0.59 0.59)">
+    <path fill="#15344c" d="M-31 -11H33L21 0H-21Z"/>
+    <rect fill="#15344c" x="-3" y="-85" width="2" height="76"/>
+    <path fill="#fff8e6" d="M-6 -78L-6 -17H-31Z"/>
+    <path fill="#d94c3e" d="M2 -71Q32 -46 30 -17H2Z"/>
+    <path fill="#fffad7" d="M-3 -85L-19 -79L-3 -77"/>
+  </g>
+  <g transform="translate(139 28)">
+    <g transform="translate(0 0)">
+      <path stroke="#226477" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+</svg>

@@ -2930,3 +2930,252 @@ msgstr "Добавьте впечатление, трансфер или оте�
 #, elixir-autogen, elixir-format
 msgid "Choose an activity, transfer, or hotel before adding photos."
 msgstr "Перед добавлением фотографий выберите впечатление, трансфер или отель."
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "All continents"
+msgstr "Все континенты"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Antarctica"
+msgstr "Антарктида"
+
+#: lib/hamster_travel_web/components/layouts.ex:170
+#, elixir-autogen, elixir-format
+msgid "Atlas"
+msgstr "Атлас"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:18
+#, elixir-autogen, elixir-format
+msgid "Continent"
+msgstr "Континент"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:159
+#, elixir-autogen, elixir-format
+msgid "Country code"
+msgstr "Код страны"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Find a country"
+msgstr "Найти страну"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Search"
+msgstr "Поиск"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:31
+#, elixir-autogen, elixir-format
+msgid "No countries found."
+msgstr "Страны не найдены."
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:110
+#, elixir-autogen, elixir-format
+msgid "Population"
+msgstr "Население"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Show all countries"
+msgstr "Показать все страны"
+
+#: lib/hamster_travel_web/components/layouts.ex:32
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:54
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:4
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:64
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "World atlas"
+msgstr "Атлас мира"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "Flag of %{country}"
+msgstr "Флаг (%{country})"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:117
+#, elixir-autogen, elixir-format
+msgid "Area"
+msgstr "Площадь"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:119
+#, elixir-autogen, elixir-format
+msgid "%{area} km²"
+msgstr "%{area} км²"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:247
+#, elixir-autogen, elixir-format
+msgid "Largest in the world"
+msgstr "1-е место в мире"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:254
+#, elixir-autogen, elixir-format
+msgid "%{rank} largest in the world"
+msgstr "%{rank}-е место в мире"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:99
+#, elixir-autogen, elixir-format
+msgid "Capital"
+msgstr "Столица"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:99
+#, elixir-autogen, elixir-format
+msgid "Capitals"
+msgstr "Столицы"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:124
+#, elixir-autogen, elixir-format
+msgid "Population density"
+msgstr "Плотность населения"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:239
+#, elixir-autogen, elixir-format
+msgid "%{density} people/km²"
+msgstr "%{density} чел./км²"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:246
+#, elixir-autogen, elixir-format
+msgid "Most densely populated"
+msgstr "1-е место в мире"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:253
+#, elixir-autogen, elixir-format
+msgid "%{rank} most densely populated"
+msgstr "%{rank}-е место в мире"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:145
+#, elixir-autogen, elixir-format
+msgid "Time zone"
+msgstr "Часовой пояс"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:146
+#, elixir-autogen, elixir-format
+msgid "Time zones"
+msgstr "Часовые пояса"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:151
+#, elixir-autogen, elixir-format
+msgid "Driving side"
+msgstr "Движение"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:153
+#, elixir-autogen, elixir-format
+msgid "Left"
+msgstr "Левостороннее"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:153
+#, elixir-autogen, elixir-format
+msgid "Right"
+msgstr "Правостороннее"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:163
+#, elixir-autogen, elixir-format
+msgid "Calling code"
+msgstr "Телефонный код"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:169
+#, elixir-autogen, elixir-format
+msgid "Domain"
+msgstr "Домен"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:209
+#, elixir-autogen, elixir-format
+msgid "%{first} to %{last}"
+msgstr "от %{first} до %{last}"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:243
+#, elixir-autogen, elixir-format
+msgid "%{rank}/%{total} in the world"
+msgstr "%{rank}/%{total} в мире"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Selected for you"
+msgstr "Подборка для вас"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:137
+#, elixir-autogen, elixir-format
+msgid "Official language"
+msgstr "Официальный язык"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.html.heex:138
+#, elixir-autogen, elixir-format
+msgid "Official languages"
+msgstr "Официальные языки"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:259
+#, elixir-autogen, elixir-format
+msgid "Bobo"
+msgstr "бобо"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:260
+#, elixir-autogen, elixir-format
+msgid "Tamazight"
+msgstr "тамазигхтский"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:261
+#, elixir-autogen, elixir-format
+msgid "Bissa"
+msgstr "биса"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:262
+#, elixir-autogen, elixir-format
+msgid "Bozo"
+msgstr "бозо"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:263
+#, elixir-autogen, elixir-format
+msgid "Montenegrin"
+msgstr "черногорский"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:264
+#, elixir-autogen, elixir-format
+msgid "Dogon"
+msgstr "догонский"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:265
+#, elixir-autogen, elixir-format
+msgid "Fiji Hindi"
+msgstr "фиджийский хинди"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:266
+#, elixir-autogen, elixir-format
+msgid "Kassonke"
+msgstr "касонке"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:267
+#, elixir-autogen, elixir-format
+msgid "Maninka"
+msgstr "манинка"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:268
+#, elixir-autogen, elixir-format
+msgid "Hassaniya Arabic"
+msgstr "хассания"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:269
+#, elixir-autogen, elixir-format
+msgid "Minyanka"
+msgstr "миньянка"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:270
+#, elixir-autogen, elixir-format
+msgid "New Zealand Sign Language"
+msgstr "новозеландский жестовый язык"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:271
+#, elixir-autogen, elixir-format
+msgid "Senufo"
+msgstr "сенуфо"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:272
+#, elixir-autogen, elixir-format
+msgid "South African Sign Language"
+msgstr "южноафриканский жестовый язык"
+
+#: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:273
+#, elixir-autogen, elixir-format
+msgid "Songhay"
+msgstr "сонгайский"

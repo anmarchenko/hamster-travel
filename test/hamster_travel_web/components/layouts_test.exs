@@ -15,9 +15,18 @@ defmodule HamsterTravelWeb.LayoutsTest do
       assert html =~ ~s(aria-pressed="false")
       assert html =~ ~s(class="hero-moon hidden h-5 w-5 dark:inline-block")
       assert html =~ ~s(class="hero-sun h-5 w-5 dark:hidden")
-      assert length(:binary.matches(html, ~s(class="flex items-center gap-6"))) == 2
-      assert html =~ ~s(class="flex items-center gap-3.5")
+      assert length(:binary.matches(html, ~s(class="flex items-center gap-3 md:gap-6"))) == 2
+      assert html =~ ~s(class="flex items-center gap-1 md:gap-3.5")
     end
+  end
+
+  test "shows the atlas in authenticated desktop and mobile navigation" do
+    refute render_app_layout() =~ ~s(href="/atlas")
+
+    html = render_app_layout(current_user: user_with_locale("en"), active_nav: :atlas)
+    assert length(:binary.matches(html, ~s(href="/atlas"))) == 2
+    assert html =~ "World atlas"
+    assert html =~ "hero-globe-alt"
   end
 
   describe "navigation locale switcher" do

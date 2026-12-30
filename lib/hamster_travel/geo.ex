@@ -7,7 +7,7 @@ defmodule HamsterTravel.Geo do
 
   import Ecto.Query, warn: false
 
-  alias HamsterTravel.Geo.{City, Country, Region}
+  alias HamsterTravel.Geo.{Capitals, City, Country, CountryProfile, Region}
   alias HamsterTravel.Repo
 
   @doc """
@@ -21,6 +21,44 @@ defmodule HamsterTravel.Geo do
   """
   def list_countries do
     Repo.all(Country)
+  end
+
+  @spec country_profile(Country.t(), DateTime.t()) :: CountryProfile.t()
+  def country_profile(%Country{iso: iso}, instant \\ DateTime.utc_now()) do
+    CountryProfile.for_country(iso, instant)
+  end
+
+  @doc "People per square kilometre of total area, before display rounding."
+  @spec population_density(Country.t()) :: Decimal.t() | nil
+  def population_density(%Country{population: population, area_km2: %Decimal{} = area})
+      when is_integer(population) do
+    if Decimal.gt?(area, 0), do: Decimal.div(population, area)
+  end
+
+  def population_density(_country), do: nil
+
+  @type country_rank :: {position :: pos_integer(), total :: pos_integer()} | nil
+
+  @doc "Ranks each measure highest first. Ties share a position and missing values are excluded."
+  @spec country_rankings(Country.t(), [Country.t()]) :: %{
+          area: country_rank(),
+          population: country_rank(),
+          density: country_rank()
+        }
+  def country_rankings(country, countries) do
+    %{
+      area: rank(country.area_km2, countries, & &1.area_km2),
+      population: rank(country.population, countries, & &1.population),
+      density: rank(population_density(country), countries, &population_density/1)
+    }
+  end
+
+  defp rank(nil, _countries, _measure), do: nil
+
+  defp rank(value, countries, measure) do
+    values = countries |> Enum.map(measure) |> Enum.reject(&is_nil/1)
+    position = Enum.count(values, &Decimal.gt?(&1, value)) + 1
+    {position, length(values)}
   end
 
   @doc """
@@ -164,6 +202,11 @@ defmodule HamsterTravel.Geo do
 
   def country_name(country, _locale) do
     country.name
+  end
+
+  @spec capital_names(Country.t()) :: [String.t()]
+  def capital_names(%Country{iso: iso}) do
+    Capitals.names(iso, Gettext.get_locale(HamsterTravel.Utilities.Gettext))
   end
 
   def city_name(city) do

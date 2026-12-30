@@ -17,6 +17,74 @@ defmodule HamsterTravel.GeoTest do
       assert Enum.count(Geo.list_countries()) == 246
     end
 
+    test "imports fractional square kilometres and population" do
+      country = Geo.find_country_by_iso("VA")
+      assert Decimal.equal?(country.area_km2, Decimal.new("0.44"))
+      assert country.population == 921
+    end
+
+    test "country rankings count strictly larger values and exclude missing data from totals" do
+      country = %Country{area_km2: Decimal.new("1.95"), population: 100}
+
+      countries = [
+        country,
+        %Country{area_km2: Decimal.new("1.950"), population: 100},
+        %Country{area_km2: Decimal.new("0.44"), population: 200},
+        %Country{area_km2: Decimal.new(10), population: 20},
+        %Country{area_km2: Decimal.new(20), population: 10},
+        %Country{}
+      ]
+
+      assert Geo.country_rankings(country, countries) == %{
+               population: {2, 5},
+               density: {2, 5},
+               area: {3, 5}
+             }
+
+      assert Geo.country_rankings(%Country{}, countries) == %{
+               area: nil,
+               population: nil,
+               density: nil
+             }
+    end
+
+    test "ranks unrounded densities and ignores zero or missing area" do
+      country = %Country{population: 102, area_km2: Decimal.new(10)}
+      larger = %Country{population: 104, area_km2: Decimal.new(10)}
+      smaller = %Country{population: 101, area_km2: Decimal.new(10)}
+      assert Geo.country_rankings(country, [larger, country, smaller]).density == {2, 3}
+      assert Decimal.equal?(Geo.population_density(country), Decimal.new("10.2"))
+      assert is_nil(Geo.population_density(%{country | area_km2: Decimal.new(0)}))
+      assert is_nil(Geo.population_density(%{country | area_km2: nil}))
+    end
+
+    test "only includes countrywide official languages, merging script variants" do
+      assert Geo.country_profile(%Country{iso: "BA"}).official_languages == ~w(bs hr sr)
+      assert Geo.country_profile(%Country{iso: "FR"}).official_languages == ~w(fr)
+      assert Geo.country_profile(%Country{iso: "DE"}).official_languages == ~w(de)
+      assert Geo.country_profile(%Country{iso: "AU"}).official_languages == []
+      assert Geo.country_profile(%Country{iso: "US"}).official_languages == ~w(en)
+      assert length(Geo.country_profile(%Country{iso: "ZA"}).official_languages) == 12
+    end
+
+    test "returns current offsets in minutes, including seasonal and fractional offsets" do
+      germany = %Country{iso: "DE"}
+      assert Geo.country_profile(germany, ~U[2026-01-15 12:00:00Z]).utc_offsets == [60]
+      assert Geo.country_profile(germany, ~U[2026-07-15 12:00:00Z]).utc_offsets == [120]
+      assert Geo.country_profile(%Country{iso: "NP"}).utc_offsets == [345]
+      assert Geo.country_profile(%Country{iso: "GB"}).domain == ".uk"
+      assert Geo.country_profile(%Country{iso: "XK"}).domain == nil
+    end
+
+    test "all imported countries have a local name, calling prefixes and UTC offsets" do
+      for country <- Geo.list_countries() do
+        profile = Geo.country_profile(country)
+        assert is_binary(profile.local_name), country.iso
+        assert profile.calling_codes != [], country.iso
+        assert profile.utc_offsets != [], country.iso
+      end
+    end
+
     test "get_country!/1 returns the country with given id" do
       [country | _] = Geo.list_countries()
       assert Geo.get_country!(country.id) == country

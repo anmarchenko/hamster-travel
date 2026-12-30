@@ -45,9 +45,9 @@ TRUNCATE mcp_receipts, trips_tombstones, trip_participants, trip_photos, expense
 
 -- Geo IDs differ between installations. Keep existing reference rows and add missing ones.
 INSERT INTO countries (name, name_ru, iso, geonames_id, continent, currency_code,
-                       currency_name, iso3, ison, inserted_at, updated_at)
+                       currency_name, iso3, ison, area_km2, population, inserted_at, updated_at)
 SELECT c.name, c.name_ru, c.iso, c.geonames_id, c.continent, c.currency_code,
-       c.currency_name, c.iso3, c.ison, c.inserted_at, c.updated_at
+       c.currency_name, c.iso3, c.ison, c.area_km2, c.population, c.inserted_at, c.updated_at
 FROM refresh_snapshot, jsonb_populate_recordset(NULL::countries, payload->'countries') c
 ON CONFLICT (iso) DO NOTHING;
 

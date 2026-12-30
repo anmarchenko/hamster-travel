@@ -3,6 +3,7 @@
 @import "../../deps/petal_components/assets/tailwind-gray.css";
 @import "./colors.css";
 @import "./activity_map.css";
+@import "./atlas.css";
 @import "./photo_gallery.css";
 @import "../node_modules/flatpickr/dist/themes/light.css" layer(components);
 @import "../node_modules/flatpickr/dist/themes/dark.css" layer(components) (prefers-color-scheme: dark);
@@ -47,6 +48,13 @@
 }
 
 @layer components {
+    /* Keep the development overlay clear of the mobile navigation. */
+    @media (width < 40rem) {
+        #live-debugger::part(debug-button) {
+            bottom: 5rem;
+        }
+    }
+
     /* Icon-text slots already provide the pre-upgrade button spacing. */
     .pc-button:not(.pc-button--with-icon) {
         @apply gap-0;

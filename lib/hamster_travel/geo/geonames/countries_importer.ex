@@ -44,7 +44,7 @@ defmodule HamsterTravel.Geo.Geonames.CountriesImporter do
          _,
          name,
          _,
-         _,
+         area_km2,
          population,
          continent,
          _,
@@ -69,6 +69,8 @@ defmodule HamsterTravel.Geo.Geonames.CountriesImporter do
         iso3: iso3,
         ison: ison,
         name: name,
+        area_km2: parse_area(area_km2),
+        population: population,
         continent: continent,
         currency_code: currency_code,
         currency_name: currency_name,
@@ -80,5 +82,12 @@ defmodule HamsterTravel.Geo.Geonames.CountriesImporter do
 
   defp parse_country(_) do
     nil
+  end
+
+  defp parse_area(value) do
+    case Decimal.parse(value) do
+      {area, ""} -> if Decimal.gt?(area, 0), do: area
+      _ -> nil
+    end
   end
 end

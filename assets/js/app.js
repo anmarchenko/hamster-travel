@@ -24,6 +24,7 @@ import LocationInput from './location_input';
 import PlaceDetails from './place_details';
 import TransferDragDrop from './transfer_drag_drop';
 import ActivityDragDrop from './activity_drag_drop';
+import AtlasShelves from './atlas_shelves';
 import PackingDragDrop from './packing_drag_drop';
 import PhotoGallery from './photo_gallery';
 import { lazyHook } from './lazy_hook';
@@ -62,6 +63,7 @@ let hooks = {
   ...PlaceDetails,
   ...TransferDragDrop,
   ...ActivityDragDrop,
+  AtlasShelves,
   ...PackingDragDrop,
   ...PhotoGallery,
   BudgetExpenseSheet: lazyHook(() => import('./budget_expense_sheet'), 'BudgetExpenseSheet'),

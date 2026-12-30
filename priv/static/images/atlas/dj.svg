@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Salt and volcanic spires of the Afar landscape</title>
+  <ellipse fill="#fff5d4" cx="146" cy="44" rx="31" ry="31"/>
+  <g opacity="0.49">
+    <g transform="translate(90 79) scale(0.47 0.47)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#6c9dbc" d="M-3 106L7 85L23 84L47 104L69 123L96 96L113 100L140 133L158 133L185 99L203 90V240H-3Z"/>
+  <path fill="#3e7294" d="M-3 124L7 121L26 118L49 131L68 126L90 120L113 126L140 131L156 131L183 110L204 126V240H-3Z"/>
+  <path fill="#fbb748" d="M-2 136Q35 116 111 138T202 154V240H-2Z"/>
+  <path fill="#c83e36" d="M-2 187Q31 191 101 190T202 172V240H-2Z"/>
+  <g transform="translate(49 133) scale(0.99 0.99)">
+    <path fill="#284468" d="M-47 0L-36 -84L-15 -113L-2 -109L-1 -71L12 -76L20 -119L48 -48L45 0Z"/>
+    <path fill="#3e7294" d="M-6 0L-36 -84L-15 -113L-22 -69L-8 -40L12 -76L20 -119L34 -66L15 -49L25 0Z"/>
+  </g>
+  <g transform="translate(151 117) scale(0.61 0.61)">
+    <path fill="#284468" d="M-47 0L-36 -84L-15 -113L-2 -109L-1 -71L12 -76L20 -119L48 -48L45 0Z"/>
+    <path fill="#3e7294" d="M-6 0L-36 -84L-15 -113L-22 -69L-8 -40L12 -76L20 -119L34 -66L15 -49L25 0Z"/>
+  </g>
+  <g transform="translate(82 135) scale(1.04 1.04)">
+    <g transform="translate(0 0)">
+      <ellipse fill="#fff2d6" cx="-24" cy="0" rx="99" ry="11"/>
+      <ellipse fill="#3187a6" cx="-25" cy="1" rx="88" ry="7"/>
+    </g>
+    <g transform="translate(0 13)">
+      <ellipse fill="#a3dce2" cx="-10" cy="0" rx="95" ry="11"/>
+      <ellipse fill="#3187a6" cx="10" cy="1" rx="83" ry="7"/>
+    </g>
+    <g transform="translate(0 26)">
+      <ellipse fill="#fff2d6" cx="-4" cy="0" rx="91" ry="11"/>
+      <ellipse fill="#3187a6" cx="-16" cy="1" rx="78" ry="7"/>
+    </g>
+    <g transform="translate(0 39)">
+      <ellipse fill="#a3dce2" cx="-26" cy="0" rx="87" ry="11"/>
+      <ellipse fill="#3187a6" cx="-6" cy="1" rx="73" ry="7"/>
+    </g>
+    <g transform="translate(0 52)">
+      <ellipse fill="#fff2d6" cx="1" cy="0" rx="83" ry="11"/>
+      <ellipse fill="#3187a6" cx="14" cy="1" rx="68" ry="7"/>
+    </g>
+    <g transform="translate(0 65)">
+      <ellipse fill="#a3dce2" cx="-17" cy="0" rx="79" ry="11"/>
+      <ellipse fill="#3187a6" cx="-22" cy="1" rx="63" ry="7"/>
+    </g>
+    <g transform="translate(0 78)">
+      <ellipse fill="#fff2d6" cx="-28" cy="0" rx="75" ry="11"/>
+      <ellipse fill="#3187a6" cx="-20" cy="1" rx="58" ry="7"/>
+    </g>
+    <g transform="translate(0 91)">
+      <ellipse fill="#a3dce2" cx="-21" cy="0" rx="71" ry="11"/>
+      <ellipse fill="#3187a6" cx="11" cy="1" rx="53" ry="7"/>
+    </g>
+  </g>
+  <g transform="translate(-11 187) scale(0.86 0.86)">
+    <g transform="translate(0 1) scale(1.27 1.27)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(13 1) scale(0.83 0.83)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(26 5) scale(1.11 1.11)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(39 6) scale(0.93 0.93)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(52 4) scale(1.12 1.12)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(65 0) scale(1.12 1.12)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(78 6) scale(0.82 0.82)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(91 2) scale(0.77 0.77)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+    <g transform="translate(104 5) scale(0.54 0.54)">
+      <path fill="#122a46" d="M-21 3L-9 -9L5 -14L13 -9L24 3Z"/>
+    </g>
+  </g>
+</svg>

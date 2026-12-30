@@ -76,6 +76,21 @@ defmodule HamsterTravel.Planning.Trips do
     |> trip_preloading()
   end
 
+  def destination_country_codes(%User{id: user_id}, first, last) do
+    from(t in Trip,
+      join: city in assoc(t, :cities),
+      left_join: tp in assoc(t, :trip_participants),
+      on: tp.user_id == ^user_id,
+      where: t.author_id == ^user_id or not is_nil(tp.id),
+      where:
+        t.status == ^Trip.draft() or
+          (t.status == ^Trip.planned() and t.start_date >= ^first and t.start_date <= ^last),
+      distinct: true,
+      select: city.country_code
+    )
+    |> Repo.all()
+  end
+
   def list_drafts_paginated(user, page \\ 1, page_size \\ @default_page_size, search_query \\ nil) do
     user
     |> drafts_query()

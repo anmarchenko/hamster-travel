@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Bouvet Island</title>
+  <ellipse fill="#fff5d4" cx="68" cy="43" rx="27" ry="27"/>
+  <g opacity="0.49">
+    <g transform="translate(1 69) scale(0.85 0.85)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(55 62) scale(0.56 0.56)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <rect fill="#3187a6" x="-2" y="126" width="204" height="79"/>
+  <g opacity="0.65">
+    <rect fill="#a3dce2" x="156" y="195" width="7" height="2"/>
+    <rect fill="#a3dce2" x="38" y="157" width="7" height="2"/>
+    <rect fill="#a3dce2" x="126" y="176" width="22" height="1"/>
+    <rect fill="#a3dce2" x="105" y="174" width="5" height="1"/>
+    <rect fill="#a3dce2" x="57" y="196" width="24" height="2"/>
+    <rect fill="#a3dce2" x="11" y="153" width="12" height="1"/>
+    <rect fill="#a3dce2" x="106" y="135" width="18" height="1"/>
+    <rect fill="#a3dce2" x="62" y="148" width="13" height="1"/>
+    <rect fill="#a3dce2" x="186" y="146" width="13" height="2"/>
+    <rect fill="#a3dce2" x="62" y="197" width="27" height="1"/>
+    <rect fill="#a3dce2" x="107" y="180" width="5" height="1"/>
+    <rect fill="#a3dce2" x="11" y="197" width="24" height="2"/>
+    <rect fill="#a3dce2" x="136" y="168" width="12" height="2"/>
+    <rect fill="#a3dce2" x="19" y="168" width="25" height="2"/>
+    <rect fill="#a3dce2" x="145" y="139" width="6" height="2"/>
+    <rect fill="#a3dce2" x="13" y="172" width="21" height="1"/>
+    <rect fill="#a3dce2" x="-9" y="167" width="28" height="1"/>
+    <rect fill="#a3dce2" x="78" y="142" width="28" height="2"/>
+    <rect fill="#a3dce2" x="119" y="193" width="22" height="1"/>
+    <rect fill="#a3dce2" x="-7" y="183" width="5" height="2"/>
+    <rect fill="#a3dce2" x="133" y="156" width="28" height="1"/>
+    <rect fill="#a3dce2" x="-2" y="173" width="17" height="1"/>
+    <rect fill="#a3dce2" x="33" y="187" width="22" height="1"/>
+  </g>
+  <g opacity="0.7">
+    <rect fill="#fbb748" x="71" y="126" width="17" height="0.7"/>
+    <rect fill="#fff5d4" x="73.3" y="129" width="21" height="0.82"/>
+    <rect fill="#fff5d4" x="60.6" y="132" width="19" height="0.94"/>
+    <rect fill="#fbb748" x="55.9" y="135" width="15" height="1.06"/>
+    <rect fill="#fff5d4" x="67.2" y="138" width="15" height="1.18"/>
+    <rect fill="#fff5d4" x="65.5" y="141" width="18" height="1.3"/>
+    <rect fill="#fbb748" x="54.8" y="144" width="19" height="1.42"/>
+    <rect fill="#fff5d4" x="68.1" y="147" width="16" height="1.54"/>
+    <rect fill="#fff5d4" x="53.4" y="150" width="27" height="1.66"/>
+    <rect fill="#fbb748" x="58.7" y="153" width="24" height="1.78"/>
+  </g>
+  <g transform="translate(117 129) scale(1.19 1.19)">
+    <path fill="#122a46" d="M-87 -3L-78 -29L-63 -36L-40 -30L-25 -64L3 -32L17 -58L45 -23L68 -38L75 -16L96 0Z"/>
+    <path fill="#a3dce2" d="M-70 -30L-40 -30L-25 -64L0 -36L-24 -47L-27 -25L-44 -17ZM12 -51L17 -59L42 -25L22 -37Z"/>
+  </g>
+  <g transform="translate(58 159) scale(0.6 0.6)">
+    <path fill="#a3dce2" d="M-72 0L-52 -29L-29 -31L-8 -69L25 -64L35 -32L51 -22L67 0Z"/>
+    <path fill="#fff8e6" d="M-72 0L-52 -29L-29 -31L-8 -69L25 -64L2 -57L-11 -17L-36 -23Z M25 -64L35 -32L51 -22L67 0L24 -18Z"/>
+  </g>
+  <g transform="translate(145 36)">
+    <g transform="translate(0 0)">
+      <path stroke="#284468" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+</svg>

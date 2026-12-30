@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Minaret of Jam in a mountain valley</title>
+  <ellipse fill="#ffe49b" cx="126" cy="57" rx="38" ry="38"/>
+  <g opacity="0.49">
+    <g transform="translate(19 70) scale(0.89 0.89)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(202 56) scale(0.89 0.89)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#df7148" d="M-3 106L10 98L24 119L48 123L69 123L91 124L113 122L142 98L160 100L184 121L205 98V240H-3Z"/>
+  <path fill="#b2483d" d="M-3 124L7 136L30 137L47 126L72 117L97 113L111 128L137 122L161 137L185 127L205 133V240H-3Z"/>
+  <path fill="#f5ab48" d="M-2 136Q38 116 106 139T202 154V240H-2Z"/>
+  <path fill="#d14730" d="M-2 187Q50 199 111 184T202 172V240H-2Z"/>
+  <g transform="translate(43 143) scale(1.08 1.08)">
+    <path fill="#792d3c" d="M-47 0L-36 -84L-15 -113L-2 -109L-1 -71L12 -76L20 -119L48 -48L45 0Z"/>
+    <path fill="#b2483d" d="M-6 0L-36 -84L-15 -113L-22 -69L-8 -40L12 -76L20 -119L34 -66L15 -49L25 0Z"/>
+  </g>
+  <g transform="translate(121 138) scale(1.08 1.08)">
+    <rect fill="#fff2d6" x="-6.5" y="-88" width="13" height="88"/>
+    <rect fill="#792d3c" x="2.99" y="-88" width="3.51" height="88"/>
+    <rect fill="#f5ab48" x="-10" y="-67" width="20" height="5"/>
+    <rect fill="#f5ab48" x="-9" y="-86" width="18" height="5"/>
+    <path fill="#175849" d="M-9 -88l9 -24l9 24Z"/>
+    <rect fill="#3c2334" x="-0.8" y="-117" width="1.6" height="12"/>
+    <rect fill="#792d3c" x="-3" y="-79" width="2" height="8"/>
+    <rect fill="#792d3c" x="1" y="-79" width="2" height="8"/>
+  </g>
+  <g transform="translate(145 35)">
+    <g transform="translate(0 0)">
+      <path stroke="#792d3c" stroke-width="1.8" fill="none" d="M-20 1q5 -2 9 2q2 -5 7 -5M0 -7q6 -2 11 3q2 -7 10 -7M7 6q4 -1 7 3q2 -4 6 -4"/>
+    </g>
+  </g>
+  <g transform="translate(155 158) scale(0.43 0.43)">
+    <path fill="#3c2334" d="M-51 -32Q-50 -54 -36 -53C-17 -53 -25 -78 -10 -74Q-5 -73 2 -63Q8 -58 17 -58Q24 -57 27 -47Q39 -43 34 -76L31 -83L36 -80L41 -83L45 -78L56 -75L54 -68L43 -70Q50 -27 22 -32L22 -14L29 -2L33 1H24L15 -19L13 -31L7 -14L1 -3L5 0H-5L5 -25L5 -31Q-10 -25 -24 -34L-24 -19L-16 -2L-12 0H-20L-31 -26L-38 -19L-41 -3L-36 0H-46L-43 -23L-36 -36L-40 -46L-49 -26Z"/>
+    <path fill="#792d3c" d="M-25 -53L-8 -57L10 -53L6 -42L-20 -41Z"/>
+    <rect fill="#f39d55" x="-21" y="-49" width="26" height="2"/>
+  </g>
+  <g transform="translate(0 196)">
+    <path fill="#3c2334" d="M-5 75V-48Q40 -47 71 -16T160 13L235 64Z"/>
+  </g>
+</svg>

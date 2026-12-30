@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Bratislava Castle</title>
+  <ellipse fill="#fff0c9" cx="124" cy="41" rx="34" ry="34"/>
+  <g opacity="0.49">
+    <g transform="translate(100 52) scale(0.42 0.42)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(92 85) scale(0.47 0.47)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#998cbb" d="M-2 96Q31 90 116 104T202 96V240H-2Z"/>
+  <path fill="#685a90" d="M-2 118Q79 119 104 106T202 118V240H-2Z"/>
+  <path fill="#579452" d="M-2 138Q54 132 111 139T202 138V240H-2Z"/>
+  <path fill="#175849" d="M-2 170Q70 164 102 177T202 170V240H-2Z"/>
+  <g transform="translate(110 135) scale(0.95 0.95)">
+    <rect fill="#eebd6c" x="-71" y="-58" width="142" height="58"/>
+    <rect fill="#433d6e" x="32.66" y="-58" width="38.34" height="58"/>
+    <rect fill="#e65f46" x="-74" y="-61" width="148" height="5"/>
+    <rect fill="#fff2d6" x="-65" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="-54" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="-43" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="-32" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="-21" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="-10" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="1" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="12" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="23" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="34" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="45" y="-56" width="5" height="52"/>
+    <rect fill="#fff2d6" x="56" y="-56" width="5" height="52"/>
+    <rect fill="#433d6e" x="-60" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="-49" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="-38" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="-27" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="-16" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="-5" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="6" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="17" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="28" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="39" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="50" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="61" y="-49" width="5" height="14"/>
+    <rect fill="#433d6e" x="-60" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="-49" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="-38" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="-27" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="-16" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="-5" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="6" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="17" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="28" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="39" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="50" y="-30" width="5" height="14"/>
+    <rect fill="#433d6e" x="61" y="-30" width="5" height="14"/>
+    <rect fill="#fff2d6" x="-24" y="-64" width="48" height="64"/>
+    <rect fill="#433d6e" x="11.04" y="-64" width="12.96" height="64"/>
+    <path fill="#fff2d6" d="M-33 -64l33 -22l33 22Z"/>
+    <path fill="#e65f46" d="M-26 -67l26 -14l26 14Z"/>
+    <rect fill="#433d6e" x="-17" y="-52" width="4" height="12"/>
+    <rect fill="#433d6e" x="-7" y="-52" width="4" height="12"/>
+    <rect fill="#433d6e" x="3" y="-52" width="4" height="12"/>
+    <rect fill="#433d6e" x="13" y="-52" width="4" height="12"/>
+    <rect fill="#433d6e" x="-17" y="-34" width="4" height="12"/>
+    <rect fill="#433d6e" x="-7" y="-34" width="4" height="12"/>
+    <rect fill="#433d6e" x="3" y="-34" width="4" height="12"/>
+    <rect fill="#433d6e" x="13" y="-34" width="4" height="12"/>
+    <rect fill="#fff8e6" x="-76" y="-5" width="152" height="5"/>
+  </g>
+  <g transform="translate(51 136) scale(0.75 0.75)">
+    <rect fill="#eebd6c" x="-14" y="-78" width="28" height="78"/>
+    <rect fill="#433d6e" x="6.44" y="-78" width="7.56" height="78"/>
+    <path fill="#242442" d="M-19 -78l19 -43l19 43Z"/>
+    <rect fill="#242442" x="-9" y="-67" width="5" height="11"/>
+    <rect fill="#242442" x="0" y="-67" width="5" height="11"/>
+    <rect fill="#242442" x="-9" y="-47" width="5" height="11"/>
+    <rect fill="#242442" x="0" y="-47" width="5" height="11"/>
+    <rect fill="#242442" x="-9" y="-27" width="5" height="11"/>
+    <rect fill="#242442" x="0" y="-27" width="5" height="11"/>
+    <rect fill="#fff2d6" x="-16" y="-80" width="32" height="4"/>
+    <rect fill="#242442" x="-1" y="-130" width="2" height="11"/>
+  </g>
+  <g transform="translate(167 136) scale(0.75 0.75)">
+    <rect fill="#eebd6c" x="-14" y="-78" width="28" height="78"/>
+    <rect fill="#433d6e" x="6.44" y="-78" width="7.56" height="78"/>
+    <path fill="#242442" d="M-19 -78l19 -43l19 43Z"/>
+    <rect fill="#242442" x="-9" y="-67" width="5" height="11"/>
+    <rect fill="#242442" x="0" y="-67" width="5" height="11"/>
+    <rect fill="#242442" x="-9" y="-47" width="5" height="11"/>
+    <rect fill="#242442" x="0" y="-47" width="5" height="11"/>
+    <rect fill="#242442" x="-9" y="-27" width="5" height="11"/>
+    <rect fill="#242442" x="0" y="-27" width="5" height="11"/>
+    <rect fill="#fff2d6" x="-16" y="-80" width="32" height="4"/>
+    <rect fill="#242442" x="-1" y="-130" width="2" height="11"/>
+  </g>
+  <g transform="translate(17 172) scale(0.68 0.68)">
+    <path fill="#242442" d="M-4 0L-1 -45L-11 -68L3 -55L13 -69L3 -43L4 0Z"/>
+    <ellipse fill="#175849" cx="0" cy="-66" rx="26" ry="34"/>
+    <path fill="#242442" d="M0 -32Q35 -37 23 -83Q18 -55 0 -32"/>
+  </g>
+  <g transform="translate(100 141) scale(0.84 0.84)">
+    <path fill="#fff2d6" d="M0 0Q62 14 12 27T38 84H-22Q-39 44 5 26T0 0Z"/>
+  </g>
+</svg>

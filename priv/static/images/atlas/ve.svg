@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" preserveAspectRatio="xMidYMin slice">
+  <title>Angel Falls descending from Auyán-tepui</title>
+  <ellipse fill="#fffad7" cx="45" cy="47" rx="34" ry="34"/>
+  <g opacity="0.49">
+    <g transform="translate(103 26) scale(0.59 0.59)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+    <g transform="translate(35 59) scale(0.82 0.82)">
+      <path fill="#fff8e6" d="M-48 0Q-43 -6 -32 -5Q-25 -14 -15 -10C-6 -30 16 -20 20 -10Q35 -14 38 -5L57 0Z"/>
+    </g>
+  </g>
+  <path fill="#79b7ae" d="M-3 84L5 90L28 75L49 69L70 86L92 71L117 81L138 80L159 89L183 70L202 68V240H-3Z"/>
+  <path fill="#378b8d" d="M-2 100Q38 124 108 94T202 100V240H-2Z"/>
+  <path fill="#226477" d="M-2 119Q65 121 118 108T202 119V240H-2Z"/>
+  <path fill="#15344c" d="M-2 158Q34 169 104 154T202 158V240H-2Z"/>
+  <g transform="translate(123 123) scale(1.36 1.36)">
+    <path fill="#226477" d="M-110 0L-65 -20L-53 -73L-6 -73L12 -61L35 -60L52 -20L117 0Z"/>
+    <path fill="#d94c3e" d="M-74 -13L-52 -73L-10 -72L-19 -61L-12 -20L-37 -45L-44 -23Z"/>
+  </g>
+  <g transform="translate(109 154) scale(1.27 1.27)">
+    <path fill="#addebe" d="M-8 -100H11Q10 -47 25 0H-23Z"/>
+    <path fill="#fff8e6" d="M-4 -100L4 -100L-2 0H-13Z"/>
+    <ellipse fill="#fff2d6" cx="5" cy="-1" rx="6" ry="6"/>
+    <ellipse fill="#fff2d6" cx="-9" cy="-6" rx="5" ry="5"/>
+    <ellipse fill="#fff2d6" cx="-10" cy="-5" rx="8" ry="8"/>
+    <ellipse fill="#fff2d6" cx="9" cy="-5" rx="5" ry="5"/>
+    <ellipse fill="#fff2d6" cx="15" cy="-5" rx="9" ry="9"/>
+    <ellipse fill="#fff2d6" cx="-22" cy="-5" rx="5" ry="5"/>
+    <ellipse fill="#fff2d6" cx="-12" cy="-2" rx="4" ry="4"/>
+    <ellipse fill="#fff2d6" cx="-3" cy="-2" rx="6" ry="6"/>
+    <ellipse fill="#fff2d6" cx="-24" cy="-1" rx="5" ry="5"/>
+    <ellipse fill="#fff2d6" cx="6" cy="0" rx="6" ry="6"/>
+  </g>
+  <g transform="translate(21 179) scale(1.1 1.1)">
+    <g transform="translate(0 0) rotate(-75) scale(0.55 0.55)">
+      <path fill="#175849" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(-58) scale(1.05 1.05)">
+      <path fill="#15344c" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(-41) scale(0.72 0.72)">
+      <path fill="#15344c" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(-24) scale(0.61 0.61)">
+      <path fill="#175849" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(-7) scale(0.58 0.58)">
+      <path fill="#15344c" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(10) scale(0.58 0.58)">
+      <path fill="#15344c" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(27) scale(0.64 0.64)">
+      <path fill="#175849" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(44) scale(0.95 0.95)">
+      <path fill="#15344c" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(61) scale(0.85 0.85)">
+      <path fill="#15344c" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+    <g transform="translate(0 0) rotate(78) scale(0.99 0.99)">
+      <path fill="#175849" d="M0 0Q-28 -65 0 -102Q21 -51 0 0"/>
+    </g>
+  </g>
+  <g transform="translate(175 169)">
+    <ellipse fill="#175849" cx="-21" cy="15" rx="21" ry="21"/>
+    <ellipse fill="#15344c" cx="27" cy="4" rx="11" ry="11"/>
+    <ellipse fill="#15344c" cx="-6" cy="-14" rx="20" ry="20"/>
+    <ellipse fill="#15344c" cx="8" cy="-8" rx="13" ry="13"/>
+    <ellipse fill="#175849" cx="-31" cy="12" rx="15" ry="15"/>
+    <ellipse fill="#15344c" cx="-20" cy="2" rx="20" ry="20"/>
+    <ellipse fill="#15344c" cx="-37" cy="12" rx="16" ry="16"/>
+    <ellipse fill="#15344c" cx="9" cy="-23" rx="14" ry="14"/>
+    <ellipse fill="#175849" cx="-6" cy="4" rx="15" ry="15"/>
+    <ellipse fill="#15344c" cx="-25" cy="21" rx="20" ry="20"/>
+    <ellipse fill="#15344c" cx="24" cy="6" rx="17" ry="17"/>
+    <ellipse fill="#15344c" cx="27" cy="-1" rx="19" ry="19"/>
+    <ellipse fill="#175849" cx="-37" cy="-7" rx="22" ry="22"/>
+    <ellipse fill="#15344c" cx="19" cy="-16" rx="17" ry="17"/>
+    <ellipse fill="#15344c" cx="-22" cy="-5" rx="10" ry="10"/>
+  </g>
+  <g transform="translate(87 185) scale(0.61 0.61)">
+    <path fill="#15344c" d="M-62 -14Q0 -3 64 -18L40 0H-39Z"/>
+    <ellipse fill="#15344c" cx="4" cy="-32" rx="6" ry="6"/>
+    <path fill="#15344c" d="M-5 -9L0 -27H7L17 -10Z"/>
+    <path stroke="#15344c" stroke-width="3" fill="none" d="M-18 -25L22 9"/>
+  </g>
+</svg>
