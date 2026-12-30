@@ -1,0 +1,16 @@
+[Unit]
+Description=Hamster Travel Phoenix development server
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/hamster-travel-dev-service
+LoadCredentialEncrypted=dev-op-token:/etc/hamster-travel/credentials/dev-op.cred
+RuntimeDirectory=hamster-travel-dev
+RuntimeDirectoryMode=0700
+CapabilityBoundingSet=CAP_SETUID CAP_SETGID
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/home/marvin

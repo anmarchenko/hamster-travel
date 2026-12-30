@@ -21,6 +21,31 @@ mix dev
 Visit `http://localhost:4000` to start using the app.
 Use credentials from `priv/repo/seeds.exs`, for example `bunny@hamsters.test` with password `test1234`.
 
+### Start development remotely
+
+The Linux host can run the Phoenix dev server through systemd so you can start it from Rex while travelling. The service uses the same checkout, database, asset watchers, and loopback port as `mix dev`. Stop an existing `mix dev` process before starting the service.
+
+One-time setup on the Linux host:
+
+1. In 1Password, create a dedicated vault named `Hamster Travel Development`. Add an item named `hamster-travel-dev` with these fields: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `OPEN_EXCHANGE_RATES_APP_ID`, `MAPBOX_ACCESS_TOKEN`, and `GEOAPIFY_API_KEY`. Use keys scoped to development, including an AWS key restricted to the dev bucket. The service uses the dev configuration's default AWS region, `eu-central-1`.
+2. Create a 1Password service account with read access to that vault only. Save its token as the `TOKEN` field of `hamster-travel-dev-service-account` in your `Private` vault. Set an expiration that covers your travel plans.
+3. From an authorized 1Password CLI terminal on the Linux host, run the installer and approve the admin prompt:
+
+   ```bash
+   python3 deployment/install-dev-service.py
+   ```
+
+In Rex, start the service and check its logs:
+
+```bash
+systemctl --no-ask-password start hamster-travel-dev.service
+journalctl -fu hamster-travel-dev.service
+```
+
+Once Phoenix is listening, forward port 4000 with Rex. The same systemctl command accepts `stop` and `restart`. Rerun the installer with the updated 1Password item after rotating the token.
+
+The service gives the editable checkout the five development secret values at startup. The root-owned helper keeps the service-account token in its own 1Password lookup process. Anyone who can modify the checkout and trigger a reload can read the development secrets Phoenix received.
+
 ### Refresh dev travel data from production
 
 On the machine running both PostgreSQL containers, use a migrated dev database
