@@ -66,10 +66,10 @@
         <.icon name="hero-arrow-left" class="size-4 shrink-0" />
         {gettext("World atlas")}
       </.link>
-      <.link :if={@next} navigate={~p"/atlas/#{@next.country.iso}?#{@filters}"}>
+      <.atlas_link :if={@next} country={@next.country.iso} filters={@filters}>
         {@next.title}
         <.icon name="hero-arrow-right" class="size-4 shrink-0" />
-      </.link>
+      </.atlas_link>
     </nav>
     <article id="atlas-guide" style={Cover.style(@book)}>
       <div class="atlas-frontispiece">
@@ -101,7 +101,16 @@
           >
             <dt>{label}</dt>
             <dd>
-              <span :for={name <- names} class="block">{name}</span>
+              <a
+                :for={name <- names}
+                href={google_maps_url(name, @book.title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Google Maps"
+                class="block w-fit ms-auto underline underline-offset-2 hover:decoration-2"
+              >
+                {name}
+              </a>
             </dd>
           </div>
           <div :if={@currency}>
@@ -153,7 +162,7 @@
                 continent={@book.country.continent}
               />
             </dd>
-            <dd :if={is_nil(@gdp)}>{gettext("Unavailable")}</dd>
+            <dd :if={is_nil(@gdp)} aria-label={gettext("Unavailable")}>—</dd>
           </div>
           <div
             :if={@languages != []}

@@ -36,7 +36,8 @@ defmodule HamsterTravelWeb.CityInput do
       >
         <:option :let={option}>
           <.inline>
-            <.flag size={20} country={option.value["country"]} /> {option.label}
+            <.flag_image size={20} country={option.value["country"]} class="pointer-events-none" />
+            {option.label}
           </.inline>
         </:option>
       </.live_select>

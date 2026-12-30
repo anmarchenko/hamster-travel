@@ -147,23 +147,29 @@ defmodule HamsterTravelWeb.AtlasLive do
   defp capital_rows(_, [name]), do: [{gettext("Capital"), [name]}]
   defp capital_rows(_, names), do: [{gettext("Capitals"), names}]
 
+  defp google_maps_url(city, country) do
+    place = [city, country] |> Enum.uniq() |> Enum.join(", ")
+    "https://www.google.com/maps/search/?" <> URI.encode_query(api: 1, query: place)
+  end
+
   attr :book, :map, required: true
   attr :mode, :atom, values: [:featured, :spine, :result], required: true
   attr :filters, :list, default: []
 
   defp country_book(assigns) do
     ~H"""
-    <.link
+    <.atlas_link
       id={
         if @mode == :featured, do: "featured-#{@book.country.iso}", else: "book-#{@book.country.iso}"
       }
-      navigate={~p"/atlas/#{@book.country.iso}?#{@filters}"}
+      country={@book.country.iso}
+      filters={@filters}
       class={["atlas-book", @mode == :spine && "atlas-upright"]}
       aria-label={@book.title}
       style={Cover.style(@book)}
     >
       <div :if={@mode == :spine} class="atlas-spine" aria-hidden="true">
-        <.flag country={@book.country.iso} size={20} alt="" loading="lazy" />
+        <.flag_image country={@book.country.iso} size={20} loading="lazy" />
         <span class={Cover.title_size(@book.title)}>{@book.title}</span>
         <small>{@book.country.iso}</small>
       </div>
@@ -178,7 +184,7 @@ defmodule HamsterTravelWeb.AtlasLive do
           />
         </div>
       </div>
-    </.link>
+    </.atlas_link>
     """
   end
 

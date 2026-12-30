@@ -327,14 +327,15 @@
               </span>
             </h3>
             <div class="mt-2 flex flex-wrap gap-2">
-              <div
+              <.atlas_link
                 :for={country <- continent.visited_countries}
+                country={country.iso}
                 data-country={country.iso}
-                class="flex items-center gap-2 rounded-full bg-zinc-50 px-3 py-1.5 dark:bg-zinc-800/60"
+                class="flex items-center gap-2 rounded-full bg-zinc-50 px-3 py-1.5 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500 dark:bg-zinc-800/60 dark:hover:bg-zinc-700"
               >
-                <.flag size={20} country={country.iso} class="rounded-xs" />
+                <.flag_image size={20} country={country.iso} />
                 <span class="text-sm text-zinc-700 dark:text-zinc-200">{country.name}</span>
-              </div>
+              </.atlas_link>
             </div>
           </section>
         </div>
@@ -502,21 +503,21 @@
               >
                 {rank}
               </span>
-              <span
-                class="shrink-0"
-                title={if group.key == :cities, do: place.country_name, else: place.name}
-              >
-                <.flag
-                  size={20}
-                  country={if group.key == :countries, do: place.iso, else: place.country_iso}
-                />
-              </span>
-              <div class="min-w-0 flex-1">
-                <p class="wrap-break-word text-sm font-medium text-zinc-700 dark:text-zinc-200">
+              <%= if group.key == :countries do %>
+                <.atlas_link
+                  country={place.iso}
+                  class="flex min-w-0 items-center gap-3 text-sm font-medium text-zinc-700 hover:underline dark:text-zinc-200"
+                >
+                  <.flag_image size={20} country={place.iso} class="shrink-0" />
+                  <span class="wrap-break-word">{place.name}</span>
+                </.atlas_link>
+              <% else %>
+                <.flag size={20} country={place.country_iso} />
+                <p class="min-w-0 wrap-break-word text-sm font-medium text-zinc-700 dark:text-zinc-200">
                   {place.name}
                 </p>
-              </div>
-              <span class="shrink-0 text-sm font-medium tabular-nums text-zinc-900 dark:text-white">
+              <% end %>
+              <span class="ms-auto shrink-0 text-sm font-medium tabular-nums text-zinc-900 dark:text-white">
                 {place.days} {ngettext("day", "days", place.days)}
               </span>
             </li>

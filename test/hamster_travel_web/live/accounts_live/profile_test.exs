@@ -76,7 +76,12 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
       assert has_element?(view, "#profile-continents [data-continent=AS] dd", "1")
       assert has_element?(view, "#profile-country-list:not([open])")
       assert has_element?(view, "#profile-country-list [data-country-continent=EU] h3", "Europe")
-      assert has_element?(view, "[data-country-continent=EU] [data-country=FR]", france.name)
+
+      assert has_element?(
+               view,
+               "[data-country-continent=EU] a[data-country=FR][href='/atlas/FR']",
+               france.name
+             )
 
       assert has_element?(
                view,
@@ -99,7 +104,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
 
       assert has_element?(
                view,
-               "#profile-top-countries [data-place=DE] img[src='https://flagcdn.com/de.svg']"
+               "#profile-top-countries [data-place=DE] a[href='/atlas/DE'] img[src='https://flagcdn.com/de.svg']"
              )
 
       assert has_element?(
@@ -109,11 +114,25 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
 
       assert has_element?(
                view,
-               "#profile-top-cities [data-place='#{berlin.id}'] span[title='Germany'] img[src='https://flagcdn.com/de.svg']"
+               "#profile-top-cities [data-place='#{berlin.id}'] a[title='Germany'][href='/atlas/DE'] img"
              )
 
       refute has_element?(view, "#profile-top-cities [data-place='#{berlin.id}']", "Germany")
       refute has_element?(view, "#profile-top-cities [data-place='#{tokyo.id}']")
+
+      assert has_element?(
+               view,
+               "#profile-country-list a[data-country=JP][href='/atlas/JP'][target='_blank']",
+               japan.name
+             )
+
+      assert has_element?(
+               view,
+               "#profile-top-countries a[href='/atlas/FR'][target='_blank']",
+               france.name
+             )
+
+      refute has_element?(view, "a[href^='/atlas/']:not([target='_blank'])")
     end
 
     test "shows completed trip spending only to the owner", %{conn: conn} do
@@ -205,7 +224,11 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
                "#profile-top-hotels li:first-child a[href='https://www.booking.com/hotel/fr/paris-stay.html'][target='_blank']"
              )
 
-      assert has_element?(view, "#profile-top-hotels li:first-child [data-hotel-country=FR]")
+      assert has_element?(
+               view,
+               "#profile-top-hotels li:first-child [data-hotel-country=FR] a[href='/atlas/FR']"
+             )
+
       assert has_element?(view, "#profile-top-hotels li:nth-child(2) [data-hotel-country=DE]")
 
       assert has_element?(
@@ -214,7 +237,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
              )
 
       assert has_element?(view, "#profile-top-hotels li:nth-child(3)", "Ranked hotel 4")
-      refute has_element?(view, "#profile-top-hotels li:nth-child(3) a")
+      refute has_element?(view, "#profile-top-hotels li:nth-child(3) a:not([href^='/atlas/'])")
       refute has_element?(view, "#profile-top-hotels a[href*='booking.com/searchresults.html']")
 
       assert has_element?(view, "#profile-top-activities li:first-child", "Ranked activity 6")
@@ -684,6 +707,7 @@ defmodule HamsterTravelWeb.Accounts.ProfileLiveTest do
       assert render(view) =~ berlin.country.name
 
       [visited_city] = Accounts.list_visited_cities(user)
+      assert has_element?(view, "#profile-visited-city-#{visited_city.id} a[href='/atlas/DE']")
 
       view
       |> element(

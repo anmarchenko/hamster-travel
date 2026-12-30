@@ -308,6 +308,11 @@ ul[data-task-list="true"] li > div p {
 }
 
 .map-city-popup-flag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
     margin-right: 0.35rem;
 }
 

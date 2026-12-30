@@ -22,7 +22,10 @@ test('transfer station names support search, editing and free text across modes'
   async function city(endpoint, query) {
     const root = form.locator(`[id^="${endpoint}-city-input-"][id$="-live-select"]`);
     await root.locator('input[type=text]').fill(query);
-    await root.locator('[data-idx]').filter({ hasText: query }).first().click();
+    const option = root.locator('[data-idx]').filter({ hasText: query }).first();
+    await expect(option.locator('img')).toBeVisible();
+    await expect(option.locator('a')).toHaveCount(0);
+    await option.click();
     await expect(root.locator(`input[name="transfer[${endpoint}_city]"]`)).not.toHaveValue('');
   }
   async function newTransfer(transport) {

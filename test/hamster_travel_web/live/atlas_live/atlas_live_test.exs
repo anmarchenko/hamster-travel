@@ -57,6 +57,9 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       end
 
       assert has_element?(view, "#continent-AS #book-JP .atlas-spine", "Japan")
+      assert has_element?(view, "a#book-JP[href='/atlas/JP'] .atlas-spine img")
+      refute has_element?(view, "a.atlas-book:not([target='_blank'])")
+      refute has_element?(view, ".atlas-spine a")
 
       flags =
         Floki.attribute(doc, ".atlas-spine > img:first-child[loading='lazy'][alt='']", "src")
@@ -91,7 +94,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert Enum.take(picks, 2) == ["featured-DE", "featured-FR"]
       assert length(Enum.uniq(picks)) == 8
 
-      {:ok, guide, _} = view |> element("#featured-DE") |> render_click() |> follow_redirect(conn)
+      assert has_element?(view, "#featured-DE[href='/atlas/DE?shelf=featured'][target='_blank']")
+      {:ok, guide, _} = live(conn, ~p"/atlas/DE?shelf=featured")
       assert has_element?(guide, ".atlas-navigation a[href='/atlas#featured-DE']")
       {:ok, _, html} = live(conn, ~p"/atlas")
       assert Floki.attribute(Floki.parse_document!(html), "#atlas-featured a", "id") == picks
@@ -132,7 +136,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#book-DE img[src='/images/atlas/de.svg']")
       refute has_element?(view, "#book-NE")
 
-      {:ok, guide, _} = view |> element("#book-DE") |> render_click() |> follow_redirect(conn)
+      assert has_element?(view, "#book-DE[href='/atlas/DE?q=ger&continent=EU'][target='_blank']")
+      {:ok, guide, _} = live(conn, ~p"/atlas/DE?q=ger&continent=EU")
       assert has_element?(guide, "#atlas-guide h1", "Germany")
       assert has_element?(guide, ".atlas-frontispiece img[src='/images/atlas/de.svg']")
       assert has_element?(guide, "#atlas-guide dd", "EUR")
@@ -205,7 +210,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-source a[href*='unstats.un.org']", "UN Statistics")
 
       {:ok, view, _} = live(conn, ~p"/atlas/VA")
-      assert has_element?(view, "#atlas-gdp dd", "Unavailable")
+      assert has_element?(view, "#atlas-gdp dd[aria-label='Unavailable']", "—")
       refute has_element?(view, "#atlas-gdp small")
       refute has_element?(view, ".atlas-source a[href*='unstats.un.org']")
     end
@@ -229,7 +234,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#atlas-gdp small", "15-е в Европе")
       assert has_element?(view, "#atlas-driving dd", "Правостороннее")
       assert has_element?(view, "#atlas-capital dt", "Столица")
-      assert has_element?(view, "#atlas-capital dd", "Берлин")
+      assert_capital_link(view, "Берлин", "Германия")
       assert has_element?(view, "#atlas-languages dt", "Официальный язык")
       assert has_element?(view, "#atlas-languages dd", ~r/^немецкий$/)
       assert has_element?(view, "#atlas-area dt", "Площадь")
@@ -239,6 +244,9 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
       {:ok, view, _} = live(conn, ~p"/atlas/IS")
       assert has_element?(view, "#atlas-population small", "180-е место в мире")
+
+      {:ok, view, _} = live(conn, ~p"/atlas/VA")
+      assert has_element?(view, "#atlas-gdp dd[aria-label='Недоступно']", "—")
     end
 
     test "shows the flag above the facts and links to the next guide", %{conn: conn} do
@@ -253,10 +261,16 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-codes dd", "+81")
       assert has_element?(view, ".atlas-codes dd", ".jp")
       assert has_element?(view, "#atlas-capital dt", "Capital")
-      assert has_element?(view, "#atlas-capital dd", "Tokyo")
+      assert_capital_link(view, "Tokyo", "Japan")
       assert has_element?(view, "#atlas-guide dd", "JPY")
-      assert has_element?(view, ".atlas-page img[src='https://flagcdn.com/jp.svg'] + dl")
-      assert has_element?(view, ".atlas-navigation a[href='/atlas/JO']")
+
+      assert has_element?(
+               view,
+               ".atlas-page > a[href='/atlas/JP'] > img[src='https://flagcdn.com/jp.svg']"
+             )
+
+      assert has_element?(view, ".atlas-navigation a[href='/atlas/JO'][target='_blank']")
+      refute has_element?(view, "a[href^='/atlas/']:not([target='_blank'])")
       assert has_element?(view, ".atlas-navigation a[href='/atlas#book-JP']")
     end
 
@@ -278,7 +292,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
         for {{label, name}, index} <- Enum.with_index(rows, 1) do
           assert has_element?(view, ".atlas-seat:nth-child(#{index}) dt", label)
-          assert has_element?(view, ".atlas-seat:nth-child(#{index}) dd", name)
+          assert has_element?(view, ".atlas-seat:nth-child(#{index}) dd a", name)
         end
       end
     end
@@ -289,7 +303,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#atlas-capital dt", "Capitals")
 
       for city <- ["Pretoria", "Cape Town", "Bloemfontein"] do
-        assert has_element?(view, "#atlas-capital dd", city)
+        assert_capital_link(view, city, "South Africa")
       end
 
       {:ok, view, _} = live(conn, ~p"/atlas/TK")
@@ -341,6 +355,12 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert {:error, {:live_redirect, %{to: "/atlas"}}} =
                live(log_in_user(conn, user_fixture()), ~p"/atlas/ZZ")
     end
+  end
+
+  defp assert_capital_link(view, city, country) do
+    query = URI.encode_www_form("#{city}, #{country}")
+    url = "https://www.google.com/maps/search/?api=1&query=#{query}"
+    assert has_element?(view, "#atlas-capital a[href='#{url}'][target='_blank']", city)
   end
 
   defp add_destinations(trip, codes, first_day \\ 0) do

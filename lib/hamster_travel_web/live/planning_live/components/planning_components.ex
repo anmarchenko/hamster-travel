@@ -132,7 +132,7 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
           />
         </.link>
       </div>
-      <div class="p-4 max-w-[calc(100%-theme(width.32))] flex flex-col justify-between">
+      <div class="p-2 sm:p-4 max-w-[calc(100%-theme(width.32))] flex flex-col justify-between">
         <p class="text-base font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
           <.link navigate={trip_url(@trip.slug, :show, @return_to)}>
             {@trip.name}
@@ -146,11 +146,11 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
             trip={@trip}
             budget={@budget}
             display_currency={@display_currency}
-            class="text-sm sm:text-base"
+            class="text-sm sm:text-base max-sm:flex-wrap max-sm:gap-x-2 max-sm:gap-y-0.5"
             icon_class="hidden sm:block"
           />
         </.secondary>
-        <.status_row trip={@trip} flags_limit={2} />
+        <.status_row trip={@trip} flags_limit={2} class="max-sm:gap-1.5" />
       </div>
     </.card>
     """
@@ -169,13 +169,8 @@ defmodule HamsterTravelWeb.Planning.PlanningComponents do
     assigns = assign(assigns, countries: countries)
 
     ~H"""
-    <.inline class={
-      CoreComponents.build_class([
-        "gap-3",
-        @class
-      ])
-    }>
-      <.status_badge status={@trip.status} />
+    <.inline wrap class={CoreComponents.build_class(["gap-3", @class])}>
+      <.status_badge status={@trip.status} class="max-sm:px-2" />
       <.flag
         :for={country <- @countries}
         size={20}

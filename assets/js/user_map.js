@@ -25,38 +25,31 @@ function validCity(city) {
   return (
     city &&
     typeof city.name === 'string' &&
-    typeof city.country_iso === 'string' &&
+    typeof city.country_iso === 'string' && /^[a-z]{2}$/i.test(city.country_iso) &&
     typeof city.lat === 'number' &&
     typeof city.lon === 'number'
   );
 }
 
-function escapeHtml(text) {
-  return text
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
-
-function iso2ToEmoji(isoCode) {
-  if (typeof isoCode !== 'string' || isoCode.length !== 2) {
-    return '';
-  }
-
-  const upperCode = isoCode.toUpperCase();
+function cityPopup(cityName, countryIso) {
+  const iso = countryIso.toUpperCase();
   const REGIONAL_OFFSET = 127_397;
-
-  return String.fromCodePoint(
-    upperCode.charCodeAt(0) + REGIONAL_OFFSET,
-    upperCode.charCodeAt(1) + REGIONAL_OFFSET,
+  const flag = document.createElement('a');
+  flag.href = `/atlas/${iso}`;
+  flag.target = '_blank';
+  flag.rel = 'noopener noreferrer';
+  flag.className = 'map-city-popup-flag';
+  flag.title = new Intl.DisplayNames(document.documentElement.lang || 'en', { type: 'region' }).of(iso);
+  flag.setAttribute('aria-label', flag.title);
+  flag.textContent = String.fromCodePoint(
+    iso.charCodeAt(0) + REGIONAL_OFFSET,
+    iso.charCodeAt(1) + REGIONAL_OFFSET,
   );
-}
 
-function cityPopupHtml(cityName, countryIso) {
-  const flagEmoji = iso2ToEmoji(countryIso);
-  return `<span class="map-city-popup-text"><span class="map-city-popup-flag">${flagEmoji}</span>${escapeHtml(cityName)}</span>`;
+  const content = document.createElement('span');
+  content.className = 'map-city-popup-text';
+  content.append(flag, cityName);
+  return content;
 }
 
 function addCitiesLayer(map) {
@@ -141,28 +134,44 @@ const UserMap = {
 
         this.popup = new mapboxgl.Popup({
           closeButton: false,
-          closeOnClick: false,
+          focusAfterOpen: false,
           className: 'profile-city-popup',
         });
 
-        this.map.on('mousemove', citiesLayerId, (event) => {
+        // Give the pointer time to cross the gap between a marker and its flag.
+        const keepOpen = () => clearTimeout(this.closeTimer);
+        const closeSoon = () => {
+          keepOpen();
+          this.closeTimer = setTimeout(() => this.popup?.remove(), 300);
+        };
+        const showCity = (event) => {
           const [feature] = event.features || [];
 
           if (!feature || !this.popup) {
             return;
           }
 
-          this.map.getCanvas().style.cursor = 'pointer';
-
+          keepOpen();
+          const content = cityPopup(feature.properties.name, feature.properties.country_iso);
           this.popup
             .setLngLat(feature.geometry.coordinates)
-            .setHTML(cityPopupHtml(feature.properties.name, feature.properties.country_iso))
+            .setDOMContent(content)
             .addTo(this.map);
-        });
+          const popup = this.popup.getElement();
+          popup.addEventListener('mouseenter', keepOpen);
+          popup.addEventListener('mouseleave', closeSoon);
+          popup.addEventListener('focusin', keepOpen);
+          popup.addEventListener('focusout', closeSoon);
+        };
 
+        this.map.on('click', citiesLayerId, showCity);
+        this.map.on('mouseenter', citiesLayerId, (event) => {
+          this.map.getCanvas().style.cursor = 'pointer';
+          showCity(event);
+        });
         this.map.on('mouseleave', citiesLayerId, () => {
           this.map.getCanvas().style.cursor = '';
-          this.popup?.remove();
+          closeSoon();
         });
       });
     } catch (error) {
@@ -172,6 +181,7 @@ const UserMap = {
   },
 
   destroyed() {
+    clearTimeout(this.closeTimer);
     this.popup?.remove();
     this.map?.remove();
     this.popup = null;

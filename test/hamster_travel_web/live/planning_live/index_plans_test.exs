@@ -39,6 +39,29 @@ defmodule HamsterTravelWeb.Planning.IndexPlansTest do
       assert has_element?(view, "#plans-search-input")
     end
 
+    test "flags on trip cards and itineraries open the destination guide", %{conn: conn} do
+      geonames_fixture()
+      user = user_fixture()
+      conn = log_in_user(conn, user)
+      trip = trip_fixture(user, %{})
+      berlin = HamsterTravel.Geo.find_city_by_geonames_id("2950159")
+
+      {:ok, _} =
+        Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 1})
+
+      {:ok, plans, _} = live(conn, ~p"/plans")
+
+      link = "a[href='/atlas/DE'][target='_blank'][rel='noopener noreferrer']"
+      assert has_element?(plans, "#trips-grid #{link} img")
+
+      {:ok, itinerary, html} = live(conn, ~p"/trips/#{trip.slug}")
+      assert has_element?(itinerary, "#trip-offline-header #{link} img")
+      doc = Floki.parse_document!(html)
+      flags = Floki.find(doc, "img[src='https://flagcdn.com/de.svg']")
+      assert length(flags) > 1
+      assert flags == Floki.find(doc, "#{link} img[src='https://flagcdn.com/de.svg']")
+    end
+
     test "author avatar opens their profile", %{conn: conn} do
       user = user_fixture()
       trip_fixture(user, %{status: "1_planned"})
@@ -181,14 +204,12 @@ defmodule HamsterTravelWeb.Planning.IndexPlansTest do
 
       {:ok, _view, html} = live(conn, ~p"/plans")
 
-      assert html =~ "Country flag fr"
-      assert html =~ "Country flag es"
-      refute html =~ "Country flag de"
+      doc = Floki.parse_document!(html)
 
-      {fr_position, _length} = :binary.match(html, "Country flag fr")
-      {es_position, _length} = :binary.match(html, "Country flag es")
-
-      assert fr_position < es_position
+      assert Floki.attribute(doc, "#trips-grid a[href^='/atlas/']", "href") == [
+               "/atlas/FR",
+               "/atlas/ES"
+             ]
     end
 
     test "renders plans page when a trip has malformed cover data", %{conn: conn} do

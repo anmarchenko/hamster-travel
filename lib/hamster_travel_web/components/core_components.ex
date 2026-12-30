@@ -588,23 +588,65 @@ defmodule HamsterTravelWeb.CoreComponents do
     """
   end
 
+  attr :country, :string, required: true
+  attr :filters, :list, default: []
+  attr :rest, :global
+  slot :inner_block, required: true
+
+  def atlas_link(assigns) do
+    ~H"""
+    <a
+      href={~p"/atlas/#{String.upcase(@country)}?#{@filters}"}
+      target="_blank"
+      rel="noopener noreferrer"
+      {@rest}
+    >
+      {render_slot(@inner_block)}
+    </a>
+    """
+  end
+
   attr(:country, :string, required: true)
   attr(:size, :integer, required: true, values: [20, 40, 60, 160])
   attr(:class, :string, default: "")
   attr(:alt, :string, default: nil)
-  attr(:loading, :string, values: ["eager", "lazy"], default: "eager")
 
   def flag(assigns) do
-    assigns =
-      assigns
-      |> assign(:country, String.downcase(assigns.country))
+    iso = String.upcase(assigns.country)
+
+    name =
+      case Localize.Territory.display_name(iso) do
+        {:ok, name} -> name
+        _ -> iso
+      end
+
+    assigns = assign(assigns, iso: iso, name: name)
 
     ~H"""
+    <.atlas_link
+      country={@iso}
+      title={@name}
+      class="inline-flex min-h-6 shrink-0 items-center self-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+    >
+      <.flag_image country={@iso} size={@size} class={@class} alt={@alt || @name} />
+    </.atlas_link>
+    """
+  end
+
+  @doc "Plain flag image for a city option or an existing country link."
+  attr(:country, :string, required: true)
+  attr(:size, :integer, required: true, values: [20, 40, 60, 160])
+  attr(:class, :string, default: "")
+  attr(:alt, :string, default: "")
+  attr(:loading, :string, values: ["eager", "lazy"], default: "eager")
+
+  def flag_image(assigns) do
+    ~H"""
     <img
-      src={"https://flagcdn.com/#{@country}.svg"}
+      src={"https://flagcdn.com/#{String.downcase(@country)}.svg"}
       width={@size}
       loading={@loading}
-      alt={@alt || "Country flag #{@country}"}
+      alt={@alt}
       class={"rounded-xs shadow-md hover:shadow-lg transition-shadow duration-300 #{@class}"}
     />
     """
