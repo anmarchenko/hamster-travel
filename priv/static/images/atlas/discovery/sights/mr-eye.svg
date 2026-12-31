@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#e7bb78" cx="58" cy="41" r="38"/>
+  <g transform="translate(60 45) scale(2.82)">
+  <path fill="#d8944a" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(2.47)">
+  <path fill="#734336" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(2.1)">
+  <path fill="#e7bb78" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(1.86)">
+  <path fill="#574943" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(1.51)">
+  <path fill="#d8944a" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(1.12)">
+  <path fill="#f4dfb6" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(0.75)">
+  <path fill="#734336" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(60 45) scale(0.47)">
+  <path fill="#e7bb78" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+</svg>

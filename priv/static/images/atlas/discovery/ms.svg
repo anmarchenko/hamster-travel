@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Montserrat oriole -->
+  <g transform="translate(671 402) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M7 68L38 32Q53 7 76 25L103 27 79 32Q75 53 47 54Z"/>
+    <path fill="#eb8025" d="M33 53L64 32 77 32Q74 55 33 53Z"/>
+    <circle fill="#fff9e7" cx="69" cy="25" r="2"/>
+    <path stroke="#734336" stroke-width="3" fill="none" d="M49 51L48 62H90M58 50L62 62"/>
+  </g>
+</svg>

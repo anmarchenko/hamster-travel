@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Water buffalo -->
+  <g transform="translate(74 452) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#55585a" d="M11 41Q5 15 46 26L71 30 84 19 103 27 93 47 80 41 74 66 65 66 64 45 28 46 24 68 15 68Z"/>
+    <path stroke="#734336" stroke-width="4" fill="none" d="M85 28Q63 27 63 8Q66 19 85 21M95 26Q112 20 109 8"/>
+    <circle fill="#f4dfb6" cx="91" cy="31" r="2"/>
+  </g>
+</svg>

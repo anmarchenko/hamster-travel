@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- White wagtail -->
+  <g transform="translate(680 410) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M6 57L46 32Q53 14 69 16L74 21 91 23 75 26Q74 50 49 49Z"/>
+    <path fill="#fff9e7" d="M30 46L61 34 60 44 74 30Q69 61 30 46Z"/>
+    <circle fill="#fff9e7" cx="67" cy="22" r="2"/>
+    <path stroke="#734336" stroke-width="2" fill="none" d="M54 45L47 63H58M63 44L57 62H69"/>
+  </g>
+</svg>

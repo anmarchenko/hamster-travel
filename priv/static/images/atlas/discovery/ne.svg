@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- West African giraffe -->
+  <g transform="translate(664 410) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d8944a" d="M17 33L59 31 71 8 84 7 97 14 88 17 78 14 69 44 72 73 67 73 59 47H32L24 75H19L21 48Z"/>
+    <path stroke="#734336" stroke-width="2" fill="none" d="M75 10L73 3M81 10V4M19 36L9 59"/>
+    <circle fill="#263e46" cx="84" cy="11" r="2"/>
+    <circle fill="#734336" cx="27" cy="38" r="3"/>
+    <circle fill="#734336" cx="41" cy="42" r="3"/>
+    <circle fill="#734336" cx="36" cy="35" r="3"/>
+    <circle fill="#734336" cx="54" cy="38" r="3"/>
+    <circle fill="#734336" cx="64" cy="33" r="3"/>
+    <circle fill="#734336" cx="68" cy="24" r="3"/>
+    <circle fill="#734336" cx="73" cy="16" r="3"/>
+  </g>
+</svg>

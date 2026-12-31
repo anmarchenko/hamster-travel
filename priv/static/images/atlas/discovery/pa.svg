@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Sloth -->
+  <g transform="translate(670 404) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#734336" stroke-width="7" fill="none" d="M7 13L109 26"/>
+    <path fill="#997456" d="M14 13Q30 49 76 34L91 18 98 21Q92 82 38 59L9 16Z"/>
+    <circle fill="#f4dfb6" cx="73" cy="45" r="19"/>
+    <path stroke="#734336" stroke-width="7" fill="none" d="M59 40L68 44M78 43L87 36"/>
+    <circle fill="#263e46" cx="73" cy="47" r="3"/>
+  </g>
+</svg>

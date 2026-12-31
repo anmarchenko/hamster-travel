@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Dugong -->
+  <g transform="translate(647 410) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#567374" d="M5 38Q7 17 43 23Q68 23 84 41L91 41Q100 30 115 31L106 45 115 56 88 48Q37 60 23 47L16 53 5 50Z"/>
+    <circle fill="#263e46" cx="17" cy="34" r="2"/>
+    <path fill="#478887" d="M34 38L49 62 56 59 47 40Z"/>
+  </g>
+</svg>

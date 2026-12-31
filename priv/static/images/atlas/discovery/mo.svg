@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Lotus flower -->
+  <g transform="translate(664 403) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#205649" d="M4 54Q31 42 57 62Q91 32 116 52Q85 82 56 70Z"/>
+    <path fill="#b44b30" d="M12 20Q42 22 58 47Q73 22 109 18Q94 63 58 64Q23 58 12 20Z"/>
+    <path fill="#eb9776" d="M59 1Q92 37 58 60Q28 39 59 1Z"/>
+  </g>
+</svg>

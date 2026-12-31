@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Atlantic puffin -->
+  <g transform="translate(675 383) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M18 65L40 39Q27 8 57 7Q78 5 75 29L80 49 69 70H34Z"/>
+    <circle fill="#fff9e7" cx="58" cy="25" r="14"/>
+    <circle fill="#263e46" cx="62" cy="20" r="3"/>
+    <path fill="#efae4c" d="M68 14Q93 16 93 37L66 26Z"/>
+    <path fill="#b44b30" d="M78 15L73 29 94 37Q93 22 78 15Z"/>
+    <path fill="#fff9e7" d="M65 36Q88 57 64 68H43Z"/>
+    <path fill="#414645" d="M15 68Q30 34 52 38Q55 67 15 68"/>
+    <path stroke="#b44b30" stroke-width="5" fill="none" d="M49 68L45 75H56M65 68L63 75H73"/>
+  </g>
+</svg>

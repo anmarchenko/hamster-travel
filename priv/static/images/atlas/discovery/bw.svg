@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- African elephant -->
+  <g transform="translate(679 425) scale(1.114)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="54" r="41" fill="#efb659"/>
+    <path d="M18 45Q7 46 8 79" stroke="#5b5452" stroke-width="3" fill="none"/>
+    <path d="M8 68L12 77 5 88Z" fill="#413735"/>
+    <path d="M42 60V91H29L26 58ZM75 64L91 94H77L64 63Z" fill="#4a545c"/>
+    <path d="M16 93L16 59Q9 24 50 29L74 28Q93 16 104 36Q109 44 107 64Q108 84 117 72L122 74Q112 103 99 76L92 58 77 61 70 94H57L55 70 35 67 29 94Z" fill="#788384"/>
+    <path d="M86 34Q66 9 51 35L51 50 70 72 84 58Z" fill="#465861"/>
+    <path d="M85 34Q61 10 55 35L56 46 70 66 78 55ZM17 54Q26 26 48 35L30 40Z" fill="#a0a5a0"/>
+    <path d="M92 54Q101 69 120 52Q109 74 87 60Z" fill="#fffae9"/>
+    <circle cx="97" cy="44" r="2" fill="#fff1cc"/>
+    <circle cx="97" cy="44" r="1.35" fill="#24383a"/>
+    <path d="M20 92H27M60 92H67" stroke="#fff1cc" stroke-width="2" fill="none"/>
+  </g>
+</svg>

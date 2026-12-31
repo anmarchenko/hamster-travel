@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Sailing vessel -->
+  <g transform="translate(671 390) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(59 61) scale(1.03)">
+    <path fill="#734336" d="M-37 0L34-4 26 9H-24Z"/>
+    <path stroke="#d8944a" stroke-width="2" fill="none" d="M-29 3H28"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-18 0V-38"/>
+    <path fill="#f4dfb6" d="M-18 -38q-18 17-11 30h17q-7-12-6 -30Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M3 0V-48"/>
+    <path fill="#f4dfb6" d="M3 -48q-18 17-11 40h17q-7-12-6 -40Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M20 0V-38"/>
+    <path fill="#f4dfb6" d="M20 -38q-18 17-11 30h17q-7-12-6 -30Z"/>
+    <path stroke="#263e46" stroke-width="0.9" fill="none" d="M3 -46v-11"/>
+    <path fill="#b44b30" d="M3 -57l9 2-9 2Z"/>
+    </g>
+    <path stroke="#478887" stroke-width="2" fill="none" d="M16 74H92"/>
+  </g>
+</svg>

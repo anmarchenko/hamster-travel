@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red fox -->
+  <g transform="translate(661 410) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#b44b30" d="M8 28Q10 51 41 32L77 30 85 12 92 22 108 19 105 33 113 41 92 45 76 66 70 66 70 47 45 49 34 68 27 68 31 46Q8 49 8 28Z"/>
+    <path fill="#fff9e7" d="M7 25L20 36 12 41ZM82 42L111 41 93 51Z"/>
+    <circle fill="#263e46" cx="98" cy="31" r="2"/>
+  </g>
+</svg>

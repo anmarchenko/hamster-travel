@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Palestine sunbird -->
+  <g transform="translate(649 405) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#205649" d="M4 71L41 31Q59 7 74 28Q51 56 28 54Z"/>
+    <path fill="#478887" d="M34 44L62 22 51 48Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M72 25Q105 25 110 40"/>
+    <circle fill="#fff9e7" cx="65" cy="22" r="2"/>
+  </g>
+</svg>

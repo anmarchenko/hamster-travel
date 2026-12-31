@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#263e46" cx="60" cy="38" r="33"/>
+  <path fill="#387c99" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <path fill="#b44b30" d="M13 17h22v35h-22Z"/>
+  <path fill="#734336" d="M32 17h3v35h-3Z"/>
+  <path fill="#b44b30" d="M10 17l5.5 -5h17.0l5.5 5Z"/>
+  <path fill="#263e46" d="M15.0 20h2v4h-2ZM20.666666666666668 20h2v4h-2ZM26.333333333333336 20h2v4h-2Z"/>
+  <path fill="#263e46" d="M15.0 28h2v4h-2ZM20.666666666666668 28h2v4h-2ZM26.333333333333336 28h2v4h-2Z"/>
+  <path fill="#263e46" d="M15.0 36h2v4h-2ZM20.666666666666668 36h2v4h-2ZM26.333333333333336 36h2v4h-2Z"/>
+  <path fill="#734336" d="M20.04 52v-6q3.6300000000000003-7.260000000000001 7.260000000000001 0v6Z"/>
+  <path fill="#478887" d="M35 31h22v21h-22Z"/>
+  <path fill="#734336" d="M54 31h3v21h-3Z"/>
+  <path fill="#b44b30" d="M32 31l5.5 -5h17.0l5.5 5Z"/>
+  <path fill="#263e46" d="M37.0 34h2v4h-2ZM42.666666666666664 34h2v4h-2ZM48.333333333333336 34h2v4h-2Z"/>
+  <path fill="#734336" d="M42.04 52v-6q3.6300000000000003-7.260000000000001 7.260000000000001 0v6Z"/>
+  <path fill="#915084" d="M57 21h22v31h-22Z"/>
+  <path fill="#734336" d="M76 21h3v31h-3Z"/>
+  <path fill="#b44b30" d="M54 21l5.5 -5h17.0l5.5 5Z"/>
+  <path fill="#263e46" d="M59.0 24h2v4h-2ZM64.66666666666667 24h2v4h-2ZM70.33333333333333 24h2v4h-2Z"/>
+  <path fill="#263e46" d="M59.0 32h2v4h-2ZM64.66666666666667 32h2v4h-2ZM70.33333333333333 32h2v4h-2Z"/>
+  <path fill="#734336" d="M64.04 52v-6q3.6300000000000003-7.260000000000001 7.260000000000001 0v6Z"/>
+  <path fill="#d8944a" d="M79 10h22v42h-22Z"/>
+  <path fill="#734336" d="M98 10h3v42h-3Z"/>
+  <path fill="#b44b30" d="M76 10l5.5 -5h17.0l5.5 5Z"/>
+  <path fill="#263e46" d="M81.0 13h2v4h-2ZM86.66666666666667 13h2v4h-2ZM92.33333333333333 13h2v4h-2Z"/>
+  <path fill="#263e46" d="M81.0 21h2v4h-2ZM86.66666666666667 21h2v4h-2ZM92.33333333333333 21h2v4h-2Z"/>
+  <path fill="#263e46" d="M81.0 29h2v4h-2ZM86.66666666666667 29h2v4h-2ZM92.33333333333333 29h2v4h-2Z"/>
+  <path fill="#263e46" d="M81.0 37h2v4h-2ZM86.66666666666667 37h2v4h-2ZM92.33333333333333 37h2v4h-2Z"/>
+  <path fill="#734336" d="M86.04 52v-6q3.6300000000000003-7.260000000000001 7.260000000000001 0v6Z"/>
+  <g transform="translate(87 31) scale(0.54)">
+  <circle fill="#efae4c" cx="0" cy="0" r="28"/>
+  <circle fill="#f4dfb6" cx="0" cy="0" r="24"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L24.0 0.0"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L19.41640786499874 14.106846055019355"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L7.416407864998739 22.825356391083684"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L-7.416407864998736 22.825356391083687"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L-19.416407864998735 14.106846055019357"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L-24.0 2.9391523179536475e-15"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L-19.416407864998742 -14.106846055019354"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L-7.4164078649987415 -22.825356391083684"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L7.4164078649987335 -22.825356391083687"/>
+  <path stroke="#efae4c" stroke-width="2" fill="none" d="M0 0L19.416407864998735 -14.10684605501936"/>
+  <circle fill="#263e46" cx="0" cy="0" r="4"/>
+  </g>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M17 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M27 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M37 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M47 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M57 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M67 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M77 64q5-34 10 0"/>
+  <path stroke="#afcfce" stroke-width="1.7" fill="none" d="M87 64q5-34 10 0"/>
+</svg>

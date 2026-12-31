@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Harbour seal -->
+  <g transform="translate(39 273) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#5f716f" d="M3 62L13 48 25 57Q41 55 54 34Q70-1 88 17L103 27 84 32Q84 47 95 64L66 59Q37 69 20 60Z"/>
+    <circle fill="#263e46" cx="84" cy="21" r="2.3"/>
+    <path fill="#263e46" d="M55 46L91 77Q56 74 55 46"/>
+    <path stroke="#478887" stroke-width="2" fill="none" d="M12 69H46M95 71H113"/>
+  </g>
+</svg>

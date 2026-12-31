@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Bird of paradise -->
+  <g transform="translate(653 415) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#d8944a" d="M7 77Q2 12 58 28Q76 9 92 16L113 21 88 23Q54 34 53 66 41 29 7 77"/>
+    <path fill="#b44b30" d="M8 79Q27 12 76 30Q40 26 39 76L31 57Z"/>
+    <circle fill="#263e46" cx="83" cy="18" r="3"/>
+    <path fill="#478887" d="M56 32L79 22 68 43Z"/>
+  </g>
+</svg>

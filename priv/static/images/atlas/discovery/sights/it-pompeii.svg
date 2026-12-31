@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <g transform="translate(60 54) scale(0.85)">
+  <path fill="#478887" d="M-55 0L-26-21-6-49H7L32-17 55 0Z"/>
+  <path fill="#263e46" d="M-55 0L-26-21-6-49H6L-12-17-10-28Z"/>
+  <path fill="#263e46" d="M-9-47L-5-50H8L10-47Z"/>
+  <path stroke="#d8944a" stroke-width="1" fill="none" d="M0-43L14-24M3-34L1-20"/>
+  </g>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(42 60) scale(0.94)">
+  <path fill="#e7bb78" d="M-32.5 -1h65v5h-65Z"/>
+  <path fill="#734336" d="M-28.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M-29.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M-31.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M-31.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M-15.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M-16.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M-18.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M-18.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M-2.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M-3.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M-5.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M-5.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M10.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M9.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M7.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M7.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M23.5 -21h7v21h-7Z"/>
+  <path fill="#f4dfb6" d="M22.5 -21h5v21h-5Z"/>
+  <path fill="#f4dfb6" d="M20.5 -25h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M20.5 -3h11v3h-11Z"/>
+  <path fill="#f4dfb6" d="M-32.5 -42h52v5h-52Z"/>
+  <path fill="#b88e64" d="M-32.5 -39h52v1.3h-52Z"/>
+  </g>
+  <g transform="translate(94 59) scale(0.72)">
+  <path fill="#e7bb78" d="M-7 -43h14v43h-14Z"/>
+  <path fill="#734336" d="M-10 -43h20v5h-20Z"/>
+  <path fill="#e7bb78" d="M-12 -46h24v4h-24Z"/>
+  <path fill="#734336" d="M-9 -3h18v4h-18Z"/>
+  </g>
+  <path fill="#734336" d="M24 66h14v6h-14ZM43 66h14v6h-14ZM62 66h14v6h-14ZM81 66h14v6h-14Z"/>
+</svg>

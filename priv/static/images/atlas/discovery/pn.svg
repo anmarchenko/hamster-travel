@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red-tailed tropicbird -->
+  <g transform="translate(666 418) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fff9e7" d="M8 11L51 34 95 8 62 47 80 63 48 52Z"/>
+    <path stroke="#b44b30" stroke-width="2" fill="none" d="M48 44L16 73M54 46L24 75"/>
+    <circle fill="#263e46" cx="64" cy="43" r="3"/>
+    <path fill="#b44b30" d="M70 46L99 53 70 51Z"/>
+  </g>
+</svg>

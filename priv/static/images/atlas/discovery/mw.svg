@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- African fish eagle -->
+  <g transform="translate(646 403) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M4 13Q23 10 53 33Q82 9 114 14L99 22 111 19Q90 42 65 41L75 62 44 61 54 41Q30 39 5 23L24 25Z"/>
+    <circle fill="#f4dfb6" cx="58" cy="29" r="8"/>
+    <path fill="#d8944a" d="M53 29L41 31 51 24Z"/>
+    <circle fill="#263e46" cx="55" cy="26" r="2"/>
+  </g>
+</svg>

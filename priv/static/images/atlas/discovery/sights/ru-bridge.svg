@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#387c99" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <path stroke="#263e46" stroke-width="4" fill="none" d="M5 42H115M30 55V10M90 55V10"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M30 12L6 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M30 12L14 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M30 12L22 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M30 12L38 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M30 12L46 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M30 12L54 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M90 12L66 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M90 12L74 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M90 12L82 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M90 12L98 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M90 12L106 41"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M90 12L114 41"/>
+  <g transform="translate(57 62) scale(0.64)">
+  <path fill="#263e46" d="M-13 0H13L8 5H-8Z"/>
+  <path fill="#fff9e7" d="M-10-2L0-21V-2ZM2-2V-16L10-2Z"/>
+  </g>
+</svg>

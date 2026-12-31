@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Andean condor -->
+  <g transform="translate(611 358) scale(1.28)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M2 10Q25 12 54 32Q84 7 117 11L93 22 111 19 93 29 117 24Q82 42 65 40L80 59 42 58 51 39Q24 39 2 22L22 26 6 16 21 21Z"/>
+    <circle fill="#fff9e7" cx="57" cy="31" r="9"/>
+    <circle fill="#b44b30" cx="55" cy="26" r="6"/>
+    <path fill="#d8944a" d="M51 25L42 30 53 29Z"/>
+    <circle fill="#263e46" cx="54" cy="24" r="1.2"/>
+  </g>
+</svg>

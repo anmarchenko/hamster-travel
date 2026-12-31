@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Giant tortoise -->
+  <g transform="translate(666 399) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(56 42) scale(1.01)">
+    <path fill="#527841" d="M-24-9Q-41-22-47-10L-32 1-41 15-26 14-21 7 20 8Q28 26 45 21L31 2Q57 3 47-8L28-9Q39-31 16-14Z"/>
+    <circle fill="#263e46" cx="43" cy="-5" r="2"/>
+    <g transform="translate(0 0) scale(1.55)">
+    <path fill="#725335" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+    </g>
+    <path stroke="#efae4c" stroke-width="2" fill="none" d="M-21-9L-8-4 1-11 13-6 22-9M-21 10L-8 5-8-4M-8 5L4 12 13 5 13-6M13 5L22 10"/>
+    </g>
+  </g>
+</svg>

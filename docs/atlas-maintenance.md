@@ -131,8 +131,18 @@ manual verification before renewing any affected guidance.
   PRCP files. Check coordinates, place and all twelve months. Use Celsius and
   millimetres of total precipitation, including snow water equivalent. A null
   place uses the localized first capital. Keep the station's name for other
-  locations. The reader selects up to three driest months with a mean of
-  12–23 °C or the driest months if none qualify.
+  locations. These observations describe the chart's station only.
+- For each country in the weekly rotation, review the links in
+  `priv/atlas/seasons.json`. Look for additional guidance in the national
+  tourism board's travel planner or an official regional or city guide.
+  [Japan](https://www.japan.travel/en/gc/tips/) covers spring and autumn
+  across the country. [Austria](https://www.austria.info/en-us/inspiration/holidays-in-the-mountains/)
+  gives separate mountain seasons for walking and skiing. Preserve the
+  activity and geographical scope in English and Russian. Cite the page
+  giving the months, and record the ISO codes and review dates in the weekly
+  report. Use inclusive month pairs, including year-end ranges such as
+  `[12,3]` for December through March. Use localized `dates` for partial
+  months. Omit unsupported periods. Keep the chart independent of the guide.
 - Power entries store the [WorldStandards row name](https://www.worldstandards.eu/electricity/plug-voltage-by-country/),
   common plug types, nominal household voltage and frequency. Check the
   [country comparison table](https://en.wikipedia.org/wiki/Mains_electricity_by_country)

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Saint Vincent amazon -->
+  <g transform="translate(643 343) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#734336" stroke-width="4" fill="none" d="M1 73L108 54"/>
+    <path fill="#b44b30" d="M12 82L42 42Q37 4 67 5Q89 8 78 30L71 53 42 61Z"/>
+    <path fill="#387c99" d="M8 82Q40 49 45 26Q70 42 56 60Z"/>
+    <path fill="#efae4c" d="M34 54L47 28Q62 32 58 42Z"/>
+    <circle fill="#f4dfb6" cx="71" cy="20" r="10"/>
+    <circle fill="#263e46" cx="72" cy="17" r="3"/>
+    <path fill="#263e46" d="M79 12Q100 23 84 34L75 24Z"/>
+  </g>
+</svg>

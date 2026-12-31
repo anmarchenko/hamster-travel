@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Komodo dragon -->
+  <g transform="translate(142 393) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(60 46) scale(1)">
+    <path fill="#554931" d="M-58 17Q-40 9-30-4Q-16-18 17-11L34-23 45-22 52-14 40-11 34-12Q20 11-2 7L-29 5Q-42 17-58 17Z"/>
+    <path fill="#807c4b" d="M-31-2Q-8-20 21-10L35-23 44-21 49-18 39-17 19-4 4 2Z"/>
+    <path fill="#574943" d="M-24-4L-30 4-21 16-10 15-17 10-19 2ZM13-4L9 8 19 21 29 20 21 14 24 6Z"/>
+    <path stroke="#b44b30" stroke-width="1.3" fill="none" d="M49-13L56-12 60-7M56-12L60-13"/>
+    <circle fill="#efae4c" cx="40" cy="-20" r="1.5"/>
+    <path fill="#e7bb78" d="M-18 -5h2v2h-2ZM-13 -5h2v2h-2ZM-8 -5h2v2h-2ZM-3 -5h2v2h-2ZM2 -5h2v2h-2ZM7 -5h2v2h-2Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Okapi -->
+  <g transform="translate(679 434) scale(1.28)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#734336" stroke-width="3" fill="none" d="M23 61L101 61"/>
+    <g transform="translate(5 0) scale(0.92)">
+    <path stroke="#574943" stroke-width="3" fill="none" d="M21 45L15 71M62 44L68 72"/>
+    <path fill="#773a2b" d="M7 25Q25 16 49 24L61 13 77 17 74 42 57 59 51 73H46L49 48 24 48 32 72H25L12 47Z"/>
+    <path fill="#bb7341" d="M15 43L59 38 70 27 68 42 58 51 55 48 32 49Z"/>
+    <path fill="#574943" d="M56 19L65 14 84 19 95 35 87 41 66 34Z"/>
+    <circle fill="#fff9e7" cx="77" cy="24" r="1.9"/>
+    <circle fill="#263e46" cx="78" cy="24" r="1.15"/>
+    <circle fill="#263e46" cx="93" cy="35" r="2"/>
+    </g>
+    <path stroke="#f4dfb6" stroke-width="2" fill="none" d="M16 33L27 32M16 38L29 37M18 42L30 41M21 46H28M56 39H64M54 43H61"/>
+    <path fill="#574943" d="M65 19L60 2 72 13 88 4 76 23Z"/>
+  </g>
+</svg>

@@ -20,10 +20,40 @@ defmodule HamsterTravel.Geo.EssentialsTest do
     end
 
     jp = Essentials.for_country("JP", Date.utc_today())
-    assert jp.climate.picks == [4, 5, 11]
     assert hd(jp.climate.months) == {{5.4, 59.7}, 1}
     assert jp.power == ["Japan", "A, B", "100 V", "50 Hz / 60 Hz"]
     assert is_nil(Essentials.for_country("XX", Date.utc_today()).climate)
+  end
+
+  test "seasonal advice has an official source, localized labels and valid periods" do
+    entries = "priv/atlas/seasons.json" |> File.read!() |> Jason.decode!()
+    countries = "priv/atlas/discovery.json" |> File.read!() |> Jason.decode!()
+
+    for {iso, guides} <- entries do
+      assert Map.has_key?(countries, iso)
+      assert guides != []
+      assert Essentials.for_country(iso, Date.utc_today()).seasons == guides
+
+      for guide <- guides do
+        assert %URI{scheme: "https", host: host} = URI.parse(guide["source"])
+        assert is_binary(host) and host != ""
+        assert String.trim(guide["publisher"]) != ""
+        assert [_ | _] = guide["periods"]
+
+        for period <- guide["periods"] do
+          for lang <- ~w(en ru), do: assert(String.trim(period[lang]) != "")
+
+          case period do
+            %{"months" => ranges} ->
+              assert [_ | _] = ranges
+              assert Enum.all?(ranges, fn [a, b] -> a in 1..12 and b in 1..12 and a != b end)
+
+            %{"dates" => dates} ->
+              for lang <- ~w(en ru), do: assert(String.trim(dates[lang]) != "")
+          end
+        end
+      end
+    end
   end
 
   test "both passport rules have independent review dates and expire to source links" do

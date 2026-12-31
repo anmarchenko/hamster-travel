@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#387c99" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <g transform="translate(60 64) scale(1.11)">
+  <path fill="#205649" d="M-23 0Q-15-9-11-38Q0-60 12-36L20 0Z"/>
+  <path fill="#527841" d="M-17 0Q-13-41 0-43L-6-4 0-14 5 0Z"/>
+  </g>
+  <g transform="translate(16 54) scale(0.53)">
+  <path fill="#478887" d="M-23 0Q-15-9-11-38Q0-60 12-36L20 0Z"/>
+  <path fill="#527841" d="M-17 0Q-13-41 0-43L-6-4 0-14 5 0Z"/>
+  </g>
+  <g transform="translate(99 58) scale(0.63)">
+  <path fill="#478887" d="M-23 0Q-15-9-11-38Q0-60 12-36L20 0Z"/>
+  <path fill="#527841" d="M-17 0Q-13-41 0-43L-6-4 0-14 5 0Z"/>
+  </g>
+  <path fill="#8fa24c" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(14 62) scale(0.76)">
+  <circle fill="#b44b30" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#b44b30" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#b44b30" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+  <g transform="translate(25 65) scale(0.93)">
+  <circle fill="#efae4c" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#efae4c" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#efae4c" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#efae4c" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+  <g transform="translate(97 62) scale(0.83)">
+  <circle fill="#b44b30" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#b44b30" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#b44b30" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+</svg>

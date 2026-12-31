@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#527841" d="M3 63L13 43 27 38 51 18 64 24 75 40 95 33 118 63Z"/>
+  <path fill="#e7bb78" d="M14 46h92v16h-92Z"/>
+  <path fill="#e7bb78" d="M15.0 42h6v6h-6ZM24.5 42h6v6h-6ZM34.0 42h6v6h-6ZM43.5 42h6v6h-6ZM53.0 42h6v6h-6ZM62.5 42h6v6h-6ZM72.0 42h6v6h-6ZM81.5 42h6v6h-6ZM91.0 42h6v6h-6ZM100.5 42h6v6h-6Z"/>
+  <path fill="#734336" d="M54 65v-8q5.5-11 11 0v8Z"/>
+  <g transform="translate(29 36) scale(0.77)">
+  <path fill="#e7bb78" d="M-9 0H9V30H-9Z"/>
+  <path fill="#af8258" d="M4 0h5v30h-5Z"/>
+  <path fill="#734336" d="M-12 0L0-17 12 0Z"/>
+  <path fill="#263e46" d="M-6 4h2v6h-2ZM-1 4h2v6h-2ZM4 4h2v6h-2Z"/>
+  <path fill="#263e46" d="M-3 19h5v10h-5Z"/>
+  </g>
+  <g transform="translate(54 31) scale(0.96)">
+  <path fill="#e7bb78" d="M-9 0H9V30H-9Z"/>
+  <path fill="#af8258" d="M4 0h5v30h-5Z"/>
+  <path fill="#734336" d="M-12 0L0-17 12 0Z"/>
+  <path fill="#263e46" d="M-6 4h2v6h-2ZM-1 4h2v6h-2ZM4 4h2v6h-2Z"/>
+  <path fill="#263e46" d="M-3 19h5v10h-5Z"/>
+  </g>
+  <g transform="translate(88 33) scale(0.88)">
+  <path fill="#e7bb78" d="M-9 0H9V30H-9Z"/>
+  <path fill="#af8258" d="M4 0h5v30h-5Z"/>
+  <path fill="#734336" d="M-12 0L0-17 12 0Z"/>
+  <path fill="#263e46" d="M-6 4h2v6h-2ZM-1 4h2v6h-2ZM4 4h2v6h-2Z"/>
+  <path fill="#263e46" d="M-3 19h5v10h-5Z"/>
+  </g>
+  <path fill="#9a6d4e" d="M6 59h108v5h-108Z"/>
+  <g transform="translate(6.0 59) scale(0.8333333333333334)">
+  <path fill="#9a6d4e" d="M0 19V0H22V19H19Q11-4 3 19Z"/>
+  </g>
+  <g transform="translate(24.0 59) scale(0.8333333333333334)">
+  <path fill="#9a6d4e" d="M0 19V0H22V19H19Q11-4 3 19Z"/>
+  </g>
+  <g transform="translate(42.0 59) scale(0.8333333333333334)">
+  <path fill="#9a6d4e" d="M0 19V0H22V19H19Q11-4 3 19Z"/>
+  </g>
+  <g transform="translate(60.0 59) scale(0.8333333333333334)">
+  <path fill="#9a6d4e" d="M0 19V0H22V19H19Q11-4 3 19Z"/>
+  </g>
+  <g transform="translate(78.0 59) scale(0.8333333333333334)">
+  <path fill="#9a6d4e" d="M0 19V0H22V19H19Q11-4 3 19Z"/>
+  </g>
+  <g transform="translate(96.0 59) scale(0.8333333333333334)">
+  <path fill="#9a6d4e" d="M0 19V0H22V19H19Q11-4 3 19Z"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Coquí frog -->
+  <g transform="translate(246 401) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#527841" d="M19 44Q0 21 42 28Q63 8 91 23L99 43 70 51 24 61Z"/>
+    <circle fill="#efae4c" cx="81" cy="22" r="11"/>
+    <circle fill="#263e46" cx="84" cy="21" r="7"/>
+    <path stroke="#205649" stroke-width="6" fill="none" d="M48 38L34 21 10 54 35 47M62 36L69 63H86"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M78 40L93 36"/>
+  </g>
+</svg>

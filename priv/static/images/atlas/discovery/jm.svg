@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Hummingbird -->
+  <g transform="translate(662 434) scale(1.079)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#205649" d="M5 72L43 32 29 3 62 30 88 23 72 37 58 55 27 61Z"/>
+    <path fill="#527841" d="M45 37L10 11 43 26 60 41Z"/>
+    <circle fill="#478887" cx="75" cy="31" r="11"/>
+    <path fill="#263e46" d="M83 28L117 35 82 32Z"/>
+    <circle fill="#fff9e7" cx="79" cy="28" r="2"/>
+    <g transform="translate(100 50) scale(1.48)">
+    <circle fill="#b44b30" cx="0" cy="-4" r="3.8"/>
+    <circle fill="#b44b30" cx="-4" cy="-1" r="3.8"/>
+    <circle fill="#b44b30" cx="4" cy="-1" r="3.8"/>
+    <circle fill="#b44b30" cx="-3" cy="4" r="3.8"/>
+    <circle fill="#b44b30" cx="3" cy="4" r="3.8"/>
+    <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+    </g>
+  </g>
+</svg>

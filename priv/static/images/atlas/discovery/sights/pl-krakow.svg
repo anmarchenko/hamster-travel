@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(76 60) scale(0.75)">
+  <path fill="#b44b30" d="M-21 -28h42v28h-42Z"/>
+  <path fill="#b44b30" d="M-23-26L0-46 23-26Z"/>
+  <circle fill="#e7bb78" cx="0" cy="-25" r="7"/>
+  <circle fill="#263e46" cx="0" cy="-25" r="5"/>
+  <path fill="#263e46" d="M-5 0v-12q5.0-10 10 0v12Z"/>
+  <path fill="#b44b30" d="M-28 -39h14v39h-14Z"/>
+  <path fill="#263e46" d="M-29-38l8-31 8 31Z"/>
+  <path fill="#263e46" d="M-25 -35h3v14h-3ZM-20 -35h3v14h-3Z"/>
+  <path fill="#734336" d="M-26 -16h2v15h-2ZM-22 -16h2v15h-2ZM-18 -16h2v15h-2Z"/>
+  <path fill="#e7bb78" d="M-29 -20h16v2h-16Z"/>
+  <path fill="#b44b30" d="M14 -39h14v39h-14Z"/>
+  <path fill="#263e46" d="M13-38l8-31 8 31Z"/>
+  <path fill="#263e46" d="M17 -35h3v14h-3ZM22 -35h3v14h-3Z"/>
+  <path fill="#734336" d="M16 -16h2v15h-2ZM20 -16h2v15h-2ZM24 -16h2v15h-2Z"/>
+  <path fill="#e7bb78" d="M13 -20h16v2h-16Z"/>
+  </g>
+  <g transform="translate(59 59) scale(0.88)">
+  <path fill="#b44b30" d="M-10 -40h20v42h-20Z"/>
+  <path fill="#263e46" d="M-12-40L0-63 12-40Z"/>
+  <path fill="#734336" d="M-12 -40h24v3h-24Z"/>
+  <circle fill="#263e46" cx="0" cy="-28" r="8"/>
+  <circle fill="#fff9e7" cx="0" cy="-28" r="6"/>
+  <path stroke="#263e46" stroke-width="1.5" fill="none" d="M0-32V-28L4-26"/>
+  <path fill="#734336" d="M-6 -16h3v15h-3ZM-1 -16h3v15h-3ZM4 -16h3v15h-3Z"/>
+  </g>
+  <g transform="translate(35 51) scale(0.59)">
+  <path fill="#f4dfb6" d="M-40 0h80v22h-80Z"/>
+  <path fill="#f4dfb6" d="M-38 -5h6v6h-6ZM-29 -5h6v6h-6ZM-20 -5h6v6h-6ZM-11 -5h6v6h-6ZM-2 -5h6v6h-6ZM7 -5h6v6h-6ZM16 -5h6v6h-6ZM25 -5h6v6h-6ZM34 -5h6v6h-6Z"/>
+  <path fill="#734336" d="M-35 22v-11q4.0-8 8 0v11Z"/>
+  <path fill="#734336" d="M-23 22v-11q4.0-8 8 0v11Z"/>
+  <path fill="#734336" d="M-11 22v-11q4.0-8 8 0v11Z"/>
+  <path fill="#734336" d="M1 22v-11q4.0-8 8 0v11Z"/>
+  <path fill="#734336" d="M13 22v-11q4.0-8 8 0v11Z"/>
+  <path fill="#734336" d="M25 22v-11q4.0-8 8 0v11Z"/>
+  </g>
+</svg>

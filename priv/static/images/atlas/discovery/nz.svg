@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Kiwi -->
+  <g transform="translate(675 420) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#734336" d="M6 48Q24 1 58 29L76 23Q91 24 83 38L70 39Q39 81 6 48Z"/>
+    <circle fill="#f4dfb6" cx="78" cy="28" r="2"/>
+    <path stroke="#d8944a" stroke-width="2" fill="none" d="M82 34Q102 44 114 68M29 55V72H39M43 55L53 73H63"/>
+    <path fill="#bc8850" d="M18 47Q33 27 51 37L24 53Z"/>
+  </g>
+</svg>

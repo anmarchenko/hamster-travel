@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- White rhinoceros -->
+  <g transform="translate(650 407) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#6d6965" d="M9 49Q8 14 53 25L67 35 78 26 80 37 98 41 110 27 107 53 85 56 72 49 67 67 55 67 54 51H32L24 67H12Z"/>
+    <circle fill="#263e46" cx="83" cy="42" r="2"/>
+    <path fill="#f4dfb6" d="M97 42L110 27 106 45Z"/>
+  </g>
+</svg>

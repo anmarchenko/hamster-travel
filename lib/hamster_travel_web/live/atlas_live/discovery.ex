@@ -6,6 +6,10 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   @external_resource path
   @places path |> File.read!() |> Jason.decode!()
 
+  plates = Path.expand("../../../../priv/atlas/plates.json", __DIR__)
+  @external_resource plates
+  @plates plates |> File.read!() |> Jason.decode!()
+
   notes = Path.expand("../../../../priv/atlas/sights.json", __DIR__)
   @external_resource notes
   @notes notes |> File.read!() |> Jason.decode!()
@@ -97,6 +101,7 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
         file: String.downcase(iso),
         places: places,
         labels: labels(iso),
+        unit_map: Map.has_key?(@plates, iso),
         title_y: Map.get(%{"JP" => 207, "AT" => 207, "IS" => 70, "BQ" => 58}, iso, 90),
         title_lines: lines,
         title_size: if(length(lines) > 1, do: 30, else: 47),
@@ -207,7 +212,8 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
           :for={
             {kind, title} <- [
               {"sight", gettext("Landmark")},
-              {"capital", gettext("Capital")},
+              {"capital",
+               if(@file == "ps", do: gettext("Administrative center"), else: gettext("Capital"))},
               {"city", gettext("City")},
               {"park", gettext("National park")},
               {"peak", gettext("Peak")}
@@ -250,12 +256,16 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
       <details class="discovery-sources">
         <summary>{gettext("Map sources")}</summary>
         <p>
-          <span :if={@file in ~w(ad ag ai as aw bl bm bq)}>
+          <span :if={@file in ~w(ad ag ai as aw bl bm bq fo gg gi gu im je ms ky pm)}>
             <.credit href="https://www.geoboundaries.org/">geoBoundaries</.credit>
             (<.credit href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</.credit>) ·
           </span>
-          <span :if={@file in ~w(ax bh)}>
+          <span :if={@file in ~w(ax bh gd li mc sm)}>
             <.credit href="https://www.geoboundaries.org/">geoBoundaries · Wambacher</.credit>
+            ·
+          </span>
+          <span :if={@file in ~w(va mt lc)}>
+            <.credit href="https://www.geoboundaries.org/">geoBoundaries · Wikimedia Commons</.credit>
             ·
           </span>
           <span :if={@file == "bb"}>
@@ -266,7 +276,20 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
             </.credit>
             (<.credit href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</.credit>) ·
           </span>
-          <span :if={@file in ~w(ae ai ar au aw ax az ba bb bd be bf bg bh bi bj bm bn bo bq br bs)}>
+          <span :if={@file in ~w(mf sx)}>
+            <.credit href="https://geo.api.gouv.fr/decoupage-administratif/communes">
+              IGN · API Découpage administratif
+            </.credit>
+            ·
+          </span>
+          <span :if={@file in ~w(ck cx dj dm fm gf gn io ki kn th tk vc ve vg vi wf)}>
+            <.credit href="https://www.soest.hawaii.edu/pwessel/gshhg/">GSHHG</.credit>
+            ·
+          </span>
+          <span :if={
+            @unit_map or
+              @file in ~w(ae ai ar au aw ax az ba bb bd be bf bg bh bi bj bm bn bo bq br bs)
+          }>
             <.credit href="https://www.openstreetmap.org/copyright">
               © OpenStreetMap contributors
             </.credit>
@@ -290,7 +313,7 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
           <.credit href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">
             Mapzen Terrain Tiles
           </.credit>
-          <span :if={@file == "au"}> · © Commonwealth of Australia (Geoscience Australia) 2017</span>
+          <span :if={@file in ~w(au cc cx nf)}> · © Commonwealth of Australia (Geoscience Australia) 2017</span>
           · GMTED2010, SRTM © U.S. Geological Survey · ETOPO1, NOAA · EU-DEM, Copernicus data and information funded by the European Union · © offene Daten Österreichs, Digitales Geländemodell Österreich · ArcticDEM, DigitalGlobe imagery, NSF awards 1043681, 1559691, 1542736
         </p>
       </details>
@@ -355,12 +378,37 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
     end
   end
 
-  defp title_lines(_iso, title), do: [title]
+  defp title_lines(_iso, title) do
+    if String.length(title) > 15 do
+      words = String.split(title)
+
+      {left, right} =
+        1..length(words)
+        |> Enum.map(&Enum.split(words, &1))
+        |> Enum.map(fn {a, b} -> {Enum.join(a, " "), Enum.join(b, " ")} end)
+        |> Enum.min_by(fn {a, b} -> abs(String.length(a) - String.length(b)) end)
+
+      Enum.reject([left, right], &(&1 == ""))
+    else
+      [title]
+    end
+  end
 
   defp inset_scales("AS"), do: [%{x: 598, y: 585, km: 10, width: 83}]
 
   defp inset_scales("BQ") do
     for y <- [340, 582], do: %{x: 576, y: y, km: 2, width: 2 / 0.042}
+  end
+
+  defp inset_scales("CK"), do: [%{x: 640, y: 409, km: 5, width: 5 / 0.079}]
+  defp inset_scales("CL"), do: [%{x: 79, y: 292, km: 10, width: 10 / 0.19}]
+  defp inset_scales("EC"), do: [%{x: 59, y: 376, km: 100, width: 100 / 1.65}]
+
+  defp inset_scales("US") do
+    [
+      %{x: 35, y: 443, km: 1500, width: 1500 / 19.5},
+      %{x: 745, y: 593, km: 300, width: 300 / 4.65}
+    ]
   end
 
   defp inset_scales(_iso), do: []
@@ -400,6 +448,11 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   defp scale("BQ"), do: %{x: 41, km: 7, width: 7 / 0.066}
   defp scale("BR"), do: %{x: 41, km: 900, width: 900 / 8.53}
   defp scale("BS"), do: %{x: 41, km: 150, width: 150 / 1.295}
+
+  defp scale(iso) do
+    plate = Map.fetch!(@plates, iso)
+    %{x: 41, km: plate["km"], width: plate["width"]}
+  end
 
   defp labels("JP") do
     [
@@ -677,6 +730,14 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
       {gettext("Atlantic Ocean"), 736, 487, -15, "sea"},
       {gettext("Great Bahama Bank"), 301, 496, 19, "sea"}
     ]
+  end
+
+  defp labels(iso) do
+    locale = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
+
+    for [en, ru, x, y, angle, kind] <- Map.fetch!(@plates, iso)["labels"] do
+      {if(locale == "ru", do: ru, else: en), x, y, angle, kind}
+    end
   end
 
   defp symbol(assigns) do

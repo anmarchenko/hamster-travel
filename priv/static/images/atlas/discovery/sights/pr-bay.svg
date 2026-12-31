@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#263e46" cx="60" cy="38" r="33"/>
+  <path fill="#263e46" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <circle fill="#fff9e7" cx="71" cy="22" r="7"/>
+  <g transform="translate(29 44) scale(1.26)">
+  <path fill="#734336" d="M0 0Q15 4 52 0L42 7H9Z"/>
+  <circle fill="#574943" cx="23" cy="-12" r="4"/>
+  <path fill="#efae4c" d="M16 1L21-10 26-9 30 1Z"/>
+  <path stroke="#263e46" stroke-width="1.6" fill="none" d="M20-9L36 9"/>
+  </g>
+  <circle fill="#64dacc" cx="17" cy="59" r="1.0"/>
+  <circle fill="#64dacc" cx="20" cy="64" r="1.41"/>
+  <circle fill="#64dacc" cx="23" cy="69" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="26" cy="60" r="1.0"/>
+  <circle fill="#64dacc" cx="29" cy="65" r="1.41"/>
+  <circle fill="#64dacc" cx="32" cy="70" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="35" cy="61" r="1.0"/>
+  <circle fill="#64dacc" cx="38" cy="66" r="1.41"/>
+  <circle fill="#64dacc" cx="41" cy="71" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="44" cy="62" r="1.0"/>
+  <circle fill="#64dacc" cx="47" cy="67" r="1.41"/>
+  <circle fill="#64dacc" cx="50" cy="72" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="53" cy="63" r="1.0"/>
+  <circle fill="#64dacc" cx="56" cy="68" r="1.41"/>
+  <circle fill="#64dacc" cx="59" cy="59" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="62" cy="64" r="1.0"/>
+  <circle fill="#64dacc" cx="65" cy="69" r="1.41"/>
+  <circle fill="#64dacc" cx="68" cy="60" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="71" cy="65" r="1.0"/>
+  <circle fill="#64dacc" cx="74" cy="70" r="1.41"/>
+  <circle fill="#64dacc" cx="77" cy="61" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="80" cy="66" r="1.0"/>
+  <circle fill="#64dacc" cx="83" cy="71" r="1.41"/>
+  <circle fill="#64dacc" cx="86" cy="62" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="89" cy="67" r="1.0"/>
+  <circle fill="#64dacc" cx="92" cy="72" r="1.41"/>
+  <circle fill="#64dacc" cx="95" cy="63" r="1.8199999999999998"/>
+  <circle fill="#64dacc" cx="98" cy="68" r="1.0"/>
+  <circle fill="#64dacc" cx="101" cy="59" r="1.41"/>
+  <circle fill="#64dacc" cx="104" cy="64" r="1.8199999999999998"/>
+</svg>

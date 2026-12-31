@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#8fa24c" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <path fill="#938572" d="M18 42h21v21h-21Z"/>
+  <g transform="translate(28 42) scale(1.0)">
+  <path fill="#fff9e7" d="M-10 0A10 10 0 0 1 10 0Z"/>
+  <path fill="#263e46" d="M-2-10Q6-8 5 0H10Q10-9-2-10"/>
+  <path stroke="#fff9e7" stroke-width="0.8" fill="none" d="M-7-3Q-6-6-3-7"/>
+  </g>
+  <path fill="#938572" d="M39 25h21v38h-21Z"/>
+  <g transform="translate(49 25) scale(1.0)">
+  <path fill="#fff9e7" d="M-10 0A10 10 0 0 1 10 0Z"/>
+  <path fill="#263e46" d="M-2-10Q6-8 5 0H10Q10-9-2-10"/>
+  <path stroke="#fff9e7" stroke-width="0.8" fill="none" d="M-7-3Q-6-6-3-7"/>
+  </g>
+  <path fill="#938572" d="M60 35h21v28h-21Z"/>
+  <g transform="translate(70 35) scale(1.0)">
+  <path fill="#fff9e7" d="M-10 0A10 10 0 0 1 10 0Z"/>
+  <path fill="#263e46" d="M-2-10Q6-8 5 0H10Q10-9-2-10"/>
+  <path stroke="#fff9e7" stroke-width="0.8" fill="none" d="M-7-3Q-6-6-3-7"/>
+  </g>
+  <path fill="#938572" d="M81 43h21v20h-21Z"/>
+  <g transform="translate(91 43) scale(1.0)">
+  <path fill="#fff9e7" d="M-10 0A10 10 0 0 1 10 0Z"/>
+  <path fill="#263e46" d="M-2-10Q6-8 5 0H10Q10-9-2-10"/>
+  <path stroke="#fff9e7" stroke-width="0.8" fill="none" d="M-7-3Q-6-6-3-7"/>
+  </g>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M18 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M25 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M32 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M39 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M46 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M53 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M60 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M67 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M74 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M81 45l12 16m-12 0 12-16"/>
+  <path stroke="#734336" stroke-width="1" fill="none" d="M88 45l12 16m-12 0 12-16"/>
+</svg>

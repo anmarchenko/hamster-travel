@@ -8,10 +8,9 @@ cache="$(mktemp -d)"
 uv run --python 3.13 scripts/atlas_maps/terrain.py "$cache"
 ```
 
-For a country batch, add both a map and the illustrated landmark spreads
-for each book. Choose the next codes from `Geo.list_country_iso_codes/0`
-after excluding the keys in `priv/atlas/landmarks.json`. The atlas omits
-some uninhabited territories that have cover art.
+Each code returned by `Geo.list_country_iso_codes/0` has a map and illustrated
+landmark spreads. Keep the two sets in sync when the catalogue changes.
+For editorial updates, work in groups of up to ten countries.
 
 Use `--only AD AE` to redraw selected terrain plates. The command still
 rebuilds the point index for every book. For label edits, keep that cache directory and append `--labels-only` to the
@@ -24,18 +23,34 @@ The SVG vignettes are original drawings maintained separately.
 
 Each map uses an azimuthal equidistant projection centered on the longitude
 and latitude in `PLATES`. The 920 × 640 drawing is rendered at 3× resolution.
-Keep the scale bar in `Discovery` in sync with the kilometres per unit.
+The first 33 projections are in `terrain.py`. For subsequent maps, edit
+`plates.csv` (centre, kilometres per drawing unit, terrain zoom, minimum
+peak elevation in metres and optional west/south/east/north bounds).
+Keep the scale bar and bilingual labels in `priv/atlas/plates.json` in sync.
+The scale width equals the distance in kilometres divided by kilometres per
+drawing unit. Each label supplies English, Russian, x, y, angle and kind.
 Japan shows the main islands and a separate Ryukyu inset at a different scale.
 American Samoa shows Tutuila and Aunuʻu with a separately scaled Manuʻa inset.
 The Caribbean Netherlands shows Bonaire and Klein Bonaire on the main plate.
 Saba and Sint Eustatius each have an inset at 42 metres per drawing unit.
 The three municipalities have separate seats, shown with city markers.
+The Cook Islands, Chile, Ecuador and the United States use `INSETS` for
+Aitutaki, Rapa Nui, the Galápagos, Alaska and Hawaii. Each inset has a
+local projection and a matching bar in `Discovery.inset_scales/1`.
+Several archipelagos focus on a region, for example Pohnpei in Micronesia,
+Tarawa in Kiribati, Majuro in the Marshall Islands, Funafuti in Tuvalu,
+the Society Islands in French Polynesia and Kerguelen in the French Southern
+and Antarctic Lands.
 The maps omit some remote outlying islands. Only the featured country has
 terrain shading. Adjacent mainland areas on coastal plates use a lighter wash. Tree and mountain symbols generalize
 the landscape at printed scale. Glaciated areas show approximate extents.
 
 * [Natural Earth 1:10m](https://www.naturalearthdata.com/downloads/10m-physical-vectors/)
   supplies boundaries, selected rivers and lakes, and glaciated areas.
+  The map units layer separates overseas territories. The disputed areas
+  layer supplies the Crimea polygon for Ukraine's internationally recognised
+  border. The populated places layer supplies coordinates and population
+  for city IDs with the `ne:` prefix.
 * [geoBoundaries gbOpen](https://www.geoboundaries.org/) supplies the more
   detailed ADM0 outlines for AD and AG (Wikimedia, public domain) and AI,
   AS, AW, BL, BM and BQ (Sentinel-2 land cover, CC BY 4.0). The generator pins the snapshot
@@ -44,17 +59,29 @@ the landscape at printed scale. Glaciated areas show approximate extents.
   [Barbados outline](https://commons.wikimedia.org/wiki/File:Barbados_parishes_blank.png)
   by Golbez via gbOpen ADM0 (CC BY 2.5). Check the source and
   licence in the gbOpen API response when updating the snapshot.
+  Additional ADM0 outlines come from Sentinel-2 land cover for FO, GG, GI,
+  GU, IM, JE, KY, MS and PM (CC BY 4.0), OpenStreetMap via Wambacher
+  for GD, LI, MC and SM (ODbL), and Wikimedia Commons for LC, MT and VA
+  (public domain).
+* [GSHHG 2.3.7](https://www.soest.hawaii.edu/pwessel/gshhg/) supplies
+  full-resolution island shorelines for the `ISLANDS` and `OFFSHORE`
+  windows. [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+  supply coastline detail for CC, NC and NF and the Vatican street and building
+  plan. The [French administrative boundaries API](https://geo.api.gouv.fr/decoupage-administratif/communes)
+  supplies Saint-Martin's outline and the common border with Sint Maarten.
 * [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) supply
   relief shading and local high points. See the [provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 * [ESA WorldCover 2021 v200](https://zenodo.org/records/7254221), CC BY 4.0,
   supplies tree-cover overviews. The BES boundary includes only Bonaire and
   Klein Bonaire, so the generator traces Saba and Sint Eustatius from native
   10 m land-cover windows, excluding water and pixels without data.
+  The same method supplies detailed coastlines for small islands and atolls.
 * [GeoNames country files](https://download.geonames.org/export/dump/), CC BY 4.0,
   supply coordinates and population for the IDs in `places.csv`. Cities are
   a selection of major centres and regional destinations. The three dot sizes
   use thresholds of 50,000 and 500,000 inhabitants.
 
+For an additional settlement, use an `@` key shared by both CSV files.
 For a landmark without an accurate GeoNames record, leave its ID blank in
 `places.csv` and add a sourced coordinate to `coordinates.csv`, keyed by
 country and artwork. Some pins refer to a viewpoint or a point inside a

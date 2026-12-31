@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Southern stingray -->
+  <g transform="translate(652 388) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#416475" d="M3 22Q43 30 56 12Q64 31 111 42L65 56Q18 49 3 22Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M53 48Q40 77 94 72"/>
+    <circle fill="#263e46" cx="53" cy="24" r="2"/>
+    <circle fill="#263e46" cx="62" cy="26" r="2"/>
+  </g>
+</svg>

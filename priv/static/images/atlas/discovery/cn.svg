@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Giant panda -->
+  <g transform="translate(73 405) scale(1.28)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(55 40) scale(1)">
+    <path fill="#263e46" d="M-40 25Q-45-18-3-15Q26-18 40 27L23 34 8 21-23 32Z"/>
+    <circle fill="#fff9e7" cx="1" cy="7" r="21"/>
+    <circle fill="#263e46" cx="0" cy="-5" r="21"/>
+    <circle fill="#263e46" cx="-19" cy="-21" r="8"/>
+    <circle fill="#263e46" cx="19" cy="-21" r="8"/>
+    <circle fill="#faf0ce" cx="0" cy="-7" r="22"/>
+    <circle fill="#263e46" cx="-10" cy="-6" r="6"/>
+    <circle fill="#fff9e7" cx="-9" cy="-9" r="1.8"/>
+    <circle fill="#263e46" cx="10" cy="-6" r="6"/>
+    <circle fill="#fff9e7" cx="9" cy="-9" r="1.8"/>
+    <path fill="#263e46" d="M-5-3H5L0 2Z"/>
+    <path stroke="#734336" stroke-width="1" fill="none" d="M-5 5Q0 8 5 5"/>
+    <path stroke="#527841" stroke-width="3" fill="none" d="M-25 34L22 5"/>
+    <path fill="#8fa24c" d="M22 5Q37-8 43-4L25 5Q36 4 41 13Q21 10 22 5Z"/>
+    </g>
+  </g>
+</svg>

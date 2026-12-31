@@ -76,6 +76,24 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
     end
   end
 
+  test "visa summaries show the stay limit or a dash without follow-up prompts" do
+    [russian, german] = TouristVisas.for_country("TR", TouristVisas.reviewed("RU"))
+    visas = [%{russian | rule: "turkey"}, %{german | rule: nil, reviewed: nil}]
+    essentials = %{Geo.travel_essentials("TR") | visas: visas}
+
+    for {locale, summary} <- [
+          {"ru", "До 60 дней без визы за поездку."},
+          {"en", "Visa-free for up to 60 days per visit."}
+        ] do
+      Gettext.with_locale(HamsterTravel.Utilities.Gettext, locale, fn ->
+        html = render_component(&Reader.arrival/1, book: %{title: "TR"}, essentials: essentials)
+        document = Floki.parse_fragment!(html)
+        assert Floki.text(Floki.find(document, "#atlas-visa-RU p")) == summary
+        assert Floki.text(Floki.find(document, "#atlas-visa-DE p")) == "—"
+      end)
+    end
+  end
+
   test "every reviewed rule renders with the right passport and its source" do
     entries = File.read!("priv/atlas/visas.json") |> Jason.decode!()
 
@@ -384,13 +402,16 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#atlas-power figcaption", "Type A")
       assert has_element?(view, "#atlas-power figcaption", "Type B")
       assert length(Floki.find(Floki.parse_document!(render(view)), "#atlas-power svg")) == 2
-      assert has_element?(view, ".atlas-highlight", "Apr · May · Nov")
+      assert has_element?(view, "#atlas-seasons dd", "Mar–May")
+      assert has_element?(view, "#atlas-seasons dd", "Sep–Nov")
+      assert has_element?(view, "#atlas-seasons a[href='https://www.japan.travel/en/gc/tips/']")
 
       assert length(Floki.find(Floki.parse_document!(render(view)), ".atlas-weather tbody tr")) ==
                12
 
       view |> element("#reader-bottom [data-step=next]") |> render_click()
       assert_patch(view, "/atlas/JP?q=jap&page=arrival")
+      refute has_element?(view, "#atlas-seasons")
 
       assert has_element?(
                view,
@@ -414,11 +435,31 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert_patch(view, "/atlas/JP?q=jap")
     end
 
+    test "guidance without a station appears alongside entry requirements", %{conn: conn} do
+      conn = log_in_user(conn, user_fixture(%{locale: "ru"}))
+      {:ok, view, _} = live(conn, ~p"/atlas/VN?page=arrival")
+      assert has_element?(view, "#atlas-seasons dt", "Поездки по стране")
+      assert has_element?(view, "#atlas-seasons dd", "мар–май")
+      refute has_element?(view, ".atlas-weather")
+    end
+
+    test "weather alone does not generate a travel season" do
+      html =
+        render_component(&Reader.planning/1,
+          book: %{title: "Austria", country: %{iso: "AT"}},
+          essentials: %{Geo.travel_essentials("AT") | seasons: nil},
+          display_currency: "EUR"
+        )
+
+      assert html =~ "Monthly weather"
+      assert html =~ "atlas-weather"
+      refute html =~ "atlas-seasons"
+    end
+
     test "illustrated guides turn from arrival to discovery and back", %{conn: conn} do
       conn = log_in_user(conn, user_fixture())
 
-      for iso <-
-            ~w(JP AT IS AD AE AF AG AI AL AM AO AR AS AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS) do
+      for iso <- File.read!("priv/atlas/discovery.json") |> Jason.decode!() |> Map.keys() do
         {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=arrival")
         assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Essentials']")
         view |> element("#reader-bottom [data-step=next]") |> render_click()
@@ -426,11 +467,20 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
         assert has_element?(view, "#reader-bottom .atlas-tab[aria-current][title='Discovery']")
         assert has_element?(view, "#reader-top a[data-step=next][href$='page=landmarks-1']")
 
-        if iso == "BQ" do
+        if iso in ~w(BQ EH TK) do
           refute has_element?(view, ".discovery-plate .plate-capital")
-          assert has_element?(view, ".discovery-plate .plate-city[target='_blank']", "Kralendijk")
-          assert has_element?(view, ".discovery-plate", "Sint Eustatius")
-          assert has_element?(view, ".discovery-plate", "Saba")
+          assert has_element?(view, ".discovery-plate .plate-city[target='_blank']")
+
+          if iso == "BQ" do
+            assert has_element?(
+                     view,
+                     ".discovery-plate .plate-city[target='_blank']",
+                     "Kralendijk"
+                   )
+
+            assert has_element?(view, ".discovery-plate", "Sint Eustatius")
+            assert has_element?(view, ".discovery-plate", "Saba")
+          end
         else
           assert has_element?(view, ".discovery-plate .plate-capital[target='_blank']")
         end
@@ -480,7 +530,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
             {"AU", 8},
             {"BA", 5},
             {"BQ", 5},
-            {"BR", 10}
+            {"BR", 10},
+            {"CH", 7}
           ] do
         {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=discovery")
 
@@ -509,7 +560,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       notes = atlas |> Path.join("sights.json") |> File.read!() |> Jason.decode!()
 
       maps = atlas |> Path.join("discovery.json") |> File.read!() |> Jason.decode!()
-      assert Map.keys(books) -- Geo.list_country_iso_codes() == []
+      assert Enum.sort(Map.keys(books)) == Enum.sort(Geo.list_country_iso_codes())
       assert Enum.sort(Map.keys(books)) == Enum.sort(Map.keys(maps))
 
       for {iso, entries} <- books do
@@ -517,7 +568,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
         assert Enum.uniq_by(entries, & &1["art"]) == entries
 
         points = Map.fetch!(maps, iso)
-        assert Enum.count(points, &(&1["kind"] == "capital")) == if(iso == "BQ", do: 0, else: 1)
+        capitals = Map.get(%{"BQ" => 0, "EH" => 0, "TK" => 0, "ZA" => 3}, iso, 1)
+        assert Enum.count(points, &(&1["kind"] == "capital")) == capitals
         highlights = for point <- points, point["art"], do: point["art"]
         assert highlights != []
         assert Enum.uniq(highlights) == highlights
@@ -559,10 +611,9 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, ".atlas-frontispiece")
     end
 
-    test "an unpublished map falls back to the overview", %{conn: conn} do
-      {:ok, view, _} = live(log_in_user(conn, user_fixture()), ~p"/atlas/FR?page=discovery")
+    test "an unknown section falls back to the overview", %{conn: conn} do
+      {:ok, view, _} = live(log_in_user(conn, user_fixture()), ~p"/atlas/JP?page=missing")
       assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Overview']")
-      refute has_element?(view, ".atlas-tab[title='Discovery']")
     end
 
     test "guides without station data skip the climate page", %{conn: conn} do
@@ -571,7 +622,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert_patch(view, "/atlas/VA?page=arrival")
       refute has_element?(view, ".atlas-weather")
       assert has_element?(view, "#atlas-advice a")
-      assert has_element?(view, "#reader-top .atlas-folio", "2 / 2")
+      assert has_element?(view, "#reader-top .atlas-folio", "2 / 5")
     end
 
     test "shows the role of each city in the guide", %{conn: conn} do

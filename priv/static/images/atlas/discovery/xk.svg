@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Balkan lynx -->
+  <g transform="translate(643 413) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(54 41) scale(1)">
+    <path stroke="#d8944a" stroke-width="5" fill="none" d="M-36 0Q-56-9-44-31"/>
+    <path fill="#d8944a" d="M-36-14Q-9-22 26-9L34-20 48-15 51-6 34-4 30 25 25 25 20 5-11 5-27 21-33 21-27 5Z"/>
+    <circle fill="#d8944a" cx="33" cy="-12" r="13"/>
+    <circle fill="#734336" cx="26" cy="-23" r="4"/>
+    <circle fill="#734336" cx="44" cy="-20" r="4"/>
+    <circle fill="#263e46" cx="39" cy="-14" r="2"/>
+    <circle fill="#f4dfb6" cx="43" cy="-5" r="5"/>
+    <circle fill="#734336" cx="-26" cy="-9" r="2.38"/>
+    <circle fill="#734336" cx="-23" cy="1" r="1.7"/>
+    <circle fill="#734336" cx="-18" cy="-5" r="2.38"/>
+    <circle fill="#734336" cx="-15" cy="-1" r="1.7"/>
+    <circle fill="#734336" cx="-10" cy="-9" r="2.38"/>
+    <circle fill="#734336" cx="-7" cy="1" r="1.7"/>
+    <circle fill="#734336" cx="-2" cy="-5" r="2.38"/>
+    <circle fill="#734336" cx="1" cy="-1" r="1.7"/>
+    <circle fill="#734336" cx="6" cy="-9" r="2.38"/>
+    <circle fill="#734336" cx="9" cy="1" r="1.7"/>
+    <circle fill="#734336" cx="14" cy="-5" r="2.38"/>
+    <circle fill="#734336" cx="17" cy="-1" r="1.7"/>
+    </g>
+    <path fill="#734336" d="M89 25L90 10 95 25ZM96 25L101 12 102 30Z"/>
+  </g>
+</svg>

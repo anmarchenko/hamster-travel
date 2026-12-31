@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Quetzal -->
+  <g transform="translate(704 367) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#205649" d="M4 79L38 33Q59 2 76 21L93 27 75 29Q65 58 34 52Z"/>
+    <circle fill="#527841" cx="69" cy="20" r="13"/>
+    <path fill="#b44b30" d="M50 50L60 27 75 34 65 47Z"/>
+    <circle fill="#263e46" cx="75" cy="17" r="2"/>
+    <path stroke="#478887" stroke-width="4" fill="none" d="M51 36Q19 37 18 74"/>
+  </g>
+</svg>

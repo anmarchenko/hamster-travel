@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red crab -->
+  <g transform="translate(679 390) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <circle fill="#b44b30" cx="56" cy="40" r="22"/>
+    <path stroke="#b44b30" stroke-width="5" fill="none" d="M39 32L18 37 10 18M73 33L99 40 104 22"/>
+    <path fill="#b44b30" d="M8 25L1 3 12 13 18 2 21 21ZM96 21L94 1 101 12 115 5 107 25Z"/>
+    <path fill="#263e46" d="M47 20h5v6h-5ZM61 20h5v6h-5Z"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M55 39L28 40l-11 16"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M55 39L28 49l-11 16"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M55 39L28 58l-11 16"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M55 39L83 40l11 16"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M55 39L83 49l11 16"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M55 39L83 58l11 16"/>
+  </g>
+</svg>

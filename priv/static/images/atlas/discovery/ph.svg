@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Philippine tarsier -->
+  <g transform="translate(682 412) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#734336" stroke-width="5" fill="none" d="M19 11L23 73"/>
+    <circle fill="#734336" cx="60" cy="46" r="24"/>
+    <circle fill="#d8944a" cx="55" cy="29" r="25"/>
+    <circle fill="#734336" cx="30" cy="17" r="9"/>
+    <circle fill="#734336" cx="78" cy="17" r="9"/>
+    <circle fill="#263e46" cx="42" cy="25" r="11"/>
+    <circle fill="#263e46" cx="68" cy="25" r="11"/>
+    <circle fill="#f4dfb6" cx="45" cy="21" r="3"/>
+    <circle fill="#f4dfb6" cx="71" cy="21" r="3"/>
+    <circle fill="#734336" cx="55" cy="39" r="4"/>
+    <path stroke="#734336" stroke-width="8" fill="none" d="M52 48L19 37M46 63L20 58"/>
+  </g>
+</svg>

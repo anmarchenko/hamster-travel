@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Brown bear -->
+  <g transform="translate(80 276) scale(0.966)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 94L30 78 39 85 60 74 75 84 94 82 128 99 78 96 67 102 29 99Z" fill="#877967"/>
+    <path d="M2 94L34 89 58 99 87 90 108 96 66 103Z" fill="#575042"/>
+    <path d="M37 56L65 49 56 84 68 90 48 91 44 65ZM91 59L85 81 97 87H79L72 61Z" fill="#49322a"/>
+    <path d="M21 57Q16 33 45 31L63 34Q82 16 94 32L107 36 115 47 125 51 121 60 99 59 90 64 105 91 93 94 75 73 70 61 54 65 35 62 31 85 42 94H20L16 84Z" fill="#825039"/>
+    <circle cx="98" cy="33" r="6" fill="#714631"/>
+    <circle cx="97" cy="32" r="3" fill="#413735"/>
+    <path d="M22 56Q24 29 61 38Q85 16 95 39L79 36 68 46 49 42 46 47 33 43Z" fill="#bb8054"/>
+    <path d="M36 58L48 68 39 66 30 84 21 84ZM69 56L84 47 78 57 97 88 83 75Z" fill="#593a2d"/>
+    <path d="M108 45L125 52 121 59 106 56Z" fill="#ddb382"/>
+    <circle cx="104" cy="43" r="2" fill="#fff1cc"/>
+    <circle cx="104" cy="43" r="1.35" fill="#24383a"/>
+    <circle cx="123" cy="52" r="3.8" fill="#24383a"/>
+  </g>
+</svg>

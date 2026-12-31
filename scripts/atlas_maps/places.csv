@@ -406,3 +406,1780 @@ BS,,sight,Queen’s Staircase,Лестница королевы,195,289,middle,q
 BS,,sight,Pig Beach,Пляж свиней,249,412,middle,pigs
 BS,,sight,Dean’s Blue Hole,Голубая дыра Дина,762,350,middle,deans
 BS,,sight,Gold Rock Beach,Пляж Голд-Рок,356,137,middle,lucayan
+BT,ne:1159151151,capital,Thimphu,Тхимпху,302,305,end,
+BT,ne:1159121163,city,Paro,Паро,246,346,end,
+BT,ne:1159121181,city,Punakha,Пунакха,369,314,start,
+BT,ne:1159121217,city,Wangdue Phodrang,Вангди-Пходранг,379,346,start,
+BT,,sight,Tiger’s Nest,Гнездо тигрицы,392,506,middle,bt-tiger
+BT,,sight,Punakha Dzong,Пунакха-дзонг,357,202,middle,bt-punakha
+BT,,sight,Dochula Pass,Перевал Дочу-Ла,580,532,middle,bt-dochula
+BW,ne:1159151153,capital,Gaborone,Габороне,530,444,start,
+BW,ne:1159150355,city,Francistown,Франсистаун,607,267,start,
+BW,ne:1159150357,city,Mahalapye,Махалапье,573,364,start,
+BW,ne:1159145193,city,Maun,Маун,412,206,start,
+BW,ne:1159150359,city,Serowe,Серове,569,328,start,
+BW,ne:1159145197,city,Kasane,Касане,496,95,start,
+BW,ne:1159144063,city,Ghanzi,Ганзи,329,294,start,
+BW,,sight,Okavango Delta,Дельта Окаванго,218,276,middle,bw-okavango
+BW,,park,Chobe,Чобе,619,229,middle,bw-chobe
+BW,,sight,Makgadikgadi,Макгадикгади,410,140,middle,bw-pans
+BW,,sight,Tsodilo Hills,Холмы Цодило,241,452,middle,bw-tsodilo
+BY,ne:1159151149,capital,Minsk,Минск,454,310,start,
+BY,ne:1159147723,city,Gomel,Гомель,653,444,start,
+BY,ne:1159145119,city,Mogilev,Могилёв,609,306,start,
+BY,ne:1159149055,city,Vitebsk,Витебск,597,184,start,
+BY,ne:1159145137,city,Grodno,Гродно,244,323,start,
+BY,ne:1159150351,city,Brest,Брест,227,472,start,
+BY,ne:1159145111,city,Pinsk,Пинск,367,475,start,
+BY,,sight,Mir Castle,Мирский замок,250,273,middle,by-mir
+BY,,sight,Nesvizh Palace,Несвижский замок,549,478,middle,by-nesvizh
+BY,,sight,Brest Fortress,Брестская крепость,138,401,middle,by-brest
+BY,,park,Białowieża Forest,Беловежская пуща,115,543,middle,by-forest
+BZ,ne:1159151109,capital,Belmopan,Бельмопан,428,316,start,
+BZ,ne:1159144449,city,Belize City,Белиз,527,270,start,
+BZ,ne:1159144451,city,Orange Walk Town,Ориндж-Уолк,464,165,start,
+BZ,ne:1159122697,city,San Ignacio,Сан-Игнасио,354,312,end,
+BZ,ne:1159132137,city,Dangriga,Дангрига,522,364,start,
+BZ,ne:1159144457,city,Punta Gorda,Пунта-Горда,421,519,start,
+BZ,,sight,Great Blue Hole,Голубая дыра,784,292,middle,bz-hole
+BZ,,sight,Xunantunich,Шунантунич,299,571,middle,bz-xunan
+BZ,,sight,Hol Chan,Хол-Чан,378,253,middle,bz-chan
+BZ,,sight,Caracol,Караколь,526,479,middle,bz-caracol
+CA,ne:1159151059,capital,Ottawa,Оттава,558,510,end,
+CA,ne:1159151557,city,Toronto,Торонто,569,533,start,
+CA,ne:1159151457,city,Montreal,Монреаль,574,470,end,
+CA,ne:1159151555,city,Vancouver,Ванкувер,211,416,end,
+CA,ne:1159151035,city,Calgary,Калгари,302,425,start,
+CA,ne:1159151455,city,Edmonton,Эдмонтон,315,381,start,
+CA,ne:1159151025,city,Winnipeg,Виннипег,393,467,end,
+CA,ne:1159151065,city,Quebec City,Квебек,612,466,start,
+CA,ne:1159151069,city,Halifax,Галифакс,677,508,start,
+CA,ne:1159151047,city,Yellowknife,Йеллоунайф,346,324,start,
+CA,,sight,Niagara Falls,Ниагара,373,587,middle,ca-niagara
+CA,,sight,Moraine Lake,Озеро Морейн,141,549,middle,ca-moraine
+CA,,sight,Old Québec,Старый Квебек,646,377,middle,ca-quebec
+CA,,sight,CN Tower,Си-Эн Тауэр,814,414,middle,ca-cn
+CA,,park,The Tablelands,Тейбллендс,804,276,middle,ca-table
+CA,,sight,Northern lights,Северное сияние,425,209,middle,ca-aurora
+CC,@west-island,capital,West Island,Уэст-Айленд,295,384,start,
+CC,@home-island,city,Home Island,Хоум-Айленд,558,243,start,
+CC,,sight,Direction Island,Остров Дирекшен,654,130,middle,cc-direction
+CC,,sight,Oceania House,Океания-хаус,626,444,middle,cc-oceania
+CD,ne:1159151539,capital,Kinshasa,Киншаса,288,335,end,
+CD,ne:1159150903,city,Lubumbashi,Лубумбаши,587,514,end,
+CD,ne:1159149981,city,Mbuji-Mayi,Мбужи-Майи,517,377,start,
+CD,ne:1159149977,city,Kananga,Кананга,463,371,end,
+CD,ne:1159149865,city,Kisangani,Кисангани,557,213,start,
+CD,ne:1159148481,city,Bukavu,Букаву,647,288,start,
+CD,ne:1159149849,city,Mbandaka,Мбандака,385,225,start,
+CD,ne:1159149989,city,Goma,Гома,656,249,start,
+CD,,peak,Nyiragongo,Ньирагонго,691,156,middle,cd-nyira
+CD,,park,Kahuzi-Biega,Кахузи-Биега,755,416,middle,cd-kahuzi
+CD,,sight,Lola ya Bonobo,Лола-я-Бонобо,345,541,middle,cd-bonobo
+CF,ne:1159151111,capital,Bangui,Банги,356,438,start,
+CF,ne:1159144033,city,Bossangoa,Босангоа,303,333,start,
+CF,ne:1159150273,city,Bambari,Бамбари,460,368,start,
+CF,ne:1159148293,city,Berbérati,Берберати,220,441,start,
+CF,ne:1159148945,city,Bouar,Буар,212,358,start,
+CF,ne:1159144055,city,Bangassou,Бангасу,565,418,start,
+CF,ne:1159148299,city,Bria,Бриа,524,331,start,
+CF,,sight,Dzanga Bai,Дзанга-Баи,79,494,middle,cf-bai
+CF,,sight,Boali Falls,Водопады Боали,216,294,middle,cf-boali
+CG,ne:1159150993,capital,Brazzaville,Браззавиль,494,520,start,
+CG,ne:1159150171,city,Pointe-Noire,Пуэнт-Нуар,391,564,start,
+CG,ne:1159143017,city,Dolisie,Долизи,385,514,start,
+CG,ne:1159142999,city,Owando,Овандо,528,317,start,
+CG,ne:1159148591,city,Ouésso,Уэсо,535,205,start,
+CG,ne:1159142165,city,Impfondo,Импфондо,641,204,start,
+CG,,park,Odzala-Kokoua,Одзала-Кокуа,549,124,middle,cg-odzala
+CG,,sight,Sainte-Anne,Сент-Анн,352,441,middle,cg-anne
+CG,,sight,Diosso Gorge,Ущелье Диоссо,147,441,middle,cg-diosso
+CH,ne:1159149737,capital,Bern,Берн,369,306,start,
+CH,ne:1159151505,city,Geneva,Женева,179,445,start,
+CH,ne:1159151271,city,Zürich,Цюрих,520,210,start,
+CH,ne:1159135709,city,Basel,Базель,387,169,start,
+CH,ne:1159135705,city,Lausanne,Лозанна,253,382,start,
+CH,ne:1159133953,city,Lucerne,Люцерн,459,258,end,
+CH,ne:1159133957,city,Lugano,Лугано,581,492,start,
+CH,ne:1159126273,city,Chur,Кур,654,317,start,
+CH,,peak,Matterhorn,Маттерхорн,539,603,middle,ch-matter
+CH,,sight,Chapel Bridge,Капельбрюкке,267,325,middle,ch-kapell
+CH,,peak,Jungfraujoch,Юнгфрауйох,279,572,middle,ch-jung
+CH,,sight,Chillon Castle,Шильонский замок,123,396,middle,ch-chillon
+CH,,sight,Landwasser,Ландвассер,824,341,middle,ch-landwasser
+CH,,sight,Rhine Falls,Рейнский водопад,643,150,middle,ch-rhine
+CH,,sight,Old Bern,Старый Берн,563,346,middle,ch-bern
+CI,ne:1159151439,city,Abidjan,Абиджан,560,487,end,
+CI,ne:1159150999,capital,Yamoussoukro,Ямусукро,493,380,start,
+CI,ne:1159150177,city,Bouaké,Буаке,511,315,start,
+CI,ne:1159148711,city,Daloa,Далоа,408,373,start,
+CI,ne:1159143121,city,San Pédro,Сан-Педро,394,528,start,
+CI,ne:1159148701,city,Korhogo,Корого,467,186,start,
+CI,ne:1159143103,city,Man,Ман,328,336,start,
+CI,,sight,Basilica,Базилика,330,283,middle,ci-peace
+CI,,sight,Grand-Bassam,Гран-Басам,764,514,middle,ci-bassam
+CI,,park,Taï,Таи,174,512,middle,ci-tai
+CK,@avarua,capital,Avarua,Аваруа,416,240,start,
+CK,,sight,One Foot Island,Остров Уан-Фут,795,559,middle,ck-aitutaki
+CK,,sight,Muri,Мури,535,569,middle,ck-muri
+CK,,peak,Te Rua Manga,Те-Руа-Манга,208,327,middle,ck-needle
+CL,ne:1159151615,capital,Santiago,Сантьяго,473,288,start,
+CL,ne:1159150935,city,Concepción,Консепсьон,449,327,start,
+CL,ne:1159150929,city,Antofagasta,Антофагаста,452,168,end,
+CL,ne:1159147239,city,Temuco,Темуко,430,350,end,
+CL,ne:1159150927,city,Iquique,Икике,479,127,start,
+CL,,park,Torres del Paine,Торрес-дель-Пайне,539,603,middle,cl-paine
+CL,,sight,Tongariki,Тонгарики,142,386,middle,cl-moai
+CL,,sight,Valle de la Luna,Лунная долина,661,207,middle,cl-luna
+CL,,sight,Valparaíso,Вальпараисо,304,302,middle,cl-valpo
+CL,,sight,Marble Caves,Мраморные пещеры,306,553,middle,cl-marble
+CL,,peak,San Cristóbal,Сан-Кристобаль,739,334,middle,cl-cristobal
+CM,ne:1159151115,capital,Yaoundé,Яунде,437,471,start,
+CM,ne:1159149365,city,Douala,Дуала,363,442,start,
+CM,ne:1159150315,city,Bamenda,Баменда,358,383,end,
+CM,ne:1159150317,city,Garoua,Гаруа,514,248,start,
+CM,ne:1159151113,city,Maroua,Маруа,551,195,start,
+CM,ne:1159144521,city,Ngaoundéré,Нгаундере,521,328,start,
+CM,ne:1159144499,city,Bertoua,Бертуа,526,421,start,
+CM,,peak,Mount Cameroon,Гора Камерун,159,473,middle,cm-mount
+CM,,sight,Foumban,Фумбан,310,297,middle,cm-palace
+CM,,sight,Lobé Falls,Водопады Лобе,593,598,middle,cm-lobe
+CM,,park,Dja Reserve,Заповедник Джа,764,547,middle,cm-dja
+CN,ne:1159151595,capital,Beijing,Пекин,612,278,start,
+CN,ne:1159151605,city,Shanghai,Шанхай,682,376,start,
+CN,ne:1159151331,city,Guangzhou,Гуанчжоу,606,473,start,
+CN,ne:1159151215,city,Shenzhen,Шэньчжэнь,578,498,end,
+CN,ne:1159151367,city,Wuhan,Ухань,606,397,start,
+CN,ne:1159151327,city,Chongqing,Чунцин,468,417,end,
+CN,ne:1159151377,city,Shenyang,Шэньян,674,240,start,
+CN,ne:1159151533,city,Chengdu,Чэнду,495,385,start,
+CN,,sight,Great Wall,Великая стена,608,148,middle,cn-wall
+CN,,sight,Forbidden City,Запретный город,457,234,middle,cn-palace
+CN,,sight,Terracotta Army,Терракотовая армия,362,353,middle,cn-warriors
+CN,,sight,Li River,Река Лицзян,473,611,middle,cn-li
+CN,,sight,The Bund,Набережная Вайтань,790,349,middle,cn-bund
+CN,,park,Avatar Mountains,Горы Аватара,704,590,middle,cn-wuling
+CN,,sight,Potala Palace,Дворец Потала,158,392,middle,cn-potala
+CN,,sight,Leshan Buddha,Будда в Лэшане,313,597,middle,cn-buddha
+CN,,sight,Mogao Caves,Пещеры Могао,211,229,middle,cn-mogao
+CO,ne:1159151601,capital,Bogotá,Богота,440,315,start,
+CO,ne:1159151343,city,Medellín,Медельин,375,266,end,
+CO,ne:1159151345,city,Cali,Кали,373,346,start,
+CO,ne:1159149845,city,Barranquilla,Барранкилья,421,154,start,
+CO,ne:1159146917,city,Bucaramanga,Букараманга,467,242,start,
+CO,ne:1159150857,city,Cartagena,Картахена,377,151,end,
+CO,ne:1159146937,city,Cúcuta,Кукута,460,220,end,
+CO,,sight,Cartagena,Картахена,215,365,middle,co-cartagena
+CO,,sight,Cocora Valley,Долина Кокора,552,459,middle,co-cocora
+CO,,park,Tayrona,Тайрона,599,143,middle,co-tayrona
+CO,,sight,Salt Cathedral,Соляной собор,159,516,middle,co-salt
+CO,,sight,El Peñol,Эль-Пеньоль,676,315,middle,co-penol
+CR,ne:1159150849,capital,San José,Сан-Хосе,487,273,start,
+CR,ne:1159129861,city,Cartago,Картаго,507,314,start,
+CR,ne:1159149833,city,Limón,Лимон,624,297,start,
+CR,ne:1159140041,city,Puntarenas,Пунтаренас,365,301,end,
+CR,ne:1159140055,city,Liberia,Либерия,288,214,end,
+CR,ne:1159129869,city,Golfito,Гольфито,609,474,start,
+CR,,peak,Arenal,Ареналь,525,159,middle,cr-arenal
+CR,,park,Monteverde,Монтеверде,383,440,middle,cr-monte
+CR,,park,Manuel Antonio,Мануэль-Антонио,520,607,middle,cr-manuel
+CR,,park,Tortuguero,Тортугеро,680,149,middle,cr-tortuguero
+CR,,sight,Río Celeste,Рио-Селесте,141,333,middle,cr-celeste
+CU,ne:1159151347,capital,Havana,Гавана,306,227,start,
+CU,ne:1159149835,city,Santiago de Cuba,Сантьяго-де-Куба,691,420,start,
+CU,ne:1159146921,city,Camagüey,Камагуэй,566,336,start,
+CU,ne:1159146925,city,Holguín,Ольгин,664,366,start,
+CU,ne:1159146941,city,Santa Clara,Санта-Клара,445,273,start,
+CU,ne:1159146919,city,Pinar del Rio,Пинар-дель-Рио,227,268,start,
+CU,,sight,Old Havana,Старая Гавана,125,303,middle,cu-havana
+CU,,sight,Trinidad,Тринидад,386,514,middle,cu-trinidad
+CU,,sight,Viñales Valley,Долина Виньялес,403,189,middle,cu-vinales
+CU,,sight,El Morro,Эль-Морро,751,592,middle,cu-morro
+CV,ne:1159151205,capital,Praia,Прая,565,539,start,
+CV,ne:1159146071,city,Mindelo,Минделу,287,154,start,
+CV,,peak,Pico do Fogo,Пику-ду-Фогу,532,494,middle,cv-fogo
+CV,,sight,Cidade Velha,Сидади-Велья,328,585,middle,cv-velha
+CV,,sight,Santa Maria,Санта-Мария,824,316,middle,cv-sal
+CW,@willemstad,capital,Willemstad,Виллемстад,562,453,start,
+CW,,sight,Queen Emma,Мост Эммы,577,377,middle,cw-emma
+CW,,sight,Grote Knip,Гроте-Книп,251,349,middle,cw-knip
+CW,,park,Shete Boka,Шете-Бока,440,163,middle,cw-boka
+CX,@flying-fish-cove,capital,Flying Fish Cove,Флайинг-Фиш-Ков,553,116,end,
+CX,,sight,The Blowholes,Дыхала,231,424,middle,cx-blowholes
+CX,,sight,Dolly Beach,Пляж Долли,684,347,middle,cx-dolly
+CY,ne:1159151209,capital,Nicosia,Никосия,455,317,start,
+CY,ne:1159146007,city,Limassol,Лимасол,363,461,start,
+CY,ne:1159121843,city,Larnaca,Ларнака,530,399,start,
+CY,ne:1159121859,city,Paphos,Пафос,194,451,start,
+CY,,sight,Paphos Mosaics,Мозаики Пафоса,131,343,middle,cy-paphos
+CY,,sight,Aphrodite’s Rock,Скала Афродиты,368,406,middle,cy-rock
+CY,,sight,Kourion Theatre,Театр Куриона,102,531,middle,cy-kourion
+CY,,sight,Kykkos Monastery,Монастырь Киккос,361,280,middle,cy-kykkos
+CZ,ne:1159151359,capital,Prague,Прага,376,267,start,
+CZ,ne:1159140693,city,Ostrava,Острава,734,317,start,
+CZ,ne:1159140661,city,Brno,Брно,580,414,start,
+CZ,ne:1159140617,city,Plzeň,Пльзень,271,333,start,
+CZ,ne:1159130073,city,Liberec,Либерец,435,180,start,
+CZ,ne:1159130087,city,Olomouc,Оломоуц,640,350,start,
+CZ,ne:1159130069,city,České Budějovice,Ческе-Будеёвице,350,446,end,
+CZ,,sight,Charles Bridge,Карлов мост,156,368,middle,cz-bridge
+CZ,,sight,Prague Castle,Пражский Град,411,151,middle,cz-castle
+CZ,,sight,Český Krumlov,Чески-Крумлов,534,587,middle,cz-krumlov
+CZ,,sight,St Barbara,Святая Варвара,596,295,middle,cz-barbara
+CZ,,sight,Mill Colonnade,Мельничная колоннада,146,543,middle,cz-vary
+DE,ne:1159151529,capital,Berlin,Берлин,580,246,start,
+DE,ne:1159146949,city,Stuttgart,Штутгарт,424,468,start,
+DE,ne:1159151351,city,Frankfurt,Франкфурт-на-Майне,405,389,start,
+DE,ne:1159151353,city,Hamburg,Гамбург,457,185,start,
+DE,ne:1159151357,city,Munich,Мюнхен,480,507,end,
+DE,ne:1159148451,city,Cologne,Кёльн,341,338,start,
+DE,,sight,Brandenburg Gate,Бранденбургские ворота,613,136,middle,de-gate
+DE,,sight,Neuschwanstein,Нойшванштайн,303,559,middle,de-schloss
+DE,,sight,Cologne Cathedral,Кёльнский собор,160,415,middle,de-dom
+DE,,sight,Loreley,Лорелея,493,350,middle,de-rhine
+DE,,sight,East Side Gallery,Истсайдская галерея,329,293,middle,de-gallery
+DE,,sight,Heidelberg Castle,Гейдельбергский замок,707,362,middle,de-heidelberg
+DJ,ne:1159149869,capital,Djibouti,Джибути,618,387,start,
+DJ,ne:1159140535,city,Ali Sabieh,Али-Сабье,505,499,start,
+DJ,ne:1159118179,city,Tadjoura,Таджура,530,335,end,
+DJ,ne:1159140539,city,Obock,Обок,653,286,start,
+DJ,ne:1159118161,city,Dikhil,Дихил,417,513,start,
+DJ,,sight,Lake Assal,Озеро Ассаль,325,274,middle,dj-assal
+DJ,,sight,Lake Abbé,Озеро Аббе,90,508,middle,dj-abbe
+DJ,,sight,Moucha Island,Остров Муша,616,239,middle,dj-moucha
+DK,ne:1159151437,capital,Copenhagen,Копенгаген,548,398,start,
+DK,ne:1159148699,city,Aarhus,Орхус,355,326,start,
+DK,ne:1159143035,city,Odense,Оденсе,368,436,start,
+DK,ne:1159143049,city,Aalborg,Ольборг,335,197,start,
+DK,ne:1159143041,city,Esbjerg,Эсбьерг,208,421,start,
+DK,ne:1159130859,city,Roskilde,Роскилле,484,401,end,
+DK,,sight,Nyhavn,Нюхавн,628,588,middle,dk-nyhavn
+DK,,sight,Kronborg Castle,Замок Кронборг,630,247,middle,dk-kronborg
+DK,,sight,Møns Klint,Мёнс-Клинт,375,604,middle,dk-klint
+DK,,sight,Tivoli Gardens,Сады Тиволи,474,236,middle,dk-tivoli
+DM,ne:1159149847,capital,Roseau,Розо,429,454,end,
+DM,,sight,Boiling Lake,Кипящее озеро,628,337,middle,dm-lake
+DM,,sight,Trafalgar Falls,Водопады Трафальгар,360,386,middle,dm-falls
+DM,,sight,Champagne Reef,Риф Шампань,580,606,middle,dm-reef
+DO,ne:1159151401,capital,Santo Domingo,Санто-Доминго,494,378,end,
+DO,ne:1159149837,city,Santiago,Сантьяго,386,189,start,
+DO,ne:1159146069,city,La Romana,Ла-Романа,681,385,start,
+DO,ne:1159130407,city,La Vega,Консепсион-де-ла-Вега,388,240,end,
+DO,ne:1159118621,city,Puerto Plata,Сан-Фелипе-де-Пуэрто-Плата,382,136,start,
+DO,ne:1159141577,city,Santa Cruz de Barahona,Бараона,310,425,start,
+DO,,sight,Colonial City,Колониальный город,645,340,middle,do-colonial
+DO,,sight,Saona Island,Остров Саона,823,586,middle,do-saona
+DO,,sight,El Limón Falls,Водопад Эль-Лимон,693,172,middle,do-limon
+DO,,sight,Bávaro Beach,Пляж Баваро,825,287,middle,do-bavaro
+DZ,ne:1159151471,capital,Algiers,Алжир,474,106,end,
+DZ,ne:1159151137,city,Oran,Оран,421,150,start,
+DZ,ne:1159150349,city,Constantine,Константина,571,132,start,
+DZ,ne:1159150341,city,Annaba,Аннаба,595,97,start,
+DZ,ne:1159145015,city,Bejaïa,Беджая,515,70,end,
+DZ,ne:1159149049,city,Batna,Батна,539,133,end,
+DZ,,sight,Kasbah of Algiers,Касба Алжира,576,296,middle,dz-kasbah
+DZ,,sight,Timgad,Тимгад,746,298,middle,dz-timgad
+DZ,,sight,M’Zab Valley,Долина Мзаб,344,320,middle,dz-mzab
+DZ,,park,Tassili n’Ajjer,Тассилин-Аджер,580,591,middle,dz-tassili
+EC,ne:1159150847,capital,Quito,Кито,444,214,start,
+EC,ne:1159151341,city,Guayaquil,Гуаякиль,341,357,start,
+EC,ne:1159149829,city,Cuenca,Куэнка,408,406,start,
+EC,ne:1159139967,city,Ambato,Амбато,436,289,start,
+EC,ne:1159148397,city,Machala,Мачала,315,432,end,
+EC,ne:1159148401,city,Manta,Манта,282,268,start,
+EC,ne:1159140073,city,Esmeraldas,Эсмеральдас,359,130,start,
+EC,,park,Galápagos,Галапагосы,109,517,middle,ec-galapagos
+EC,,sight,Old Quito,Старый Кито,535,164,middle,ec-quito
+EC,,peak,Cotopaxi,Котопахи,624,363,middle,ec-cotopaxi
+EC,,sight,Quilotoa,Килотоа,539,524,middle,ec-lake
+EC,,sight,Cuenca,Куэнка,350,610,middle,ec-cuenca
+EE,ne:1159150877,capital,Tallinn,Таллин,448,185,start,
+EE,ne:1159148453,city,Tartu,Тарту,650,365,start,
+EE,ne:1159140697,city,Narva,Нарва,788,167,start,
+EE,ne:1159148515,city,Pärnu,Пярну,426,369,start,
+EE,ne:1159119053,city,Viljandi,Вильянди,536,371,start,
+EE,ne:1159118197,city,Haapsalu,Хаапсалу,329,258,start,
+EE,,sight,Old Tallinn,Старый Таллин,222,291,middle,ee-tallinn
+EE,,park,Viru Bog,Болото Виру,685,263,middle,ee-viru
+EE,,sight,Kuressaare Castle,Замок Курессааре,405,523,middle,ee-castle
+EG,ne:1159151603,capital,Cairo,Каир,447,178,end,
+EG,ne:1159151349,city,Alexandria,Александрия,431,140,start,
+EG,ne:1159146947,city,Giza,Эль-Гиза,482,197,start,
+EG,ne:1159149855,city,Port Said,Порт-Саид,527,99,start,
+EG,ne:1159150871,city,Luxor,Луксор,546,382,start,
+EG,ne:1159149853,city,Suez,Суэц,553,158,start,
+EG,,sight,Pyramids of Giza,Пирамиды Гизы,332,311,middle,eg-giza
+EG,,sight,Great Sphinx,Большой сфинкс,499,332,middle,eg-sphinx
+EG,,sight,Karnak Temple,Карнакский храм,375,606,middle,eg-karnak
+EG,,sight,Valley of the Kings,Долина Царей,695,328,middle,eg-kings
+EG,,sight,Abu Simbel,Абу-Симбел,660,560,middle,eg-simbel
+EG,,sight,Cairo Citadel,Цитадель Каира,168,279,middle,eg-citadel
+EH,@laayoune,city,Laayoune,Эль-Аюн,459,133,start,
+EH,@dakhla,city,Dakhla,Дахла,263,364,end,
+EH,@boujdour,city,Boujdour,Буждур,380,200,start,
+EH,,sight,White Dune,Белая дюна,334,559,middle,eh-dune
+EH,,sight,Dragon Island,Остров Дракона,422,423,middle,eh-dragon
+ER,ne:1159150873,capital,Asmara,Асмэра,379,316,end,
+ER,ne:1159140531,city,Keren,Кэрэн,365,266,start,
+ER,ne:1159140529,city,Massawa,Массауа,445,311,start,
+ER,ne:1159149867,city,Assab,Асэб,710,505,start,
+ER,ne:1159140521,city,Teseney,Тэсэнэй,197,331,end,
+ER,,sight,Fiat Tagliero,Фиат Тальеро,346,519,middle,er-asmara
+ER,,sight,Old Massawa,Старая Массауа,565,215,middle,er-massawa
+ER,,sight,Dahlak,Дахлак,395,190,middle,er-dahlak
+ES,ne:1159151503,capital,Madrid,Мадрид,416,282,start,
+ES,ne:1159151261,city,Barcelona,Барселона,653,224,start,
+ES,ne:1159150601,city,Seville,Севилья,317,437,start,
+ES,ne:1159149435,city,Bilbao,Бильбао,424,129,end,
+ES,ne:1159150791,city,Valencia,Валенсия,551,328,start,
+ES,ne:1159148251,city,Zaragoza,Сарагоса,529,214,start,
+ES,ne:1159133777,city,Málaga,Малага,382,475,start,
+ES,ne:1159146299,city,Granada,Гранада,418,433,start,
+ES,ne:1159149433,city,Vigo,Виго,218,174,start,
+ES,,sight,Sagrada Família,Саграда-Фамилия,770,396,middle,es-gaudi
+ES,,sight,Alhambra,Альгамбра,316,356,middle,es-alhambra
+ES,,sight,Mezquita,Мескита,199,519,middle,es-mezquita
+ES,,sight,Plaza de España,Площадь Испании,379,607,middle,es-sevilla
+ES,,sight,Prado Museum,Музей Прадо,574,561,middle,es-prado
+ES,,sight,Santiago Cathedral,Собор Сантьяго,108,293,middle,es-santiago
+ES,,sight,Guggenheim Bilbao,Музей Гуггенхайма,639,140,middle,es-museum
+ES,,sight,Segovia Aqueduct,Акведук Сеговии,105,404,middle,es-segovia
+ET,ne:1159151549,capital,Addis Ababa,Аддис-Абеба,376,332,end,
+ET,ne:1159148641,city,Adama,Назрет,423,350,start,
+ET,ne:1159150097,city,Dire Dawa,Дыре-Дауа,503,308,end,
+ET,ne:1159150091,city,Bahir Dar,Бахр-Дар,324,226,end,
+ET,ne:1159148633,city,Harar Jugol,Харэр,539,319,start,
+ET,ne:1159150963,city,Gondar,Гондэр,352,185,start,
+ET,ne:1159122553,city,Awasa,Ауаса,391,410,start,
+ET,,sight,St George’s Church,Церковь Святого Георгия,559,199,middle,et-lalibela
+ET,,sight,Aksum Stelae,Стелы Аксума,124,269,middle,et-aksum
+ET,,sight,Fasil Ghebbi,Фасил-Гебби,131,417,middle,et-gondar
+ET,,park,Simien Mountains,Горы Сымен,472,576,middle,et-simien
+FI,ne:1159151419,capital,Helsinki,Хельсинки,443,545,start,
+FI,ne:1159150103,city,Tampere,Тампере,419,483,start,
+FI,ne:1159147279,city,Turku,Турку,360,528,end,
+FI,ne:1159148651,city,Oulu,Оулу,458,325,start,
+FI,ne:1159142383,city,Jyväskylä,Йювяскюля,463,449,start,
+FI,ne:1159142387,city,Kuopio,Куопио,479,420,end,
+FI,ne:1159150101,city,Vaasa,Вааса,354,408,end,
+FI,,sight,Helsinki Cathedral,Кафедральный собор,672,592,middle,fi-helsinki
+FI,,sight,Suomenlinna,Суоменлинна,241,554,middle,fi-fort
+FI,,park,Ukko-Koli,Укко-Коли,708,457,middle,fi-koli
+FI,,sight,Santa Claus Village,Деревня Санта-Клауса,280,302,middle,fi-santa
+FJ,ne:1159150917,capital,Suva,Сува,456,398,start,
+FJ,ne:1159141885,city,Lautoka,Лаутока,313,317,start,
+FJ,ne:1159141881,city,Nadi,Нанди,282,346,end,
+FJ,ne:1159147217,city,Labasa,Ламбаса,595,134,start,
+FJ,,sight,Sawa-i-Lau Caves,Пещеры Сава-и-Лау,130,278,middle,fj-caves
+FJ,,sight,Sigatoka Sand Dunes,Дюны Сигатоки,304,609,middle,fj-sand
+FJ,,sight,Orchid Garden,Сад орхидей,615,382,middle,fj-garden
+FJ,,sight,Levuka,Левука,372,250,middle,fj-levuka
+FK,ne:1159151183,capital,Stanley,Порт-Стэнли,746,325,end,
+FK,ne:1159146031,city,Fox Bay,Фокс-Бэй,373,392,start,
+FK,,sight,Volunteer Point,Волонтир-Пойнт,622,260,middle,fk-penguin
+FK,,sight,Whalebone Arch,Арка из китовых костей,419,310,middle,fk-arch
+FM,ne:1159149061,capital,Palikir,Паликир,492,219,start,
+FM,,sight,Nan Madol,Нан-Мадол,610,445,middle,fm-madol
+FM,,peak,Sokehs Rock,Скала Сокес,386,226,middle,fm-rock
+FO,ne:1159146943,capital,Tórshavn,Торсхавн,503,266,start,
+FO,ne:1159122417,city,Klaksvík,Клаксвуйк,563,168,start,
+FO,,sight,Múlafossur,Мулафоссур,200,335,middle,fo-gas
+FO,,sight,Drangarnir,Дрангарнир,409,136,middle,fo-drang
+FO,,sight,Kallur Lighthouse,Маяк Каллур,663,124,middle,fo-kallur
+FR,ne:1159151613,capital,Paris,Париж,463,204,start,
+FR,ne:1159150845,city,Lyon,Лион,523,352,end,
+FR,ne:1159150037,city,Marseille,Марсель,546,473,end,
+FR,ne:1159147227,city,Lille,Лилль,486,115,start,
+FR,ne:1159147221,city,Nice,Ницца,636,449,start,
+FR,ne:1159147223,city,Toulouse,Тулуза,406,458,end,
+FR,ne:1159150035,city,Bordeaux,Бордо,360,396,start,
+FR,ne:1159147229,city,Strasbourg,Страсбург,638,211,start,
+FR,ne:1159141951,city,Nantes,Нант,332,279,start,
+FR,,sight,Eiffel Tower,Эйфелева башня,655,149,middle,fr-tower
+FR,,sight,Louvre Museum,Лувр,402,124,middle,fr-louvre
+FR,,sight,Mont-Saint-Michel,Мон-Сен-Мишель,111,335,middle,fr-mont
+FR,,sight,Versailles,Версаль,750,377,middle,fr-versailles
+FR,,sight,Aiguille du Midi,Эгюий-дю-Миди,767,531,middle,fr-chamonix
+FR,,sight,Étretat Cliffs,Скалы Этрета,210,232,middle,fr-etretat
+FR,,park,En-Vau,Ан-Во,547,599,middle,fr-calanques
+GA,ne:1159150913,capital,Libreville,Либревиль,312,239,start,
+GA,ne:1159150919,city,Port-Gentil,Порт-Жантиль,261,339,start,
+GA,ne:1159148513,city,Oyem,Оем,471,146,start,
+GA,ne:1159150033,city,Franceville,Франсвиль,621,387,start,
+GA,ne:1159141903,city,Mouila,Муила,429,405,start,
+GA,ne:1159141891,city,Lambaréné,Ламбарене,369,299,start,
+GA,,park,Loango,Лоанго,473,575,middle,ga-loango
+GA,,park,Kongou Falls,Водопады Конгу,703,323,middle,ga-ivindo
+GA,,park,Lopé,Лопе,633,156,middle,ga-lope
+GB,ne:1159151577,capital,London,Лондон,551,493,start,
+GB,ne:1159149367,city,Birmingham,Бирмингем,502,451,start,
+GB,ne:1159149119,city,Manchester,Манчестер,493,407,start,
+GB,ne:1159150591,city,Glasgow,Глазго,420,306,end,
+GB,ne:1159146373,city,Cardiff,Кардифф,444,493,end,
+GB,ne:1159146365,city,Edinburgh,Эдинбург,469,303,start,
+GB,ne:1159149369,city,Belfast,Белфаст,401,359,start,
+GB,,sight,Big Ben,Биг-Бен,352,608,middle,gb-bigben
+GB,,sight,Stonehenge,Стоунхендж,306,439,middle,gb-stonehenge
+GB,,sight,Edinburgh Castle,Эдинбургский замок,532,230,middle,gb-edinburgh
+GB,,sight,Giant’s Causeway,Дорога гигантов,162,439,middle,gb-causeway
+GB,,sight,Tower of London,Лондонский Тауэр,748,539,middle,gb-tower
+GB,,sight,Glenfinnan Viaduct,Виадук Гленфиннан,366,180,middle,gb-viaduct
+GB,,sight,Roman Baths,Римские бани,696,413,middle,gb-bath
+GB,,sight,Conwy Castle,Замок Конуи,531,609,middle,gb-conwy
+GD,ne:1159150447,capital,St. George's,Сент-Джорджес,363,502,start,
+GD,,sight,Grand Anse,Гранд-Анс,209,526,middle,gd-grand
+GD,,sight,Sculpture Park,Парк скульптур,495,421,middle,gd-sculptures
+GD,,sight,Annandale Falls,Водопад Аннандейл,370,280,middle,gd-falls
+GE,ne:1159150961,capital,Tbilisi,Тбилиси,606,388,start,
+GE,ne:1159130705,city,Kutaisi,Кутаиси,408,339,start,
+GE,ne:1159147265,city,Batumi,Батуми,302,421,start,
+GE,ne:1159148621,city,Sukhumi,Сухум,248,237,start,
+GE,ne:1159142257,city,Poti,Поти,307,350,start,
+GE,,sight,Gergeti,Гергети,746,303,middle,ge-gergeti
+GE,,sight,Vardzia,Вардзия,313,583,middle,ge-vardzia
+GE,,sight,Ushguli,Ушгули,208,382,middle,ge-svaneti
+GE,,sight,Narikala Fortress,Крепость Нарикала,506,602,middle,ge-narikala
+GE,,sight,Jvari Monastery,Монастырь Джвари,588,331,middle,ge-mtskheta
+GF,ne:1159150911,capital,Cayenne,Кайенна,575,199,start,
+GF,ne:1159141589,city,Saint-Laurent-du-Maroni,Сен-Лоран-дю-Марони,333,159,end,
+GF,ne:1159148505,city,Kourou,Куру,496,168,end,
+GF,ne:1159130419,city,Sinnamary,Синнамари,547,159,start,
+GF,ne:1159139387,city,Saint-Georges,Сен-Жорж,642,328,start,
+GF,,sight,Îles du Salut,Острова Салю,530,361,middle,gf-salut
+GF,,sight,Kourou,Куру,354,315,middle,gf-space
+GF,,park,Kaw Marshes,Болота Ко,769,271,middle,gf-kaw
+GG,@saint-peter-port,capital,Saint Peter Port,Сент-Питер-Порт,407,325,end,
+GG,@saint-sampson,city,Saint Sampson,Сент-Сампсон,455,249,start,
+GG,,sight,Little Chapel,Маленькая часовня,157,483,middle,gg-chapel
+GG,,sight,Castle Cornet,Замок Корнет,674,253,middle,gg-cornet
+GG,,sight,Hauteville House,Дом Виктора Гюго,552,483,middle,gg-hugo
+GH,ne:1159151403,capital,Accra,Аккра,531,502,start,
+GH,ne:1159148507,city,Kumasi,Кумаси,429,417,start,
+GH,ne:1159141609,city,Tamale,Тамале,486,221,start,
+GH,ne:1159148509,city,Sekondi-Takoradi,Секонди-Такоради,400,544,end,
+GH,ne:1159141645,city,Cape Coast,Кейп-Кост,418,513,end,
+GH,ne:1159141663,city,Ho,Хо,581,424,start,
+GH,ne:1159141619,city,Bolgatanga,Болгатанга,485,120,start,
+GH,,sight,Cape Coast,Кейп-Кост,315,455,middle,gh-cape
+GH,,park,Kakum,Какум,365,327,middle,gh-kakum
+GH,,sight,Nkrumah,Мавзолей Нкрумы,521,388,middle,gh-nkrumah
+GI,@gibraltar,capital,Gibraltar,Гибралтар,467,188,start,
+GI,,sight,The Rock,Скала,350,307,middle,gi-rock
+GI,,sight,St Michael’s Cave,Пещера Святого Михаила,601,587,middle,gi-cave
+GI,,sight,Europa Point,Мыс Европа,430,468,middle,gi-europa
+GL,ne:1159150939,capital,Nuuk,Нуук,360,468,end,
+GL,ne:1159150057,city,Sisimiut,Сисимиут,379,410,start,
+GL,ne:1159147261,city,Ilulissat,Илулиссат,405,370,start,
+GL,ne:1159147249,city,Qaqortoq,Какорток,403,539,end,
+GL,ne:1159149081,city,Tasiilaq,Тасиилак,502,445,start,
+GL,ne:1159149095,city,Uummannaq,Уумманнак,403,341,start,
+GL,ne:1159150063,city,Qaanaaq,Каанаак,358,188,start,
+GL,,sight,Ilulissat Icefjord,Илулиссат,257,335,middle,gl-ice
+GL,,peak,Sermitsoq,Сермитсиак,511,596,middle,gl-serm
+GL,,sight,Uunartoq,Уунарток,248,592,middle,gl-hot
+GM,ne:1159149997,capital,Banjul,Банжул,204,291,start,
+GM,ne:1159141603,city,Brikama,Брикама,165,361,end,
+GM,ne:1159118951,city,Basse Santa Su,Бассе-Санта-Су,705,355,start,
+GM,ne:1159141597,city,Bansang,Бансанг,615,328,start,
+GM,ne:1159118935,city,Janjanbureh,Джанджанбуре,590,284,start,
+GM,ne:1159118969,city,Kerewan,Кереван,309,334,start,
+GM,,sight,Kunta Kinteh Island,Кунта-Кинте,330,545,middle,gm-fort
+GM,,sight,Kachikally,Качикалли,81,285,middle,gm-pool
+GM,,sight,Wassu,Вассу,644,177,middle,gm-circles
+GN,ne:1159150997,capital,Conakry,Конакри,276,362,start,
+GN,ne:1159119737,city,Guéckédougou,Гекеду,574,443,start,
+GN,ne:1159150175,city,Nzérékoré,Нзерекоре,662,510,end,
+GN,ne:1159148703,city,Labé,Лабе,393,190,start,
+GN,ne:1159148707,city,Kindia,Киндия,345,316,start,
+GN,ne:1159148705,city,Boké,Боке,226,240,start,
+GN,ne:1159150173,city,Kankan,Канкан,620,287,end,
+GN,ne:1159143067,city,Mamou,Маму,424,289,start,
+GN,,sight,Kambadaga Falls,Камбадага,411,128,middle,gn-falls
+GN,,sight,Îles de Los,Острова Лос,88,383,middle,gn-los
+GN,,park,Mount Nimba,Гора Нимба,817,465,middle,gn-nimba
+GP,ne:1159143177,city,Pointe-à-Pitre,Пуэнт-а-Питр,378,283,start,
+GP,ne:1159143181,capital,Basse-Terre,Бас-Тер,237,446,end,
+GP,,peak,La Soufrière,Суфриер,187,325,middle,gp-soufriere
+GP,,sight,Carbet Falls,Водопады Карбе,426,444,middle,gp-carbet
+GP,,sight,Pointe des Châteaux,Пуэнт-де-Шато,608,168,middle,gp-pointe
+GQ,ne:1159150867,city,Malabo,Малабо,500,96,start,
+GQ,ne:1159148423,city,Bata,Бата,588,262,start,
+GQ,ne:1159118007,city,Luba,Луба,455,103,end,
+GQ,ne:1159117991,city,Evinayong,Эвинайонг,635,299,end,
+GQ,ne:1159140323,city,Mongomo,Монгомо,725,283,start,
+GQ,@ciudad-de-la-paz,capital,Ciudad de la Paz,Сьюдад-де-ла-Пас,658,340,end,
+GQ,,peak,Pico Basilé,Пико-Басиле,213,234,middle,gq-basile
+GQ,,sight,Cathedral,Собор,660,173,middle,gq-cathedral
+GQ,,sight,Ureka,Урека,390,295,middle,gq-ureka
+GR,ne:1159151545,capital,Athens,Афины,456,349,start,
+GR,ne:1159150955,city,Thessaloniki,Салоники,414,165,start,
+GR,ne:1159147263,city,Patras,Патры,327,329,end,
+GR,ne:1159148617,city,Heraklion,Ираклион,532,524,start,
+GR,ne:1159142201,city,Larissa,Лариса,389,236,start,
+GR,ne:1159142205,city,Ioannina,Янина,284,231,end,
+GR,ne:1159130695,city,Chania,Ханья,447,512,end,
+GR,,sight,Acropolis,Акрополь,357,480,middle,gr-acropolis
+GR,,sight,Oia,Ия,720,565,middle,gr-oia
+GR,,sight,Meteora,Метеоры,149,346,middle,gr-meteora
+GR,,sight,Delphi,Дельфы,605,234,middle,gr-delphi
+GR,,sight,Knossos Palace,Кносский дворец,319,610,middle,gr-knossos
+GR,,sight,Ancient Olympia,Древняя Олимпия,513,482,middle,gr-olympia
+GR,,sight,Medieval Rhodes,Старый Родос,749,283,middle,gr-rhodes
+GS,@king-edward-point,capital,King Edward Point,Кинг-Эдуард-Пойнт,597,258,start,
+GS,,sight,Grytviken,Грютвикен,635,122,middle,gs-gry
+GS,,sight,St Andrews Bay,Залив Сент-Эндрюс,536,463,middle,gs-bay
+GT,ne:1159150909,capital,Guatemala City,Гватемала,440,459,start,
+GT,ne:1159149995,city,Quetzaltenango,Кесальтенанго,306,433,end,
+GT,ne:1159141565,city,Escuintla,Эскуинтла,412,494,start,
+GT,ne:1159141547,city,Huehuetenango,Уэуэтенанго,312,377,end,
+GT,ne:1159130389,city,Cobán,Кобан,432,361,end,
+GT,,park,Tikal,Тикаль,636,315,middle,gt-tikal
+GT,,sight,Antigua Guatemala,Антигуа,317,598,middle,gt-antigua
+GT,,sight,Lake Atitlán,Озеро Атитлан,301,317,middle,gt-lake
+GT,,sight,Semuc Champey,Семук-Чампей,698,202,middle,gt-pools
+GU,ne:1159149065,capital,Hagåtña,Хагатна,430,303,start,
+GU,,sight,Two Lovers Point,Мыс влюблённых,632,218,middle,gu-lovers
+GU,,sight,Ritidian Point,Мыс Ритидиан,406,122,middle,gu-ritidian
+GU,,sight,Fort Soledad,Форт Соледад,520,583,middle,gu-fort
+GW,ne:1159150803,capital,Bissau,Бисау,388,315,start,
+GW,ne:1159139425,city,Bafatá,Бафата,582,249,start,
+GW,ne:1159117115,city,Gabú,Габу,672,225,start,
+GW,ne:1159139419,city,Bolama,Болама,412,373,start,
+GW,ne:1159117063,city,Cacheu,Кашеу,270,227,start,
+GW,ne:1159117133,city,Catió,Катио,478,450,start,
+GW,,park,Orango,Оранго,127,437,middle,gw-orango
+GW,,sight,Bolama,Болама,265,398,middle,gw-bolama
+GY,ne:1159150585,capital,Georgetown,Джорджтаун,520,206,start,
+GY,ne:1159147653,city,New Amsterdam,Нью-Амстердам,561,239,start,
+GY,ne:1159146349,city,Linden,Линден,490,255,end,
+GY,ne:1159134895,city,Bartica,Бартика,467,210,end,
+GY,ne:1159134899,city,Anna Regina,Анна-Реджина,475,175,end,
+GY,ne:1159127203,city,Lethem,Летем,417,419,start,
+GY,,sight,Kaieteur Falls,Водопад Кайетур,289,439,middle,gy-falls
+GY,,sight,St George’s Cathedral,Собор Святого Георгия,570,461,middle,gy-church
+GY,,park,Iwokrama,Ивокрама,298,313,middle,gy-forest
+HK,ne:1159151629,capital,Hong Kong,Гонконг,544,404,start,
+HK,,peak,Victoria Peak,Пик Виктория,325,464,middle,hk-peak
+HK,,sight,Tian Tan Buddha,Большой Будда,130,370,middle,hk-buddha
+HK,,sight,Star Ferry,Паром Star Ferry,606,322,middle,hk-ferry
+HK,,sight,Tai O,Тай-О,293,320,middle,hk-tai
+HN,ne:1159150583,capital,Tegucigalpa,Тегусигальпа,373,443,start,
+HN,ne:1159146347,city,San Pedro Sula,Сан-Педро-Сула,292,295,start,
+HN,ne:1159146345,city,La Ceiba,Ла-Сейба,417,249,start,
+HN,ne:1159134887,city,Choluteca,Чолутека,376,525,start,
+HN,ne:1159134881,city,Comayagua,Комаягуа,330,403,start,
+HN,ne:1159134877,city,Juticalpa,Хутикальпа,474,382,start,
+HN,ne:1159127165,city,Santa Rosa de Copán,Санта-Роса-де-Копан,215,370,start,
+HN,,sight,Copán Ruins,Руины Копана,166,277,middle,hn-copan
+HN,,sight,West Bay Beach,Пляж Уэст-Бей,595,292,middle,hn-west
+HN,,sight,Pulhapanzak Falls,Водопад Пульхапансак,192,536,middle,hn-pulha
+HR,ne:1159150875,capital,Zagreb,Загреб,435,180,start,
+HR,ne:1159140363,city,Split,Сплит,473,384,start,
+HR,ne:1159130051,city,Rijeka,Риека,311,229,start,
+HR,ne:1159140689,city,Osijek,Осиек,648,204,start,
+HR,ne:1159140367,city,Zadar,Задар,374,367,start,
+HR,ne:1159140643,city,Pula,Пула,262,280,start,
+HR,ne:1159118027,city,Šibenik,Шибеник,349,393,end,
+HR,ne:1159140359,city,Dubrovnik,Дубровник,608,532,start,
+HR,,sight,Dubrovnik,Дубровник,598,368,middle,hr-dubrovnik
+HR,,park,Plitvice Lakes,Плитвицкие озёра,158,371,middle,hr-plitvice
+HR,,sight,Diocletian’s Palace,Дворец Диоклетиана,153,539,middle,hr-split
+HR,,sight,Zlatni Rat,Золотой Рог,474,329,middle,hr-horn
+HR,,park,Skradinski Buk,Скрадинский Бук,203,242,middle,hr-krka
+HT,ne:1159150589,capital,Port-au-Prince,Порт-о-Пренс,629,444,start,
+HT,ne:1159146363,city,Cap-Haïtien,Кап-Аитьен,630,168,end,
+HT,ne:1159135033,city,Les Cayes,Ле-Ке,325,519,start,
+HT,ne:1159135037,city,Gonaïves,Гонаив,554,238,start,
+HT,ne:1159113331,city,Port-de-Paix,Пор-де-Пе,523,129,start,
+HT,ne:1159113371,city,Jacmel,Жакмель,586,512,start,
+HT,ne:1159113315,city,Jérémie,Жереми,246,402,start,
+HT,,sight,Citadelle Laferrière,Лаферьер,636,392,middle,ht-citadel
+HT,,sight,Sans-Souci Palace,Дворец Сан-Суси,407,210,middle,ht-sans
+HT,,sight,Bassin Bleu,Бассен-Блё,433,434,middle,ht-bassin
+HU,ne:1159151257,capital,Budapest,Будапешт,437,281,start,
+HU,ne:1159135463,city,Miskolc,Мишкольц,595,195,start,
+HU,ne:1159135471,city,Debrecen,Дебрецен,677,272,start,
+HU,ne:1159135467,city,Szeged,Сегед,539,452,start,
+HU,ne:1159135445,city,Pécs,Печ,353,475,start,
+HU,ne:1159135449,city,Győr,Дьёр,302,249,start,
+HU,ne:1159127719,city,Kecskemét,Кечкемет,496,362,start,
+HU,,sight,Parliament,Парламент,512,182,middle,hu-parliament
+HU,,sight,Fisherman’s Bastion,Рыбацкий бастион,234,396,middle,hu-bastion
+HU,,sight,Széchenyi Baths,Купальни Сечени,502,584,middle,hu-baths
+HU,,sight,Tihany Abbey,Аббатство Тихань,182,532,middle,hu-tihany
+HU,,sight,Buda Castle,Будайская крепость,150,280,middle,hu-castle
+ID,ne:1159151599,capital,Jakarta,Джакарта,294,380,end,
+ID,ne:1159151339,city,Surabaya,Сурабая,376,426,end,
+ID,ne:1159151335,city,Bandung,Бандунг,328,369,start,
+ID,ne:1159151307,city,Medan,Медан,203,242,start,
+ID,ne:1159150839,city,Palembang,Палембанг,288,334,start,
+ID,ne:1159150843,city,Makassar,Макасар,492,362,start,
+ID,,sight,Borobudur,Боробудур,489,529,middle,id-borobudur
+ID,,park,Komodo,Комодо,668,527,middle,id-komodo
+ID,,peak,Mount Bromo,Вулкан Бромо,520,324,middle,id-bromo
+ID,,sight,Uluwatu Temple,Храм Улувату,691,413,middle,id-ulu
+ID,,sight,Piaynemo,Пиайнемо,788,290,middle,id-raja
+ID,,sight,Prambanan,Прамбанан,111,297,middle,id-prambanan
+ID,,sight,Tanah Lot,Танах-Лот,367,279,middle,id-tanah
+IE,ne:1159151309,capital,Dublin,Дублин,614,336,start,
+IE,ne:1159146869,city,Cork,Корк,455,506,start,
+IE,ne:1159148285,city,Limerick,Лимерик,422,416,end,
+IE,ne:1159139399,city,Galway,Голуэй,416,344,start,
+IE,ne:1159129689,city,Waterford,Уотерфорд,555,463,start,
+IE,ne:1159129693,city,Tralee,Трали,366,462,start,
+IE,ne:1159139407,city,Kilkenny,Килкенни,544,416,start,
+IE,,sight,Cliffs of Moher,Утёсы Мохер,206,457,middle,ie-cliffs
+IE,,sight,Book of Kells,Келлская книга,648,225,middle,ie-kells
+IE,,sight,Rock of Cashel,Скала Кашел,356,606,middle,ie-rock
+IE,,sight,Newgrange,Ньюгрейндж,428,282,middle,ie-newgrange
+IL,ne:1159151203,capital,Jerusalem,Иерусалим,501,289,start,
+IL,ne:1159151417,city,Tel Aviv,Тель-Авив,442,251,start,
+IL,ne:1159142281,city,Haifa,Хайфа,440,163,end,
+IL,ne:1159130717,city,Beersheba,Беэр-Шева,449,369,start,
+IL,ne:1159142287,city,Nazareth,Назарет,496,177,start,
+IL,,sight,Western Wall,Стена Плача,262,544,middle,il-wall
+IL,,sight,Masada,Масада,761,342,middle,il-masada
+IL,,sight,Bahá’í Gardens,Бахайские сады,589,128,middle,il-gardens
+IL,,sight,Old Acre,Старый Акко,304,257,middle,il-acre
+IL,,sight,Ein Gedi,Эйн-Геди,448,528,middle,il-oasis
+IM,ne:1159146037,capital,Douglas,Дуглас,526,440,start,
+IM,,sight,Great Laxey Wheel,Колесо Лакси,659,229,middle,im-wheel
+IM,,sight,Peel Castle,Замок Пил,179,359,middle,im-peel
+IM,,peak,Snaefell Railway,Дорога на Снейфелл,357,312,middle,im-summit
+IN,ne:1159151541,capital,New Delhi,Нью-Дели,371,209,end,
+IN,ne:1159151611,city,Mumbai,Мумбаи,297,362,end,
+IN,ne:1159151617,city,Kolkata,Калькутта,561,307,start,
+IN,ne:1159151431,city,Chennai,Ченнаи,436,463,start,
+IN,ne:1159151543,city,Bengaluru,Бангалор,368,464,end,
+IN,ne:1159151407,city,Hyderabad,Хайдарабад,409,392,start,
+IN,ne:1159151433,city,Ahmedabad,Ахмадабад,321,295,start,
+IN,,sight,Taj Mahal,Тадж-Махал,440,123,middle,in-taj
+IN,,sight,Golden Temple,Золотой храм,118,245,middle,in-golden
+IN,,sight,Varanasi,Варанаси,655,242,middle,in-ghat
+IN,,sight,Hawa Mahal,Хава-Махал,144,415,middle,in-hawa
+IN,,sight,Red Fort,Красный форт,599,463,middle,in-red
+IN,,sight,Kailasa Temple,Кайласанатха,196,539,middle,in-ellora
+IN,,sight,Kerala Backwaters,Каналы Кералы,529,599,middle,in-kerala
+IN,,sight,Hampi,Хампи,340,603,middle,in-hampi
+IO,@diego-garcia,capital,Diego Garcia,Диего-Гарсия,373,192,start,
+IO,,sight,East Point,Ист-Пойнт,540,571,middle,io-east
+IQ,ne:1159151547,capital,Baghdad,Багдад,502,322,start,
+IQ,ne:1159150087,city,Mosul,Мосул,420,151,end,
+IQ,ne:1159147267,city,Erbil,Эрбиль,483,161,start,
+IQ,ne:1159150127,city,Basra,Басра,645,475,end,
+IQ,ne:1159150089,city,Najaf,Ан-Наджаф,500,395,start,
+IQ,ne:1159150085,city,Kirkuk,Киркук,501,200,start,
+IQ,,sight,Babylon,Вавилон,445,569,middle,iq-babylon
+IQ,,sight,Ziggurat of Ur,Зиккурат Ура,703,375,middle,iq-ur
+IQ,,sight,Malwiya Minaret,Минарет Мальвия,263,284,middle,iq-samarra
+IQ,,sight,Erbil Citadel,Цитадель Эрбиля,558,124,middle,iq-erbil
+IR,ne:1159151551,capital,Tehran,Тегеран,398,234,start,
+IR,ne:1159151421,city,Mashhad,Мешхед,604,211,start,
+IR,ne:1159150971,city,Isfahan,Исфахан,402,325,start,
+IR,ne:1159150135,city,Tabriz,Тебриз,273,150,start,
+IR,ne:1159150973,city,Shiraz,Шираз,438,422,start,
+IR,ne:1159150125,city,Ahwaz,Ахваз,297,367,end,
+IR,ne:1159148681,city,Kermanshah,Керманшах,283,267,start,
+IR,,sight,Persepolis,Персеполь,291,585,middle,ir-persepolis
+IR,,sight,Naqsh-e Jahan,Накш-е Джахан,174,295,middle,ir-imam
+IR,,sight,Pink Mosque,Розовая мечеть,541,595,middle,ir-pink
+IR,,sight,Azadi Tower,Башня Азади,513,154,middle,ir-azadi
+IT,ne:1159151593,capital,Rome,Рим,439,304,end,
+IT,ne:1159151315,city,Milan,Милан,370,156,start,
+IT,ne:1159151313,city,Naples,Неаполь,439,344,end,
+IT,ne:1159146875,city,Turin,Турин,302,170,end,
+IT,ne:1159149751,city,Florence,Флоренция,427,226,start,
+IT,ne:1159150805,city,Palermo,Палермо,489,453,start,
+IT,ne:1159148297,city,Genoa,Генуя,361,198,start,
+IT,,sight,Colosseum,Колизей,347,516,middle,it-col
+IT,,sight,St Mark’s Basilica,Сан-Марко,617,178,middle,it-venice
+IT,,sight,Florence Cathedral,Собор Флоренции,258,332,middle,it-duomo
+IT,,sight,Pisa,Пизанская башня,108,380,middle,it-pisa
+IT,,sight,Pompeii,Помпеи,783,347,middle,it-pompeii
+IT,,sight,Positano,Позитано,574,609,middle,it-amalfi
+IT,,sight,Trevi Fountain,Фонтан Треви,180,517,middle,it-trevi
+IT,,peak,Tre Cime,Тре-Чиме,135,243,middle,it-dolomites
+JE,@saint-helier,capital,Saint Helier,Сент-Хельер,503,424,end,
+JE,,sight,Mont Orgueil,Мон-Оргёй,659,312,middle,je-gorey
+JE,,sight,La Corbière,Ла-Корбьер,211,389,middle,je-corbiere
+JE,,sight,Elizabeth Castle,Замок Елизаветы,586,596,middle,je-elizabeth
+JM,ne:1159150855,capital,Kingston,Кингстон,622,370,start,
+JM,ne:1159129911,city,Spanish Town,Спаниш-Таун,544,366,end,
+JM,ne:1159146929,city,Montego Bay,Монтего-Бей,287,218,start,
+JM,ne:1159117775,city,Mandeville,Мандевилл,384,351,end,
+JM,ne:1159117825,city,Savanna-la-Mar,Саванна-ла-Мар,277,311,start,
+JM,,sight,Dunn’s River Falls,Даннс-Ривер,660,225,middle,jm-dunn
+JM,,sight,Seven Mile Beach,Севен-Майл-Бич,106,472,middle,jm-negril
+JM,,sight,Bob Marley Museum,Музей Боба Марли,470,186,middle,jm-museum
+JO,ne:1159150807,capital,Amman,Амман,363,254,start,
+JO,ne:1159129733,city,Irbid,Ирбид,356,185,start,
+JO,ne:1159129739,city,Salt,Эс-Салт,319,242,end,
+JO,ne:1159139563,city,Aqaba,Акаба,253,520,end,
+JO,ne:1159139569,city,Al Karak,Эль-Карак,316,337,end,
+JO,,sight,Petra,Петра,132,450,middle,jo-petra
+JO,,park,Wadi Rum,Вади-Рам,426,603,middle,jo-rum
+JO,,sight,Dead Sea,Мёртвое море,115,290,middle,jo-dead
+JO,,sight,Jerash,Джераш,550,227,middle,jo-jerash
+KE,ne:1159151597,capital,Nairobi,Найроби,420,398,start,
+KE,ne:1159150829,city,Mombasa,Момбаса,559,528,start,
+KE,ne:1159148343,city,Kisumu,Кисуму,297,339,end,
+KE,ne:1159148305,city,Nakuru,Накуру,385,348,start,
+KE,ne:1159149761,city,Eldoret,Элдорет,346,310,start,
+KE,ne:1159148341,city,Malindi,Малинди,579,488,start,
+KE,,park,Maasai Mara,Масаи-Мара,374,610,middle,ke-mara
+KE,,park,Amboseli,Амбосели,279,268,middle,ke-amboseli
+KE,,park,Lake Nakuru,Озеро Накуру,210,500,middle,ke-nakuru
+KE,,sight,Fort Jesus,Форт Иисус,636,433,middle,ke-jesus
+KG,ne:1159150813,capital,Bishkek,Бишкек,445,184,end,
+KG,ne:1159136477,city,Osh,Ош,364,378,start,
+KG,ne:1159128349,city,Tokmok,Токмак,508,204,start,
+KG,ne:1159146473,city,Karakol,Каракол,683,226,start,
+KG,ne:1159128371,city,Naryn,Нарын,549,311,start,
+KG,ne:1159136449,city,Balykchy,Балыкчи,535,251,end,
+KG,,sight,Song-Kul,Сон-Куль,316,328,middle,kg-song
+KG,,park,Ala Archa,Ала-Арча,581,142,middle,kg-ala
+KG,,sight,Burana Tower,Башня Бурана,411,129,middle,kg-burana
+KG,,peak,Sulaiman-Too,Сулайман-Тоо,306,583,middle,kg-sulaiman
+KG,,sight,Issyk-Kul,Иссык-Куль,770,354,middle,kg-issyk
+KH,ne:1159151127,capital,Phnom Penh,Пномпень,467,438,start,
+KH,ne:1159150323,city,Battambang,Баттамбанг,285,268,start,
+KH,ne:1159150325,city,Siem Reap,Сиемреап,330,239,end,
+KH,ne:1159144655,city,Kampong Cham,Кампонгтям,524,387,start,
+KH,ne:1159144651,city,Pursat,Поусат,392,256,start,
+KH,,sight,Angkor Wat,Ангкор-Ват,507,182,middle,kh-angkor
+KH,,sight,Bayon,Байон,173,249,middle,kh-bayon
+KH,,sight,Ta Prohm,Та-Пром,659,280,middle,kh-prohm
+KH,,sight,Royal Palace,Королевский дворец,300,540,middle,kh-royal
+KH,,sight,Preah Vihear,Прэахвихеа,664,136,middle,kh-preah
+KI,@south-tarawa,capital,South Tarawa,Южная Тарава,406,539,start,
+KI,,sight,Betio,Бетио,379,385,middle,ki-betio
+KI,,sight,Parliament,Парламент,615,428,middle,ki-house
+KM,ne:1159149083,capital,Moroni,Морони,165,252,end,
+KM,,peak,Mount Karthala,Картала,194,475,middle,km-karthala
+KM,,sight,Old Friday Mosque,Пятничная мечеть,352,328,middle,km-mosque
+KM,,sight,Lac Salé,Солёное озеро,406,146,middle,km-lake
+KN,ne:1159150435,capital,Basseterre,Бастер,446,263,start,
+KN,,sight,Brimstone Hill,Бримстон-Хилл,310,399,middle,kn-brimstone
+KN,,sight,Romney Manor,Усадьба Ромни,405,130,middle,kn-romney
+KN,,peak,Nevis Peak,Пик Невис,681,354,middle,kn-nevis
+KP,ne:1159151303,capital,Pyongyang,Пхеньян,361,463,start,
+KP,ne:1159146825,city,Nampho,Нампхо,340,498,start,
+KP,ne:1159146831,city,Hamhung,Хамхын,482,366,start,
+KP,ne:1159146827,city,Chongjin,Чхонджин,628,200,start,
+KP,ne:1159129631,city,Kaesong,Кэсон,415,535,start,
+KP,ne:1159149713,city,Wonsan,Вонсан,474,412,start,
+KP,ne:1159149715,city,Sinuiju,Синыйджу,273,347,start,
+KP,,sight,Juche Tower,Башня чучхе,161,375,middle,kp-tower
+KP,,sight,Arch of Triumph,Триумфальная арка,402,308,middle,kp-arch
+KP,,peak,Mount Kumgang,Кымгансан,603,605,middle,kp-kumgang
+KR,ne:1159151523,capital,Seoul,Сеул,385,183,start,
+KR,ne:1159149599,city,Busan,Пусан,526,395,start,
+KR,ne:1159149125,city,Incheon,Инчхон,336,188,end,
+KR,ne:1159146599,city,Daegu,Тэгу,473,328,end,
+KR,ne:1159149595,city,Daejeon,Тэджон,414,288,start,
+KR,ne:1159149597,city,Gwangju,Кванджу,376,388,start,
+KR,ne:1159146597,city,Ulsan,Ульсан,547,356,start,
+KR,,sight,Gyeongbokgung,Кёнбоккун,480,123,middle,kr-palace
+KR,,sight,Bukchon,Пукчхон,295,487,middle,kr-village
+KR,,sight,Gamcheon,Камчхон,514,603,middle,kr-gamcheon
+KR,,peak,Seongsan,Сонсан,131,544,middle,kr-jeju
+KR,,sight,Bulguksa,Пульгукса,672,299,middle,kr-temple
+KW,ne:1159151361,capital,Kuwait City,Эль-Кувейт,576,292,end,
+KW,ne:1159128461,city,Al Jahra,Эль-Джахра,493,339,end,
+KW,ne:1159118215,city,Hawalli,Хавалли,606,269,start,
+KW,ne:1159128453,city,Al Ahmadi,Эль-Ахмади,628,416,start,
+KW,,sight,Kuwait Towers,Башни Кувейта,549,196,middle,kw-towers
+KW,,sight,Grand Mosque,Большая мечеть,497,499,middle,kw-mosque
+KW,,sight,Souq Al-Mubarakiya,Аль-Мубаракия,275,358,middle,kw-souk
+KY,ne:1159146033,capital,George Town,Джорджтаун,320,428,start,
+KY,,sight,Stingray City,Стингрей-Сити,169,475,middle,ky-ray
+KY,,sight,Seven Mile Beach,Севен-Майл-Бич,382,356,middle,ky-seven
+KY,,sight,Crystal Caves,Хрустальные пещеры,772,312,middle,ky-caves
+KZ,ne:1159150965,capital,Astana,Астана,518,232,end,
+KZ,ne:1159150969,city,Almaty,Алма-Ата,625,427,end,
+KZ,ne:1159150143,city,Shymkent,Шымкент,522,462,start,
+KZ,ne:1159150967,city,Karaganda,Караганда,570,278,start,
+KZ,ne:1159150117,city,Pavlodar,Павлодар,621,214,start,
+KZ,ne:1159150121,city,Oskemen,Усть-Каменогорск,715,254,start,
+KZ,ne:1159150109,city,Kyzylorda,Кызылорда,426,403,end,
+KZ,,sight,Charyn Canyon,Чарынский каньон,800,422,middle,kz-charyn
+KZ,,sight,Lake Kaindy,Озеро Каинды,535,604,middle,kz-kaindy
+KZ,,sight,Baiterek,Байтерек,576,142,middle,kz-baiterek
+KZ,,sight,Yasawi,Мавзолей Ясави,350,571,middle,kz-yasawi
+LA,ne:1159150991,capital,Vientiane,Вьентьян,379,375,end,
+LA,ne:1159139147,city,Luang Prabang,Луангпхабанг,380,235,start,
+LA,ne:1159139139,city,Pakse,Паксе,571,493,start,
+LA,ne:1159146821,city,Savannakhet,Саваннакхет,516,417,start,
+LA,ne:1159139153,city,Thakhek,Тхакхэк,519,370,start,
+LA,ne:1159139143,city,Phonsavan,Пхонсаван,434,278,start,
+LA,,sight,Wat Xieng Thong,Ват Сиенгтхонг,194,283,middle,la-wat
+LA,,sight,Kuang Si Falls,Водопад Куанг-Си,144,499,middle,la-kuang
+LA,,sight,Pha That Luang,Пха Тхатлуанг,347,543,middle,la-stupa
+LA,,sight,Plain of Jars,Долина кувшинов,628,308,middle,la-jars
+LB,ne:1159150957,capital,Beirut,Бейрут,391,361,start,
+LB,ne:1159148623,city,Tripoli,Триполи,477,169,start,
+LB,ne:1159129477,city,Sidon,Сайда,358,414,start,
+LB,ne:1159139037,city,Zahlé,Захле,486,313,start,
+LB,,sight,Baalbek,Баальбек,715,367,middle,lb-baalbek
+LB,,sight,Jeita Grotto,Джейта,413,137,middle,lb-grotto
+LB,,sight,Byblos,Библ,276,521,middle,lb-byblos
+LB,,sight,Pigeon Rocks,Голубиные скалы,682,253,middle,lb-rocks
+LC,ne:1159150433,capital,Castries,Кастри,450,224,start,
+LC,,peak,The Pitons,Питоны,200,440,middle,lc-pitons
+LC,,sight,Sulphur Springs,Серные источники,558,461,middle,lc-springs
+LC,,sight,Diamond Falls,Даймонд,337,604,middle,lc-diamond
+LC,,sight,Pigeon Island,Пиджен-Айленд,648,135,middle,lc-pigeon
+LI,ne:1159146061,capital,Vaduz,Вадуц,404,381,end,
+LI,,sight,Vaduz Castle,Замок Вадуц,338,270,middle,li-vaduz
+LI,,sight,Gutenberg Castle,Гутенберг,561,609,middle,li-gutenberg
+LI,,peak,Sareis,Зарейс,531,344,middle,li-sareis
+LK,ne:1159150719,city,Colombo,Коломбо,339,438,end,
+LK,ne:1159149593,capital,Kotte,Котте,374,444,start,
+LK,ne:1159148173,city,Jaffna,Джафна,381,112,start,
+LK,ne:1159135247,city,Batticaloa,Баттикалоа,582,345,start,
+LK,ne:1159148171,city,Anuradhapura,Анурадхапура,425,270,start,
+LK,ne:1159149589,city,Kandy,Канди,459,397,start,
+LK,ne:1159116601,city,Trincomalee,Тринкомали,526,225,start,
+LK,ne:1159146379,city,Galle,Галле,408,546,start,
+LK,,sight,Sigiriya,Сигирия,295,264,middle,lk-sigiriya
+LK,,sight,Temple of the Tooth,Храм Зуба Будды,548,609,middle,lk-tooth
+LK,,sight,Nine Arch Bridge,Мост Девяти арок,807,377,middle,lk-bridge
+LK,,sight,Galle Fort,Форт Галле,254,595,middle,lk-galle
+LK,,sight,Dambulla,Дамбулла,695,283,middle,lk-dambulla
+LK,,park,Yala,Яла,768,608,middle,lk-yala
+LR,ne:1159151311,capital,Monrovia,Монровия,321,344,start,
+LR,ne:1159148289,city,Buchanan,Бьюкенен,403,386,start,
+LR,ne:1159136179,city,Gbarnga,Гбарнга,465,265,start,
+LR,ne:1159136175,city,Harper,Харпер,661,555,start,
+LR,ne:1159117163,city,Voinjama,Воинджама,437,110,start,
+LR,ne:1159136193,city,Zwedru,Зведру,615,369,start,
+LR,,sight,Providence,Провиденс,138,359,middle,lr-island
+LR,,sight,Kpatawee Falls,Кпатави,301,277,middle,lr-kpatawee
+LR,,park,Sapo,Сапо,737,489,middle,lr-sapo
+LS,ne:1159150831,capital,Maseru,Масеру,304,262,end,
+LS,ne:1159148713,city,Mafeteng,Мафетенг,283,372,start,
+LS,ne:1159117545,city,Hlotse,Хлоце,416,162,end,
+LS,ne:1159117539,city,Quthing,Цгутинг,374,503,start,
+LS,ne:1159117591,city,Mokhotlong,Мокотлонг,692,254,start,
+LS,,sight,Maletsunyane,Малецуньяне,264,530,middle,ls-falls
+LS,,sight,Thaba Bosiu,Таба-Босиу,165,385,middle,ls-thaba
+LS,,sight,Katse Dam,Плотина Катсе,569,132,middle,ls-dam
+LT,ne:1159150809,capital,Vilnius,Вильнюс,625,395,start,
+LT,ne:1159136375,city,Kaunas,Каунас,474,365,start,
+LT,ne:1159136351,city,Klaipėda,Клайпеда,191,220,start,
+LT,ne:1159128255,city,Šiauliai,Шяуляй,393,186,end,
+LT,ne:1159128249,city,Panevezys,Паневежис,524,222,start,
+LT,,sight,Trakai,Тракай,416,525,middle,lt-trakai
+LT,,sight,Hill of Crosses,Гора Крестов,571,162,middle,lt-hill
+LT,,sight,Gediminas’ Tower,Башня Гедимина,571,591,middle,lt-tower
+LT,,sight,Curonian Spit,Куршская коса,321,403,middle,lt-spit
+LU,ne:1159146437,capital,Luxembourg,Люксембург,481,453,start,
+LU,ne:1159117375,city,Diekirch,Дикирх,496,278,start,
+LU,ne:1159117399,city,Grevenmacher,Гревенмахер,564,394,start,
+LU,,sight,Vianden Castle,Замок Вианден,588,150,middle,lu-vianden
+LU,,sight,Bock Casemates,Казематы Бок,301,468,middle,lu-bock
+LU,,sight,Schiessentümpel,Шиссентюмпель,695,331,middle,lu-cascade
+LV,ne:1159150811,capital,Riga,Рига,429,317,start,
+LV,ne:1159148307,city,Daugavpils,Даугавпилс,619,482,end,
+LV,ne:1159146449,city,Liepāja,Лиепая,159,376,start,
+LV,ne:1159136347,city,Ventspils,Вентспилс,213,240,start,
+LV,ne:1159128241,city,Rēzekne,Резекне,710,381,start,
+LV,,sight,Black Heads,Дом Черноголовых,372,519,middle,lv-house
+LV,,sight,Rundāle Palace,Рундальский,580,418,middle,lv-palace
+LV,,sight,Turaida Castle,Турайдский замок,639,268,middle,lv-turaida
+LV,,park,Ķemeri Bog,Кемери,189,535,middle,lv-bog
+LY,ne:1159151415,capital,Tripoli,Триполи,351,88,start,
+LY,ne:1159150953,city,Benghazi,Бенгази,550,133,start,
+LY,ne:1159150081,city,Misrata,Мисурата,406,124,start,
+LY,ne:1159148615,city,Tobruk,Тобрук,664,130,start,
+LY,ne:1159148607,city,Ajdabiya,Адждабия,556,179,start,
+LY,,sight,Leptis Magna,Лептис-Магна,325,319,middle,ly-leptis
+LY,,sight,Sabratha,Сабрата,146,323,middle,ly-sabratha
+LY,,sight,Old Ghadames,Гадамес,227,483,middle,ly-ghadames
+LY,,sight,Cyrene,Кирена,739,299,middle,ly-cyrene
+MA,ne:1159150673,capital,Rabat,Рабат,464,197,end,
+MA,ne:1159151521,city,Casablanca,Касабланка,454,255,start,
+MA,ne:1159150669,city,Fez,Фес,569,211,start,
+MA,ne:1159150675,city,Marrakesh,Марракеш,436,340,start,
+MA,ne:1159148065,city,Agadir,Агадир,361,402,start,
+MA,ne:1159148063,city,Tangier,Танжер,531,122,start,
+MA,ne:1159136917,city,Meknes,Мекнес,558,254,start,
+MA,,sight,Jemaa el-Fnaa,Джемаа-эль-Фна,514,532,middle,ma-square
+MA,,sight,Aït Ben Haddou,Айт-Бен-Хадду,734,371,middle,ma-ksar
+MA,,sight,Chefchaouen,Шефшауэн,435,134,middle,ma-blue
+MA,,sight,Chouara,Шуара,666,154,middle,ma-fes
+MA,,sight,Hassan II Mosque,Мечеть Хасана II,290,525,middle,ma-mosque
+MA,,sight,Essaouira,Эс-Сувейра,93,486,middle,ma-port
+MC,@monaco,capital,Monaco,Монако,428,342,start,
+MC,,sight,Casino,Казино,689,226,middle,mc-casino
+MC,,sight,Prince’s Palace,Дворец,211,511,middle,mc-palace
+MC,,sight,Aquarium,Музей океана,483,588,middle,mc-ocean
+MD,ne:1159150677,capital,Chișinău,Кишинёв,496,323,end,
+MD,ne:1159136941,city,Tiraspol,Тирасполь,602,344,start,
+MD,ne:1159136931,city,Bălți,Бельцы,420,205,start,
+MD,ne:1159136935,city,Cahul,Кагул,449,490,start,
+MD,,sight,Orheiul Vechi,Старый Орхей,689,294,middle,md-orhei
+MD,,sight,Cricova Cellars,Крикова,560,169,middle,md-cricova
+MD,,sight,Soroca Fortress,Сороки,314,276,middle,md-fort
+ME,ne:1159149511,capital,Podgorica,Подгорица,446,392,start,
+ME,,sight,Kotor,Котор,288,293,middle,me-kotor
+ME,,sight,Ostrog,Острог,544,323,middle,me-ostrog
+ME,,park,Black Lake,Чёрное озеро,562,152,middle,me-durmitor
+ME,,sight,Sveti Stefan,Свети-Стефан,515,554,middle,me-stefan
+ME,,sight,Perast,Пераст,101,352,middle,me-perast
+MF,@marigot,capital,Marigot,Мариго,404,363,start,
+MF,,sight,Fort Louis,Форт Луи,224,461,middle,mf-fort
+MF,,sight,Pinel Island,Остров Пинель,624,153,middle,mf-pinel
+MF,,sight,Orient Bay,Ориент-Бей,774,463,middle,mf-orient
+MG,ne:1159150835,capital,Antananarivo,Антананариву,491,351,start,
+MG,ne:1159148345,city,Antsirabe,Анцирабе,475,381,start,
+MG,ne:1159148359,city,Toamasina,Туамасина,552,306,start,
+MG,ne:1159149809,city,Fianarantsoa,Фианаранцуа,477,416,start,
+MG,ne:1159149811,city,Mahajanga,Махадзанга,452,220,start,
+MG,ne:1159149813,city,Toliara,Тулиара,370,483,start,
+MG,ne:1159149805,city,Antsiranana,Анциранана,552,105,start,
+MG,,sight,Baobabs,Аллея баобабов,234,441,middle,mg-avenue
+MG,,park,Bemaraha,Бемараха,303,273,middle,mg-tsingy
+MG,,park,Isalo,Исалу,565,561,middle,mg-isalo
+MG,,park,Nosy Tanikely,Нуси-Таникели,660,252,middle,mg-tanikely
+MH,ne:1159149063,capital,Majuro,Маджуро,775,399,start,
+MH,,sight,Laura Beach,Пляж Лора,262,248,middle,mh-laura
+MH,,sight,Alele Museum,Музей Алеле,621,312,middle,mh-alele
+MK,ne:1159150073,capital,Skopje,Скопье,405,209,start,
+MK,ne:1159129473,city,Tetovo,Тетово,276,204,end,
+MK,ne:1159138957,city,Bitola,Битола,383,501,start,
+MK,,sight,Kaneo,Канео,86,468,middle,mk-ohrid
+MK,,sight,Matka Canyon,Каньон Матка,363,430,middle,mk-matka
+MK,,sight,Stone Bridge,Каменный мост,523,381,middle,mk-bridge
+ML,ne:1159150945,capital,Bamako,Бамако,327,481,end,
+ML,ne:1159138717,city,Sikasso,Сикасо,422,522,start,
+ML,ne:1159150071,city,Ségou,Сегу,381,437,end,
+ML,ne:1159150043,city,Gao,Гао,593,366,start,
+ML,ne:1159148589,city,Mopti,Мопти,444,404,end,
+ML,ne:1159150067,city,Kayes,Каес,247,420,start,
+ML,ne:1159150921,city,Timbuktu,Томбукту,480,352,end,
+ML,,sight,Djenné,Дженне,618,322,middle,ml-djenne
+ML,,sight,Djingareyber,Джингеребер,362,275,middle,ml-timbuktu
+ML,,sight,Bandiagara,Бандиагара,552,594,middle,ml-cliff
+MM,ne:1159151179,capital,Naypyidaw,Нейпьидо,459,332,start,
+MM,ne:1159151477,city,Yangon,Янгон,436,351,end,
+MM,ne:1159150423,city,Mandalay,Мандалай,458,257,start,
+MM,ne:1159145933,city,Mawlamyine,Моламьяйн,496,392,start,
+MM,ne:1159147853,city,Bago,Пегу,444,406,end,
+MM,ne:1159145967,city,Pathein,Бассейн,388,385,end,
+MM,ne:1159150425,city,Sittwe,Ситуэ,359,301,end,
+MM,,sight,Bagan,Баган,549,200,middle,mm-bagan
+MM,,sight,Shwedagon,Шведагон,177,385,middle,mm-shwedagon
+MM,,sight,Inle Lake,Озеро Инле,706,340,middle,mm-lake
+MM,,sight,Golden Rock,Золотой камень,516,572,middle,mm-rock
+MM,,sight,U Bein Bridge,Мост У-Бейн,400,151,middle,mm-ubein
+MN,ne:1159150781,capital,Ulaanbaatar,Улан-Батор,541,316,start,
+MN,ne:1159150777,city,Erdenet,Эрдэнэт,447,263,end,
+MN,ne:1159146851,city,Darkhan,Дархан,514,245,start,
+MN,ne:1159146845,city,Ulaangom,Улангом,242,217,start,
+MN,ne:1159149721,city,Choibalsan,Чойбалсан,677,278,start,
+MN,ne:1159146841,city,Altai,Алтай,302,332,start,
+MN,ne:1159149719,city,Khovd,Ховд,224,273,start,
+MN,,sight,Genghis Khan,Чингисхан,437,202,middle,mn-khan
+MN,,sight,Khongor,Хонгорын-Элс,250,496,middle,mn-dunes
+MN,,sight,Erdene Zuu,Эрдэнэ-Зуу,563,490,middle,mn-zuu
+MN,,park,Turtle Rock,Скала Черепаха,688,243,middle,mn-turtle
+MO,ne:1159149085,capital,Macau,Макао,440,167,start,
+MO,,sight,St Paul’s,Святой Павел,322,379,middle,mo-paul
+MO,,sight,Senado Square,Сенаду,649,250,middle,mo-senado
+MO,,sight,A-Ma Temple,Храм А-Ма,167,282,middle,mo-ama
+MP,ne:1159146019,capital,Capitol Hill,Капитол-Хилл,521,190,start,
+MP,,sight,The Grotto,Грот,394,139,middle,mp-grotto
+MP,,sight,Mañagaha,Манагаха,552,343,middle,mp-island
+MP,,sight,Banzai Cliff,Утёс Банзай,833,292,middle,mp-cliff
+MQ,ne:1159140257,capital,Fort-de-France,Фор-де-Франс,413,360,start,
+MQ,,peak,Mount Pelée,Монтань-Пеле,489,178,middle,mq-pelee
+MQ,,sight,Diamond Rock,Скала Диаман,301,572,middle,mq-rock
+MQ,,sight,Balata Garden,Сад Балата,294,263,middle,mq-balata
+MR,ne:1159150943,capital,Nouakchott,Нуакшот,297,434,start,
+MR,ne:1159138731,city,Néma,Нема,607,487,start,
+MR,ne:1159150065,city,Nouadhibou,Нуадибу,263,327,start,
+MR,ne:1159148581,city,Kiffa,Киффа,459,489,start,
+MR,ne:1159138649,city,Zouérat,Зуэрат,423,263,start,
+MR,ne:1159150947,city,Atar,Атар,378,363,end,
+MR,,sight,Richat,Глаз Сахары,622,370,middle,mr-eye
+MR,,sight,Chinguetti,Шингетти,284,270,middle,mr-chinguetti
+MR,,park,Banc d’Arguin,Банк-д’Арген,109,400,middle,mr-bank
+MS,@plymouth,capital,Plymouth,Плимут,386,463,start,
+MS,@brades,city,Brades,Брейдс,393,182,start,
+MS,,sight,Buried Plymouth,Плимут,191,514,middle,ms-city
+MS,,peak,Soufrière Hills,Суфриер-Хилс,576,331,middle,ms-volcano
+MS,,sight,Rendezvous Bay,Бухта Рандеву,568,141,middle,ms-bay
+MT,ne:1159151199,capital,Valletta,Валлетта,678,375,start,
+MT,,sight,Grand Harbour,Большая гавань,566,583,middle,mt-valletta
+MT,,sight,St John’s,Собор Св. Иоанна,558,298,middle,mt-john
+MT,,sight,Mdina,Мдина,368,588,middle,mt-mdina
+MT,,sight,Blue Lagoon,Голубая лагуна,231,304,middle,mt-lagoon
+MT,,sight,Ġgantija,Джгантия,483,160,middle,mt-temple
+MU,ne:1159150443,capital,Port Louis,Порт-Луи,431,257,start,
+MU,ne:1159146059,city,Curepipe,Кюрпип,445,385,start,
+MU,,peak,Le Morne,Ле-Морн,110,520,middle,mu-morne
+MU,,sight,Chamarel,Шамарель,486,570,middle,mu-earth
+MU,,park,Black River Gorges,Блэк-Ривер,275,460,middle,mu-gorges
+MV,ne:1159151201,capital,Malé,Мале,609,221,end,
+MV,,sight,Hukuru Miskiy,Хукуру-Миски,784,322,middle,mv-mosque
+MV,,sight,Maafushi,Маафуши,541,494,middle,mv-island
+MV,,park,South Ari Atoll,Южный Ари,223,446,middle,mv-ari
+MW,ne:1159150907,capital,Lilongwe,Лилонгве,419,371,end,
+MW,ne:1159149993,city,Blantyre,Блантайр,489,478,end,
+MW,ne:1159149991,city,Mzuzu,Мзузу,433,218,end,
+MW,ne:1159136977,city,Mangochi,Мангоче,530,398,start,
+MW,ne:1159148499,city,Zomba,Зомба,532,454,start,
+MW,ne:1159136647,city,Karonga,Каронга,451,126,start,
+MW,,park,Cape Maclear,Мыс Маклир,305,535,middle,mw-lake
+MW,,park,Liwonde,Ливонде,519,604,middle,mw-liwonde
+MW,,peak,Mount Mulanje,Муландже,713,366,middle,mw-mulanje
+MX,ne:1159151587,capital,Mexico City,Мехико,532,418,start,
+MX,ne:1159151293,city,Guadalajara,Гвадалахара,425,372,start,
+MX,ne:1159151527,city,Monterrey,Монтеррей,491,289,start,
+MX,ne:1159151295,city,Puebla City,Пуэбла-де-Сарагоса,515,462,end,
+MX,ne:1159150751,city,Tijuana,Тихуана,157,161,start,
+MX,ne:1159146789,city,Ciudad Juárez,Сьюдад-Хуарес,366,146,start,
+MX,,sight,Chichén Itzá,Чичен-Ица,693,598,middle,mx-castillo
+MX,,sight,Teotihuacan,Теотиуакан,363,333,middle,mx-sun
+MX,,sight,Tulum,Тулум,840,572,middle,mx-tulum
+MX,,sight,Palenque,Паленке,530,607,middle,mx-palenque
+MX,,sight,Casa Azul,Синий дом,193,369,middle,mx-house
+MX,,sight,Monte Albán,Монте-Альбан,289,586,middle,mx-oaxaca
+MY,ne:1159151317,capital,Kuala Lumpur,Куала-Лумпур,219,339,start,
+MY,ne:1159149765,city,George Town,Джорджтаун,175,282,start,
+MY,ne:1159146479,city,Johor Bahru,Джохор-Бару,260,411,end,
+MY,ne:1159148319,city,Melaka City,Малакка,236,368,start,
+MY,ne:1159149803,city,Kuching,Кучинг,553,410,start,
+MY,ne:1159148335,city,Kota Kinabalu,Кота-Кинабалу,664,265,end,
+MY,ne:1159148317,city,Kota Bharu,Кота-Бару,213,241,end,
+MY,,sight,Petronas,Петронас,81,451,middle,my-petronas
+MY,,sight,Batu Caves,Пещеры Бату,259,582,middle,my-batu
+MY,,sight,George Town,Джорджтаун,408,180,middle,my-town
+MY,,peak,Mount Kinabalu,Кинабалу,600,166,middle,my-kinabalu
+MY,,park,Deer Cave,Оленья пещера,805,347,middle,my-mulu
+MZ,ne:1159150683,capital,Maputo,Мапуту,396,535,start,
+MZ,ne:1159150679,city,Beira,Бейра,430,358,end,
+MZ,ne:1159149489,city,Nampula,Нампула,499,225,end,
+MZ,ne:1159149513,city,Quelimane,Келимане,485,303,end,
+MZ,ne:1159149485,city,Tete,Тете,418,254,start,
+MZ,,sight,Ilha,Мозамбик,514,128,middle,mz-island
+MZ,,park,Bazaruto,Базаруто,301,519,middle,mz-bazaruto
+MZ,,park,Gorongosa,Горонгоза,259,351,middle,mz-gorongosa
+MZ,,sight,Tofo Beach,Пляж Тофу,569,587,middle,mz-tofo
+NA,ne:1159150785,capital,Windhoek,Виндхук,421,311,start,
+NA,ne:1159148237,city,Rundu,Рунду,519,128,start,
+NA,ne:1159148233,city,Swakopmund,Свакопмунд,305,315,end,
+NA,ne:1159139271,city,Katima Mulilo,Катима Мулило,664,97,end,
+NA,ne:1159139257,city,Otjiwarongo,Очиваронго,404,227,start,
+NA,,sight,Deadvlei,Дедвлей,300,600,middle,na-vlei
+NA,,park,Etosha,Этоша,208,284,middle,na-etosha
+NA,,sight,Fish River Canyon,Фиш-Ривер,587,611,middle,na-canyon
+NA,,peak,Spitzkoppe,Шпицкоппе,430,473,middle,na-spitz
+NC,ne:1159146907,capital,Nouméa,Нумеа,528,463,start,
+NC,,sight,Heart of Voh,Сердце Во,147,284,middle,nc-heart
+NC,,sight,Oro,Бассейн Оро,643,366,middle,nc-pool
+NC,,sight,Amédée,Маяк Амеде,415,370,middle,nc-light
+NE,ne:1159150605,capital,Niamey,Ниамей,224,487,end,
+NE,ne:1159150603,city,Zinder,Зиндер,512,477,start,
+NE,ne:1159150627,city,Agadez,Агадес,474,352,start,
+NE,ne:1159149395,city,Tahoua,Тахуа,370,434,start,
+NE,ne:1159147951,city,Arlit,Арлит,449,280,start,
+NE,ne:1159136197,city,Diffa,Диффа,628,513,end,
+NE,,sight,Agadez,Агадес,292,371,middle,ne-mosque
+NE,,sight,Timia Oasis,Оазис Тимия,700,356,middle,ne-air
+NE,,sight,Kouré,Куре,121,415,middle,ne-koure
+NF,@kingston,capital,Kingston,Кингстон,532,417,start,
+NF,,sight,Kingston,Кингстон,319,507,middle,nf-kingston
+NF,,sight,Emily Bay,Бухта Эмили,545,343,middle,nf-emily
+NF,,sight,Cook Lookout,Мыс Кука,578,140,middle,nf-cook
+NG,ne:1159150799,capital,Abuja,Абуджа,419,328,start,
+NG,ne:1159151591,city,Lagos,Лагос,194,452,end,
+NG,ne:1159151297,city,Kano,Кано,467,185,start,
+NG,ne:1159149697,city,Ibadan,Ибадан,221,407,end,
+NG,ne:1159149127,city,Benin City,Бенин-Сити,326,458,start,
+NG,ne:1159149693,city,Port Harcourt,Порт-Харкорт,393,552,start,
+NG,,sight,Zuma Rock,Скала Зума,257,288,middle,ng-rock
+NG,,park,Osun,Роща Осун,100,337,middle,ng-osun
+NG,,sight,Lekki,Лекки,551,442,middle,ng-lekki
+NI,ne:1159150623,capital,Managua,Манагуа,336,406,end,
+NI,ne:1159146425,city,León,Леон,296,354,start,
+NI,ne:1159136111,city,Chinandega,Чинандега,245,352,end,
+NI,ne:1159136115,city,Matagalpa,Матагальпа,398,322,start,
+NI,ne:1159136105,city,Granada,Гранада,394,408,start,
+NI,ne:1159147941,city,Bluefields,Блуфилдс,601,420,end,
+NI,,sight,Ometepe,Ометепе,553,602,middle,ni-island
+NI,,sight,Masaya Volcano,Вулкан Масая,359,285,middle,ni-masaya
+NI,,sight,Granada,Гранада,389,587,middle,ni-granada
+NI,,sight,León Cathedral,Собор Леона,154,296,middle,ni-leon
+NL,ne:1159151519,capital,Amsterdam,Амстердам,439,296,start,
+NL,ne:1159149457,city,The Hague,Гаага,350,338,end,
+NL,ne:1159146435,city,Rotterdam,Роттердам,371,383,end,
+NL,ne:1159136319,city,Utrecht,Утрехт,436,335,end,
+NL,ne:1159128209,city,Eindhoven,Эйндховен,499,446,start,
+NL,ne:1159136311,city,Groningen,Гронинген,605,149,start,
+NL,ne:1159115945,city,Arnhem,Арнем,542,354,start,
+NL,,sight,Canals,Каналы,515,196,middle,nl-canals
+NL,,sight,Kinderdijk,Киндердейк,354,575,middle,nl-mills
+NL,,sight,Keukenhof,Кёкенхоф,390,141,middle,nl-tulips
+NL,,sight,Rijksmuseum,Рейксмюсеум,702,340,middle,nl-rijks
+NL,,sight,Anne Frank House,Дом Анны Франк,142,443,middle,nl-anne
+NO,ne:1159151281,capital,Oslo,Осло,387,500,start,
+NO,ne:1159150643,city,Bergen,Берген,270,470,end,
+NO,ne:1159146443,city,Stavanger,Ставангер,269,520,end,
+NO,ne:1159150641,city,Trondheim,Тронхейм,391,375,start,
+NO,ne:1159150639,city,Tromsø,Тромсё,514,158,start,
+NO,ne:1159136323,city,Ålesund,Олесунн,299,398,end,
+NO,,sight,Geirangerfjord,Гейрангер-фьорд,113,463,middle,no-fjord
+NO,,sight,Preikestolen,Прекестулен,568,569,middle,no-cliff
+NO,,sight,Bryggen,Брюгген,564,413,middle,no-bryggen
+NO,,sight,Hamnøy,Хамнёй,518,122,middle,no-lofoten
+NO,,sight,Trolltunga,Язык Тролля,90,322,middle,no-troll
+NO,,sight,Tromsø,Тромсё,589,290,middle,no-aurora
+NP,ne:1159150655,capital,Kathmandu,Катманду,578,389,start,
+NP,ne:1159146011,city,Pokhara,Покхара,459,339,start,
+NP,ne:1159136499,city,Biratnagar,Биратнагар,667,493,end,
+NP,ne:1159116251,city,Dhangadhi,Дхангадхи,196,297,start,
+NP,ne:1159136491,city,Nepalgunj,Непалгандж,275,356,start,
+NP,,peak,Mount Everest,Эверест,588,265,middle,np-everest
+NP,,sight,Boudhanath,Боднатх,285,482,middle,np-stupa
+NP,,sight,Phewa Lake,Озеро Пхева,522,132,middle,np-lake
+NP,,park,Chitwan,Читван,429,610,middle,np-chitwan
+NP,,sight,Lumbini,Лумбини,121,505,middle,np-lumbini
+NR,@yaren,capital,Yaren,Ярен,415,553,start,
+NR,,sight,Anibare Bay,Бухта Анибар,725,301,middle,nr-bay
+NR,,sight,Buada Lagoon,Лагуна Буада,224,538,middle,nr-lagoon
+NU,@alofi,capital,Alofi,Алофи,341,327,start,
+NU,,sight,Limu Pools,Бассейны Лиму,625,208,middle,nu-limu
+NU,,sight,Talava Arches,Арки Талава,252,240,middle,nu-arches
+NU,,sight,Togo Chasm,Ущелье Того,544,565,middle,nu-chasm
+NZ,ne:1159151699,capital,Wellington,Веллингтон,519,333,start,
+NZ,ne:1159151703,city,Auckland,Окленд,522,184,start,
+NZ,ne:1159151701,city,Christchurch,Крайстчерч,466,405,start,
+NZ,ne:1159151691,city,Hamilton,Гамильтон,497,215,end,
+NZ,ne:1159151673,city,Tauranga,Тауранга,558,213,start,
+NZ,ne:1159151695,city,Dunedin,Данидин,416,484,start,
+NZ,,sight,Milford Sound,Милфорд-Саунд,170,523,middle,nz-fjord
+NZ,,peak,Aoraki,Аораки,581,571,middle,nz-cook
+NZ,,sight,Pōhutu Geyser,Гейзер Похуту,418,151,middle,nz-geyser
+NZ,,sight,Waitomo,Вайтомо,726,279,middle,nz-caves
+NZ,,park,Emerald Lakes,Изумрудные озёра,422,375,middle,nz-emerald
+NZ,,sight,Tekapo,Текапо,363,600,middle,nz-tekapo
+OM,ne:1159150717,capital,Muscat,Маскат,592,227,start,
+OM,ne:1159146587,city,Salalah,Салала,390,541,start,
+OM,ne:1159146591,city,Sohar,Сухар,510,190,start,
+OM,ne:1159148149,city,Nizwa,Назва,522,259,end,
+OM,ne:1159148153,city,Sur,Сур,635,274,start,
+OM,,sight,Grand Mosque,Мечеть Кабуса,661,131,middle,om-mosque
+OM,,sight,Nizwa Fort,Форт Низвы,404,181,middle,om-fort
+OM,,sight,Wadi Shab,Вади-Шаб,422,425,middle,om-wadi
+OM,,sight,Sharqiya Sands,Пески Шаркии,596,513,middle,om-sands
+PA,ne:1159150667,capital,Panama City,Панама,534,268,start,
+PA,ne:1159149505,city,David,Давид,220,324,start,
+PA,ne:1159136879,city,Santiago de Veraguas,Сантьяго-де-Верагуас,353,360,end,
+PA,ne:1159128433,city,Chitré,Читре,438,375,start,
+PA,ne:1159128427,city,Penonomé,Пенономе,445,316,start,
+PA,ne:1159128465,city,Bocas del Toro,Бокас-дель-Торо,241,226,start,
+PA,,sight,Miraflores,Мирафлорес,386,145,middle,pa-canal
+PA,,sight,Casco Viejo,Каско-Вьехо,568,472,middle,pa-casco
+PA,,sight,San Blas,Сан-Блас,668,129,middle,pa-islands
+PE,ne:1159151511,capital,Lima,Лима,423,400,start,
+PE,ne:1159149417,city,Arequipa,Арекипа,535,509,end,
+PE,ne:1159150615,city,Trujillo,Трухильо,372,299,start,
+PE,ne:1159146403,city,Chiclayo,Чиклайо,351,265,start,
+PE,ne:1159149423,city,Iquitos,Икитос,519,188,start,
+PE,ne:1159150611,city,Cusco,Куско,549,417,start,
+PE,,sight,Machu Picchu,Мачу-Пикчу,653,600,middle,pe-machu
+PE,,sight,Plaza de Armas,Пласа-де-Армас,711,484,middle,pe-cusco
+PE,,sight,Nazca Lines,Линии Наски,265,375,middle,pe-lines
+PE,,sight,Uros Islands,Острова Урос,707,350,middle,pe-uros
+PE,,peak,Vinicunca,Виникунка,825,594,middle,pe-rainbow
+PE,,sight,Colca Canyon,Каньон Колка,388,567,middle,pe-colca
+PF,ne:1159150449,capital,Papeete,Папеэте,691,438,start,
+PF,,peak,Mount Otemanu,Отеману,107,361,middle,pf-otemanu
+PF,,sight,Belvedere,Бельведер,706,322,middle,pf-moorea
+PF,,sight,Point Venus,Мыс Венеры,528,488,middle,pf-venus
+PG,ne:1159150663,capital,Port Moresby,Порт-Морсби,397,453,end,
+PG,ne:1159149503,city,Lae,Лаэ,412,336,start,
+PG,ne:1159148055,city,Madang,Маданг,361,272,start,
+PG,ne:1159149497,city,Mount Hagen,Маунт-Хаген,271,299,end,
+PG,ne:1159149495,city,Goroka,Горока,320,342,end,
+PG,ne:1159148053,city,Wewak,Вевак,270,202,start,
+PG,,sight,Kokoda Track,Тропа Кокода,557,410,middle,pg-track
+PG,,peak,Tavurvur,Тавурвур,575,123,middle,pg-tavurvur
+PG,,sight,Sepik River,Река Сепик,87,335,middle,pg-sepik
+PH,ne:1159151525,capital,Manila,Манила,450,280,start,
+PH,ne:1159150727,city,Davao City,Давао,580,489,start,
+PH,ne:1159148193,city,Cagayan de Oro,Кагаян-де-Оро,529,451,end,
+PH,ne:1159148175,city,Bacolod,Баколод,481,390,end,
+PH,ne:1159150721,city,Cebu City,Себу,531,379,start,
+PH,ne:1159149601,city,Zamboanga City,Замбоанга,456,495,end,
+PH,,sight,Chocolate Hills,Шоколадные холмы,286,460,middle,ph-hills
+PH,,sight,Big Lagoon,Большая лагуна,261,298,middle,ph-lagoon
+PH,,sight,Batad,Батад,578,176,middle,ph-terraces
+PH,,peak,Mayon Volcano,Вулкан Майон,391,171,middle,ph-mayon
+PH,,sight,White Beach,Белый пляж,117,400,middle,ph-beach
+PH,,park,Underground River,Подземная река,426,607,middle,ph-river
+PK,ne:1159150645,capital,Islamabad,Исламабад,600,213,start,
+PK,ne:1159151287,city,Karachi,Карачи,394,518,end,
+PK,ne:1159151285,city,Lahore,Лахор,638,283,start,
+PK,ne:1159146463,city,Faisalabad,Фейсалабад,578,290,end,
+PK,ne:1159150647,city,Multan,Мултан,554,333,start,
+PK,ne:1159150649,city,Hyderabad,Хайдарабад,461,500,start,
+PK,ne:1159150651,city,Peshawar,Пешавар,529,202,end,
+PK,,sight,Badshahi,Бадшахи,521,164,middle,pk-badshahi
+PK,,sight,Mohenjo-daro,Мохенджо-Даро,312,356,middle,pk-mohenjo
+PK,,sight,Faisal Mosque,Мечеть Фейсала,801,338,middle,pk-faisal
+PK,,sight,Baltit Fort,Форт Балтит,393,126,middle,pk-baltit
+PL,ne:1159151299,capital,Warsaw,Варшава,558,303,start,
+PL,ne:1159148225,city,Łódź,Лодзь,482,340,start,
+PL,ne:1159149709,city,Kraków,Краков,509,458,start,
+PL,ne:1159149707,city,Gdańsk,Гданьск,444,98,start,
+PL,ne:1159139051,city,Wrocław,Вроцлав,360,392,start,
+PL,ne:1159139065,city,Poznań,Познань,357,287,start,
+PL,ne:1159139055,city,Szczecin,Щецин,246,200,start,
+PL,,sight,Kraków,Краков,339,583,middle,pl-krakow
+PL,,sight,Wieliczka,Величка,617,599,middle,pl-salt
+PL,,sight,Warsaw,Варшава,242,403,middle,pl-warsaw
+PL,,sight,Malbork Castle,Мальборк,620,236,middle,pl-castle
+PL,,sight,Auschwitz,Аушвиц,145,528,middle,pl-memorial
+PL,,sight,Gdańsk Crane,Гданьск,127,235,middle,pl-crane
+PM,@saint-pierre,capital,Saint-Pierre,Сен-Пьер,525,529,end,
+PM,,sight,Île aux Marins,Иль-о-Марен,561,381,middle,pm-isle
+PM,,sight,Grand Barachois,Гран-Барашуа,550,241,middle,pm-lagoon
+PN,@adamstown,capital,Adamstown,Адамстаун,517,286,start,
+PN,,sight,Bounty Bay,Бухта Баунти,528,516,middle,pn-bay
+PN,,sight,Christian’s Cave,Пещера Кристиана,566,184,middle,pn-cave
+PN,,sight,St Paul’s Pool,Бассейн Сент-Пол,779,332,middle,pn-pool
+PR,ne:1159151181,capital,San Juan,Сан-Хуан,581,274,start,
+PR,ne:1159146025,city,Mayagüez,Маягуэс,342,331,start,
+PR,ne:1159146023,city,Ponce,Понсе,466,381,start,
+PR,ne:1159149067,city,Arecibo,Аресибо,439,272,start,
+PR,,sight,El Morro,Эль-Морро,619,186,middle,pr-fort
+PR,,park,El Yunque,Эль-Юнке,549,513,middle,pr-yunque
+PR,,sight,Mosquito Bay,Бухта Москито,775,521,middle,pr-bay
+PR,,sight,Flamenco Beach,Фламенко,811,253,middle,pr-beach
+PS,ne:1159150445,city,Gaza City,Газа,341,447,start,
+PS,ne:1159132349,city,Hebron,Хеврон,536,444,start,
+PS,ne:1159146065,city,Nablus,Наблус,582,206,start,
+PS,ne:1159121947,capital,Ramallah,Рамалла,544,319,end,
+PS,,sight,Bethlehem,Вифлеем,693,351,middle,ps-church
+PS,,sight,Tell es-Sultan,Телль-эс-Султан,497,251,middle,ps-jericho
+PS,,sight,Battir Terraces,Террасы Баттира,485,609,middle,ps-battir
+PT,ne:1159151273,capital,Lisbon,Лиссабон,383,383,start,
+PT,ne:1159146429,city,Porto,Порту,398,183,end,
+PT,ne:1159128157,city,Braga,Брага,436,147,start,
+PT,ne:1159136139,city,Coimbra,Коимбра,435,269,start,
+PT,ne:1159136129,city,Portimão,Портиман,402,543,end,
+PT,ne:1159115725,city,Évora,Эвора,471,416,start,
+PT,,sight,Pena Palace,Дворец Пена,183,477,middle,pt-pena
+PT,,sight,Belém Tower,Башня Белен,259,605,middle,pt-tower
+PT,,sight,Ribeira,Рибейра,613,196,middle,pt-porto
+PT,,sight,Benagil Cave,Бенагил,586,596,middle,pt-cave
+PT,,sight,Douro Valley,Долина Дору,613,353,middle,pt-douro
+PW,ne:1159146053,city,Koror,Корор,487,320,start,
+PW,@ngerulmud,capital,Ngerulmud,Нгерулмуд,580,227,start,
+PW,,sight,Jellyfish Lake,Озеро Медуз,263,513,middle,pw-lake
+PW,,sight,Milky Way,Милки-Уэй,545,561,middle,pw-milky
+PW,,sight,Ngardmau Falls,Нгардмау,637,134,middle,pw-falls
+PY,ne:1159150621,capital,Asunción,Асунсьон,490,432,end,
+PY,ne:1159128125,city,Encarnación,Энкарнасьон,578,546,end,
+PY,ne:1159149427,city,Ciudad del Este,Сьюдад-дель-Эсте,644,464,end,
+PY,ne:1159136083,city,Pedro Juan Caballero,Педро-Хуан-Кабальеро,613,277,start,
+PY,ne:1159128105,city,Coronel Oviedo,Коронель-Овьедо,575,387,start,
+PY,ne:1159146417,city,Concepción,Консепсьон,526,324,start,
+PY,,sight,Trinidad Mission,Тринидад,358,580,middle,py-mission
+PY,,sight,Monday Falls,Мондай,410,345,middle,py-falls
+PY,,sight,Palacio de López,Дворец Лопеса,503,210,middle,py-palace
+QA,ne:1159149469,capital,Doha,Доха,564,349,start,
+QA,,sight,Islamic Art,Музей искусства,397,451,middle,qa-museum
+QA,,sight,Souq Waqif,Сук-Вакиф,552,503,middle,qa-souq
+QA,,sight,Khor Al Adaid,Хор-эль-Удейд,330,589,middle,qa-sea
+QA,,sight,Al Zubarah,Эз-Зубара,597,195,middle,qa-fort
+RE,ne:1159150179,capital,Saint-Denis,Сен-Дени,393,111,start,
+RE,ne:1159143187,city,Saint-Benoît,Сен-Бенуа,620,251,start,
+RE,,peak,Fournaise,Фурнез,514,347,middle,re-piton
+RE,,sight,Mafate,Цирк Мафат,330,490,middle,re-mafate
+RE,,sight,Grand Galet,Гран-Гале,390,610,middle,re-galet
+RO,ne:1159151263,capital,Bucharest,Бухарест,523,475,end,
+RO,ne:1159149403,city,Iași,Яссы,640,208,start,
+RO,ne:1159147889,city,Cluj-Napoca,Клуж-Напока,379,246,start,
+RO,ne:1159135835,city,Timișoara,Тимишоара,217,340,start,
+RO,ne:1159135859,city,Brașov,Брашов,512,357,start,
+RO,ne:1159149397,city,Constanța,Констанца,721,524,start,
+RO,,sight,Bran Castle,Замок Бран,296,533,middle,ro-bran
+RO,,sight,Peleș Castle,Замок Пелеш,586,577,middle,ro-peles
+RO,,sight,Transfăgărășan,Трансфэгэрашан,245,294,middle,ro-road
+RO,,sight,Sighișoara,Сигишоара,615,320,middle,ro-town
+RO,,park,Danube Delta,Дельта Дуная,812,295,middle,ro-delta
+RS,ne:1159151079,capital,Belgrade,Белград,430,256,start,
+RS,ne:1159144045,city,Niš,Ниш,553,429,start,
+RS,ne:1159144059,city,Novi Sad,Нови-Сад,379,203,start,
+RS,ne:1159131621,city,Kragujevac,Крагуевац,468,348,start,
+RS,ne:1159130873,city,Subotica,Суботица,367,106,start,
+RS,,sight,Kalemegdan,Калемегдан,281,385,middle,rs-fort
+RS,,sight,Saint Sava,Храм Св. Саввы,349,540,middle,rs-sava
+RS,,sight,Uvac Meanders,Излучины Уваца,562,589,middle,rs-uvac
+RS,,sight,Petrovaradin,Петроварадин,233,274,middle,rs-petro
+RU,ne:1159151585,capital,Moscow,Москва,241,355,start,
+RU,ne:1159151291,city,Saint Petersburg,Санкт-Петербург,225,303,end,
+RU,ne:1159150713,city,Novosibirsk,Новосибирск,409,463,end,
+RU,ne:1159150701,city,Yekaterinburg,Екатеринбург,334,415,start,
+RU,ne:1159150705,city,Kazan,Казань,258,393,end,
+RU,ne:1159150733,city,Krasnoyarsk,Красноярск,482,437,start,
+RU,ne:1159150739,city,Vladivostok,Владивосток,724,483,start,
+RU,ne:1159150731,city,Irkutsk,Иркутск,520,481,end,
+RU,,sight,St Basil’s,Красная площадь,117,415,middle,ru-basil
+RU,,sight,Hermitage,Эрмитаж,290,239,middle,ru-hermitage
+RU,,sight,Peterhof,Петергоф,114,238,middle,ru-fountain
+RU,,sight,Baikal,Байкал,617,587,middle,ru-baikal
+RU,,sight,Kizhi,Кижи,445,183,middle,ru-kizhi
+RU,,peak,Mount Elbrus,Эльбрус,265,583,middle,ru-elbrus
+RU,,sight,Kazan Kremlin,Казань,408,599,middle,ru-kazan
+RU,,sight,Geysers,Гейзеры,805,268,middle,ru-geysers
+RU,,sight,Golden Bridge,Золотой мост,785,595,middle,ru-bridge
+RW,ne:1159149385,capital,Kigali,Кигали,521,330,start,
+RW,ne:1159135751,city,Nyanza,Ньянза,437,433,start,
+RW,ne:1159135777,city,Ruhengeri,Рухенгери,408,209,start,
+RW,ne:1159135763,city,Gisenyi,Гисеньи,311,258,start,
+RW,ne:1159114229,city,Kibuye,Кибуе,334,354,start,
+RW,,park,Volcanoes,Парк Вулканов,540,139,middle,rw-gorilla
+RW,,park,Nyungwe,Ньюнгве,192,371,middle,rw-nyungwe
+RW,,sight,Memorial,Мемориал,618,266,middle,rw-memorial
+SA,ne:1159151581,capital,Riyadh,Эр-Рияд,510,300,start,
+SA,ne:1159151277,city,Jeddah,Джидда,279,405,end,
+SA,ne:1159136389,city,Dammam,Даммам,597,262,start,
+SA,ne:1159151279,city,Mecca,Мекка,296,374,end,
+SA,ne:1159149443,city,Medina,Медина,293,318,end,
+SA,ne:1159149445,city,Tabuk,Табук,243,199,start,
+SA,,sight,Hegra,Хегра,108,355,middle,sa-hegra
+SA,,sight,Kaaba,Кааба,398,600,middle,sa-kaaba
+SA,,sight,Medina,Медина,414,262,middle,sa-mosque
+SA,,sight,Al-Balad,Эль-Балад,229,551,middle,sa-jeddah
+SA,,sight,At-Turaif,Эт-Турайф,545,182,middle,sa-diriyah
+SB,ne:1159150665,capital,Honiara,Хониара,368,325,start,
+SB,ne:1159136841,city,Gizo,Гизо,193,260,end,
+SB,ne:1159137041,city,Lata,Лата,651,387,start,
+SB,,sight,Marovo Lagoon,Лагуна Марово,145,468,middle,sb-lagoon
+SB,,sight,Bonegi Wrecks,Бонеги,557,331,middle,sb-wreck
+SB,,sight,Lake Tegano,Озеро Тегано,365,583,middle,sb-lake
+SC,ne:1159151191,capital,Victoria,Виктория,391,403,start,
+SC,,sight,Source d’Argent,Анс-Сурс-д’Аржан,781,336,middle,sc-source
+SC,,park,Vallée de Mai,Валле-де-Мэ,593,357,middle,sc-valley
+SC,,sight,Anse Lazio,Анс-Лацио,411,174,middle,sc-lazio
+SD,ne:1159151275,capital,Khartoum,Хартум,529,324,end,
+SD,ne:1159150607,city,Port Sudan,Порт-Судан,681,180,end,
+SD,ne:1159150637,city,Kassala,Кассала,682,324,start,
+SD,ne:1159149455,city,Al-Ubayyid,Эль-Обейд,476,406,start,
+SD,ne:1159150629,city,Nyala,Ньяла,295,442,start,
+SD,ne:1159147967,city,Wad Madani,Вад-Медани,587,363,start,
+SD,,sight,Meroë,Мероэ,581,138,middle,sd-pyramids
+SD,,peak,Gebel Barkal,Джебель-Баркал,426,127,middle,sd-barkal
+SD,,sight,Suakin,Суакин,833,329,middle,sd-port
+SE,ne:1159151507,capital,Stockholm,Стокгольм,455,426,end,
+SE,ne:1159148253,city,Gothenburg,Гётеборг,359,475,end,
+SE,ne:1159149739,city,Malmö,Мальмё,398,550,start,
+SE,ne:1159147887,city,Uppsala,Уппсала,485,388,start,
+SE,ne:1159147877,city,Linköping,Линчёпинг,426,508,end,
+SE,,sight,Gamla Stan,Гамла-Стан,351,348,middle,se-old
+SE,,sight,Vasa Museum,Музей «Васа»,481,288,middle,se-vasa
+SE,,sight,Icehotel,Ледяной отель,665,240,middle,se-ice
+SE,,park,Abisko,Абиску,357,212,middle,se-abisko
+SE,,sight,Visby,Висбю,181,476,middle,se-visby
+SG,ne:1159151627,capital,Singapore,Сингапур,497,407,end,
+SG,,sight,Supertrees,Сады у залива,613,327,middle,sg-trees
+SG,,sight,Merlion,Мерлион,549,596,middle,sg-merlion
+SG,,sight,Marina Bay Sands,Марина-Бей-Сэндс,429,322,middle,sg-sands
+SG,,sight,Botanic Gardens,Ботанический сад,214,424,middle,sg-garden
+SH,@jamestown,capital,Jamestown,Джеймстаун,479,189,start,
+SH,,sight,Jacob’s Ladder,Лестница Иакова,568,130,middle,sh-ladder
+SH,,sight,Longwood House,Лонгвуд-Хаус,776,367,middle,sh-house
+SH,,peak,Diana’s Peak,Пик Дианы,538,590,middle,sh-peak
+SI,ne:1159149461,capital,Ljubljana,Любляна,386,355,start,
+SI,ne:1159135827,city,Maribor,Марибор,616,211,start,
+SI,,sight,Lake Bled,Озеро Блед,131,369,middle,si-bled
+SI,,sight,Predjama Castle,Предъяма,137,529,middle,si-castle
+SI,,sight,Škocjan Caves,Шкоцян,404,598,middle,si-cave
+SI,,sight,Triple Bridge,Тройной мост,493,209,middle,si-bridge
+SJ,ne:1159146433,capital,Longyearbyen,Лонгйир,346,365,start,
+SJ,,sight,Seed Vault,Банк семян,378,565,middle,sj-vault
+SJ,,sight,Pyramiden,Пирамида,512,307,middle,sj-pyramiden
+SJ,,sight,Glacier,Норденшельд,426,183,middle,sj-ice
+SK,ne:1159149463,capital,Bratislava,Братислава,182,413,start,
+SK,ne:1159136365,city,Košice,Кошице,649,316,start,
+SK,ne:1159136371,city,Prešov,Прешов,647,270,start,
+SK,ne:1159136359,city,Žilina,Жилина,346,234,end,
+SK,ne:1159128229,city,Banská Bystrica,Банска-Бистрица,414,317,start,
+SK,,sight,Bratislava Castle,Братиславский град,123,305,middle,sk-castle
+SK,,sight,Spiš Castle,Спишский Град,582,159,middle,sk-spis
+SK,,sight,Štrbské Pleso,Штрбске-Плесо,556,480,middle,sk-lake
+SK,,sight,Bojnice Castle,Бойнице,338,571,middle,sk-bojnice
+SL,ne:1159150625,capital,Freetown,Фритаун,230,325,end,
+SL,ne:1159147947,city,Bo,Бо,480,400,start,
+SL,ne:1159136189,city,Kenema,Кенема,563,413,start,
+SL,ne:1159136141,city,Makeni,Макени,433,262,start,
+SL,ne:1159136185,city,Koidu,Сефаду,614,328,start,
+SL,,sight,Bunce Island,Остров Банс,136,273,middle,sl-isle
+SL,,sight,Tacugama,Такугама,355,278,middle,sl-chimps
+SL,,sight,River No. 2,Ривер-Намбер-Ту,399,152,middle,sl-beach
+SM,ne:1159146051,capital,San Marino,Сан-Марино,458,334,end,
+SM,,sight,Guaita Tower,Башня Гуаита,628,260,middle,sm-guaita
+SM,,sight,Cesta Tower,Башня Честа,553,553,middle,sm-cesta
+SM,,sight,Palazzo Pubblico,Палаццо Публико,358,501,middle,sm-palace
+SN,ne:1159151513,capital,Dakar,Дакар,135,303,end,
+SN,ne:1159136157,city,Thiès,Тиес,215,292,start,
+SN,ne:1159149437,city,Kaolack,Каолак,301,363,start,
+SN,ne:1159147949,city,Ziguinchor,Зигиншор,280,528,start,
+SN,ne:1159136167,city,Tambacounda,Тамбакунда,551,403,start,
+SN,,sight,Gorée,Остров Горе,315,255,middle,sn-goree
+SN,,sight,Saint-Louis,Сен-Луи,385,127,middle,sn-louis
+SN,,park,Saloum Delta,Дельта Салума,417,474,middle,sn-delta
+SO,ne:1159150715,capital,Mogadishu,Могадишо,445,433,start,
+SO,ne:1159148197,city,Kismayo,Кисмайо,348,513,start,
+SO,ne:1159148075,city,Baidoa,Байдабо,387,395,start,
+SO,ne:1159148157,city,Beledweyne,Беледуэйне,416,340,end,
+SO,ne:1159148163,city,Galkayo,Галькайо,491,271,end,
+SO,ne:1159148159,city,Bosaso,Босасо,574,118,start,
+SO,,sight,Laas Geel,Лаас-Гааль,246,275,middle,so-caves
+SO,,sight,Liido Beach,Пляж Лидо,563,605,middle,so-beach
+SO,,sight,Zeila,Зейла,496,211,middle,so-zeila
+SR,ne:1159150597,capital,Paramaribo,Парамарибо,568,81,start,
+SR,ne:1159133641,city,Nieuw Nickerie,Ньив-Никкери,365,81,start,
+SR,ne:1159133695,city,Brokopondo,Брокопондо,584,202,start,
+SR,ne:1159125901,city,Moengo,Мунго,666,136,start,
+SR,,sight,Fort Zeelandia,Форт Зеландия,512,318,middle,sr-fort
+SR,,sight,Brownsberg,Браунсберг,717,360,middle,sr-berg
+SR,,peak,Voltzberg,Вольцберг,286,348,middle,sr-voltz
+SS,ne:1159149449,capital,Juba,Джуба,554,489,start,
+SS,ne:1159134955,city,Yei,Ей,506,527,start,
+SS,ne:1159149451,city,Malakal,Малакаль,557,237,start,
+SS,ne:1159150631,city,Wau,Вау,363,334,start,
+SS,ne:1159147873,city,Aweil,Авейль,332,277,start,
+SS,ne:1159147961,city,Rumbek,Румбек,453,382,start,
+SS,ne:1159147965,city,Bor,Бор,553,414,start,
+SS,,park,Boma,Бома,756,302,middle,ss-boma
+SS,,sight,Sudd,Озеро Но,572,143,middle,ss-wetlands
+ST,ne:1159151195,capital,São Tomé,Сан-Томе,408,475,start,
+ST,ne:1159121905,city,Santo António,Санту-Антонью,574,109,end,
+ST,,peak,Pico Cão Grande,Пику-Кан-Гранде,213,496,middle,st-cao
+ST,,sight,Boca do Inferno,Бока-ду-Инферну,521,601,middle,st-inferno
+ST,,sight,Praia Banana,Прайя-Банана,548,300,middle,st-banana
+SV,ne:1159150853,capital,San Salvador,Сан-Сальвадор,392,353,start,
+SV,ne:1159140077,city,Santa Ana,Санта-Ана,299,274,start,
+SV,ne:1159129893,city,San Miguel,Сан-Мигель,637,412,end,
+SV,ne:1159129889,city,Sonsonate,Сонсонате,254,348,start,
+SV,ne:1159117729,city,Usulután,Усулутан,572,449,end,
+SV,,peak,Santa Ana,Санта-Ана,99,330,middle,sv-santa
+SV,,sight,Joya de Cerén,Хойя-де-Серен,500,267,middle,sv-joya
+SV,,sight,Lake Coatepeque,Коатепеке,102,472,middle,sv-lake
+SV,,sight,El Tunco,Эль-Тунко,578,607,middle,sv-beach
+SX,@philipsburg,capital,Philipsburg,Филипсбург,562,379,start,
+SX,,sight,Maho Beach,Пляж Махо,154,511,middle,sx-maho
+SX,,sight,Fort Amsterdam,Форт Амстердам,382,461,middle,sx-fort
+SX,,sight,Boardwalk,Набережная,667,309,middle,sx-board
+SY,ne:1159151269,capital,Damascus,Дамаск,264,450,start,
+SY,ne:1159151267,city,Aleppo,Алеппо,336,197,start,
+SY,ne:1159147871,city,Homs,Хомс,299,335,start,
+SY,ne:1159126139,city,Latakia,Латакия,230,258,start,
+SY,ne:1159133901,city,Hama,Хама,301,296,start,
+SY,ne:1159133915,city,Deir ez-Zor,Дайр-эз-Заур,559,281,start,
+SY,,sight,Palmyra,Пальмира,509,567,middle,sy-palmyra
+SY,,sight,Umayyad Mosque,Мечеть Омейядов,117,411,middle,sy-damascus
+SY,,sight,Krak des Chevaliers,Крак-де-Шевалье,119,296,middle,sy-castle
+SY,,sight,Aleppo Citadel,Алеппо,398,127,middle,sy-citadel
+SZ,ne:1159149413,capital,Mbabane,Мбабане,364,266,end,
+SZ,ne:1159115543,city,Manzini,Манзини,456,317,start,
+SZ,ne:1159146343,city,Lobamba,Лобамба,368,308,end,
+SZ,ne:1159115523,city,Siteki,Ситеки,605,305,start,
+SZ,,sight,Sibebe Rock,Скала Сибебе,573,227,middle,sz-rock
+SZ,,park,Hlane,Хлане,521,482,middle,sz-hlane
+SZ,,sight,Mantenga,Мантенга,343,512,middle,sz-village
+TC,ne:1159146035,capital,Cockburn Town,Коберн-Таун,764,373,end,
+TC,,sight,Grace Bay,Грейс-Бей,283,448,middle,tc-grace
+TC,,sight,Mudjin Harbour,Маджин-Харбор,613,209,middle,tc-mudjin
+TC,,park,Chalk Sound,Чок-Саунд,97,382,middle,tc-chalk
+TC,,sight,Lighthouse,Маяк,816,299,middle,tc-light
+TD,ne:1159150863,capital,N'Djamena,Нджамена,367,425,start,
+TD,ne:1159148427,city,Sarh,Сарх,463,510,start,
+TD,ne:1159150865,city,Abéché,Абеше,533,373,start,
+TD,ne:1159149851,city,Moundou,Мунду,372,527,end,
+TD,ne:1159148429,city,Am Timan,Ам-Тиман,518,455,start,
+TD,,sight,Ounianga,Унианга,646,186,middle,td-lakes
+TD,,sight,Guelta d’Archei,Гельта д’Аршей,716,362,middle,td-gorge
+TD,,park,Zakouma,Закума,258,466,middle,td-park
+TF,@port-aux-français,capital,Port-aux-Français,Порт-о-Франсе,615,410,end,
+TF,,peak,Mont Ross,Мон-Росс,562,600,middle,tf-ross
+TF,,sight,Kerguelen Arch,Арка Кергелена,187,275,middle,tf-arch
+TG,ne:1159150535,capital,Lomé,Ломе,486,557,end,
+TG,ne:1159133821,city,Sokodé,Сокоде,503,292,start,
+TG,ne:1159133817,city,Kpalimé,Кпалиме,455,485,start,
+TG,ne:1159149313,city,Atakpamé,Атакпаме,500,426,start,
+TG,,sight,Koutammakou,Кутаммаку,647,178,middle,tg-tata
+TG,,sight,Togoville,Тоговиль,358,494,middle,tg-lake
+TG,,sight,Kpimé Falls,Водопад Кпиме,391,343,middle,tg-falls
+TH,ne:1159151509,capital,Bangkok,Бангкок,441,306,start,
+TH,ne:1159149407,city,Chiang Mai,Чиангмай,396,145,start,
+TH,ne:1159149409,city,Nakhon Ratchasima,Накхонратчасима,465,246,end,
+TH,ne:1159147895,city,Hat Yai,Хатъяй,439,516,start,
+TH,ne:1159147901,city,Ubon Ratchathani,Убонратчатхани,573,256,start,
+TH,ne:1159134559,city,Udon Thani,Удонтхани,510,189,start,
+TH,,sight,Wat Phra Kaew,Ват Пхра Кео,271,410,middle,th-palace
+TH,,sight,Wat Arun,Ват Арун,212,272,middle,th-arun
+TH,,sight,Ayutthaya,Аюттхая,777,333,middle,th-ayut
+TH,,sight,Doi Suthep,Дойсутхеп,569,124,middle,th-suthep
+TH,,sight,Railay,Рейли,250,578,middle,th-railay
+TH,,sight,Maya Bay,Бухта Майя,569,603,middle,th-maya
+TJ,ne:1159150609,capital,Dushanbe,Душанбе,266,356,start,
+TJ,ne:1159146327,city,Khujand,Худжанд,338,177,start,
+TJ,ne:1159134349,city,Kulob,Куляб,347,422,start,
+TJ,ne:1159146325,city,Khorugh,Хорог,492,468,start,
+TJ,,sight,Iskanderkul,Искандеркуль,177,504,middle,tj-iskander
+TJ,,sight,Yamchun,Ямчун,370,600,middle,tj-yam
+TJ,,sight,Karakul,Каракуль,583,198,middle,tj-karakul
+TJ,,sight,Sarazm,Саразм,91,233,middle,tj-sarazm
+TK,@fale,city,Fale,Фале,761,537,start,
+TK,@nukunonu,city,Nukunonu,Нукунону,446,447,end,
+TK,@atafu,city,Atafu,Атафу,147,160,start,
+TK,,sight,Lagoon,Лагуна,309,563,middle,tk-lagoon
+TK,,sight,Fale Islet,Остров Фале,818,359,middle,tk-fale
+TL,ne:1159150577,capital,Dili,Дили,430,277,end,
+TL,,sight,Cristo Rei,Кришту-Рей,604,258,middle,tl-cristo
+TL,,sight,Jaco,Жаку,842,395,middle,tl-jaco
+TL,,sight,Atauro,Атауро,572,131,middle,tl-atauro
+TL,,peak,Ramelau,Рамелау,255,434,middle,tl-tat
+TM,ne:1159150567,capital,Ashgabat,Ашхабад,371,388,end,
+TM,ne:1159149343,city,Türkmenabat,Туркменабад,647,315,start,
+TM,ne:1159147533,city,Daşoguz,Дашогуз,482,159,start,
+TM,ne:1159149345,city,Mary,Мары,583,406,start,
+TM,ne:1159149335,city,Türkmenbaşy,Туркменбашы,169,254,start,
+TM,,sight,Darvaza,Дарваза,538,324,middle,tm-dar
+TM,,sight,Merv,Мерв,383,557,middle,tm-merv
+TM,,sight,Nisa,Ниса,226,533,middle,tm-nisa
+TM,,sight,Kunya-Urgench,Кёнеургенч,591,121,middle,tm-urgench
+TN,ne:1159150537,capital,Tunis,Тунис,482,131,end,
+TN,ne:1159147487,city,Sfax,Сфакс,536,263,start,
+TN,ne:1159149315,city,Sousse,Сус,530,192,start,
+TN,ne:1159133879,city,Gabès,Габес,503,319,start,
+TN,,sight,Carthage,Карфаген,671,144,middle,tn-carthage
+TN,,sight,Sidi Bou Said,Сиди-Бу-Саид,696,311,middle,tn-sidi
+TN,,sight,El Jem,Эль-Джем,674,462,middle,tn-jem
+TN,,sight,Kairouan,Кайруан,273,378,middle,tn-kair
+TO,ne:1159151187,capital,Nuku'alofa,Нукуалофа,366,491,end,
+TO,ne:1159146039,city,Neiafu,Неиафу,579,106,start,
+TO,,sight,Haʻamonga,Хаамонга,574,585,middle,to-maui
+TO,,sight,Mapu ʻa Vaea,Мапу-а-Ваеа,529,463,middle,to-mapu
+TO,,sight,Swallows Cave,Пещера Ласточек,557,320,middle,to-cave
+TR,ne:1159151255,capital,Ankara,Анкара,388,291,start,
+TR,ne:1159151579,city,Istanbul,Стамбул,265,233,start,
+TR,ne:1159149371,city,İzmir,Измир,195,342,start,
+TR,ne:1159149381,city,Adana,Адана,444,416,end,
+TR,ne:1159147849,city,Gaziantep,Газиантеп,539,431,start,
+TR,ne:1159147717,city,Antalya,Анталья,286,397,end,
+TR,ne:1159146377,city,Trabzon,Трабзон,611,243,start,
+TR,,sight,Hagia Sophia,Айя-София,96,249,middle,tr-sophia
+TR,,sight,Blue Mosque,Голубая мечеть,380,139,middle,tr-blue
+TR,,sight,Cappadocia,Каппадокия,567,586,middle,tr-goreme
+TR,,sight,Pamukkale,Памуккале,134,539,middle,tr-pam
+TR,,sight,Ephesus,Эфес,84,386,middle,tr-ephesus
+TR,,sight,Göbekli Tepe,Гёбекли-Тепе,810,370,middle,tr-gobekli
+TR,,sight,Ölüdeniz,Олюдениз,362,557,middle,tr-olu
+TT,ne:1159149307,capital,Port of Spain,Порт-оф-Спейн,370,344,start,
+TT,ne:1159125881,city,San Fernando,Сан-Фернандо,390,474,start,
+TT,,sight,Pitch Lake,Пич-Лейк,188,487,middle,tt-pitch
+TT,,sight,Caroni,Карони,218,358,middle,tt-caroni
+TT,,sight,Pigeon Point,Пиджен-Пойнт,732,289,middle,tt-pigeon
+TV,@funafuti,capital,Funafuti,Фунафути,612,351,start,
+TV,,sight,Fualopa,Фуалопа,181,335,middle,tv-fualopa
+TV,,sight,Funafala,Фунафала,273,530,middle,tv-funafala
+TW,ne:1159151567,capital,Taipei,Тайбэй,555,130,end,
+TW,ne:1159151213,city,Kaohsiung,Гаосюн,415,458,start,
+TW,ne:1159150461,city,Taichung,Тайчжун,468,250,start,
+TW,ne:1159149109,city,Tainan,Тайнань,406,408,start,
+TW,ne:1159146175,city,Hsinchu,Синьчжу,505,177,start,
+TW,,sight,Taipei 101,Тайбэй 101,696,301,middle,tw-tower
+TW,,sight,Taroko,Тароко,537,400,middle,tw-taroko
+TW,,sight,Sun Moon Lake,Озеро Солнца и Луны,395,194,middle,tw-sun
+TW,,sight,Jiufen,Цзюфэнь,818,299,middle,tw-jiufen
+TW,,sight,Alishan,Алишань,276,574,middle,tw-ali
+TZ,ne:1159149731,capital,Dodoma,Додома,511,320,start,
+TZ,ne:1159151305,city,Dar es Salaam,Дар-эс-Салам,639,365,end,
+TZ,ne:1159149727,city,Mwanza,Мванза,364,160,end,
+TZ,ne:1159149733,city,Arusha,Аруша,551,215,start,
+TZ,ne:1159150783,city,Mbeya,Мбея,411,435,start,
+TZ,ne:1159135571,city,Kigoma,Кигома,244,263,start,
+TZ,,peak,Kilimanjaro,Килиманджаро,630,135,middle,tz-kili
+TZ,,park,Serengeti,Серенгети,366,124,middle,tz-ser
+TZ,,sight,Ngorongoro,Нгоронгоро,228,233,middle,tz-ngor
+TZ,,sight,Stone Town,Каменный город,795,456,middle,tz-stone
+TZ,,sight,Nungwi,Нунгви,744,264,middle,tz-nung
+UA,ne:1159151495,capital,Kyiv,Киев,453,215,start,
+UA,ne:1159149333,city,Kharkiv,Харьков,651,231,start,
+UA,ne:1159149329,city,Dnipro,Днепр,612,315,start,
+UA,ne:1159149325,city,Odesa,Одесса,458,425,start,
+UA,ne:1159149323,city,Lviv,Львов,228,234,start,
+UA,ne:1159134245,city,Poltava,Полтава,570,257,end,
+UA,,sight,Saint Sophia,София Киевская,396,138,middle,ua-sophia
+UA,,sight,Lavra,Лавра,586,146,middle,ua-lavra
+UA,,sight,Lviv Old Town,Старый Львов,102,249,middle,ua-lviv
+UA,,sight,Kamianets,Каменец,343,474,middle,ua-castle
+UA,,sight,Opera House,Оперный театр,409,342,middle,ua-odesa
+UA,,peak,Hoverla,Говерла,106,442,middle,ua-hoverla
+UG,ne:1159150593,capital,Kampala,Кампала,473,414,end,
+UG,ne:1159135427,city,Mbale,Мбале,628,349,start,
+UG,ne:1159135379,city,Jinja,Джинджа,548,402,start,
+UG,ne:1159149383,city,Gulu,Гулу,472,211,start,
+UG,ne:1159135579,city,Mbarara,Мбарара,338,487,start,
+UG,,park,Bwindi,Бвинди,265,602,middle,ug-bwindi
+UG,,sight,Murchison,Мерчисон,242,330,middle,ug-falls
+UG,,sight,Nile source,Исток Нила,588,272,middle,ug-nile
+UG,,park,Rwenzori,Рувензори,119,448,middle,ug-rwenzori
+US,ne:1159151573,capital,Washington,Вашингтон,709,301,start,
+US,ne:1159151575,city,New York City,Нью-Йорк,735,248,start,
+US,ne:1159151569,city,Los Angeles,Лос-Анджелес,183,397,end,
+US,ne:1159151491,city,Chicago,Чикаго,575,272,start,
+US,ne:1159151487,city,Miami,Майами,709,454,start,
+US,ne:1159151485,city,Houston,Хьюстон,491,460,start,
+US,ne:1159151223,city,Seattle,Сиэтл,207,148,start,
+US,,sight,Liberty,Статуя Свободы,674,149,middle,us-liberty
+US,,sight,Grand Canyon,Гранд-Каньон,339,472,middle,us-grand
+US,,sight,Golden Gate,Золотые Ворота,104,254,middle,us-gate
+US,,park,Yosemite,Йосемити,245,266,middle,us-yosemite
+US,,sight,Yellowstone,Йеллоустон,367,125,middle,us-yellow
+US,,sight,Niagara,Ниагара,522,142,middle,us-falls
+US,,sight,National Mall,Национальная аллея,760,421,middle,us-mall
+US,,sight,Hollywood,Голливуд,292,603,middle,us-hollywood
+US,,sight,Monument Valley,Долина монументов,483,363,middle,us-monument
+US,,sight,Las Vegas,Лас-Вегас,373,257,middle,us-strip
+US,,peak,Denali,Денали,82,370,middle,us-denali
+US,,peak,Kīlauea,Килауэа,646,599,middle,us-kilauea
+UY,ne:1159150469,capital,Montevideo,Монтевидео,416,549,end,
+UY,ne:1159123067,city,Punta del Este,Пунта-дель-Эсте,512,592,end,
+UY,ne:1159147337,city,Salto,Сальто,291,218,start,
+UY,ne:1159147335,city,Paysandú,Пайсанду,284,308,start,
+UY,ne:1159132423,city,Melo,Мело,600,310,start,
+UY,,sight,Colonia,Колония,138,502,middle,uy-colonia
+UY,,sight,La Mano,«Рука»,584,427,middle,uy-mano
+UY,,sight,Palacio Salvo,Паласио-Сальво,432,381,middle,uy-salvo
+UY,,sight,Cabo Polonio,Кабо-Полонио,753,337,middle,uy-polonio
+UZ,ne:1159151501,capital,Tashkent,Ташкент,622,331,end,
+UZ,ne:1159146323,city,Namangan,Наманган,735,319,start,
+UZ,ne:1159150569,city,Samarkand,Самарканд,561,413,start,
+UZ,ne:1159149347,city,Andijan,Андижан,761,365,start,
+UZ,ne:1159149337,city,Bukhara,Бухара,466,409,start,
+UZ,,sight,Registan,Регистан,363,531,middle,uz-reg
+UZ,,sight,Po-i-Kalyan,Пои-Калян,506,277,middle,uz-bukhara
+UZ,,sight,Khiva,Хива,147,433,middle,uz-khiva
+UZ,,sight,Shah-i-Zinda,Шахи-Зинда,746,273,middle,uz-shah
+VA,ne:1159127243,capital,Vatican City,Ватикан,514,380,end,
+VA,,sight,Basilica,Собор,409,573,middle,va-peter
+VA,,sight,Sistine Chapel,Сикстинская капелла,766,327,middle,va-sistine
+VA,,sight,Square,Площадь,765,560,middle,va-square
+VA,,sight,Raphael Rooms,Станцы Рафаэля,658,155,middle,va-raphael
+VC,ne:1159150431,capital,Kingstown,Кингстаун,518,231,start,
+VC,,sight,Tobago Cays,Тобаго-Кейс,266,520,middle,vc-cays
+VC,,peak,La Soufrière,Суфриер,665,165,middle,vc-volcano
+VC,,sight,Bequia,Бекия,535,519,middle,vc-bequia
+VE,ne:1159151493,capital,Caracas,Каракас,462,256,start,
+VE,ne:1159151237,city,Maracaibo,Маракайбо,293,246,end,
+VE,ne:1159150507,city,Valencia,Валенсия,430,297,start,
+VE,ne:1159146253,city,Barquisimeto,Баркисимето,365,287,end,
+VE,ne:1159150533,city,Ciudad Guayana,Сьюдад-Гуаяна,594,320,start,
+VE,,sight,Angel Falls,Анхель,539,598,middle,ve-angel
+VE,,peak,Roraima,Рорайма,804,365,middle,ve-roraima
+VE,,sight,Los Roques,Лос-Рокес,615,200,middle,ve-roques
+VE,,sight,Coro,Коро,421,453,middle,ve-coro
+VG,@road-town,capital,Road Town,Род-Таун,366,456,start,
+VG,,sight,The Baths,Батс,651,605,middle,vg-baths
+VG,,sight,White Bay,Уайт-Бей,111,342,middle,vg-white
+VG,,sight,The Indians,Скалы Индианс,188,552,middle,vg-indians
+VI,ne:1159146021,city,Christiansted,Кристианстед,504,514,start,
+VI,@charlotte-amalie,capital,Charlotte Amalie,Шарлотта-Амалия,390,144,start,
+VI,,sight,Trunk Bay,Транк-Бей,687,165,middle,vi-trunk
+VI,,sight,Magens Bay,Магенс-Бей,251,282,middle,vi-magens
+VI,,park,Buck Island,Бак-Айленд,722,566,middle,vi-buck
+VN,ne:1159151251,capital,Hanoi,Ханой,447,169,end,
+VN,ne:1159151253,city,Ho Chi Minh City,Хошимин,497,489,start,
+VN,ne:1159149349,city,Haiphong,Хайфон,509,173,start,
+VN,ne:1159147553,city,Cần Thơ,Кантхо,444,512,end,
+VN,ne:1159149351,city,Da Nang,Дананг,544,323,start,
+VN,,sight,Hạ Long,Халонг,605,140,middle,vn-halong
+VN,,sight,Hội An,Хойан,728,478,middle,vn-hoi
+VN,,sight,Huế,Хюэ,378,398,middle,vn-hue
+VN,,sight,Tràng An,Чанган,295,276,middle,vn-trang
+VN,,sight,Hoàn Kiếm,Хоанкьем,411,129,middle,vn-lake
+VN,,sight,Sa Pa,Шапа,131,235,middle,vn-sapa
+VN,,sight,Golden Bridge,Золотой мост,780,254,middle,vn-bridge
+VN,,sight,Phong Nha,Фонгня,228,412,middle,vn-phong
+VN,,sight,Củ Chi,Кути,306,566,middle,vn-cu
+VU,ne:1159150579,capital,Port Vila,Порт-Вила,481,363,start,
+VU,ne:1159134859,city,Luganville,Луганвилл,385,252,end,
+VU,,peak,Yasur,Ясур,368,589,middle,vu-yasur
+VU,,sight,Champagne,Шампань,551,218,middle,vu-champagne
+VU,,sight,Nanda,Нанда,189,287,middle,vu-nanda
+VU,,sight,Coolidge,«Кулидж»,714,300,middle,vu-wreck
+WF,@mata-utu,capital,Mata Utu,Мата-Уту,752,156,end,
+WF,,sight,Lalolalo,Лалолало,554,246,middle,wf-lake
+WF,,sight,Cathedral,Собор,820,351,middle,wf-cat
+WF,,sight,Poï,Пои,338,516,middle,wf-poi
+WS,ne:1159151197,capital,Apia,Апиа,648,369,start,
+WS,,sight,To Sua,То-Суа,810,369,middle,ws-trench
+WS,,sight,Alofaaga,Алофаага,96,425,middle,ws-alo
+WS,,sight,Lalomanu,Лаломану,786,591,middle,ws-lalo
+WS,,sight,Papaseʻea,Папасеа,654,274,middle,ws-rock
+XK,@pristina,capital,Pristina,Приштина,537,289,start,
+XK,@prizren,city,Prizren,Призрен,433,437,start,
+XK,@mitrovica,city,Mitrovica,Митровица,464,218,start,
+XK,@gjakova,city,Gjakova,Джяковица,358,383,start,
+XK,,sight,Fortress,Крепость,253,517,middle,xk-fort
+XK,,sight,Visoki Dečani,Высокие Дечаны,150,318,middle,xk-dec
+XK,,sight,Library,Библиотека,711,230,middle,xk-lib
+XK,,sight,Rugova,Ругова,367,157,middle,xk-rug
+YE,ne:1159151259,capital,Sanaa,Сана,241,338,start,
+YE,ne:1159150595,city,Aden,Аден,281,478,start,
+YE,ne:1159147491,city,Al Hudaydah,Ходейда,150,365,end,
+YE,ne:1159149317,city,Ta'izz,Таиз,230,432,start,
+YE,ne:1159147531,city,Mukalla,Эль-Мукалла,501,383,start,
+YE,,sight,Sana’a Old City,Старая Сана,121,280,middle,ye-sanaa
+YE,,sight,Socotra,Сокотра,818,359,middle,ye-trees
+YE,,sight,Shibam,Шибам,598,272,middle,ye-shibam
+YE,,sight,Dar al-Hajar,Дар-аль-Хаджар,333,275,middle,ye-dar
+YE,,sight,Detwah,Детва,832,595,middle,ye-detwah
+YT,ne:1159146067,city,Dzaoudzi,Дзаудзи,617,284,start,
+YT,@mamoudzou,capital,Mamoudzou,Мамудзу,555,227,start,
+YT,,sight,Dziani Dzaha,Дзиани-Дзаха,797,309,middle,yt-lake
+YT,,sight,N’Gouja,Нгужа,187,512,middle,yt-beach
+YT,,peak,Choungui,Шунги,537,444,middle,yt-peak
+ZA,ne:1159151583,capital,Cape Town,Кейптаун,317,578,start,
+ZA,ne:1159150661,capital,Pretoria,Претория,563,206,end,
+ZA,ne:1159150659,capital,Bloemfontein,Блумфонтейн,496,349,end,
+ZA,ne:1159151515,city,Johannesburg,Йоханнесбург,556,240,end,
+ZA,ne:1159151289,city,Durban,Дурбан,671,379,start,
+ZA,ne:1159150681,city,Gqeberha,Гкеберха,498,524,start,
+ZA,,peak,Table Mountain,Столовая гора,264,310,middle,za-table
+ZA,,park,Kruger,Крюгер,801,281,middle,za-kruger
+ZA,,sight,Cape Point,Кейп-Пойнт,115,526,middle,za-point
+ZA,,sight,Robben,Роббен,104,363,middle,za-robben
+ZA,,sight,Boulders,Боулдерс,389,461,middle,za-penguins
+ZA,,sight,Rondavels,Рондавели,636,127,middle,za-canyon
+ZA,,sight,Drakensberg,Драконовы горы,568,493,middle,za-drak
+ZA,,sight,Apartheid Museum,Музей апартеида,423,144,middle,za-museum
+ZM,ne:1159150571,capital,Lusaka,Лусака,468,435,end,
+ZM,ne:1159149359,city,Kitwe,Китве-Нкана,465,310,end,
+ZM,ne:1159147565,city,Ndola,Ндола,509,319,start,
+ZM,ne:1159134713,city,Kasama,Касама,627,188,start,
+ZM,ne:1159149361,city,Livingstone,Ливингстон,382,549,start,
+ZM,ne:1159134745,city,Chipata,Чипата,693,351,start,
+ZM,,sight,Victoria Falls,Виктория,240,475,middle,zm-victoria
+ZM,,park,South Luangwa,Южная Луангва,799,315,middle,zm-luangwa
+ZM,,park,Lower Zambezi,Нижняя Замбези,579,606,middle,zm-lower
+ZM,,park,Kafue,Кафуэ,222,334,middle,zm-kafue
+ZW,ne:1159150573,capital,Harare,Хараре,598,247,start,
+ZW,ne:1159150575,city,Bulawayo,Булавайо,437,405,start,
+ZW,ne:1159147579,city,Mutare,Мутаре,701,325,start,
+ZW,ne:1159147577,city,Gweru,Гверу,517,356,start,
+ZW,ne:1159134835,city,Masvingo,Масвинго,596,379,start,
+ZW,,sight,Victoria Falls,Виктория,119,303,middle,zw-victoria
+ZW,,sight,Great Zimbabwe,Большой Зимбабве,538,592,middle,zw-great
+ZW,,park,Hwange,Хванге,242,453,middle,zw-hwange
+ZW,,sight,Matobo,Матобо,315,577,middle,zw-matobo
+ZW,,park,Mana Pools,Мана-Пулс,624,149,middle,zw-mana

@@ -9,6 +9,11 @@ defmodule HamsterTravel.Geo.Essentials do
   path = Path.expand("../../../priv/atlas/essentials.json", __DIR__)
   @external_resource path
   @entries path |> File.read!() |> Jason.decode!()
+
+  seasons_path = Path.expand("../../../priv/atlas/seasons.json", __DIR__)
+  @external_resource seasons_path
+  @seasons seasons_path |> File.read!() |> Jason.decode!()
+
   @eu ~w(AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE)
   @budget_reviewed ~D[2026-12-30]
   @budgets %{
@@ -44,6 +49,7 @@ defmodule HamsterTravel.Geo.Essentials do
       advisory: TravelAdvice.for_destination(data["advice"], today),
       advice_link: advice_link(iso, data["advice"]),
       climate: climate(data["climate"]),
+      seasons: @seasons[iso],
       power: data["power"],
       visas: TouristVisas.for_country(iso, today),
       emergency: emergency(iso),
@@ -64,16 +70,7 @@ defmodule HamsterTravel.Geo.Essentials do
 
   defp climate(%{"temp" => temperatures, "precip" => precipitation, "place" => place}) do
     months = Enum.zip(temperatures, precipitation) |> Enum.with_index(1)
-    mild = Enum.filter(months, fn {{temp, _}, _} -> temp >= 12 and temp <= 23 end)
-
-    picks =
-      if(mild == [], do: months, else: mild)
-      |> Enum.sort_by(fn {{_, mm}, _} -> mm end)
-      |> Enum.take(3)
-      |> Enum.map(&elem(&1, 1))
-      |> Enum.sort()
-
-    %{place: place, months: months, mild?: mild != [], picks: picks}
+    %{place: place, months: months}
   end
 
   defp emergency(iso) when iso in @eu,

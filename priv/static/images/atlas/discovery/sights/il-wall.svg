@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <path fill="#ad835e" d="M14 21h94v45h-94Z"/>
+  <path fill="#f4dfb6" d="M15 22h17v8h-17ZM33 22h17v8h-17ZM51 22h17v8h-17ZM69 22h17v8h-17ZM87 22h17v8h-17Z"/>
+  <path fill="#f4dfb6" d="M15 31h17v8h-17ZM33 31h17v8h-17ZM51 31h17v8h-17ZM69 31h17v8h-17ZM87 31h17v8h-17Z"/>
+  <path fill="#f4dfb6" d="M15 40h17v8h-17ZM33 40h17v8h-17ZM51 40h17v8h-17ZM69 40h17v8h-17ZM87 40h17v8h-17Z"/>
+  <path fill="#f4dfb6" d="M15 49h17v8h-17ZM33 49h17v8h-17ZM51 49h17v8h-17ZM69 49h17v8h-17ZM87 49h17v8h-17Z"/>
+  <path fill="#f4dfb6" d="M15 58h17v8h-17ZM33 58h17v8h-17ZM51 58h17v8h-17ZM69 58h17v8h-17ZM87 58h17v8h-17Z"/>
+  <g transform="translate(30 21) scale(0.58)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(85 27) scale(0.49)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <path fill="#263e46" d="M37 52h4v15h-4ZM48 52h4v15h-4ZM59 52h4v15h-4ZM70 52h4v15h-4ZM81 52h4v15h-4Z"/>
+</svg>

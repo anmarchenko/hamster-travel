@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#f1bc72" cx="63" cy="35" r="33"/>
+  <circle fill="#f4dfb6" cx="80" cy="25" r="11"/>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(28 60) scale(0.79)">
+  <path fill="#734336" d="M-3 0L-2-19-20-32-3-25 5-33 2-23 23-32 2-17 4 0Z"/>
+  <path fill="#205649" d="M-32-28Q-30-38-16-36Q-8-45 3-39Q23-43 30-28L12-30 3-27-12-30Z"/>
+  </g>
+  <g transform="translate(97 61) scale(0.6)">
+  <path fill="#734336" d="M-3 0L-2-19-20-32-3-25 5-33 2-23 23-32 2-17 4 0Z"/>
+  <path fill="#205649" d="M-32-28Q-30-38-16-36Q-8-45 3-39Q23-43 30-28L12-30 3-27-12-30Z"/>
+  </g>
+  <g transform="translate(61 52) scale(2.03)">
+  <path fill="#c99559" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(25 58) scale(0.43)">
+  <path fill="#734336" d="M-23 0L-17-24-9-28-4-48 12-52 18-40 24 0Z"/>
+  <path fill="#b44b30" d="M-20 0L-15-21-9-26-4-48 9-51 1-37-4-13-6-23Z"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M6-26L11-42 14-30"/>
+  </g>
+  <g transform="translate(54 46) scale(0.37)">
+  <path fill="#734336" d="M-23 0L-17-24-9-28-4-48 12-52 18-40 24 0Z"/>
+  <path fill="#b44b30" d="M-20 0L-15-21-9-26-4-48 9-51 1-37-4-13-6-23Z"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M6-26L11-42 14-30"/>
+  </g>
+  <g transform="translate(75 49) scale(0.33)">
+  <path fill="#734336" d="M-23 0L-17-24-9-28-4-48 12-52 18-40 24 0Z"/>
+  <path fill="#b44b30" d="M-20 0L-15-21-9-26-4-48 9-51 1-37-4-13-6-23Z"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M6-26L11-42 14-30"/>
+  </g>
+  <g transform="translate(93 61) scale(0.38)">
+  <path fill="#734336" d="M-23 0L-17-24-9-28-4-48 12-52 18-40 24 0Z"/>
+  <path fill="#b44b30" d="M-20 0L-15-21-9-26-4-48 9-51 1-37-4-13-6-23Z"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M6-26L11-42 14-30"/>
+  </g>
+  <g transform="translate(58 69) scale(0.65)">
+  <path fill="#734336" d="M-23 0L-17-24-9-28-4-48 12-52 18-40 24 0Z"/>
+  <path fill="#b44b30" d="M-20 0L-15-21-9-26-4-48 9-51 1-37-4-13-6-23Z"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M6-26L11-42 14-30"/>
+  </g>
+</svg>

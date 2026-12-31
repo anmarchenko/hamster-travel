@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Reef manta ray -->
+  <g transform="translate(666 397) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M3 9Q41 35 51 24L54 11 59 22H69L76 9 75 28 116 11Q100 56 60 58Q27 52 3 9Z"/>
+    <path stroke="#478887" stroke-width="3" fill="none" d="M17 24L42 32M104 24L81 35"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M60 53L64 80"/>
+  </g>
+</svg>

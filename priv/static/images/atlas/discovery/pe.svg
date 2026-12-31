@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Llama -->
+  <g transform="translate(146 410) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#e7bb78" d="M18 45Q20 21 53 38L66 8 68 2 74 9 82 3 82 13 98 20 90 25 77 21 68 52 69 72H62L55 54 33 52 27 71H19Z"/>
+    <circle fill="#263e46" cx="79" cy="15" r="2"/>
+    <path fill="#b44b30" d="M27 33L53 35 55 46 34 51Z"/>
+    <path fill="#f4dfb6" d="M35 38h3v6h-3ZM41 38h3v6h-3ZM47 38h3v6h-3Z"/>
+  </g>
+</svg>

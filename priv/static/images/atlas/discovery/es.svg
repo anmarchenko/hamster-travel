@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Iberian bull -->
+  <g transform="translate(661 457) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(7 0) scale(1.09)">
+    <path stroke="#574943" stroke-width="3" fill="none" d="M21 45L15 71M62 44L68 72"/>
+    <path fill="#263e46" d="M7 25Q25 16 49 24L61 13 77 17 74 42 57 59 51 73H46L49 48 24 48 32 72H25L12 47Z"/>
+    <path fill="#414645" d="M15 43L59 38 70 27 68 42 58 51 55 48 32 49Z"/>
+    <path fill="#574943" d="M56 19L65 14 84 19 95 35 87 41 66 34Z"/>
+    <circle fill="#fff9e7" cx="77" cy="24" r="1.9"/>
+    <circle fill="#263e46" cx="78" cy="24" r="1.15"/>
+    <circle fill="#263e46" cx="93" cy="35" r="2"/>
+    </g>
+    <path stroke="#f4dfb6" stroke-width="3" fill="none" d="M77 19Q65 15 64 5M83 17Q99 20 101 7"/>
+  </g>
+</svg>

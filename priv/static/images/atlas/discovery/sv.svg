@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Turquoise-browed motmot -->
+  <g transform="translate(653 412) scale(1.079)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#478887" d="M13 57L48 19Q68 7 79 27L95 31 76 34Q66 55 13 57Z"/>
+    <path fill="#d8944a" d="M37 53L64 34 75 37Z"/>
+    <path stroke="#263e46" stroke-width="3" fill="none" d="M53 27L72 22M40 47L10 76"/>
+    <circle fill="#387c99" cx="11" cy="74" r="6"/>
+  </g>
+</svg>

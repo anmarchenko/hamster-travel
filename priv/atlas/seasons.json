@@ -1,0 +1,476 @@
+{
+  "AE": [
+    {
+      "publisher": "Experience Abu Dhabi",
+      "source": "https://visitabudhabi.ae/en/plan-your-trip/article-hub/best-time-to-travel",
+      "periods": [
+        {"months": [[10,3]], "en": "Abu Dhabi outdoors", "ru": "Прогулки по Абу-Даби"}
+      ]
+    }
+  ],
+  "AR": [
+    {
+      "publisher": "Visit Argentina",
+      "source": "https://www.argentina.travel/en/news/where-is-patagonia-a-guide-to-discovering-argentine-patagonia",
+      "periods": [
+        {"months": [[11,3]], "en": "Trekking in Patagonia", "ru": "Походы в Патагонии"},
+        {"months": [[6,8]], "en": "Skiing in Patagonia", "ru": "Лыжи в Патагонии"}
+      ]
+    }
+  ],
+  "AT": [
+    {
+      "publisher": "Austria Tourism",
+      "source": "https://www.austria.info/en-us/inspiration/holidays-in-the-mountains/",
+      "periods": [
+        {"months": [[6,9]], "en": "Alpine hiking", "ru": "Походы в Альпах"},
+        {"months": [[12,3]], "en": "Skiing", "ru": "Горные лыжи"}
+      ]
+    }
+  ],
+  "AU": [
+    {
+      "publisher": "Tourism Australia",
+      "source": "https://www.australia.com/en/facts-and-planning/when-to-go/best-time-to-visit.html",
+      "periods": [
+        {"months": [[3,5],[9,11]], "en": "Cross-country trips", "ru": "Поездки по стране"}
+      ]
+    }
+  ],
+  "BR": [
+    {
+      "publisher": "Visit Brasil",
+      "source": "https://www.visitbrasil.com/en/embark-on-a-photographic-safari-in-the-best-region-of-the-pantanal-to-observe-jaguars/",
+      "periods": [
+        {"months": [[6,9]], "en": "Jaguars in the Pantanal", "ru": "Ягуары в Пантанале"}
+      ]
+    }
+  ],
+  "BW": [
+    {
+      "publisher": "Botswana Tourism",
+      "source": "https://www.botswanatourism.co.bw/climate",
+      "periods": [
+        {"months": [[4,10]], "en": "Wildlife watching", "ru": "Наблюдение за животными"}
+      ]
+    }
+  ],
+  "CA": [
+    {
+      "publisher": "Destination Canada",
+      "source": "https://travel.destinationcanada.com/en-ca/things-to-do/where-see-spectacular-northern-lights-canada",
+      "periods": [
+        {"dates": {"en": "Late Aug – early Apr", "ru": "Конец августа – начало апреля"}, "en": "Northern lights", "ru": "Северное сияние"}
+      ]
+    }
+  ],
+  "CH": [
+    {
+      "publisher": "Switzerland Tourism",
+      "source": "https://help.myswitzerland.com/hc/en-us/articles/213129889-Which-is-the-best-season-for-a-visit-to-Switzerland",
+      "periods": [
+        {"months": [[6,8]], "en": "Warm, sunny days", "ru": "Тепло и много солнца"},
+        {"months": [[12,3]], "en": "Snowy landscapes", "ru": "Заснеженные пейзажи"}
+      ]
+    }
+  ],
+  "CL": [
+    {
+      "publisher": "Chile Travel",
+      "source": "https://chile.travel/en/blog/torres-del-paine-how-to-get-there-and-where-to-stay-to-enjoy-its-landscapes/",
+      "periods": [
+        {"months": [[12,2]], "en": "Hiking in Torres del Paine", "ru": "Походы в Торрес-дель-Пайне"}
+      ]
+    }
+  ],
+  "CN": [
+    {
+      "publisher": "Beijing Municipal Government",
+      "source": "https://english.beijing.gov.cn/travellinginbeijing/citytours/202012/t20201216_2166509.html",
+      "periods": [
+        {"months": [[3,5],[9,11]], "en": "Great Wall at Badaling", "ru": "Великая стена в Бадалине"}
+      ]
+    },
+    {
+      "publisher": "Hunan Tourism",
+      "source": "https://whhlyt.hunan.gov.cn/whhlyt/english/News/Headlines/202402/t20240202_32641770.html",
+      "periods": [
+        {"months": [[12,2]], "en": "Winter in Zhangjiajie", "ru": "Зимние пейзажи Чжанцзяцзе"}
+      ]
+    }
+  ],
+  "CR": [
+    {
+      "publisher": "Visit Costa Rica",
+      "source": "https://www.visitcostarica.com/plan-your-trip/when-to-visit",
+      "periods": [
+        {"dates": {"en": "Mid-Dec – late Apr", "ru": "Середина декабря – конец апреля"}, "en": "Pacific coast dry season", "ru": "Сухой сезон на тихоокеанском побережье"}
+      ]
+    }
+  ],
+  "DE": [
+    {
+      "publisher": "visitBerlin",
+      "source": "https://www.visitberlin.de/en/time-zone-time-visit-and-weather-berlin",
+      "periods": [
+        {"months": [[5,9]], "en": "Exploring Berlin", "ru": "Прогулки по Берлину"}
+      ]
+    }
+  ],
+  "DK": [
+    {
+      "publisher": "VisitDenmark",
+      "source": "https://www.visitdenmark.com/denmark/plan-your-trip/plan-your-trip-faq",
+      "periods": [
+        {"months": [[6,8]], "en": "Peak summer season", "ru": "Высокий сезон"}
+      ]
+    }
+  ],
+  "ES": [
+    {
+      "publisher": "Spain.info",
+      "source": "https://www.spain.info/en/camino-santiago/",
+      "periods": [
+        {"months": [[9,10]], "en": "Autumn on the Camino de Santiago", "ru": "Осенний Путь Сантьяго"}
+      ]
+    }
+  ],
+  "FI": [
+    {
+      "publisher": "Visit Finland",
+      "source": "https://www.visitfinland.com/en/articles/the-best-times-to-see-northern-lights/",
+      "periods": [
+        {"dates": {"en": "Late Aug – early Apr", "ru": "Конец августа – начало апреля"}, "en": "Northern lights in Lapland", "ru": "Северное сияние в Лапландии"}
+      ]
+    }
+  ],
+  "FR": [
+    {
+      "publisher": "Paris je t’aime",
+      "source": "https://parisjetaime.com/eng/article/climate-a098",
+      "periods": [
+        {"months": [[4,6],[9,10]], "en": "Exploring Paris", "ru": "Прогулки по Парижу"}
+      ]
+    }
+  ],
+  "GB": [
+    {
+      "publisher": "VisitScotland",
+      "source": "https://www.visitscotland.com/things-to-do/active-adventure",
+      "periods": [
+        {"months": [[4,9]], "en": "Scotland outdoors", "ru": "Активный отдых в Шотландии"}
+      ]
+    }
+  ],
+  "GE": [
+    {
+      "publisher": "Georgia Travel",
+      "source": "https://georgia.travel/faq",
+      "periods": [
+        {"dates": {"en": "Apr – early Jun", "ru": "Апрель – начало июня"}, "en": "Historic sites in spring", "ru": "Весенние экскурсии"},
+        {"months": [[9,11]], "en": "Autumn cultural tours", "ru": "Осенние экскурсии"}
+      ]
+    }
+  ],
+  "GR": [
+    {
+      "publisher": "Visit Greece",
+      "source": "https://www.visitgreece.gr/en/routes/monemvasia-experience-a-medieval-fairy-tale-of-your-very-own",
+      "periods": [
+        {"months": [[3,5],[9,10]], "en": "Exploring Monemvasia", "ru": "Прогулки по Монемвасии"}
+      ]
+    }
+  ],
+  "HK": [
+    {
+      "publisher": "Hong Kong Tourism Board",
+      "source": "https://www.discoverhongkong.com/eng/place-to-go/travel.guide-lantau-peak.html",
+      "periods": [
+        {"months": [[10,4]], "en": "Hiking up Lantau Peak", "ru": "Восхождение на пик Лантау"}
+      ]
+    }
+  ],
+  "HR": [
+    {
+      "publisher": "Croatia Full of Life",
+      "source": "https://visitporec.croatia.hr/en-gb/nautical",
+      "periods": [
+        {"dates": {"en": "Late Mar – Nov", "ru": "Конец марта – ноябрь"}, "en": "Sailing", "ru": "Парусный сезон"}
+      ]
+    }
+  ],
+  "ID": [
+    {
+      "publisher": "Indonesia Travel",
+      "source": "https://www.indonesia.travel/in/en/general-information/weather-climate-seasons",
+      "periods": [
+        {"months": [[4,10]], "en": "Dry season in Bali and Java", "ru": "Сухой сезон на Бали и Яве"}
+      ]
+    }
+  ],
+  "IE": [
+    {
+      "publisher": "Tourism Ireland",
+      "source": "https://www.ireland.com/en-us/magazine/adventure-activities/top-things-to-do-spring/",
+      "periods": [
+        {"months": [[3,5]], "en": "Spring walks", "ru": "Весенние прогулки"}
+      ]
+    }
+  ],
+  "IN": [
+    {
+      "publisher": "Incredible India",
+      "source": "https://www.incredibleindia.gov.in/en/uttar-pradesh/agra",
+      "periods": [
+        {"months": [[2,4],[9,11]], "en": "Agra and the Taj Mahal", "ru": "Агра и Тадж-Махал"}
+      ]
+    }
+  ],
+  "IS": [
+    {
+      "publisher": "Visit Iceland",
+      "source": "https://www.visiticeland.com/article/hiking-in-iceland/",
+      "periods": [
+        {"months": [[6,8]], "en": "Hiking", "ru": "Пешие походы"}
+      ]
+    },
+    {
+      "publisher": "Visit Iceland",
+      "source": "https://www.visiticeland.com/article/northern-lights-in-iceland/",
+      "periods": [
+        {"months": [[9,4]], "en": "Northern lights", "ru": "Северное сияние"}
+      ]
+    }
+  ],
+  "IT": [
+    {
+      "publisher": "Italia.it",
+      "source": "https://www.italia.it/en/sicily/things-to-do/the-mild-sicilian-climate",
+      "periods": [
+        {"months": [[5,10]], "en": "Swimming in Sicily", "ru": "Пляжи Сицилии"}
+      ]
+    }
+  ],
+  "JM": [
+    {
+      "publisher": "Visit Jamaica",
+      "source": "https://www.visitjamaica.com/cruises/",
+      "periods": [
+        {"months": [[12,4]], "en": "Beach weather", "ru": "Пляжный отдых"}
+      ]
+    }
+  ],
+  "JO": [
+    {
+      "publisher": "Visit Jordan",
+      "source": "https://international.visitjordan.com/blog/external/7657/things-to-do-in-jordan/",
+      "periods": [
+        {"months": [[3,5],[9,11]], "en": "Hiking and desert trips", "ru": "Походы и поездки в пустыню"}
+      ]
+    }
+  ],
+  "JP": [
+    {
+      "publisher": "Japan National Tourism Organization",
+      "source": "https://www.japan.travel/en/gc/tips/",
+      "periods": [
+        {"months": [[3,5]], "en": "Spring blossoms", "ru": "Весеннее цветение"},
+        {"months": [[9,11]], "en": "Autumn colours", "ru": "Краски осени"}
+      ]
+    }
+  ],
+  "KR": [
+    {
+      "publisher": "VisitKorea",
+      "source": "https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140636",
+      "periods": [
+        {"months": [[3,5],[9,11]], "en": "Exploring on foot", "ru": "Пешие прогулки"},
+        {"months": [[6,8]], "en": "Beaches", "ru": "Пляжный отдых"}
+      ]
+    }
+  ],
+  "MA": [
+    {
+      "publisher": "Visit Morocco",
+      "source": "https://www.visitmorocco.com/en/travel/marrakesh",
+      "periods": [
+        {"months": [[3,5],[9,11]], "en": "Exploring Marrakesh", "ru": "Прогулки по Марракешу"}
+      ]
+    }
+  ],
+  "MV": [
+    {
+      "publisher": "Visit Maldives",
+      "source": "https://visitmaldives.com/en/maldives/travel-information",
+      "periods": [
+        {"months": [[11,4]], "en": "Sunnier weather", "ru": "Больше солнечных дней"}
+      ]
+    }
+  ],
+  "MX": [
+    {
+      "publisher": "Visit Mexico",
+      "source": "https://visitmexico.com/en/seccion/informacion-basica-para-viajar-a-mexico",
+      "periods": [
+        {"months": [[11,4]], "en": "Dry season in most regions", "ru": "Сухой сезон в большей части страны"}
+      ]
+    }
+  ],
+  "NA": [
+    {
+      "publisher": "Visit Namibia",
+      "source": "https://visitnamibia.com.na/faq/",
+      "periods": [
+        {"months": [[5,10]], "en": "Wildlife watching", "ru": "Наблюдение за животными"}
+      ]
+    }
+  ],
+  "NL": [
+    {
+      "publisher": "Holland.com",
+      "source": "https://www.holland.com/global/tourism/experience/heritage-and-identity/dutch-icons/tulip-season-in-the-netherlands",
+      "periods": [
+        {"dates": {"en": "Late Mar – mid-May", "ru": "Конец марта – середина мая"}, "en": "Tulip season", "ru": "Цветение тюльпанов"},
+        {"dates": {"en": "Mid-Apr", "ru": "Середина апреля"}, "en": "Peak bloom", "ru": "Пик цветения"}
+      ]
+    }
+  ],
+  "NO": [
+    {
+      "publisher": "Visit Norway",
+      "source": "https://www.visitnorway.com/things-to-do/nature-attractions/northern-lights/facts-about-the-northern-lights/",
+      "periods": [
+        {"months": [[9,3]], "en": "Northern lights", "ru": "Северное сияние"}
+      ]
+    }
+  ],
+  "NP": [
+    {
+      "publisher": "Nepal Tourism Board",
+      "source": "https://ntb.gov.np/plan-your-trip/about-nepal/climate",
+      "periods": [
+        {"months": [[10,11]], "en": "Clear mountain views", "ru": "Ясные дни в горах"}
+      ]
+    }
+  ],
+  "NZ": [
+    {
+      "publisher": "Tourism New Zealand",
+      "source": "https://www.newzealand.com/nz/utilities/frequently-asked-questions/",
+      "periods": [
+        {"months": [[12,2]], "en": "Beaches", "ru": "Пляжный отдых"},
+        {"months": [[6,8]], "en": "Snow sports", "ru": "Лыжи и сноуборд"}
+      ]
+    }
+  ],
+  "PE": [
+    {
+      "publisher": "Peru Travel",
+      "source": "https://www.peru.travel/stories/machu-picchu-complete-guide-to-fully-enjoy-your-trip",
+      "periods": [
+        {"months": [[4,10]], "en": "Machu Picchu", "ru": "Мачу-Пикчу"}
+      ]
+    }
+  ],
+  "PL": [
+    {
+      "publisher": "Poland Travel",
+      "source": "https://www.poland.travel/en/poland-weather-everything-you-need-to-know-about-polish-climate/",
+      "periods": [
+        {"months": [[5,6],[9,10]], "en": "Quieter hiking trails", "ru": "Меньше людей на тропах"}
+      ]
+    }
+  ],
+  "PT": [
+    {
+      "publisher": "Visit Portugal",
+      "source": "https://www.visitportugal.com/en/destinos/algarve/304109",
+      "periods": [
+        {"months": [[9,6]], "en": "Walking and cycling in the Algarve", "ru": "Пешком и на велосипеде по Алгарве"}
+      ]
+    }
+  ],
+  "RU": [
+    {
+      "publisher": "Visit Petersburg",
+      "source": "https://visit-petersburg.ru/media/uploads/romantik_rus.pdf#page=5",
+      "periods": [
+        {"dates": {"en": "Mid-Jun – Jul", "ru": "Середина июня – июль"}, "en": "White nights in St Petersburg", "ru": "Белые ночи в Петербурге"}
+      ]
+    }
+  ],
+  "SC": [
+    {
+      "publisher": "Tourism Seychelles",
+      "source": "https://www.seychelles.com/travelinfo/travelinformation",
+      "periods": [
+        {"months": [[4,5],[10,11]], "en": "Beach weather", "ru": "Пляжный отдых"}
+      ]
+    }
+  ],
+  "SE": [
+    {
+      "publisher": "Visit Sweden",
+      "source": "https://visitsweden.com/where-to-go/northern-sweden/arctic-sweden/abisko-and-northern-lights/",
+      "periods": [
+        {"months": [[9,3]], "en": "Auroras in Arctic Sweden", "ru": "Северное сияние в Заполярье"}
+      ]
+    }
+  ],
+  "TH": [
+    {
+      "publisher": "Thailand.go.th",
+      "source": "https://thailand.go.th/public/index.php/visit-thailand-detail/--413",
+      "periods": [
+        {"months": [[11,4]], "en": "Andaman coast", "ru": "Андаманское побережье"},
+        {"months": [[4,10]], "en": "Gulf of Thailand", "ru": "Сиамский залив"}
+      ]
+    }
+  ],
+  "TR": [
+    {
+      "publisher": "GoTürkiye",
+      "source": "https://goturkiye.com/branding/press-releases/autumn-brings-out-the-best-of-cappadocia",
+      "periods": [
+        {"months": [[9,10]], "en": "Exploring Cappadocia", "ru": "Прогулки по Каппадокии"}
+      ]
+    }
+  ],
+  "TW": [
+    {
+      "publisher": "Taiwan Tourism Administration",
+      "source": "https://eng.taiwan.net.tw/m1.aspx?sno=0002004",
+      "periods": [
+        {"months": [[9,11]], "en": "Cooler autumn days", "ru": "Осенняя прохлада"}
+      ]
+    }
+  ],
+  "US": [
+    {
+      "publisher": "Visit The USA",
+      "source": "https://www.visittheusa.com/destinations/yellowstone-national-park/",
+      "periods": [
+        {"months": [[6,9]], "en": "Peak season in Yellowstone", "ru": "Высокий сезон в Йеллоустоне"}
+      ]
+    }
+  ],
+  "VN": [
+    {
+      "publisher": "Vietnam Tourism",
+      "source": "https://vietnam.travel/things-to-do/weather-and-climate-vietnam/",
+      "periods": [
+        {"months": [[3,5]], "en": "Cross-country trips", "ru": "Поездки по стране"}
+      ]
+    }
+  ],
+  "ZA": [
+    {
+      "publisher": "South African Tourism",
+      "source": "https://saspecialist.southafrica.net/gb/en/topics/entry/en-uk-whens-best-to-travel",
+      "periods": [
+        {"months": [[5,10]], "en": "Safari", "ru": "Сафари"},
+        {"months": [[12,1]], "en": "Birdwatching", "ru": "Наблюдение за птицами"}
+      ]
+    }
+  ]
+}

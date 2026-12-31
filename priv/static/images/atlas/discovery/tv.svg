@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Reef fish -->
+  <g transform="translate(642 386) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(38 40) scale(1.96)">
+    <path fill="#efae4c" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+    <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+    </g>
+    <g transform="translate(88 19) scale(1.32)">
+    <path fill="#b44b30" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+    <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+    </g>
+    <g transform="translate(78 61) scale(1.24)">
+    <path fill="#478887" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+    <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+    </g>
+  </g>
+</svg>

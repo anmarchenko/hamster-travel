@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Fennec fox -->
+  <g transform="translate(119 360) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#cd9555" d="M8 51Q18 34 44 38L59 25 52 2Q70 5 76 19L102 4 94 32 102 39 80 46 72 69 63 69 62 48 32 53 23 72H16L19 55 3 66Z"/>
+    <path fill="#f4dfb6" d="M64 37L93 44 77 57Z"/>
+    <circle fill="#263e46" cx="86" cy="30" r="3"/>
+    <circle fill="#263e46" cx="100" cy="38" r="3"/>
+  </g>
+</svg>

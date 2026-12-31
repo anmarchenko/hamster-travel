@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Humpback whale -->
+  <g transform="translate(108 370) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#35525d" d="M2 41Q29 9 73 37Q100 53 99 23L87 12Q100 9 104 18Q112 12 119 14L107 27Q104 63 58 65Q9 66 2 41"/>
+    <path fill="#afcfce" d="M4 45Q28 61 79 54Q31 77 4 45Z"/>
+    <circle fill="#fff9e7" cx="23" cy="41" r="2.4"/>
+    <path fill="#263e46" d="M47 48L78 78Q59 74 47 48"/>
+    <path stroke="#478887" stroke-width="2" fill="none" d="M27 21Q24 7 11 8M28 22Q27 3 39 5"/>
+  </g>
+</svg>

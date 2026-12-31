@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#8fa24c" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <path fill="#734336" d="M18 18h85v47h-85Z"/>
+  <path fill="#f4dfb6" d="M22 14h77v46h-77Z"/>
+  <path fill="#478887" d="M57 14h4v46h-4Z"/>
+  <g transform="translate(39 35) scale(1.41)">
+  <circle fill="#d8944a" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#d8944a" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#d8944a" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#d8944a" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#d8944a" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+  <path stroke="#734336" stroke-width="2" fill="none" d="M67 21H92"/>
+  <path stroke="#734336" stroke-width="2" fill="none" d="M67 27H92"/>
+  <path stroke="#734336" stroke-width="2" fill="none" d="M67 33H92"/>
+  <path stroke="#734336" stroke-width="2" fill="none" d="M67 39H92"/>
+  <path stroke="#734336" stroke-width="2" fill="none" d="M67 45H92"/>
+  <path stroke="#734336" stroke-width="2" fill="none" d="M67 51H92"/>
+</svg>

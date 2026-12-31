@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Lemur -->
+  <g transform="translate(642 401) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#734336" stroke-width="8" fill="none" d="M42 54Q104 77 103 34Q102 4 87 16"/>
+    <path fill="#af7146" d="M24 64L35 26Q57 20 65 58L72 66Z"/>
+    <circle fill="#734336" cx="37" cy="24" r="17"/>
+    <circle fill="#e7bb78" cx="37" cy="27" r="11"/>
+    <circle fill="#d8944a" cx="31" cy="24" r="4"/>
+    <circle fill="#d8944a" cx="43" cy="24" r="4"/>
+    <circle fill="#263e46" cx="37" cy="32" r="4"/>
+  </g>
+</svg>

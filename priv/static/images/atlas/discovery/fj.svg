@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Reef fish -->
+  <g transform="translate(98 378) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(34 24) scale(1.24)">
+    <path fill="#efae4c" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+    <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+    </g>
+    <g transform="translate(75 41) scale(1.6)">
+    <path fill="#b44b30" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+    <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+    </g>
+    <g transform="translate(94 16) scale(0.76)">
+    <path fill="#f4dfb6" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+    <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+    </g>
+    <path stroke="#d97e5a" stroke-width="3" fill="none" d="M18 70l3-17m-3 10-7-8m8 10 8-7"/>
+    <path stroke="#d97e5a" stroke-width="3" fill="none" d="M32 70l3-17m-3 10-7-8m8 10 8-7"/>
+    <path stroke="#d97e5a" stroke-width="3" fill="none" d="M89 70l3-17m-3 10-7-8m8 10 8-7"/>
+    <path stroke="#478887" stroke-width="2" fill="none" d="M5 72H57M66 74H104"/>
+  </g>
+</svg>

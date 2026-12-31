@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#387c99" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(74 61) scale(0.62)">
+  <path fill="#e7bb78" d="M-32.5 -1h65v5h-65Z"/>
+  <path fill="#734336" d="M-28.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M-29.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M-31.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M-31.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M-15.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M-16.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M-18.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M-18.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M-2.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M-3.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M-5.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M-5.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M10.5 -33h7v33h-7Z"/>
+  <path fill="#f4dfb6" d="M9.5 -33h5v33h-5Z"/>
+  <path fill="#f4dfb6" d="M7.5 -37h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M7.5 -3h11v3h-11Z"/>
+  <path fill="#734336" d="M23.5 -21h7v21h-7Z"/>
+  <path fill="#f4dfb6" d="M22.5 -21h5v21h-5Z"/>
+  <path fill="#f4dfb6" d="M20.5 -25h11v5h-11Z"/>
+  <path fill="#f4dfb6" d="M20.5 -3h11v3h-11Z"/>
+  <path fill="#f4dfb6" d="M-32.5 -42h52v5h-52Z"/>
+  <path fill="#b88e64" d="M-32.5 -39h52v1.3h-52Z"/>
+  </g>
+  <path fill="#f4dfb6" d="M25 11h8v50h-8Z"/>
+  <path fill="#734336" d="M21 9h16v5h-16Z"/>
+  <g transform="translate(43 43) scale(0.43)">
+  <path fill="#e7bb78" d="M0 0H24L27 31H-3Z"/>
+  <path fill="#af7146" d="M16 0H24L27 31H15Z"/>
+  <path fill="#e7bb78" d="M0 -4h3v5h-3ZM7 -4h3v5h-3ZM14 -4h3v5h-3ZM21 -4h3v5h-3Z"/>
+  <path fill="#263e46" d="M4 8h2v5h-2ZM13 8h2v5h-2Z"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M0 3H20M0 19H6M7 25H13"/>
+  </g>
+</svg>

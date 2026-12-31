@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Dromedary -->
+  <g transform="translate(666 395) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#bf8340" d="M16 36L25 20 33 13 40 15 54 34 62 32 71 8 81 5 97 12 88 17 80 14Q76 40 56 48L62 70 55 70 44 48 30 48 19 70 12 70 19 47Z"/>
+    <circle fill="#263e46" cx="82" cy="10" r="2"/>
+    <path stroke="#734336" stroke-width="2" fill="none" d="M19 34L8 53M26 44L35 68M52 45L50 71"/>
+  </g>
+</svg>

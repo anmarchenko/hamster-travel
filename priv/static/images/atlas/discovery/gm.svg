@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Nile crocodile -->
+  <g transform="translate(630 426) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#527841" d="M4 62Q20 24 61 39L73 31 92 43 112 44 108 54H48L22 51Z"/>
+    <path stroke="#205649" stroke-width="4" fill="none" d="M40 43L27 64M62 43L74 63"/>
+    <circle fill="#263e46" cx="76" cy="37" r="2"/>
+    <path stroke="#f4dfb6" stroke-width="2" fill="none" d="M84 48H108"/>
+    <path fill="#205649" d="M25 33h3v6h-3ZM31 33h3v6h-3ZM37 33h3v6h-3ZM43 33h3v6h-3ZM49 33h3v6h-3ZM55 33h3v6h-3Z"/>
+  </g>
+</svg>

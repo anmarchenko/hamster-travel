@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#387c99" cx="60" cy="37" r="33"/>
+  <path fill="#478887" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <path fill="#263e46" d="M2 57L20 41 36 53 53 45 69 60 100 48 116 62 76 74 40 77Z"/>
+  <circle fill="#afcfce" cx="36" cy="41" r="3"/>
+  <circle fill="#387c99" cx="37" cy="42" r="1.8599999999999999"/>
+  <circle fill="#afcfce" cx="29" cy="26" r="4"/>
+  <circle fill="#387c99" cx="30" cy="27" r="2.48"/>
+  <circle fill="#afcfce" cx="30" cy="14" r="2"/>
+  <circle fill="#387c99" cx="31" cy="15" r="1.24"/>
+  <circle fill="#afcfce" cx="62" cy="55" r="2"/>
+  <circle fill="#387c99" cx="63" cy="56" r="1.24"/>
+  <circle fill="#afcfce" cx="54" cy="31" r="3"/>
+  <circle fill="#387c99" cx="55" cy="32" r="1.8599999999999999"/>
+  <circle fill="#afcfce" cx="60" cy="20" r="4"/>
+  <circle fill="#387c99" cx="61" cy="21" r="2.48"/>
+  <circle fill="#afcfce" cx="75" cy="51" r="2"/>
+  <circle fill="#387c99" cx="76" cy="52" r="1.24"/>
+  <circle fill="#afcfce" cx="78" cy="37" r="3"/>
+  <circle fill="#387c99" cx="79" cy="38" r="1.8599999999999999"/>
+  <circle fill="#afcfce" cx="86" cy="17" r="1.8"/>
+  <circle fill="#387c99" cx="87" cy="18" r="1.116"/>
+  <path stroke="#b44b30" stroke-width="3" fill="none" d="M17 59V32M8 40L17 48 25 37M97 66V40L105 33M110 46L97 55"/>
+  <g transform="translate(56 44) scale(0.81)">
+  <path fill="#efae4c" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+  <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+  <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+  </g>
+  <g transform="translate(88 26) scale(0.67)">
+  <path fill="#f4dfb6" d="M-13 0Q-5-14 11-2L18-8V8L11 2Q-4 14-13 0Z"/>
+  <path stroke="#263e46" stroke-width="2" fill="none" d="M-4-6L-2 5M3-5L5 4"/>
+  <circle fill="#263e46" cx="-8" cy="-1" r="1.2"/>
+  </g>
+</svg>

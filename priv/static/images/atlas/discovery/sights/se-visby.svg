@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#8fa24c" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <path fill="#a68964" d="M14 43h92v16h-92Z"/>
+  <path fill="#a68964" d="M15.0 39h6v6h-6ZM24.5 39h6v6h-6ZM34.0 39h6v6h-6ZM43.5 39h6v6h-6ZM53.0 39h6v6h-6ZM62.5 39h6v6h-6ZM72.0 39h6v6h-6ZM81.5 39h6v6h-6ZM91.0 39h6v6h-6ZM100.5 39h6v6h-6Z"/>
+  <path fill="#734336" d="M54 65v-8q5.5-11 11 0v8Z"/>
+  <g transform="translate(39 58) scale(1.12)">
+  <path fill="#e7bb78" d="M-15 -38h30v39h-30Z"/>
+  <path fill="#e7bb78" d="M-15 -43h6v6h-6ZM-7 -43h6v6h-6ZM1 -43h6v6h-6ZM9 -43h6v6h-6Z"/>
+  <path fill="#263e46" d="M-10 -32h4v9h-4ZM-2 -32h4v9h-4ZM6 -32h4v9h-4Z"/>
+  <path fill="#734336" d="M-5 0v-14q5.0-10 10 0v14Z"/>
+  </g>
+  <g transform="translate(86 57) scale(0.7)">
+  <path fill="#e7bb78" d="M-15 -38h30v39h-30Z"/>
+  <path fill="#e7bb78" d="M-15 -43h6v6h-6ZM-7 -43h6v6h-6ZM1 -43h6v6h-6ZM9 -43h6v6h-6Z"/>
+  <path fill="#263e46" d="M-10 -32h4v9h-4ZM-2 -32h4v9h-4ZM6 -32h4v9h-4Z"/>
+  <path fill="#734336" d="M-5 0v-14q5.0-10 10 0v14Z"/>
+  </g>
+  <g transform="translate(14 62) scale(0.76)">
+  <circle fill="#b44b30" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#b44b30" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#b44b30" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+  <g transform="translate(25 65) scale(0.93)">
+  <circle fill="#efae4c" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#efae4c" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#efae4c" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#efae4c" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+  <g transform="translate(97 62) scale(0.83)">
+  <circle fill="#b44b30" cx="0" cy="-4" r="3.8"/>
+  <circle fill="#b44b30" cx="-4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="4" cy="-1" r="3.8"/>
+  <circle fill="#b44b30" cx="-3" cy="4" r="3.8"/>
+  <circle fill="#b44b30" cx="3" cy="4" r="3.8"/>
+  <circle fill="#efae4c" cx="0" cy="0" r="2.5"/>
+  </g>
+</svg>

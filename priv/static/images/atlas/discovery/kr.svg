@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Korean magpie -->
+  <g transform="translate(124 246) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M6 76L39 28Q57 9 73 23L95 28 73 31Q69 51 46 51Z"/>
+    <path fill="#fff9e7" d="M40 43L63 28 55 49Z"/>
+    <path fill="#478887" d="M3 73L34 32 51 30Z"/>
+    <circle fill="#fff9e7" cx="65" cy="22" r="2"/>
+    <path stroke="#734336" stroke-width="3" fill="none" d="M23 58H88"/>
+  </g>
+</svg>

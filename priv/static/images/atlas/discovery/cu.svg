@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- American flamingos -->
+  <g transform="translate(137 345) scale(1.28)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(30 48) scale(1.5)">
+    <path stroke="#734336" stroke-width="1" fill="none" d="M-2 0L-1 16M2 0L-6 7 0 12"/>
+    <path fill="#dc5f53" d="M-12-5Q-4-10 6-6Q6 7-12-5"/>
+    <path stroke="#f08368" stroke-width="3" fill="none" d="M4-4C13-13 1-19 8-20Q11-21 12-17"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M12-18L11-15"/>
+    </g>
+    <g transform="translate(72 40) scale(2)">
+    <path stroke="#734336" stroke-width="1" fill="none" d="M-2 0L-1 16M2 0L-6 7 0 12"/>
+    <path fill="#dc5f53" d="M-12-5Q-4-10 6-6Q6 7-12-5"/>
+    <path stroke="#f08368" stroke-width="3" fill="none" d="M4-4C13-13 1-19 8-20Q11-21 12-17"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M12-18L11-15"/>
+    </g>
+    <path stroke="#478887" stroke-width="2" fill="none" d="M2 72H83M64 78H99"/>
+  </g>
+</svg>

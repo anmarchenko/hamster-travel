@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Papal keys -->
+  <g transform="translate(80 377) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#d8944a" stroke-width="7" fill="none" d="M22 14L84 59M35 10L18 31M44 18L28 38"/>
+    <circle fill="#d8944a" cx="91" cy="64" r="14"/>
+    <circle fill="#f4dfb6" cx="91" cy="64" r="7"/>
+    <path stroke="#788687" stroke-width="7" fill="none" d="M98 14L36 59M85 10L102 31M76 18L92 38"/>
+    <circle fill="#788687" cx="29" cy="64" r="14"/>
+    <circle fill="#f4dfb6" cx="29" cy="64" r="7"/>
+    <path stroke="#b44b30" stroke-width="3" fill="none" d="M25 67Q60 89 94 67"/>
+  </g>
+</svg>

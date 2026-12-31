@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Scarlet ibis -->
+  <g transform="translate(636 340) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M42 54L39 75 31 76M53 54L56 73 49 76"/>
+    <path fill="#b44b30" d="M8 53Q33 28 60 35C51 4 87 0 84 19Q76 18 70 25Q80 66 8 53"/>
+    <circle fill="#263e46" cx="78" cy="13" r="2"/>
+    <path stroke="#263e46" stroke-width="3" fill="none" d="M84 16Q104 22 109 40"/>
+  </g>
+</svg>

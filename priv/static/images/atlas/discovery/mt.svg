@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Luzzu fishing boat -->
+  <g transform="translate(664 406) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#387c99" d="M6 38Q53 55 111 32L89 67H28Z"/>
+    <path stroke="#d8944a" stroke-width="7" fill="none" d="M7 38Q53 55 110 32"/>
+    <path stroke="#b44b30" stroke-width="5" fill="none" d="M15 49L105 44"/>
+    <path fill="#fff9e7" d="M70 53Q82 45 93 51Q84 64 70 53Z"/>
+    <circle fill="#263e46" cx="82" cy="53" r="4"/>
+    <path stroke="#734336" stroke-width="3" fill="none" d="M53 43V7"/>
+    <path fill="#b44b30" d="M54 9L75 15 54 21Z"/>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(60 50) scale(0.72)">
+  <path fill="#e7bb78" d="M-21 -44h42v44h-42Z"/>
+  <path fill="#387c99" d="M-18 -41h36v41h-36Z"/>
+  <path fill="#263e46" d="M-13 0v-31q13.0-26 26 0v31Z"/>
+  <path fill="#387c99" d="M-9 0v-23q9.0-18 18 0v23Z"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-36" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-30" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-24" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-18" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-12" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-6" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-36" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-30" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-24" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-18" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-12" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-6" r="1.45"/>
+  <path fill="#d8944a" d="M-10 -38h3v3h-3ZM-4 -38h3v3h-3ZM2 -38h3v3h-3ZM8 -38h3v3h-3Z"/>
+  </g>
+  <g transform="translate(25 60) scale(1.03)">
+  <path fill="#e7bb78" d="M-21 -44h42v44h-42Z"/>
+  <path fill="#478887" d="M-18 -41h36v41h-36Z"/>
+  <path fill="#263e46" d="M-13 0v-31q13.0-26 26 0v31Z"/>
+  <path fill="#387c99" d="M-9 0v-23q9.0-18 18 0v23Z"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-36" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-30" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-24" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-18" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-12" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-6" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-36" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-30" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-24" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-18" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-12" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-6" r="1.45"/>
+  <path fill="#d8944a" d="M-10 -38h3v3h-3ZM-4 -38h3v3h-3ZM2 -38h3v3h-3ZM8 -38h3v3h-3Z"/>
+  </g>
+  <g transform="translate(94 60) scale(1.03)">
+  <path fill="#e7bb78" d="M-21 -44h42v44h-42Z"/>
+  <path fill="#478887" d="M-18 -41h36v41h-36Z"/>
+  <path fill="#263e46" d="M-13 0v-31q13.0-26 26 0v31Z"/>
+  <path fill="#387c99" d="M-9 0v-23q9.0-18 18 0v23Z"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-36" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-30" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-24" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-18" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-12" r="1.45"/>
+  <circle fill="#f4dfb6" cx="-15" cy="-6" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-36" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-30" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-24" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-18" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-12" r="1.45"/>
+  <circle fill="#f4dfb6" cx="15" cy="-6" r="1.45"/>
+  <path fill="#d8944a" d="M-10 -38h3v3h-3ZM-4 -38h3v3h-3ZM2 -38h3v3h-3ZM8 -38h3v3h-3Z"/>
+  </g>
+  <path fill="#734336" d="M49 52h22v2h-22Z"/>
+  <path fill="#734336" d="M47 56h26v2h-26Z"/>
+  <path fill="#734336" d="M45 60h30v2h-30Z"/>
+  <path fill="#734336" d="M43 64h34v2h-34Z"/>
+  <path fill="#734336" d="M41 68h38v2h-38Z"/>
+  <path fill="#734336" d="M39 72h42v2h-42Z"/>
+</svg>

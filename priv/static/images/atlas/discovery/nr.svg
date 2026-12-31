@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Pacific frigatebird -->
+  <g transform="translate(643 409) scale(1.079)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M2 32L24 12 53 24 99 4 118 18 98 11 67 34 90 60 58 45 38 71 50 34 25 19Z"/>
+    <circle fill="#b44b30" cx="56" cy="30" r="7"/>
+    <path stroke="#734336" stroke-width="2" fill="none" d="M61 25L75 18 72 22"/>
+  </g>
+</svg>

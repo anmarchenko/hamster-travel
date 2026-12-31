@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- White stork -->
+  <g transform="translate(682 422) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M42 54L39 75 31 76M53 54L56 73 49 76"/>
+    <path fill="#fff9e7" d="M8 53Q33 28 60 35C51 4 87 0 84 19Q76 18 70 25Q80 66 8 53"/>
+    <path fill="#263e46" d="M10 55Q36 22 61 43L47 53 50 47 29 55Z"/>
+    <path fill="#d8944a" d="M82 15L113 22 83 21Z"/>
+    <circle fill="#263e46" cx="78" cy="14" r="2"/>
+  </g>
+</svg>

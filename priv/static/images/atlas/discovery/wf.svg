@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Outrigger canoe -->
+  <g transform="translate(565 339) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#478887" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+    <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+    <g transform="translate(61 52) scale(2.1)">
+    <path fill="#263e46" d="M-13 0H13L8 5H-8Z"/>
+    <path fill="#fff9e7" d="M-10-2L0-21V-2ZM2-2V-16L10-2Z"/>
+    </g>
+    <g transform="translate(13 16) scale(0.91)">
+    <path stroke="#263e46" stroke-width="1.4" fill="none" d="M0 4Q5 3 8 8Q10 3 16 3M17 0Q22 0 24 4Q26 0 31 0"/>
+    </g>
+  </g>
+</svg>

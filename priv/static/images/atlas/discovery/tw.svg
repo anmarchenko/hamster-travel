@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Formosan black bear -->
+  <g transform="translate(633 386) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#714430" d="M7 36Q10 10 46 22Q66 5 77 23L95 20 111 38 92 44 81 42 70 55 78 71H64L48 49 28 46 22 71H10L14 56Z"/>
+    <circle fill="#574943" cx="85" cy="19" r="6"/>
+    <circle fill="#263e46" cx="97" cy="30" r="2"/>
+    <circle fill="#263e46" cx="108" cy="38" r="3"/>
+    <path fill="#574943" d="M15 50L37 39 61 46 42 49 50 70H40L29 52 20 65Z"/>
+    <path stroke="#f4dfb6" stroke-width="3" fill="none" d="M62 36L74 43 90 33"/>
+  </g>
+</svg>

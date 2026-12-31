@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Italian wolf -->
+  <g transform="translate(671 439) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#70675b" d="M3 50L17 24 48 27 72 8 74 18 86 5 91 22 107 31 88 38 72 34 61 46 69 70H61L47 45 30 44 14 69 8 68 18 39Z"/>
+    <circle fill="#263e46" cx="87" cy="24" r="2"/>
+    <path fill="#f4dfb6" d="M68 26L84 34 70 42Z"/>
+  </g>
+</svg>

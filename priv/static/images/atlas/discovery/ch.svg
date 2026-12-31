@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Pyrenean chamois -->
+  <g transform="translate(687 444) scale(0.957)" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="54" r="38" fill="#efb659"/>
+    <path d="M0 94L30 78 39 85 60 74 75 84 94 82 128 99 78 96 67 102 29 99Z" fill="#877967"/>
+    <path d="M2 94L34 89 58 99 87 90 108 96 66 103Z" fill="#575042"/>
+    <path d="M33 53L40 61 54 87 50 87 35 68 23 62ZM73 51L72 71 87 87 82 87 65 73 58 57Z" fill="#24383a"/>
+    <path d="M16 45L24 48Q26 38 49 40L68 38 82 21 93 27 81 59 63 64 42 57 33 65 26 81H21L25 63 21 51Z" fill="#9c613b"/>
+    <path d="M24 49Q32 37 44 40L70 41 80 28 75 49 54 50Z" fill="#dca967"/>
+    <path d="M85 22L74 17 75 22 82 26 77 38 57 40 77 43 90 29ZM90 22L97 18 95 25ZM72 55L68 71 65 84 60 84 62 56ZM31 63L25 85H21L23 65Z" fill="#24383a"/>
+    <path d="M80 27L86 21 94 24 104 37 100 41 90 37 83 39Z" fill="#fff1cc"/>
+    <path d="M81 30L86 27 103 36 102 40 99 41 95 36Z" fill="#24383a"/>
+    <path d="M87 24Q82 0 77 8Q75 10 78 13M91 23Q87 3 84 6Q81 8 83 11" stroke="#24383a" stroke-width="2.4" fill="none"/>
+    <circle cx="89" cy="30" r="2" fill="#fff1cc"/>
+    <circle cx="89" cy="30" r="1.35" fill="#24383a"/>
+  </g>
+</svg>

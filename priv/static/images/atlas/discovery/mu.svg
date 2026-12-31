@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Dodo -->
+  <g transform="translate(666 399) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#756254" d="M12 34Q31 14 67 29Q63 0 85 11L93 26Q86 68 46 61Q21 60 12 34"/>
+    <path fill="#f4dfb6" d="M23 39L4 33 5 21 24 26ZM29 41Q45 21 63 42L47 53Z"/>
+    <path fill="#d8944a" d="M88 13Q116 9 111 35L104 24H89Z"/>
+    <circle fill="#263e46" cx="82" cy="17" r="3"/>
+    <path stroke="#d8944a" stroke-width="4" fill="none" d="M45 58L43 72H55M61 58L63 70H73"/>
+  </g>
+</svg>

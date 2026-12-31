@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Martinique oriole -->
+  <g transform="translate(668 406) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M8 70L32 44Q36 17 61 19L77 24 110 17 78 30Q77 50 51 59Z"/>
+    <path fill="#efae4c" d="M30 50L60 43 75 37Q64 68 30 50Z"/>
+    <circle fill="#fff9e7" cx="66" cy="24" r="2"/>
+    <path stroke="#734336" stroke-width="3" fill="none" d="M47 54L41 67M57 55L63 66M28 66H99"/>
+  </g>
+</svg>

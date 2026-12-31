@@ -123,22 +123,15 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
     ~H"""
     <section class="atlas-leaf">
       <h1>{@book.title}</h1>
-      <h2>{gettext("When to visit")}</h2>
+      <.visit_seasons :if={@essentials.seasons} guides={@essentials.seasons} />
+      <h2 :if={!@essentials.seasons}>{gettext("Monthly weather")}</h2>
       <div>
         <h3>{@place}</h3>
-        <p class="atlas-highlight">
-          {Enum.map_join(@climate.picks, " · ", &Enum.at(@months, &1 - 1))}
-        </p>
-        <p>
-          {if @climate.mild?,
-            do: gettext("Driest months with a mean of 12–23 °C."),
-            else: gettext("Driest months at this station.")}
-        </p>
+        <.chart climate={@climate} months={@months} />
+        <.source href="https://www.ncei.noaa.gov/products/wmo-climate-normals">
+          WMO · NOAA · 1991–2020
+        </.source>
       </div>
-      <.chart climate={@climate} months={@months} />
-      <.source href="https://www.ncei.noaa.gov/products/wmo-climate-normals">
-        WMO · NOAA · 1991–2020
-      </.source>
     </section>
     <section class="atlas-leaf">
       <h2>{gettext("Practical details")}</h2>
@@ -174,6 +167,36 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
       </div>
     </section>
     """
+  end
+
+  attr :guides, :list, required: true
+
+  defp visit_seasons(assigns) do
+    locale = Gettext.get_locale(HamsterTravel.Utilities.Gettext)
+    assigns = assign(assigns, locale: locale, months: month_names())
+
+    ~H"""
+    <h2>{gettext("When to visit")}</h2>
+    <div id="atlas-seasons">
+      <div :for={guide <- @guides}>
+        <dl>
+          <div :for={period <- guide["periods"]}>
+            <dt>{period[@locale] || period["en"]}</dt>
+            <dd>{season_dates(period, @months, @locale)}</dd>
+          </div>
+        </dl>
+        <.source href={guide["source"]}>{guide["publisher"]}</.source>
+      </div>
+    </div>
+    """
+  end
+
+  defp season_dates(%{"dates" => dates}, _months, locale), do: dates[locale] || dates["en"]
+
+  defp season_dates(%{"months" => ranges}, months, _locale) do
+    Enum.map_join(ranges, " · ", fn [first, last] ->
+      Enum.at(months, first - 1) <> "–" <> Enum.at(months, last - 1)
+    end)
   end
 
   defp month_names do
@@ -289,6 +312,10 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
           <span :if={visa.reviewed}> · {gettext("Reviewed %{date}", date: visa.reviewed)}</span>
         </.source>
       </div>
+      <.visit_seasons
+        :if={!@essentials.climate && @essentials.seasons}
+        guides={@essentials.seasons}
+      />
     </section>
     <section class="atlas-leaf">
       <h2>{gettext("Safety")}</h2>
@@ -342,31 +369,28 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
     """
   end
 
-  defp visa_text(nil), do: gettext("Check your route and dates with the source below.")
+  defp visa_text(nil), do: "—"
   defp visa_text("home"), do: gettext("Returning citizen")
   defp visa_text("japan"), do: gettext("Apply for a visa before traveling to Japan.")
   defp visa_text("eu"), do: gettext("No visa. Bring a valid passport or national ID card.")
 
   defp visa_text("schengen"),
-    do: gettext("Schengen visa usually required. Check exemptions for residence permit holders.")
+    do: gettext("Schengen visa usually required. Residence permit holders may be exempt.")
 
   defp visa_text("border"),
-    do: gettext("Schengen visa usually required. Check restrictions on tourist entry.")
+    do: gettext("Schengen visa usually required. Tourist entry may be restricted.")
 
   defp visa_text("poland"),
-    do:
-      gettext(
-        "Poland does not issue tourist visas to Russian citizens. Check entry restrictions and exemptions."
-      )
+    do: gettext("Poland does not issue tourist visas to Russian citizens.")
 
   defp visa_text(rule) when rule in ~w(finland norway),
-    do: gettext("Tourist entry is restricted. Check exceptions before traveling.")
+    do: gettext("Tourist entry is restricted.")
 
   defp visa_text("visa"), do: gettext("A visa is generally required.")
-  defp visa_text("free"), do: gettext("Visa-free for short visits. Check the stay limit.")
+  defp visa_text("free"), do: gettext("Visa-free for short visits.")
 
   defp visa_text("turkey"),
-    do: gettext("Visa-free for up to 60 days per visit. Check the cumulative limit.")
+    do: gettext("Visa-free for up to 60 days per visit.")
 
   defp visa_text("israel"),
     do: gettext("Visa-exempt visitors need ETA-IL approval before travel.")
@@ -384,12 +408,10 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
   defp visa_text("esta"),
     do: gettext("Eligible visitors can stay up to 90 days with an e-passport and ESTA approval.")
 
-  defp visa_text("kazakh"),
-    do:
-      gettext("Visa-free for up to 30 days. Check whether your border crossing requires an ETA.")
+  defp visa_text("kazakh"), do: visa_text("30")
 
   defp visa_text("malaysia"),
-    do: gettext("Visa-free for up to three months. Check digital arrival card requirements.")
+    do: gettext("Visa-free for up to three months.")
 
   defp visa_text("confirm30"),
     do:

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Whale shark -->
+  <g transform="translate(662 418) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#387c99" d="M7 34Q25 12 68 33L88 43 112 18 107 45 114 66 87 49Q41 58 7 42Z"/>
+    <path fill="#263e46" d="M35 24L61 8 64 29ZM49 42L76 69 44 54Z"/>
+    <path fill="#f4dfb6" d="M24 29h3v3h-3ZM31 29h3v3h-3ZM38 29h3v3h-3ZM45 29h3v3h-3ZM52 29h3v3h-3ZM59 29h3v3h-3Z"/>
+    <path fill="#f4dfb6" d="M20 36h3v3h-3ZM27 36h3v3h-3ZM34 36h3v3h-3ZM41 36h3v3h-3ZM48 36h3v3h-3ZM55 36h3v3h-3ZM62 36h3v3h-3ZM69 36h3v3h-3ZM76 36h3v3h-3Z"/>
+    <circle fill="#263e46" cx="13" cy="34" r="2"/>
+  </g>
+</svg>

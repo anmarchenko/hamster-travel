@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Smooth-coated otter -->
+  <g transform="translate(677 412) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#734336" d="M6 69Q35 68 42 39Q51 17 74 28Q87 13 100 23L112 32 99 40 83 36Q53 75 6 69Z"/>
+    <path fill="#e7bb78" d="M49 59L79 33 104 35 90 44Z"/>
+    <circle fill="#263e46" cx="97" cy="26" r="2"/>
+    <circle fill="#263e46" cx="110" cy="30" r="3"/>
+    <path stroke="#478887" stroke-width="3" fill="none" d="M9 73H65M71 66H100"/>
+  </g>
+</svg>

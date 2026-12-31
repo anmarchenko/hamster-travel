@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Cedar of Lebanon -->
+  <g transform="translate(687 408) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#734336" d="M45 79L56 40H62L73 79Z"/>
+    <path stroke="#734336" stroke-width="4" fill="none" d="M59 60L19 43M56 59L100 37M57 39L39 26"/>
+    <path fill="#205649" d="M0 43L20 32H45L58 41 80 28 111 33 120 40 77 44 67 52H24ZM20 26L44 14 48 9 65 4 88 16 103 20 80 27 60 25 52 33Z"/>
+  </g>
+</svg>

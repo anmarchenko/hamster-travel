@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Coelacanth -->
+  <g transform="translate(653 195) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#387c99" d="M9 35Q33 10 71 25L86 21 112 10 107 34 115 56 80 46 51 51 28 47Z"/>
+    <path fill="#263e46" d="M29 36L8 38 26 48 52 49 32 68 59 63 67 47 82 48 91 33 76 23 62 5 41 7 51 21Z"/>
+    <circle fill="#efae4c" cx="22" cy="31" r="4"/>
+    <path fill="#afcfce" d="M46 27h3v4h-3ZM55 27h3v4h-3ZM64 27h3v4h-3ZM73 27h3v4h-3Z"/>
+  </g>
+</svg>

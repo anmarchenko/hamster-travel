@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#e7bb78" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <path stroke="#734336" stroke-width="4" fill="none" d="M24 61V52L8 38M24 52L39 38M24 50V38"/>
+  <g transform="translate(24 38) scale(0.85)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(24 34) scale(0.7224999999999999)">
+  <path fill="#8fa24c" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <path stroke="#734336" stroke-width="4" fill="none" d="M92 61V45L76 31M92 45L107 31M92 43V31"/>
+  <g transform="translate(92 31) scale(1.1)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(92 27) scale(0.935)">
+  <path fill="#8fa24c" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <path stroke="#734336" stroke-width="4" fill="none" d="M56 61V31L40 17M56 31L71 17M56 29V17"/>
+  <g transform="translate(56 17) scale(1.54)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(56 13) scale(1.309)">
+  <path fill="#8fa24c" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+</svg>

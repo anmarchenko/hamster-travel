@@ -644,6 +644,17 @@ a.atlas-turn:hover { background: var(--rule); }
 .atlas-plug svg { width: 3.5rem; margin-inline: auto; }
 .atlas-plugs p { text-wrap: balance; }
 
+#atlas-seasons > div + div { margin-top: .8rem; }
+#atlas-seasons dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .1rem .75rem;
+}
+#atlas-seasons dl > div + div { margin-top: .45rem; }
+#atlas-seasons dd { font: 500 1.35rem/1.2 var(--serif); text-wrap: balance; }
+
 .atlas-weather {
     width: 100%;
     table-layout: fixed;

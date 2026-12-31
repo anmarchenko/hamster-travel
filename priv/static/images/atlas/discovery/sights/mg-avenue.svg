@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <circle fill="#efae4c" cx="59" cy="35" r="26"/>
+  <path fill="#d8944a" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(45 60) scale(0.63)">
+  <path fill="#734336" d="M-10 0L-5-38H6L10 0Z"/>
+  <path stroke="#263e46" stroke-width="3" fill="none" d="M0-34L-13-46H-20M1-36L14-49H21M-8-42L-9-53M0-38L2-51 9-56"/>
+  <g transform="translate(-10 -50) scale(0.48)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(14 -51) scale(0.51)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  </g>
+  <g transform="translate(19 67) scale(1)">
+  <path fill="#734336" d="M-10 0L-5-38H6L10 0Z"/>
+  <path stroke="#263e46" stroke-width="3" fill="none" d="M0-34L-13-46H-20M1-36L14-49H21M-8-42L-9-53M0-38L2-51 9-56"/>
+  <g transform="translate(-10 -50) scale(0.48)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(14 -51) scale(0.51)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  </g>
+  <g transform="translate(94 66) scale(1.1)">
+  <path fill="#734336" d="M-10 0L-5-38H6L10 0Z"/>
+  <path stroke="#263e46" stroke-width="3" fill="none" d="M0-34L-13-46H-20M1-36L14-49H21M-8-42L-9-53M0-38L2-51 9-56"/>
+  <g transform="translate(-10 -50) scale(0.48)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(14 -51) scale(0.51)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  </g>
+  <g transform="translate(75 60) scale(0.54)">
+  <path fill="#734336" d="M-10 0L-5-38H6L10 0Z"/>
+  <path stroke="#263e46" stroke-width="3" fill="none" d="M0-34L-13-46H-20M1-36L14-49H21M-8-42L-9-53M0-38L2-51 9-56"/>
+  <g transform="translate(-10 -50) scale(0.48)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  <g transform="translate(14 -51) scale(0.51)">
+  <path fill="#205649" d="M-20 1A20 8 0 1 1 20 1A20 8 0 1 1-20 1Z"/>
+  </g>
+  </g>
+</svg>

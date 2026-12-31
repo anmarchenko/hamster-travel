@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Sable antelope -->
+  <g transform="translate(643 409) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#bf904c" d="M8 28Q30 23 56 33L73 11 89 12 96 24 79 21 66 44 64 71 60 71 57 45 29 44 21 72 16 72 20 44Z"/>
+    <path stroke="#734336" stroke-width="2" fill="none" d="M77 12L55 1M82 12L65 1"/>
+    <circle fill="#263e46" cx="84" cy="15" r="2"/>
+    <path fill="#f4dfb6" d="M23 39L54 44 45 36Z"/>
+    <path stroke="#734336" stroke-width="3" fill="none" d="M76 14Q65-3 40 9M87 13Q76 1 58 4"/>
+    <path fill="#263e46" d="M16 32L54 33 72 16 65 40 22 42Z"/>
+  </g>
+</svg>

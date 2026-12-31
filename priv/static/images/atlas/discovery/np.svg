@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Himalayan monal -->
+  <g transform="translate(682 408) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#478887" d="M12 61L34 32Q53 12 70 22L83 9 90 23 71 34Q66 66 12 61"/>
+    <path fill="#d8944a" d="M16 52Q37 27 52 38L22 71 5 64Z"/>
+    <path fill="#387c99" d="M31 49L53 24 65 34 52 55Z"/>
+    <circle fill="#263e46" cx="82" cy="16" r="2"/>
+    <path fill="#734336" d="M88 15L99 19 88 20"/>
+    <path stroke="#205649" stroke-width="2" fill="none" d="M80 10L78 3M85 11L87 2"/>
+  </g>
+</svg>

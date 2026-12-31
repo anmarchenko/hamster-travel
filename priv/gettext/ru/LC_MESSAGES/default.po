@@ -375,7 +375,7 @@ msgstr "Ошибка"
 msgid "Invalid email or password"
 msgstr "Неправильный email или пароль"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:211
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:217
 #: lib/hamster_travel_web/live/accounts_live/profile.html.heex:294
 #: lib/hamster_travel_web/live/planning_live/components/destination_form.ex:38
 #, elixir-autogen, elixir-format
@@ -1648,7 +1648,7 @@ msgstr "Текущий день"
 msgid "Move here"
 msgstr "Переместить сюда"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:321
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:344
 #: lib/hamster_travel_web/live/planning_live/components/activity.ex:214
 #, elixir-autogen, elixir-format
 msgid "Close"
@@ -1775,6 +1775,7 @@ msgstr "Этот расход больше недоступен."
 msgid "The expense list changed. Reopen the add cell before trying again."
 msgstr "Список расходов изменился. Снова откройте ячейку добавления."
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:158
 #: lib/hamster_travel_web/live/planning_live/components/budget_category.ex:157
 #, elixir-autogen, elixir-format
 msgid "Currency"
@@ -2187,16 +2188,19 @@ msgstr "Башня"
 msgid "Viewpoint"
 msgstr "Смотровая площадка"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:207
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:68
 #, elixir-autogen, elixir-format
 msgid "Apr"
 msgstr "апр"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:211
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:72
 #, elixir-autogen, elixir-format
 msgid "Aug"
 msgstr "авг"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:215
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:76
 #, elixir-autogen, elixir-format
 msgid "Dec"
@@ -2207,6 +2211,7 @@ msgstr "дек"
 msgid "Easter"
 msgstr "Пасха"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:205
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:66
 #, elixir-autogen, elixir-format
 msgid "Feb"
@@ -2217,16 +2222,19 @@ msgstr "фев"
 msgid "Fri"
 msgstr "пт"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:204
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:65
 #, elixir-autogen, elixir-format
 msgid "Jan"
 msgstr "янв"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:210
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:71
 #, elixir-autogen, elixir-format
 msgid "Jul"
 msgstr "июл"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:209
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:70
 #, elixir-autogen, elixir-format
 msgid "Jun"
@@ -2237,11 +2245,13 @@ msgstr "июн"
 msgid "Loading place details…"
 msgstr "Загружаем информацию о месте…"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:206
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:67
 #, elixir-autogen, elixir-format
 msgid "Mar"
 msgstr "мар"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:208
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:69
 #, elixir-autogen, elixir-format
 msgid "May"
@@ -2252,11 +2262,13 @@ msgstr "май"
 msgid "Mon"
 msgstr "пн"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:214
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:75
 #, elixir-autogen, elixir-format
 msgid "Nov"
 msgstr "ноя"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:213
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:74
 #, elixir-autogen, elixir-format
 msgid "Oct"
@@ -2277,6 +2289,7 @@ msgstr "Часы работы"
 msgid "Sat"
 msgstr "сб"
 
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:212
 #: lib/hamster_travel_web/live/planning_live/components/activity_place_details.ex:73
 #, elixir-autogen, elixir-format
 msgid "Sep"
@@ -3222,7 +3235,7 @@ msgstr "%{rank}-е в Южной Америке"
 msgid "%{rank} in the world"
 msgstr "%{rank}-е место в мире"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:210
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:216
 #: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:145
 #, elixir-autogen, elixir-format
 msgid "Capital"
@@ -3238,6 +3251,7 @@ msgstr "Столицы"
 msgid "Main city"
 msgstr "Главный город"
 
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:216
 #: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:135
 #: lib/hamster_travel_web/live/atlas_live/atlas_live.ex:142
 #, elixir-autogen, elixir-format
@@ -3269,7 +3283,7 @@ msgstr "Обзор"
 msgid "Essentials"
 msgstr "В поездке"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:109
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:114
 #: lib/hamster_travel_web/live/atlas_live/reader.ex:22
 #, elixir-autogen, elixir-format
 msgid "Discovery"
@@ -3290,323 +3304,268 @@ msgstr "Следующая страница"
 msgid "Previous page"
 msgstr "Предыдущая страница"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:126
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:179
 #, elixir-autogen, elixir-format
 msgid "When to visit"
 msgstr "Когда ехать"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:134
-#, elixir-autogen, elixir-format
-msgid "Driest months with a mean of 12–23 °C."
-msgstr "Самые сухие месяцы со средней температурой 12–23 °C."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:135
-#, elixir-autogen, elixir-format
-msgid "Driest months at this station."
-msgstr "Самые сухие месяцы по данным этой станции."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:144
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:137
 #, elixir-autogen, elixir-format
 msgid "Practical details"
 msgstr "Полезно знать"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:148
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:172
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:141
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:165
 #, elixir-autogen, elixir-format
 msgid "Daily budget"
 msgstr "Бюджет на день"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:155
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:148
 #, elixir-autogen, elixir-format
 msgid "Traveler-reported average per person for lodging, food, local transport and sightseeing."
 msgstr "по отзывам"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:206
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:229
 #, elixir-autogen, elixir-format
 msgid "Month"
 msgstr "Месяц"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:207
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:230
 #, elixir-autogen, elixir-format
 msgid "Mean °C"
 msgstr "Средняя, °C"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:208
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:231
 #, elixir-autogen, elixir-format
 msgid "Precipitation, mm"
 msgstr "Осадки, мм"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:233
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:256
 #, elixir-autogen, elixir-format
 msgid "Tipping"
 msgstr "Чаевые"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:236
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:259
 #, elixir-autogen, elixir-format
 msgid "Restaurants generally do not expect tips."
 msgstr "В ресторанах обычно не принято оставлять чаевые."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:239
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:262
 #, elixir-autogen, elixir-format
 msgid "In Vienna, allow 5–10% for good service unless already included."
 msgstr "В Вене за хорошее обслуживание принято оставлять 5–10%, если чаевые ещё не включены в счёт."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:244
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:267
 #, elixir-autogen, elixir-format
 msgid "A restaurant tip of about 10% is appreciated and optional."
 msgstr "В ресторане можно оставить около 10% на чай."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:254
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:277
 #, elixir-autogen, elixir-format
 msgid "Plugs and voltage"
 msgstr "Розетки и напряжение"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:280
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:303
 #, elixir-autogen, elixir-format
 msgid "Entry requirements"
 msgstr "Правила въезда"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:284
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:307
 #, elixir-autogen, elixir-format
 msgid "Russian passport"
 msgstr "Российский паспорт"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:284
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:307
 #, elixir-autogen, elixir-format
 msgid "German passport"
 msgstr "Немецкий паспорт"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:288
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:311
 #, elixir-autogen, elixir-format
 msgid "Official guidance"
 msgstr "Официальные правила"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:289
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:312
 #, elixir-autogen, elixir-format
 msgid "Reviewed %{date}"
 msgstr "Проверено %{date}"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:294
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:321
 #, elixir-autogen, elixir-format
 msgid "Safety"
 msgstr "Безопасность"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:296
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:323
 #, elixir-autogen, elixir-format
 msgid "Travel advisory"
 msgstr "Рекомендации для поездки"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:306
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:333
 #, elixir-autogen, elixir-format
 msgid "Separate regional warnings apply."
 msgstr "Для отдельных регионов действуют предупреждения."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:308
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:335
 #, elixir-autogen, elixir-format
 msgid "Checked %{date}"
 msgstr "Проверено %{date}"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:310
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:337
 #, elixir-autogen, elixir-format
 msgid "Check the latest guidance at the source."
 msgstr "Актуальные рекомендации доступны по ссылке."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:316
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:343
 #, elixir-autogen, elixir-format
 msgid "Canada’s advice by region"
 msgstr "Рекомендации МИД Канады по регионам"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:317
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:344
 #, elixir-autogen, elixir-format
 msgid "Canada’s advice for travelers"
 msgstr "Рекомендации МИД Канады"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:318
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:345
 #, elixir-autogen, elixir-format
 msgid "UK travel advice"
 msgstr "Рекомендации МИД Великобритании"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:323
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:350
 #, elixir-autogen, elixir-format
 msgid "Emergency numbers"
 msgstr "Экстренные номера"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:327
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:354
 #, elixir-autogen, elixir-format
 msgid "Police"
 msgstr "Полиция"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:328
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:355
 #, elixir-autogen, elixir-format
 msgid "Fire and ambulance"
 msgstr "Пожарные и скорая помощь"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:332
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:359
 #, elixir-autogen, elixir-format
 msgid "Emergency services"
 msgstr "Экстренные службы"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:336
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:363
 #, elixir-autogen, elixir-format
 msgid "Local emergency contacts"
 msgstr "Контакты экстренных служб"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:345
-#, elixir-autogen, elixir-format
-msgid "Check your route and dates with the source below."
-msgstr "Уточните правила для вашего маршрута и дат по ссылке ниже."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:346
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:373
 #, elixir-autogen, elixir-format
 msgid "Returning citizen"
 msgstr "Возвращение в свою страну"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:347
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:374
 #, elixir-autogen, elixir-format
 msgid "Apply for a visa before traveling to Japan."
 msgstr "До поездки в Японию оформите визу."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:348
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:375
 #, elixir-autogen, elixir-format
 msgid "No visa. Bring a valid passport or national ID card."
 msgstr "Без визы. Нужен действующий паспорт или национальное удостоверение личности."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:351
-#, elixir-autogen, elixir-format
-msgid "Schengen visa usually required. Check exemptions for residence permit holders."
-msgstr "Обычно нужна шенгенская виза. Если у вас есть ВНЖ, уточните исключения."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:354
-#, elixir-autogen, elixir-format
-msgid "Schengen visa usually required. Check restrictions on tourist entry."
-msgstr "Обычно нужна шенгенская виза. Уточните ограничения на въезд туристов."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:358
-#, elixir-autogen, elixir-format
-msgid "Poland does not issue tourist visas to Russian citizens. Check entry restrictions and exemptions."
-msgstr "Польша не выдаёт туристические визы гражданам России. Уточните ограничения на въезд и исключения."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:363
-#, elixir-autogen, elixir-format
-msgid "Tourist entry is restricted. Check exceptions before traveling."
-msgstr "Въезд туристов ограничен. Перед поездкой уточните исключения."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:365
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:389
 #, elixir-autogen, elixir-format
 msgid "A visa is generally required."
 msgstr "Обычно нужна виза."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:366
-#, elixir-autogen, elixir-format
-msgid "Visa-free for short visits. Check the stay limit."
-msgstr "Краткосрочные поездки без визы. Уточните срок пребывания."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:369
-#, elixir-autogen, elixir-format
-msgid "Visa-free for up to 60 days per visit. Check the cumulative limit."
-msgstr "До 60 дней без визы за поездку. Уточните общий лимит пребывания."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:372
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:396
 #, elixir-autogen, elixir-format
 msgid "Visa-exempt visitors need ETA-IL approval before travel."
 msgstr "Для безвизового въезда заранее оформите ETA-IL."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:374
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:398
 #, elixir-autogen, elixir-format
 msgid "Visa-free with prior electronic travel authorization."
 msgstr "Без визы. Заранее оформите электронное разрешение на въезд."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:377
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:401
 #, elixir-autogen, elixir-format
 msgid "Usually visa-free for up to six months. Flying in requires an eTA."
 msgstr "Обычно до шести месяцев без визы. Для прилёта нужна eTA."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:380
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:404
 #, elixir-autogen, elixir-format
 msgid "Up to three months with an NZeTA and a return or onward ticket."
 msgstr "До трёх месяцев с NZeTA и билетом обратно или в третью страну."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:382
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:406
 #, elixir-autogen, elixir-format
 msgid "Get a visa or ETA before departure."
 msgstr "До поездки оформите визу или ETA."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:385
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:409
 #, elixir-autogen, elixir-format
 msgid "Eligible visitors can stay up to 90 days with an e-passport and ESTA approval."
 msgstr "При соблюдении условий программы — до 90 дней с биометрическим паспортом и разрешением ESTA."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:389
-#, elixir-autogen, elixir-format
-msgid "Visa-free for up to 30 days. Check whether your border crossing requires an ETA."
-msgstr "До 30 дней без визы. Уточните, нужна ли ETA в вашем пункте пропуска."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:392
-#, elixir-autogen, elixir-format
-msgid "Visa-free for up to three months. Check digital arrival card requirements."
-msgstr "До трёх месяцев без визы. Уточните требования к электронной карте прибытия."
-
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:396
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:418
 #, elixir-autogen, elixir-format
 msgid "Up to 30 days visa-free with proof of onward travel. Land and sea entry limits apply."
 msgstr "До 30 дней без визы с билетом обратно или в третью страну. Въезд по суше и морю ограничен."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:401
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:423
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to 30 days per visit and 90 days per year."
 msgstr "Без визы до 30 дней за поездку и до 90 дней за год."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:403
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:425
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to 90 days in six months."
 msgstr "Без визы до 90 дней за полгода."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:406
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:428
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to 30 days per visit and 90 days per calendar year."
 msgstr "Без визы до 30 дней за поездку и до 90 дней за календарный год."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:409
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:431
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to 30 days per visit and 90 days in 180."
 msgstr "Без визы до 30 дней за поездку и до 90 дней за 180 дней."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:412
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:434
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to %{days} days per calendar year."
 msgstr "Без визы до %{days} дней за календарный год."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:419
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:441
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to %{days} days in %{window} days."
 msgstr "Без визы до %{days} дней за %{window} дней."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:423
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:445
 #, elixir-autogen, elixir-format
 msgid "Visa-free for up to %{days} days."
 msgstr "Без визы до %{days} дней."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:425
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:447
 #, elixir-autogen, elixir-format
 msgid "Safe · normal precautions"
 msgstr "Безопасно · обычные меры предосторожности"
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:428
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:450
 #, elixir-autogen, elixir-format
 msgid "Regional warnings · normal precautions elsewhere"
 msgstr "В отдельных регионах опасно. В остальных достаточно обычных мер предосторожности."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:430
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:452
 #, elixir-autogen, elixir-format
 msgid "Exercise a high degree of caution."
 msgstr "Соблюдайте повышенную осторожность."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:431
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:453
 #, elixir-autogen, elixir-format
 msgid "Avoid non-essential travel."
 msgstr "Избегайте поездок без крайней необходимости."
 
-#: lib/hamster_travel_web/live/atlas_live/reader.ex:432
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:454
 #, elixir-autogen, elixir-format
 msgid "Avoid all travel."
 msgstr "Воздержитесь от любых поездок."
@@ -3616,582 +3575,622 @@ msgstr "Воздержитесь от любых поездок."
 msgid "Type %{types}"
 msgstr "Тип %{types}"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:115
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:297
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:120
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:320
 #, elixir-autogen, elixir-format
 msgid "Map of %{country}"
 msgstr "Карта · %{country}"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:144
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:149
 #, elixir-autogen, elixir-format
 msgid "%{distance} km"
 msgstr "%{distance} км"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:209
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:214
 #, elixir-autogen, elixir-format
 msgid "Landmark"
 msgstr "Достопримечательность"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:212
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:218
 #, elixir-autogen, elixir-format
 msgid "National park"
 msgstr "Национальный парк"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:213
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:219
 #, elixir-autogen, elixir-format
 msgid "Peak"
 msgstr "Вершина"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:226
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:232
 #, elixir-autogen, elixir-format
 msgid "Enlarge map"
 msgstr "Увеличить карту"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:230
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:236
 #, elixir-autogen, elixir-format
 msgid "Highlights"
 msgstr "Что посмотреть"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:242
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:248
 #, elixir-autogen, elixir-format
 msgid "Places on the map"
 msgstr "Места на карте"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:251
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:257
 #, elixir-autogen, elixir-format
 msgid "Map sources"
 msgstr "Источники карты"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:285
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:308
 #, elixir-autogen, elixir-format
 msgid "Tree symbols show areas of tree cover. Park markers show selected locations within national parks."
 msgstr "Деревья обозначают участки древесного покрова. Значки парков указывают на отдельные места в национальных парках."
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:299
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:322
 #, elixir-autogen, elixir-format
 msgid "Zoom out"
 msgstr "Отдалить"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:303
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:326
 #, elixir-autogen, elixir-format
 msgid "Zoom in"
 msgstr "Приблизить"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:307
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:330
 #, elixir-autogen, elixir-format
 msgid "Close map"
 msgstr "Закрыть карту"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:76
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:328
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:80
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:351
 #, elixir-autogen, elixir-format
 msgid "Visitor guide"
 msgstr "О месте"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:406
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:459
 #, elixir-autogen, elixir-format
 msgid "Sea of Japan"
 msgstr "Японское море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:407
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:460
 #, elixir-autogen, elixir-format
 msgid "Pacific Ocean"
 msgstr "Тихий океан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:408
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:461
 #, elixir-autogen, elixir-format
 msgid "Hokkaido"
 msgstr "Хоккайдо"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:409
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:462
 #, elixir-autogen, elixir-format
 msgid "Honshu"
 msgstr "Хонсю"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:410
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:463
 #, elixir-autogen, elixir-format
 msgid "Shikoku"
 msgstr "Сикоку"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:411
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:464
 #, elixir-autogen, elixir-format
 msgid "Ryukyu Islands"
 msgstr "Острова Рюкю"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:417
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:470
 #, elixir-autogen, elixir-format
 msgid "Danube"
 msgstr "Дунай"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:418
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:471
 #, elixir-autogen, elixir-format
 msgid "Inn"
 msgstr "Инн"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:419
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:472
 #, elixir-autogen, elixir-format
 msgid "Mur"
 msgstr "Мур"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:420
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:473
 #, elixir-autogen, elixir-format
 msgid "Eastern Alps"
 msgstr "Восточные Альпы"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:421
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:589
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:474
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:642
 #, elixir-autogen, elixir-format
 msgid "Germany"
 msgstr "Германия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:422
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:475
 #, elixir-autogen, elixir-format
 msgid "Czechia"
 msgstr "Чехия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:423
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:476
 #, elixir-autogen, elixir-format
 msgid "Hungary"
 msgstr "Венгрия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:424
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:477
 #, elixir-autogen, elixir-format
 msgid "Slovenia"
 msgstr "Словения"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:425
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:478
 #, elixir-autogen, elixir-format
 msgid "Italy"
 msgstr "Италия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:431
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:484
 #, elixir-autogen, elixir-format
 msgid "Greenland Sea"
 msgstr "Гренландское море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:432
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:641
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:485
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:694
 #, elixir-autogen, elixir-format
 msgid "North Atlantic Ocean"
 msgstr "Северная Атлантика"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:433
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:486
 #, elixir-autogen, elixir-format
 msgid "Westfjords"
 msgstr "Вестфирдир"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:434
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:487
 #, elixir-autogen, elixir-format
 msgid "Highlands"
 msgstr "Плоскогорье"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:435
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:488
 #, elixir-autogen, elixir-format
 msgid "Vatnajökull"
 msgstr "Ватнайёкюдль"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:436
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:489
 #, elixir-autogen, elixir-format
 msgid "Þjórsá"
 msgstr "Тьоурсау"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:57
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:61
 #, elixir-autogen, elixir-format
 msgid "Landmarks"
 msgstr "Достопримечательности"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:442
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:587
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:495
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:640
 #, elixir-autogen, elixir-format
 msgid "France"
 msgstr "Франция"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:443
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:496
 #, elixir-autogen, elixir-format
 msgid "Spain"
 msgstr "Испания"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:444
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:497
 #, elixir-autogen, elixir-format
 msgid "Pyrenees"
 msgstr "Пиренеи"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:450
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:614
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:503
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:667
 #, elixir-autogen, elixir-format
 msgid "Persian Gulf"
 msgstr "Персидский залив"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:451
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:504
 #, elixir-autogen, elixir-format
 msgid "Oman"
 msgstr "Оман"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:452
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:505
 #, elixir-autogen, elixir-format
 msgid "Saudi Arabia"
 msgstr "Саудовская Аравия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:453
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:506
 #, elixir-autogen, elixir-format
 msgid "Liwa Oasis"
 msgstr "Оазис Лива"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:459
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:512
 #, elixir-autogen, elixir-format
 msgid "Hindu Kush"
 msgstr "Гиндукуш"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:460
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:513
 #, elixir-autogen, elixir-format
 msgid "Pakistan"
 msgstr "Пакистан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:461
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:498
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:556
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:514
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:551
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:609
 #, elixir-autogen, elixir-format
 msgid "Iran"
 msgstr "Иран"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:462
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:515
 #, elixir-autogen, elixir-format
 msgid "Helmand"
 msgstr "Гильменд"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:468
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:478
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:539
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:573
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:635
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:662
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:521
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:531
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:592
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:626
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:688
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:715
 #, elixir-autogen, elixir-format
 msgid "Caribbean Sea"
 msgstr "Карибское море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:469
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:479
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:572
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:634
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:677
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:522
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:532
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:625
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:687
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:730
 #, elixir-autogen, elixir-format
 msgid "Atlantic Ocean"
 msgstr "Атлантический океан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:470
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:523
 #, elixir-autogen, elixir-format
 msgid "Antigua"
 msgstr "Антигуа"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:471
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:524
 #, elixir-autogen, elixir-format
 msgid "Barbuda"
 msgstr "Барбуда"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:472
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:525
 #, elixir-autogen, elixir-format
 msgid "Redonda"
 msgstr "Редонда"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:480
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:533
 #, elixir-autogen, elixir-format
 msgid "Scrub Island"
 msgstr "Остров Скраб"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:486
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:539
 #, elixir-autogen, elixir-format
 msgid "Adriatic Sea"
 msgstr "Адриатическое море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:487
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:540
 #, elixir-autogen, elixir-format
 msgid "North Macedonia"
 msgstr "Северная Македония"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:488
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:606
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:541
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:659
 #, elixir-autogen, elixir-format
 msgid "Greece"
 msgstr "Греция"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:489
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:565
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:542
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:618
 #, elixir-autogen, elixir-format
 msgid "Montenegro"
 msgstr "Черногория"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:495
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:548
 #, elixir-autogen, elixir-format
 msgid "Georgia"
 msgstr "Грузия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:496
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:549
 #, elixir-autogen, elixir-format
 msgid "Lake Sevan"
 msgstr "Севан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:497
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:550
 #, elixir-autogen, elixir-format
 msgid "Türkiye"
 msgstr "Турция"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:499
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:552
 #, elixir-autogen, elixir-format
 msgid "Azerbaijan"
 msgstr "Азербайджан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:505
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:516
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:558
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:569
 #, elixir-autogen, elixir-format
 msgid "South Atlantic Ocean"
 msgstr "Южная Атлантика"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:506
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:559
 #, elixir-autogen, elixir-format
 msgid "Namibia"
 msgstr "Намибия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:507
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:560
 #, elixir-autogen, elixir-format
 msgid "Zambia"
 msgstr "Замбия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:508
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:561
 #, elixir-autogen, elixir-format
 msgid "Cuanza"
 msgstr "Кванза"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:514
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:567
 #, elixir-autogen, elixir-format
 msgid "Andes"
 msgstr "Анды"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:515
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:568
 #, elixir-autogen, elixir-format
 msgid "Patagonia"
 msgstr "Патагония"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:517
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:570
 #, elixir-autogen, elixir-format
 msgid "Chile"
 msgstr "Чили"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:523
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:576
 #, elixir-autogen, elixir-format
 msgid "South Pacific Ocean"
 msgstr "Южный Тихий океан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:524
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:577
 #, elixir-autogen, elixir-format
 msgid "Tutuila"
 msgstr "Тутуила"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:525
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:578
 #, elixir-autogen, elixir-format
 msgid "Manuʻa Islands"
 msgstr "Острова Мануа"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:531
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:584
 #, elixir-autogen, elixir-format
 msgid "Indian Ocean"
 msgstr "Индийский океан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:532
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:585
 #, elixir-autogen, elixir-format
 msgid "Coral Sea"
 msgstr "Коралловое море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:533
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:586
 #, elixir-autogen, elixir-format
 msgid "Great Victoria Desert"
 msgstr "Большая пустыня Виктория"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:540
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:593
 #, elixir-autogen, elixir-format
 msgid "Arikok"
 msgstr "Арикок"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:546
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:599
 #, elixir-autogen, elixir-format
 msgid "Sea of Åland"
 msgstr "Аландское море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:547
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:600
 #, elixir-autogen, elixir-format
 msgid "Archipelago Sea"
 msgstr "Архипелаговое море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:548
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:601
 #, elixir-autogen, elixir-format
 msgid "Fasta Åland"
 msgstr "Фаста-Оланд"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:554
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:607
 #, elixir-autogen, elixir-format
 msgid "Caspian Sea"
 msgstr "Каспийское море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:555
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:608
 #, elixir-autogen, elixir-format
 msgid "Greater Caucasus"
 msgstr "Большой Кавказ"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:557
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:610
 #, elixir-autogen, elixir-format
 msgid "Kura"
 msgstr "Кура"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:563
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:616
 #, elixir-autogen, elixir-format
 msgid "Croatia"
 msgstr "Хорватия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:564
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:617
 #, elixir-autogen, elixir-format
 msgid "Serbia"
 msgstr "Сербия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:566
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:619
 #, elixir-autogen, elixir-format
 msgid "Dinaric Alps"
 msgstr "Динарское нагорье"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:579
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:632
 #, elixir-autogen, elixir-format
 msgid "India"
 msgstr "Индия"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:580
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:633
 #, elixir-autogen, elixir-format
 msgid "Bay of Bengal"
 msgstr "Бенгальский залив"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:581
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:634
 #, elixir-autogen, elixir-format
 msgid "Jamuna"
 msgstr "Джамуна"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:588
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:641
 #, elixir-autogen, elixir-format
 msgid "Netherlands"
 msgstr "Нидерланды"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:590
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:643
 #, elixir-autogen, elixir-format
 msgid "Ardennes"
 msgstr "Арденны"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:596
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:649
 #, elixir-autogen, elixir-format
 msgid "Mali"
 msgstr "Мали"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:597
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:650
 #, elixir-autogen, elixir-format
 msgid "Niger"
 msgstr "Нигер"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:598
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:651
 #, elixir-autogen, elixir-format
 msgid "Ghana"
 msgstr "Гана"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:599
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:652
 #, elixir-autogen, elixir-format
 msgid "Sahel"
 msgstr "Сахель"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:605
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:658
 #, elixir-autogen, elixir-format
 msgid "Romania"
 msgstr "Румыния"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:607
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:660
 #, elixir-autogen, elixir-format
 msgid "Black Sea"
 msgstr "Чёрное море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:608
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:661
 #, elixir-autogen, elixir-format
 msgid "Balkan Mountains"
 msgstr "Стара-Планина"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:263
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:273
 #, elixir-autogen, elixir-format
 msgid "Outline adapted from"
 msgstr "Контур по данным"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:349
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:372
 #, elixir-autogen, elixir-format
 msgid "Caribbean Netherlands"
 msgstr "Карибские Нидерланды"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:615
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:668
 #, elixir-autogen, elixir-format
 msgid "Hawar Islands"
 msgstr "Острова Хавар"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:621
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:674
 #, elixir-autogen, elixir-format
 msgid "Ruvubu"
 msgstr "Рувубу"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:627
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:680
 #, elixir-autogen, elixir-format
 msgid "Gulf of Guinea"
 msgstr "Гвинейский залив"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:628
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:681
 #, elixir-autogen, elixir-format
 msgid "Atakora"
 msgstr "Атакора"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:642
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:695
 #, elixir-autogen, elixir-format
 msgid "Great Sound"
 msgstr "Грейт-Саунд"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:648
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:701
 #, elixir-autogen, elixir-format
 msgid "South China Sea"
 msgstr "Южно-Китайское море"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:649
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:702
 #, elixir-autogen, elixir-format
 msgid "Borneo"
 msgstr "Калимантан"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:655
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:708
 #, elixir-autogen, elixir-format
 msgid "Altiplano"
 msgstr "Альтиплано"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:656
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:709
 #, elixir-autogen, elixir-format
 msgid "Gran Chaco"
 msgstr "Гран-Чако"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:663
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:716
 #, elixir-autogen, elixir-format
 msgid "Bonaire"
 msgstr "Бонайре"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:664
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:717
 #, elixir-autogen, elixir-format
 msgid "Saba"
 msgstr "Саба"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:665
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:718
 #, elixir-autogen, elixir-format
 msgid "Sint Eustatius"
 msgstr "Синт-Эстатиус"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:671
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:724
 #, elixir-autogen, elixir-format
 msgid "Amazon Basin"
 msgstr "Амазония"
 
-#: lib/hamster_travel_web/live/atlas_live/discovery.ex:678
+#: lib/hamster_travel_web/live/atlas_live/discovery.ex:731
 #, elixir-autogen, elixir-format
 msgid "Great Bahama Bank"
 msgstr "Большая Багамская банка"
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:378
+#, elixir-autogen, elixir-format
+msgid "Schengen visa usually required. Residence permit holders may be exempt."
+msgstr "Обычно нужна шенгенская виза. Для владельцев ВНЖ возможны исключения."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:381
+#, elixir-autogen, elixir-format
+msgid "Schengen visa usually required. Tourist entry may be restricted."
+msgstr "Обычно нужна шенгенская виза. Возможны ограничения на въезд туристов."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:384
+#, elixir-autogen, elixir-format
+msgid "Poland does not issue tourist visas to Russian citizens."
+msgstr "Польша не выдаёт туристические визы гражданам России."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:387
+#, elixir-autogen, elixir-format
+msgid "Tourist entry is restricted."
+msgstr "Въезд туристов ограничен."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:390
+#, elixir-autogen, elixir-format
+msgid "Visa-free for short visits."
+msgstr "Краткосрочные поездки без визы."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:393
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to 60 days per visit."
+msgstr "До 60 дней без визы за поездку."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:414
+#, elixir-autogen, elixir-format
+msgid "Visa-free for up to three months."
+msgstr "До трёх месяцев без визы."
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:127
+#, elixir-autogen, elixir-format
+msgid "Monthly weather"
+msgstr "Погода по месяцам"

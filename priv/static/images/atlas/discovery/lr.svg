@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Pygmy hippopotamus -->
+  <g transform="translate(168 423) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#83635b" d="M9 55Q-1 16 34 15Q65 10 76 25L91 25 110 39Q119 56 93 53L80 49 75 68H60L59 54H32L28 68H15Z"/>
+    <circle fill="#734336" cx="75" cy="24" r="6"/>
+    <circle fill="#263e46" cx="86" cy="32" r="2"/>
+    <circle fill="#263e46" cx="106" cy="42" r="2"/>
+    <path stroke="#263e46" stroke-width="2" fill="none" d="M93 48H109"/>
+  </g>
+</svg>

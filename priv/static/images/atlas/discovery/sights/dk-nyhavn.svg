@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#b44b30" d="M8 29h21v29h-21Z"/>
+  <path fill="#734336" d="M26 29h3v29h-3Z"/>
+  <path fill="#b44b30" d="M8 29l10.5-11 10.5 11Z"/>
+  <circle fill="#263e46" cx="18.5" cy="26" r="1.6"/>
+  <path stroke="#f4dfb6" stroke-width="1.6" fill="none" d="M8 29l10.5-11 10.5 11"/>
+  <path fill="#263e46" d="M10.0 32h2v4h-2ZM15.333333333333332 32h2v4h-2ZM20.666666666666664 32h2v4h-2Z"/>
+  <path fill="#263e46" d="M10.0 40h2v4h-2ZM15.333333333333332 40h2v4h-2ZM20.666666666666664 40h2v4h-2Z"/>
+  <path fill="#734336" d="M14.719999999999999 58v-6q3.4650000000000003-6.930000000000001 6.930000000000001 0v6Z"/>
+  <path fill="#d8944a" d="M29 23h21v35h-21Z"/>
+  <path fill="#734336" d="M47 23h3v35h-3Z"/>
+  <path fill="#d8944a" d="M29 23l10.5-11 10.5 11Z"/>
+  <circle fill="#263e46" cx="39.5" cy="20" r="1.6"/>
+  <path stroke="#f4dfb6" stroke-width="1.6" fill="none" d="M29 23l10.5-11 10.5 11"/>
+  <path fill="#263e46" d="M31.0 26h2v4h-2ZM36.333333333333336 26h2v4h-2ZM41.666666666666664 26h2v4h-2Z"/>
+  <path fill="#263e46" d="M31.0 34h2v4h-2ZM36.333333333333336 34h2v4h-2ZM41.666666666666664 34h2v4h-2Z"/>
+  <path fill="#263e46" d="M31.0 42h2v4h-2ZM36.333333333333336 42h2v4h-2ZM41.666666666666664 42h2v4h-2Z"/>
+  <path fill="#734336" d="M35.72 58v-6q3.4650000000000003-6.930000000000001 6.930000000000001 0v6Z"/>
+  <path fill="#fff9e7" d="M50 34h21v24h-21Z"/>
+  <path fill="#734336" d="M68 34h3v24h-3Z"/>
+  <path fill="#fff9e7" d="M50 34l10.5-11 10.5 11Z"/>
+  <circle fill="#263e46" cx="60.5" cy="31" r="1.6"/>
+  <path stroke="#f4dfb6" stroke-width="1.6" fill="none" d="M50 34l10.5-11 10.5 11"/>
+  <path fill="#263e46" d="M52.0 37h2v4h-2ZM57.333333333333336 37h2v4h-2ZM62.666666666666664 37h2v4h-2Z"/>
+  <path fill="#734336" d="M56.72 58v-6q3.4650000000000003-6.930000000000001 6.930000000000001 0v6Z"/>
+  <path fill="#478887" d="M71 27h21v31h-21Z"/>
+  <path fill="#734336" d="M89 27h3v31h-3Z"/>
+  <path fill="#478887" d="M71 27l10.5-11 10.5 11Z"/>
+  <circle fill="#263e46" cx="81.5" cy="24" r="1.6"/>
+  <path stroke="#f4dfb6" stroke-width="1.6" fill="none" d="M71 27l10.5-11 10.5 11"/>
+  <path fill="#263e46" d="M73.0 30h2v4h-2ZM78.33333333333333 30h2v4h-2ZM83.66666666666667 30h2v4h-2Z"/>
+  <path fill="#263e46" d="M73.0 38h2v4h-2ZM78.33333333333333 38h2v4h-2ZM83.66666666666667 38h2v4h-2Z"/>
+  <path fill="#734336" d="M77.72 58v-6q3.4650000000000003-6.930000000000001 6.930000000000001 0v6Z"/>
+  <path fill="#b44b30" d="M92 32h21v26h-21Z"/>
+  <path fill="#734336" d="M110 32h3v26h-3Z"/>
+  <path fill="#b44b30" d="M92 32l10.5-11 10.5 11Z"/>
+  <circle fill="#263e46" cx="102.5" cy="29" r="1.6"/>
+  <path stroke="#f4dfb6" stroke-width="1.6" fill="none" d="M92 32l10.5-11 10.5 11"/>
+  <path fill="#263e46" d="M94.0 35h2v4h-2ZM99.33333333333333 35h2v4h-2ZM104.66666666666667 35h2v4h-2Z"/>
+  <path fill="#263e46" d="M94.0 43h2v4h-2ZM99.33333333333333 43h2v4h-2ZM104.66666666666667 43h2v4h-2Z"/>
+  <path fill="#734336" d="M98.72 58v-6q3.4650000000000003-6.930000000000001 6.930000000000001 0v6Z"/>
+  <path fill="#387c99" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <g transform="translate(72 62) scale(0.63)">
+  <path fill="#734336" d="M-37 0L34-4 26 9H-24Z"/>
+  <path stroke="#d8944a" stroke-width="2" fill="none" d="M-29 3H28"/>
+  <path stroke="#263e46" stroke-width="2" fill="none" d="M-18 0V-38"/>
+  <path fill="#f4dfb6" d="M-18 -38q-18 17-11 30h17q-7-12-6 -30Z"/>
+  <path stroke="#263e46" stroke-width="2" fill="none" d="M3 0V-48"/>
+  <path fill="#f4dfb6" d="M3 -48q-18 17-11 40h17q-7-12-6 -40Z"/>
+  <path stroke="#263e46" stroke-width="2" fill="none" d="M20 0V-38"/>
+  <path fill="#f4dfb6" d="M20 -38q-18 17-11 30h17q-7-12-6 -30Z"/>
+  <path stroke="#263e46" stroke-width="0.9" fill="none" d="M3 -46v-11"/>
+  <path fill="#b44b30" d="M3 -57l9 2-9 2Z"/>
+  </g>
+</svg>

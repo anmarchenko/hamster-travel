@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Van cat -->
+  <g transform="translate(674 433) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#fff9e7" d="M8 62Q3 27 43 33L66 32 67 5 81 13 99 6 97 30 88 37 89 65 75 65 71 46 36 49 30 65Z"/>
+    <path fill="#d9823e" d="M67 5L82 14 68 18ZM99 6L85 15 98 18Z"/>
+    <circle fill="#387c99" cx="76" cy="23" r="3"/>
+    <circle fill="#d8944a" cx="91" cy="23" r="3"/>
+    <path stroke="#d9823e" stroke-width="7" fill="none" d="M17 49Q0 22 24 11"/>
+  </g>
+</svg>

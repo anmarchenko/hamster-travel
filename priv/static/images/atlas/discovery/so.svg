@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Somali wild ass -->
+  <g transform="translate(647 388) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#887564" d="M13 30L55 32 72 9 86 8 101 29 94 32 79 23 72 43 90 61 86 67 61 48 30 47 12 70 7 68 18 42Z"/>
+    <path fill="#574943" d="M16 31Q3 23 1 54L8 45 13 48ZM46 32Q62 12 73 9L63 19 65 21 55 31Z"/>
+    <path stroke="#574943" stroke-width="4" fill="none" d="M59 44L56 72M26 40L38 71"/>
+    <circle fill="#263e46" cx="87" cy="18" r="2"/>
+    <path fill="#fff9e7" d="M20 53h4v3h-4ZM68 53h4v3h-4Z"/>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Western lowland gorilla -->
+  <g transform="translate(680 385) scale(1.079)" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(26 57) scale(0.91)">
+    <circle fill="#205649" cx="-5" cy="0" r="6"/>
+    <circle fill="#205649" cx="5" cy="0" r="7"/>
+    <circle fill="#205649" cx="0" cy="-5" r="7"/>
+    <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+    </g>
+    <g transform="translate(75 64) scale(1.03)">
+    <circle fill="#205649" cx="-5" cy="0" r="6"/>
+    <circle fill="#205649" cx="5" cy="0" r="7"/>
+    <circle fill="#205649" cx="0" cy="-5" r="7"/>
+    <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+    </g>
+    <g transform="translate(94 60) scale(0.85)">
+    <circle fill="#205649" cx="-5" cy="0" r="6"/>
+    <circle fill="#205649" cx="5" cy="0" r="7"/>
+    <circle fill="#205649" cx="0" cy="-5" r="7"/>
+    <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+    </g>
+    <g transform="translate(52 37) scale(1.08)">
+    <path fill="#263e46" d="M-38 27Q-36-14-18-14Q-4-24 15-12Q35-7 38 27H26L17 4 22 29H-22L-18 6-28 27Z"/>
+    <circle fill="#263e46" cx="0" cy="-13" r="17"/>
+    <circle fill="#6f6a58" cx="0" cy="-11" r="11"/>
+    <circle fill="#574943" cx="0" cy="-6" r="9"/>
+    <path stroke="#263e46" stroke-width="3" fill="none" d="M-8-15L0-12 8-15"/>
+    <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M-7-12H-4M4-12H7"/>
+    <path stroke="#263e46" stroke-width="1.6" fill="none" d="M-4-7L0-9 4-7M-5-3H5"/>
+    </g>
+  </g>
+</svg>

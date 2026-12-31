@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Red deer -->
+  <g transform="translate(650 192) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#965936" d="M9 33Q17 23 54 32L72 10 92 14 103 25 86 23 69 48 63 72H58L57 47H26L19 72H14L18 51Z"/>
+    <path stroke="#734336" stroke-width="3" fill="none" d="M77 15Q61 10 62 1M71 11L72 3M85 13Q97 11 97 2M91 10L89 4"/>
+    <circle fill="#263e46" cx="87" cy="16" r="2"/>
+    <path fill="#f4dfb6" d="M59 44L73 27 68 45Z"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Gallic rooster -->
+  <g transform="translate(108 404) scale(1.24)" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#263e46" d="M14 55Q11 3 51 35L69 32 77 9 91 17Q99 59 65 61L42 52 28 45 14 67 11 33 4 52Q5 10 29 24Z"/>
+    <circle fill="#b44b30" cx="83" cy="12" r="10"/>
+    <circle fill="#b44b30" cx="76" cy="15" r="6"/>
+    <path fill="#d8944a" d="M92 16L104 21 91 23Z"/>
+    <path fill="#af5936" d="M38 43Q74 38 81 20L87 41 83 36 76 48Q65 60 38 43"/>
+    <circle fill="#263e46" cx="87" cy="15" r="2"/>
+    <path stroke="#d8944a" stroke-width="2" fill="none" d="M55 58L54 73H63M71 57L74 72H83"/>
+  </g>
+</svg>
