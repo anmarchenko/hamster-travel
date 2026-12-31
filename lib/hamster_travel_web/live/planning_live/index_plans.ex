@@ -23,24 +23,29 @@ defmodule HamsterTravelWeb.Planning.IndexPlans do
         cta_label={gettext("Plan your first trip")}
         cta_to={~p"/trips/new"}
       />
-      <div :if={!@empty_state?} class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+      <div
+        :if={!@empty_state?}
+        class="mb-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+      >
         <.button :if={@current_user} link_type="live_redirect" to="trips/new" color="primary">
           <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
           {gettext("Create trip")}
         </.button>
-        <.link
+        <.button
           id="travel-journals"
-          navigate={~p"/journals"}
-          class="inline-flex items-center justify-center gap-2 min-h-11 hover:underline"
+          link_type="live_redirect"
+          to={~p"/journals"}
+          color="primary"
+          variant="outline"
         >
-          <.icon name="hero-book-open" class="size-5" />
+          <.icon name="hero-book-open" class="size-5 mr-2" />
           {gettext("Travel journals")}
-        </.link>
+        </.button>
         <form
           id="plans-search-form"
           phx-change="search"
           phx-submit="search"
-          class="sm:ml-auto w-full sm:max-w-sm"
+          class="w-full sm:ml-auto sm:min-w-72 sm:flex-1 lg:max-w-sm"
         >
           <label for="plans-search-input" class="sr-only">{gettext("Search trips")}</label>
           <input

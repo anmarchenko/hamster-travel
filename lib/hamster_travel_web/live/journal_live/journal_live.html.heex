@@ -124,10 +124,9 @@
               </p>
               <.art trip={@trip} data={data} side="left" width={96} class="journal-scene" />
               <p :if={data["body"]}>{data["body"]}</p>
-              <div :if={@page.excerpt && !@entries[@page.index]}>
-                <p class="journal-kicker">{gettext("From the trip plan")}</p>
-                <p class="journal-hand journal-quote">{@page.excerpt}</p>
-              </div>
+              <p :if={@page.excerpt && !@entries[@page.index]} class="journal-hand journal-quote">
+                {@page.excerpt}
+              </p>
               <p :if={@entries[@page.index]} class="journal-memory">{@entries[@page.index]}</p>
               <button id="journal-write" phx-click="write">
                 <.icon name="hero-pencil" class="size-4" />

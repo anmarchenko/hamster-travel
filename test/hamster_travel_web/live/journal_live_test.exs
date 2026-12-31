@@ -139,6 +139,7 @@ defmodule HamsterTravelWeb.JournalLiveTest do
     render_patch(view, ~p"/journals/#{trip.slug}?page=day-3")
     assert has_element?(view, "img[src*='#{art["shore"]}']")
     assert has_element?(view, ".journal-quote", "We rented bikes.")
+    refute has_element?(view, ".journal-kicker", "From the trip plan")
     render_patch(view, ~p"/journals/#{trip.slug}?page=coco")
     assert has_element?(view, ".journal-naturalist", "Lodoicea maldivica")
   end
