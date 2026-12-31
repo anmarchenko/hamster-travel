@@ -1388,5 +1388,661 @@
         "location": "Велико-Тырново"
       }
     }
+  ],
+  "BH": [
+    {
+      "art": "fortbh",
+      "query": "Qal'at al-Bahrain, Karbabad, Bahrain",
+      "en": {
+        "title": "Qal’at al-Bahrain",
+        "location": "Northern coast"
+      },
+      "ru": {
+        "title": "Калат-аль-Бахрейн",
+        "location": "Северное побережье"
+      }
+    },
+    {
+      "art": "life",
+      "query": "Tree of Life, Bahrain",
+      "en": {
+        "title": "Tree of Life",
+        "location": "Sakhir desert"
+      },
+      "ru": {
+        "title": "Дерево жизни",
+        "location": "Пустыня Сахир"
+      }
+    },
+    {
+      "art": "fateh",
+      "query": "Al Fateh Grand Mosque, Manama, Bahrain",
+      "en": {
+        "title": "Al-Fateh Grand Mosque",
+        "location": "Manama"
+      },
+      "ru": {
+        "title": "Мечеть Аль-Фатих",
+        "location": "Манама"
+      }
+    },
+    {
+      "art": "pearls",
+      "query": "Bu Maher Fort, Muharraq, Bahrain",
+      "en": {
+        "title": "Pearling Path",
+        "location": "Muharraq"
+      },
+      "ru": {
+        "title": "Жемчужный путь",
+        "location": "Мухаррак"
+      }
+    },
+    {
+      "art": "mounds",
+      "query": "Dilmun Burial Mounds, A'ali, Bahrain",
+      "en": {
+        "title": "Dilmun Burial Mounds",
+        "location": "A’ali"
+      },
+      "ru": {
+        "title": "Курганы Дильмуна",
+        "location": "Аали"
+      }
+    }
+  ],
+  "BI": [
+    {
+      "art": "gishora",
+      "query": "Gishora Drum Sanctuary, Gitega, Burundi",
+      "en": {
+        "title": "Gishora Drum Sanctuary",
+        "location": "Near Gitega"
+      },
+      "ru": {
+        "title": "Святилище барабанов Гишора",
+        "location": "Окрестности Гитеги"
+      }
+    },
+    {
+      "art": "karera",
+      "query": "Karera Waterfalls, Rutana, Burundi",
+      "en": {
+        "title": "Karera Falls",
+        "location": "Rutana"
+      },
+      "ru": {
+        "title": "Водопады Карера",
+        "location": "Рутана"
+      }
+    },
+    {
+      "art": "tanganyika",
+      "query": "Saga Plage, Bujumbura, Burundi",
+      "en": {
+        "title": "Lake Tanganyika",
+        "location": "Saga Beach, Bujumbura"
+      },
+      "ru": {
+        "title": "Озеро Танганьика",
+        "location": "Пляж Сага, Бужумбура"
+      }
+    },
+    {
+      "art": "rusizi",
+      "query": "Rusizi National Park, Burundi",
+      "en": {
+        "title": "Rusizi National Park",
+        "location": "Western Burundi"
+      },
+      "ru": {
+        "title": "Национальный парк Рузизи",
+        "location": "Запад Бурунди"
+      }
+    }
+  ],
+  "BJ": [
+    {
+      "art": "ganvie",
+      "query": "Ganvié, Lake Nokoué, Benin",
+      "en": {
+        "title": "Ganvié",
+        "location": "Lake Nokoué"
+      },
+      "ru": {
+        "title": "Ганвье",
+        "location": "Озеро Нокуэ"
+      }
+    },
+    {
+      "art": "abomey",
+      "query": "Royal Palaces of Abomey, Benin",
+      "en": {
+        "title": "Royal Palaces of Abomey",
+        "location": "Zou"
+      },
+      "ru": {
+        "title": "Королевские дворцы Абомея",
+        "location": "Зу"
+      }
+    },
+    {
+      "art": "ouidah",
+      "query": "Porte du Non-Retour, Ouidah, Benin",
+      "en": {
+        "title": "Door of No Return",
+        "location": "Ouidah"
+      },
+      "ru": {
+        "title": "Врата невозврата",
+        "location": "Уида"
+      }
+    },
+    {
+      "art": "amazon",
+      "query": "Monument Amazone, Cotonou, Benin",
+      "en": {
+        "title": "The Amazon Monument",
+        "location": "Cotonou"
+      },
+      "ru": {
+        "title": "Памятник амазонке",
+        "location": "Котону"
+      }
+    },
+    {
+      "art": "pendjari",
+      "query": "Parc National de la Pendjari, Benin",
+      "en": {
+        "title": "Pendjari National Park",
+        "location": "Atacora"
+      },
+      "ru": {
+        "title": "Национальный парк Пенджари",
+        "location": "Атакора"
+      }
+    }
+  ],
+  "BL": [
+    {
+      "art": "gustavia",
+      "query": "Fort Karl, Gustavia, Saint Barthélemy",
+      "en": {
+        "title": "Fort Karl lookout",
+        "location": "Gustavia"
+      },
+      "ru": {
+        "title": "Смотровая площадка форта Карл",
+        "location": "Густавия"
+      }
+    },
+    {
+      "art": "colombier",
+      "query": "Plage de Colombier, Saint Barthélemy",
+      "en": {
+        "title": "Colombier Beach",
+        "location": "Northwest coast"
+      },
+      "ru": {
+        "title": "Пляж Коломбье",
+        "location": "Северо-западное побережье"
+      }
+    },
+    {
+      "art": "gouverneur",
+      "query": "Plage de Gouverneur, Saint Barthélemy",
+      "en": {
+        "title": "Gouverneur Beach",
+        "location": "South coast"
+      },
+      "ru": {
+        "title": "Пляж Гувернёр",
+        "location": "Южное побережье"
+      }
+    }
+  ],
+  "BM": [
+    {
+      "art": "horseshoe",
+      "query": "Horseshoe Bay Beach, Southampton, Bermuda",
+      "en": {
+        "title": "Horseshoe Bay",
+        "location": "Southampton"
+      },
+      "ru": {
+        "title": "Бухта Хорсшу",
+        "location": "Саутгемптон"
+      }
+    },
+    {
+      "art": "george",
+      "query": "King's Square, St George's, Bermuda",
+      "en": {
+        "title": "Historic St George’s",
+        "location": "King’s Square"
+      },
+      "ru": {
+        "title": "Старый Сент-Джордж",
+        "location": "Королевская площадь"
+      }
+    },
+    {
+      "art": "crystal",
+      "query": "Crystal Cave, Hamilton Parish, Bermuda",
+      "en": {
+        "title": "Crystal Cave",
+        "location": "Hamilton Parish"
+      },
+      "ru": {
+        "title": "Хрустальная пещера",
+        "location": "Округ Гамильтон"
+      }
+    },
+    {
+      "art": "gibbs",
+      "query": "Gibbs Hill Lighthouse, Bermuda",
+      "en": {
+        "title": "Gibbs Hill Lighthouse",
+        "location": "Southampton"
+      },
+      "ru": {
+        "title": "Маяк Гиббс-Хилл",
+        "location": "Саутгемптон"
+      }
+    },
+    {
+      "art": "dock",
+      "query": "Clocktower Mall, Royal Naval Dockyard, Bermuda",
+      "en": {
+        "title": "Royal Naval Dockyard",
+        "location": "Ireland Island"
+      },
+      "ru": {
+        "title": "Королевская военно-морская верфь",
+        "location": "Остров Айрленд"
+      }
+    }
+  ],
+  "BN": [
+    {
+      "art": "omar",
+      "query": "Omar Ali Saifuddien Mosque, Bandar Seri Begawan, Brunei",
+      "en": {
+        "title": "Omar Ali Saifuddien Mosque",
+        "location": "Bandar Seri Begawan"
+      },
+      "ru": {
+        "title": "Мечеть Омара Али Сайфуддина",
+        "location": "Бандар-Сери-Бегаван"
+      }
+    },
+    {
+      "art": "ayer",
+      "query": "Kampong Ayer Cultural and Tourism Gallery, Brunei",
+      "en": {
+        "title": "Kampong Ayer",
+        "location": "Brunei River"
+      },
+      "ru": {
+        "title": "Кампонг-Айер",
+        "location": "Река Бруней"
+      }
+    },
+    {
+      "art": "ulu",
+      "query": "Canopy Walkway, Ulu Temburong National Park, Brunei",
+      "en": {
+        "title": "Ulu Temburong National Park",
+        "location": "Temburong"
+      },
+      "ru": {
+        "title": "Национальный парк Улу-Тембуронг",
+        "location": "Тембуронг"
+      }
+    },
+    {
+      "art": "asr",
+      "query": "Jame' Asr Hassanil Bolkiah Mosque, Kiarong, Brunei",
+      "en": {
+        "title": "Jame’ Asr Hassanil Bolkiah Mosque",
+        "location": "Kiarong"
+      },
+      "ru": {
+        "title": "Мечеть Хассанала Болкиаха",
+        "location": "Киаронг"
+      }
+    }
+  ],
+  "BO": [
+    {
+      "art": "uyuni",
+      "query": "Salar de Uyuni, Bolivia",
+      "en": {
+        "title": "Salar de Uyuni",
+        "location": "Potosí Department"
+      },
+      "ru": {
+        "title": "Солончак Уюни",
+        "location": "Департамент Потоси"
+      }
+    },
+    {
+      "art": "sunisle",
+      "query": "Escalinata del Inca, Yumani, Isla del Sol, Bolivia",
+      "en": {
+        "title": "Isla del Sol",
+        "location": "Lake Titicaca"
+      },
+      "ru": {
+        "title": "Остров Солнца",
+        "location": "Озеро Титикака"
+      }
+    },
+    {
+      "art": "tiwanaku",
+      "query": "Puerta del Sol, Tiwanaku, Bolivia",
+      "en": {
+        "title": "Tiwanaku",
+        "location": "La Paz Department"
+      },
+      "ru": {
+        "title": "Тиуанако",
+        "location": "Департамент Ла-Пас"
+      }
+    },
+    {
+      "art": "potosi",
+      "query": "Cerro Rico, Potosí, Bolivia",
+      "en": {
+        "title": "Cerro Rico",
+        "location": "Potosí"
+      },
+      "ru": {
+        "title": "Серро-Рико",
+        "location": "Потоси"
+      }
+    },
+    {
+      "art": "sucre",
+      "query": "Plaza 25 de Mayo, Sucre, Bolivia",
+      "en": {
+        "title": "Historic Sucre",
+        "location": "Chuquisaca"
+      },
+      "ru": {
+        "title": "Исторический центр Сукре",
+        "location": "Чукисака"
+      }
+    },
+    {
+      "art": "valle",
+      "query": "Valle de la Luna, Mallasa, La Paz, Bolivia",
+      "en": {
+        "title": "Valley of the Moon",
+        "location": "Mallasa, La Paz"
+      },
+      "ru": {
+        "title": "Лунная долина",
+        "location": "Мальяса, Ла-Пас"
+      }
+    },
+    {
+      "art": "colorada",
+      "query": "Laguna Colorada, Potosí, Bolivia",
+      "en": {
+        "title": "Laguna Colorada",
+        "location": "Eduardo Avaroa Reserve"
+      },
+      "ru": {
+        "title": "Лагуна-Колорада",
+        "location": "Заповедник Эдуардо-Авароа"
+      }
+    }
+  ],
+  "BQ": [
+    {
+      "art": "klein",
+      "query": "No Name Beach, Klein Bonaire, Caribbean Netherlands",
+      "en": {
+        "title": "Klein Bonaire",
+        "location": "No Name Beach"
+      },
+      "ru": {
+        "title": "Клейн-Бонайре",
+        "location": "Пляж Ноунейм"
+      }
+    },
+    {
+      "art": "slaves",
+      "query": "White Slave Huts, Bonaire, Caribbean Netherlands",
+      "en": {
+        "title": "White Slave Huts",
+        "location": "White Pan, Bonaire"
+      },
+      "ru": {
+        "title": "Хижины невольников",
+        "location": "Уайт-Пан, Бонайре"
+      }
+    },
+    {
+      "art": "washington",
+      "query": "Washington Slagbaai National Park, Bonaire",
+      "en": {
+        "title": "Washington Slagbaai National Park",
+        "location": "Northwest Bonaire"
+      },
+      "ru": {
+        "title": "Парк Вашингтон-Слагбай",
+        "location": "Северо-запад Бонайре"
+      }
+    },
+    {
+      "art": "scenery",
+      "query": "Mount Scenery, Saba, Caribbean Netherlands",
+      "en": {
+        "title": "Mount Scenery",
+        "location": "Saba"
+      },
+      "ru": {
+        "title": "Гора Синери",
+        "location": "Саба"
+      }
+    },
+    {
+      "art": "quill",
+      "query": "The Quill, Sint Eustatius, Caribbean Netherlands",
+      "en": {
+        "title": "The Quill",
+        "location": "Sint Eustatius"
+      },
+      "ru": {
+        "title": "Вулкан Квилл",
+        "location": "Синт-Эстатиус"
+      }
+    }
+  ],
+  "BR": [
+    {
+      "art": "cristo",
+      "query": "Cristo Redentor, Corcovado, Rio de Janeiro, Brazil",
+      "en": {
+        "title": "Christ the Redeemer",
+        "location": "Corcovado, Rio de Janeiro"
+      },
+      "ru": {
+        "title": "Христос-Искупитель",
+        "location": "Корковаду, Рио-де-Жанейро"
+      }
+    },
+    {
+      "art": "iguacu",
+      "query": "Passarela das Cataratas, Parque Nacional do Iguaçu, Foz do Iguaçu, Brazil",
+      "en": {
+        "title": "Iguaçu Falls",
+        "location": "Paraná"
+      },
+      "ru": {
+        "title": "Водопады Игуасу",
+        "location": "Парана"
+      }
+    },
+    {
+      "art": "sugarloaf",
+      "query": "Bondinho Pão de Açúcar, Urca, Rio de Janeiro, Brazil",
+      "en": {
+        "title": "Sugarloaf Mountain",
+        "location": "Rio de Janeiro"
+      },
+      "ru": {
+        "title": "Сахарная Голова",
+        "location": "Рио-де-Жанейро"
+      }
+    },
+    {
+      "art": "amazonas",
+      "query": "Encontro das Águas, Manaus, Brazil",
+      "en": {
+        "title": "Meeting of the Waters",
+        "location": "Manaus, Amazonas"
+      },
+      "ru": {
+        "title": "Слияние рек",
+        "location": "Манаус, Амазонас"
+      }
+    },
+    {
+      "art": "lencois",
+      "query": "Parque Nacional dos Lençóis Maranhenses, Barreirinhas, Brazil",
+      "en": {
+        "title": "Lençóis Maranhenses",
+        "location": "Maranhão"
+      },
+      "ru": {
+        "title": "Ленсойс-Мараньенсис",
+        "location": "Мараньян"
+      }
+    },
+    {
+      "art": "pelourinho",
+      "query": "Largo do Pelourinho, Salvador, Bahia, Brazil",
+      "en": {
+        "title": "Pelourinho",
+        "location": "Salvador, Bahia"
+      },
+      "ru": {
+        "title": "Пелуринью",
+        "location": "Салвадор, Баия"
+      }
+    },
+    {
+      "art": "brasilia",
+      "query": "Catedral Metropolitana de Brasília, Brasília, Brazil",
+      "en": {
+        "title": "Cathedral of Brasília",
+        "location": "Monumental Axis"
+      },
+      "ru": {
+        "title": "Кафедральный собор Бразилиа",
+        "location": "Монументальная ось"
+      }
+    },
+    {
+      "art": "pantanal",
+      "query": "Porto Jofre, Poconé, Mato Grosso, Brazil",
+      "en": {
+        "title": "Pantanal",
+        "location": "Porto Jofre, Mato Grosso"
+      },
+      "ru": {
+        "title": "Пантанал",
+        "location": "Порту-Жофри, Мату-Гросу"
+      }
+    },
+    {
+      "art": "ouro",
+      "query": "Igreja de São Francisco de Assis, Ouro Preto, Minas Gerais, Brazil",
+      "en": {
+        "title": "Ouro Preto",
+        "location": "Minas Gerais"
+      },
+      "ru": {
+        "title": "Ору-Прету",
+        "location": "Минас-Жерайс"
+      }
+    },
+    {
+      "art": "noronha",
+      "query": "Praia do Sancho, Fernando de Noronha, Brazil",
+      "en": {
+        "title": "Baía do Sancho",
+        "location": "Fernando de Noronha"
+      },
+      "ru": {
+        "title": "Бухта Саншу",
+        "location": "Фернанду-ди-Норонья"
+      }
+    }
+  ],
+  "BS": [
+    {
+      "art": "pink",
+      "query": "Pink Sands Beach, Harbour Island, Bahamas",
+      "en": {
+        "title": "Pink Sands Beach",
+        "location": "Harbour Island"
+      },
+      "ru": {
+        "title": "Розовый пляж",
+        "location": "Остров Харбор"
+      }
+    },
+    {
+      "art": "queens",
+      "query": "Queen's Staircase, Nassau, Bahamas",
+      "en": {
+        "title": "Queen’s Staircase",
+        "location": "Nassau"
+      },
+      "ru": {
+        "title": "Лестница королевы",
+        "location": "Нассау"
+      }
+    },
+    {
+      "art": "pigs",
+      "query": "Pig Beach, Big Major Cay, Staniel Cay, Exuma, Bahamas",
+      "en": {
+        "title": "Pig Beach",
+        "location": "Big Major Cay, Exumas"
+      },
+      "ru": {
+        "title": "Пляж свиней",
+        "location": "Биг-Мейджор-Кей, Эксума"
+      }
+    },
+    {
+      "art": "deans",
+      "query": "Dean's Blue Hole, Clarence Town, Long Island, Bahamas",
+      "en": {
+        "title": "Dean’s Blue Hole",
+        "location": "Long Island"
+      },
+      "ru": {
+        "title": "Голубая дыра Дина",
+        "location": "Лонг-Айленд"
+      }
+    },
+    {
+      "art": "lucayan",
+      "query": "Gold Rock Beach, Lucayan National Park, Grand Bahama, Bahamas",
+      "en": {
+        "title": "Gold Rock Beach",
+        "location": "Lucayan National Park, Grand Bahama"
+      },
+      "ru": {
+        "title": "Пляж Голд-Рок",
+        "location": "Национальный парк Лукайан, Большой Багама"
+      }
+    }
   ]
 }

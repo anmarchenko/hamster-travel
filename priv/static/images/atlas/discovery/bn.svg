@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Proboscis monkey -->
+  <g transform="translate(150 403) scale(1.25)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 91Q45 73 128 87" stroke="#714631" stroke-width="6" fill="none"/>
+    <path d="M69 70Q40 67 37 88T9 89" stroke="#b35b2b" stroke-width="6" fill="none"/>
+    <path d="M44 76Q50 14 86 37L101 71 92 80 65 78Z" fill="#99522e"/>
+    <path d="M50 68Q58 57 76 63L82 81H59ZM78 41L93 39 100 72 88 79 74 67Z" fill="#e2b581"/>
+    <path d="M60 26Q57 3 86 7Q102 13 98 36L76 49Z" fill="#ae582d"/>
+    <circle cx="89" cy="29" r="14" fill="#d8895a"/>
+    <circle cx="70" cy="25" r="6" fill="#c87954"/>
+    <circle cx="87" cy="23" r="2" fill="#fff1cc"/>
+    <circle cx="87" cy="23" r="1.35" fill="#24383a"/>
+    <circle cx="99" cy="22" r="2" fill="#fff1cc"/>
+    <circle cx="99" cy="22" r="1.35" fill="#24383a"/>
+    <path d="M90 26Q96 17 107 38Q110 46 97 46Q88 41 90 26Z" fill="#edaa78"/>
+    <path d="M67 43Q66 62 91 79" stroke="#703827" stroke-width="7" fill="none"/>
+    <circle cx="90" cy="81" r="4" fill="#413735"/>
+  </g>
+</svg>

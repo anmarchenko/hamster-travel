@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Hippopotamus -->
+  <g transform="translate(613 65) scale(1.2)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 75L47 67 114 72 129 81 87 85 109 88 58 92 14 84 39 81Z" fill="#5aa6a6"/>
+    <path d="M15 76H31M54 85H76M87 80H118" stroke="#fffae9" stroke-width="1.8" fill="none"/>
+    <path d="M8 75Q16 35 43 37Q64 37 80 54L84 77Z" fill="#736361"/>
+    <path d="M52 72Q48 42 70 39Q89 32 100 55Q122 54 116 75Q114 84 83 80L64 78Z" fill="#a48274"/>
+    <circle cx="57" cy="39" r="7" fill="#413735"/>
+    <circle cx="57" cy="39" r="4" fill="#bb897b"/>
+    <circle cx="63" cy="47" r="8" fill="#a48274"/>
+    <circle cx="63" cy="46" r="2" fill="#fff1cc"/>
+    <circle cx="63" cy="46" r="1.35" fill="#24383a"/>
+    <circle cx="86" cy="39" r="7" fill="#413735"/>
+    <circle cx="86" cy="39" r="4" fill="#bb897b"/>
+    <circle cx="92" cy="47" r="8" fill="#a48274"/>
+    <circle cx="92" cy="46" r="2" fill="#fff1cc"/>
+    <circle cx="92" cy="46" r="1.35" fill="#24383a"/>
+    <path d="M67 71Q73 51 98 57Q112 55 116 68L109 78H76Z" fill="#815651"/>
+    <path d="M73 72Q94 77 114 71" stroke="#413735" stroke-width="2" fill="none"/>
+    <circle cx="84" cy="63" r="2.7" fill="#24383a"/>
+    <circle cx="105" cy="63" r="2.7" fill="#24383a"/>
+    <path d="M16 74H49M71 79H110" stroke="#fffae9" stroke-width="1.6" fill="none"/>
+  </g>
+</svg>

@@ -97,11 +97,11 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
         file: String.downcase(iso),
         places: places,
         labels: labels(iso),
-        title_y: Map.get(%{"JP" => 207, "AT" => 207, "IS" => 70}, iso, 90),
+        title_y: Map.get(%{"JP" => 207, "AT" => 207, "IS" => 70, "BQ" => 58}, iso, 90),
         title_lines: lines,
         title_size: if(length(lines) > 1, do: 30, else: 47),
         kinds: kinds,
-        scale: scale(iso)
+        scales: [Map.put(scale(iso), :y, 600) | inset_scales(iso)]
       )
 
     ~H"""
@@ -134,21 +134,17 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
           <path d="M-9 16L0 12 9 16 0 20Z" fill="#9d492e" />
         </g>
         <.compass />
-        <g transform={"translate(#{@scale.x} 600)"} fill="#344b4e">
-          <text x="0" y="-7" font-size="14">0</text>
-          <text x={@scale.width} y="-7" font-size="14" text-anchor="end">
-            {gettext("%{distance} km", distance: @scale.km)}
-          </text>
-          <rect width={@scale.width} height="4" fill="#fff5da" stroke="#344b4e" />
-          <rect width={@scale.width / 2} height="4" />
-        </g>
-        <g :if={@file == "as"} transform="translate(598 585)" fill="#344b4e">
+        <g
+          :for={scale <- @scales}
+          transform={"translate(#{scale.x} #{scale.y})"}
+          fill="#344b4e"
+        >
           <text y="-7" font-size="14">0</text>
-          <text x="83" y="-7" font-size="14" text-anchor="end">
-            {gettext("%{distance} km", distance: 10)}
+          <text x={scale.width} y="-7" font-size="14" text-anchor="end">
+            {gettext("%{distance} km", distance: scale.km)}
           </text>
-          <rect width="83" height="4" fill="#fff5da" stroke="#344b4e" />
-          <rect width="41.5" height="4" />
+          <rect width={scale.width} height="4" fill="#fff5da" stroke="#344b4e" />
+          <rect width={scale.width / 2} height="4" />
         </g>
         <text
           :for={{text, x, y, angle, kind} <- @labels}
@@ -254,11 +250,11 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
       <details class="discovery-sources">
         <summary>{gettext("Map sources")}</summary>
         <p>
-          <span :if={@file in ~w(ad ag ai as aw)}>
+          <span :if={@file in ~w(ad ag ai as aw bl bm bq)}>
             <.credit href="https://www.geoboundaries.org/">geoBoundaries</.credit>
             (<.credit href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</.credit>) ·
           </span>
-          <span :if={@file == "ax"}>
+          <span :if={@file in ~w(ax bh)}>
             <.credit href="https://www.geoboundaries.org/">geoBoundaries · Wambacher</.credit>
             ·
           </span>
@@ -270,7 +266,7 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
             </.credit>
             (<.credit href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</.credit>) ·
           </span>
-          <span :if={@file in ~w(ae ai ar au aw ax az ba bb bd be bf bg)}>
+          <span :if={@file in ~w(ae ai ar au aw ax az ba bb bd be bf bg bh bi bj bm bn bo bq br bs)}>
             <.credit href="https://www.openstreetmap.org/copyright">
               © OpenStreetMap contributors
             </.credit>
@@ -350,6 +346,8 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   defp maps_url(point),
     do: "https://www.google.com/maps/search/?api=1&query=#{point["lat"]},#{point["lon"]}"
 
+  defp title_lines("BQ", _title), do: [gettext("Caribbean Netherlands")]
+
   defp title_lines(iso, title) when iso in ~w(AE AG AS AX BA BF) do
     case String.split(title, " ") do
       [one, two, last] -> [one <> " " <> two, last]
@@ -358,6 +356,14 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   end
 
   defp title_lines(_iso, title), do: [title]
+
+  defp inset_scales("AS"), do: [%{x: 598, y: 585, km: 10, width: 83}]
+
+  defp inset_scales("BQ") do
+    for y <- [340, 582], do: %{x: 576, y: y, km: 2, width: 2 / 0.042}
+  end
+
+  defp inset_scales(_iso), do: []
 
   defp scale("JP"), do: %{x: 41, km: 300, width: 300 / 3.17}
   defp scale("AT"), do: %{x: 41, km: 100, width: 100 / 0.735}
@@ -383,6 +389,17 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
   defp scale("BE"), do: %{x: 41, km: 50, width: 50 / 0.448}
   defp scale("BF"), do: %{x: 41, km: 150, width: 150 / 1.3}
   defp scale("BG"), do: %{x: 41, km: 100, width: 100 / 0.86}
+
+  defp scale("BH"), do: %{x: 41, km: 15, width: 15 / 0.163}
+  defp scale("BI"), do: %{x: 41, km: 50, width: 50 / 0.475}
+  defp scale("BJ"), do: %{x: 41, km: 150, width: 150 / 1.33}
+  defp scale("BL"), do: %{x: 41, km: 1, width: 1 / 0.014}
+  defp scale("BM"), do: %{x: 41, km: 4, width: 4 / 0.036}
+  defp scale("BN"), do: %{x: 41, km: 25, width: 25 / 0.239}
+  defp scale("BO"), do: %{x: 41, km: 300, width: 300 / 2.92}
+  defp scale("BQ"), do: %{x: 41, km: 7, width: 7 / 0.066}
+  defp scale("BR"), do: %{x: 41, km: 900, width: 900 / 8.53}
+  defp scale("BS"), do: %{x: 41, km: 150, width: 150 / 1.295}
 
   defp labels("JP") do
     [
@@ -589,6 +606,76 @@ defmodule HamsterTravelWeb.AtlasLive.Discovery do
       {gettext("Greece"), 592, 562, 0, "neighbor"},
       {gettext("Black Sea"), 814, 447, -21, "sea"},
       {gettext("Balkan Mountains"), 442, 244, -3, "region"}
+    ]
+  end
+
+  defp labels("BH") do
+    [
+      {gettext("Persian Gulf"), 634, 452, -12, "sea"},
+      {gettext("Hawar Islands"), 440, 552, 11, "region"}
+    ]
+  end
+
+  defp labels("BI") do
+    [
+      {gettext("Ruvubu"), 520, 150, -40, "region"}
+    ]
+  end
+
+  defp labels("BJ") do
+    [
+      {gettext("Gulf of Guinea"), 350, 610, 0, "sea"},
+      {gettext("Atakora"), 431, 227, -48, "region"}
+    ]
+  end
+
+  defp labels("BL") do
+    [
+      {gettext("Atlantic Ocean"), 610, 154, 12, "sea"},
+      {gettext("Caribbean Sea"), 349, 565, 12, "sea"}
+    ]
+  end
+
+  defp labels("BM") do
+    [
+      {gettext("North Atlantic Ocean"), 684, 492, -20, "sea"},
+      {gettext("Great Sound"), 337, 324, -12, "sea"}
+    ]
+  end
+
+  defp labels("BN") do
+    [
+      {gettext("South China Sea"), 187, 225, -5, "sea"},
+      {gettext("Borneo"), 386, 514, 12, "region"}
+    ]
+  end
+
+  defp labels("BO") do
+    [
+      {gettext("Altiplano"), 327, 521, 73, "region"},
+      {gettext("Gran Chaco"), 500, 459, 3, "region"}
+    ]
+  end
+
+  defp labels("BQ") do
+    [
+      {gettext("Caribbean Sea"), 170, 265, 8, "sea"},
+      {gettext("Bonaire"), 370, 302, 13, "region"},
+      {gettext("Saba"), 624, 187, 0, "region"},
+      {gettext("Sint Eustatius"), 680, 407, 0, "region"}
+    ]
+  end
+
+  defp labels("BR") do
+    [
+      {gettext("Amazon Basin"), 353, 111, 4, "region"}
+    ]
+  end
+
+  defp labels("BS") do
+    [
+      {gettext("Atlantic Ocean"), 736, 487, -15, "sea"},
+      {gettext("Great Bahama Bank"), 301, 496, 19, "sea"}
     ]
   end
 

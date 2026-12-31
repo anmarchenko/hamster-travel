@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- White-tailed tropicbird -->
+  <g transform="translate(290 144) scale(1.12)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M57 45Q33 41 17 7Q48 9 77 36L87 41 78 55 56 94 57 73Z" fill="#24383a"/>
+    <path d="M59 49L26 16 50 28 41 18Q58 20 80 37L97 33Q112 30 112 43L89 47 78 53 63 86 60 61 66 52 43 57 7 65 53 46Z" fill="#fffae9"/>
+    <path d="M57 48L2 52 44 52 11 65 76 48Z" fill="#b6ced0"/>
+    <path d="M91 39L108 35 106 39 92 43ZM67 62L79 52 65 75Z" fill="#24383a"/>
+    <path d="M109 37L130 43 109 43Z" fill="#c75336"/>
+  </g>
+</svg>

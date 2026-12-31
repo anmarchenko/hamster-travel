@@ -27,6 +27,9 @@ and latitude in `PLATES`. The 920 × 640 drawing is rendered at 3× resolution.
 Keep the scale bar in `Discovery` in sync with the kilometres per unit.
 Japan shows the main islands and a separate Ryukyu inset at a different scale.
 American Samoa shows Tutuila and Aunuʻu with a separately scaled Manuʻa inset.
+The Caribbean Netherlands shows Bonaire and Klein Bonaire on the main plate.
+Saba and Sint Eustatius each have an inset at 42 metres per drawing unit.
+The three municipalities have separate seats, shown with city markers.
 The maps omit some remote outlying islands. Only the featured country has
 terrain shading. Adjacent mainland areas on coastal plates use a lighter wash. Tree and mountain symbols generalize
 the landscape at printed scale. Glaciated areas show approximate extents.
@@ -35,16 +38,18 @@ the landscape at printed scale. Glaciated areas show approximate extents.
   supplies boundaries, selected rivers and lakes, and glaciated areas.
 * [geoBoundaries gbOpen](https://www.geoboundaries.org/) supplies the more
   detailed ADM0 outlines for AD and AG (Wikimedia, public domain) and AI,
-  AS and AW (Sentinel-2 land cover, CC BY 4.0). The generator pins the snapshot
+  AS, AW, BL, BM and BQ (Sentinel-2 land cover, CC BY 4.0). The generator pins the snapshot
   and reprojects and rasterizes these boundaries.
-  AX uses Finland’s ADM1 FI-01 (OpenStreetMap, Wambacher, ODbL). BB uses the
+  AX uses Finland’s ADM1 FI-01 and BH uses Bahrain’s ADM0 (OpenStreetMap, Wambacher, ODbL). BB uses the
   [Barbados outline](https://commons.wikimedia.org/wiki/File:Barbados_parishes_blank.png)
   by Golbez via gbOpen ADM0 (CC BY 2.5). Check the source and
   licence in the gbOpen API response when updating the snapshot.
 * [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) supply
   relief shading and local high points. See the [provider credits](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 * [ESA WorldCover 2021 v200](https://zenodo.org/records/7254221), CC BY 4.0,
-  supplies the tree-cover class. Only overviews are sampled.
+  supplies tree-cover overviews. The BES boundary includes only Bonaire and
+  Klein Bonaire, so the generator traces Saba and Sint Eustatius from native
+  10 m land-cover windows, excluding water and pixels without data.
 * [GeoNames country files](https://download.geonames.org/export/dump/), CC BY 4.0,
   supply coordinates and population for the IDs in `places.csv`. Cities are
   a selection of major centres and regional destinations. The three dot sizes
@@ -101,6 +106,17 @@ The second batch shows the [red kangaroo](https://australian.museum/learn/animal
 [red deer](https://visitwallonia.com/en-gb/generate/pdf?source=https%3A%2F%2Fvisitwallonia.com%2Fen-gb%2Fcible%2Fexport%2Fpdf%3Fnids%5B%5D%3D3713#page=1),
 [African elephant](https://www.unesco.org/en/mab/arly),
 [white stork](https://bspb.org/en/activities/conservation-of-species/white-stork/).
+
+The third batch features the [Arabian oryx](https://www.bahrain.com/en/mohammed-bin-zayed-natural-reserve),
+[hippopotamus](https://tourisme.gov.bi/parcs-et-reserves/),
+[West African lion](https://www.africanparks.org/the-parks/pendjari),
+[sea turtle](https://www.saintbarth-tourisme.com/wp-content/uploads/2024/04/Uniquely-St-Barth.pdf#page=14),
+[white-tailed tropicbird](https://www.gotobermuda.com/plan/inspiration/list/4-bermudas-most-amazing-birds),
+[proboscis monkey](https://www.bruneitourism.com/wp-content/uploads/2025/03/Mini-Guide-Brochure_English.pdf#page=1),
+[llama](https://www.fao.org/fileadmin/templates/mountain_partnership/doc/TCP_Andes/Diagnostico_monta%C3%B1as_de_Bolivia_11_noviembre_2013_borrador.pdf#page=29),
+[American flamingo](https://bonaireisland.com/experiences/sightseeing/sites/gotomeer/),
+[toco toucan](https://www.feel.visitbrasil.com/en/birdwatching-no-pantanal-2/) and
+[queen conch](https://www.bahamas.com/plan-your-trip/things-to-do/franklyn-jolly-conch-shell-souvenirs).
 
 ## Landmark pages
 

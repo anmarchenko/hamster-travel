@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#478887" d="M3 62L31 31 51 47 81 20 115 56V64H3Z"/>
+  <path fill="#205649" d="M2 66L19 58 45 63 77 56 103 58 118 68 86 77 40 77Z"/>
+  <g transform="translate(57 49) scale(1.6)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(77 45) scale(1.1)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(26 48) scale(1.6)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(96 40) scale(1.4)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <path stroke="#263e46" stroke-width="1.8" fill="none" d="M31 61V19h13V61M31 34h13m0 16h-13"/>
+  <path fill="#d8944a" d="M28 17h19v4h-19Z"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M31 19l13 15m-13 0 13-15"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M31 34l13 15m-13 0 13-15"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M31 49l13 15m-13 0 13-15"/>
+  <path stroke="#263e46" stroke-width="1.8" fill="none" d="M78 61V11h13V61M78 26h13m0 16h-13"/>
+  <path fill="#d8944a" d="M75 9h19v4h-19Z"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M78 11l13 15m-13 0 13-15"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M78 26l13 15m-13 0 13-15"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M78 41l13 15m-13 0 13-15"/>
+  <path stroke="#263e46" stroke-width="2" fill="none" d="M44 20L78 11M44 26L78 17"/>
+  <path stroke="#e7bb78" stroke-width="1" fill="none" d="M50 19V24M56 17V22M62 15V20M70 13V18"/>
+  <g transform="translate(11 50) scale(1)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(24 65) scale(1.22)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(95 59) scale(1.3)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(110 53) scale(0.7)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+  <g transform="translate(58 67) scale(1.14)">
+  <circle fill="#205649" cx="-5" cy="0" r="6"/>
+  <circle fill="#205649" cx="5" cy="0" r="7"/>
+  <circle fill="#205649" cx="0" cy="-5" r="7"/>
+  <circle fill="#527841" cx="-4" cy="-5" r="5"/>
+  </g>
+</svg>

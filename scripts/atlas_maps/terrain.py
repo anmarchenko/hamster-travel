@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import rasterio
+import rasterio.features
 import shapefile
 from PIL import Image, ImageDraw
 from pyproj import Proj
@@ -34,13 +35,21 @@ PLATES = {"JP": (137.5, 37.85, 3.17, 7), "AT": (13.35, 47.65, .735, 9),
           "AX": (20.18, 60.19, .145, 10), "AZ": (47.74, 40.18, .77, 9),
           "BA": (17.65, 43.94, .59, 9), "BB": (-59.54, 13.19, .065, 12),
           "BD": (90.36, 23.7, 1.24, 8), "BE": (4.45, 50.49, .448, 9),
-          "BF": (-1.6, 12.24, 1.3, 8), "BG": (25.5, 42.73, .86, 9)}
+          "BF": (-1.6, 12.24, 1.3, 8), "BG": (25.5, 42.73, .86, 9),
+          "BH": (50.586, 25.966, .163, 11), "BI": (29.92, -3.382, .475, 10),
+          "BJ": (2.31, 9.327, 1.33, 8), "BL": (-62.835, 17.906, .014, 14),
+          "BM": (-64.77, 32.321, .036, 13), "BN": (114.7, 4.565, .239, 11),
+          "BO": (-63.44, -16.3, 2.92, 7), "BQ": (-68.309, 12.17, .066, 12),
+          "BR": (-52, -14.04, 8.53, 6), "BS": (-76.26, 23.97, 1.295, 9)}
 PEAKS = {"AT": 1450, "IS": 780, "JP": 750, "AD": 2450, "AE": 800,
          "AF": 3500, "AG": 290, "AI": 100, "AL": 1550, "AM": 2400,
          "AO": 1800, "AR": 2600, "AS": 380,
          "AU": 1150, "AW": 145, "AX": 160, "AZ": 2200, "BA": 1550,
-         "BB": 285, "BD": 560, "BE": 625, "BF": 515, "BG": 1650}
-DETAILED = {"AS": "ASM", "AG": "ATG", "AI": "AIA", "AD": "AND", "AW": "ABW", "BB": "BRB"}
+         "BB": 285, "BD": 560, "BE": 625, "BF": 515, "BG": 1650,
+         "BH": 95, "BI": 2300, "BJ": 520, "BL": 175, "BM": 60,
+         "BN": 675, "BO": 4700, "BQ": 170, "BR": 1180, "BS": 58}
+DETAILED = {"AS": "ASM", "AG": "ATG", "AI": "AIA", "AD": "AND", "AW": "ABW", "BB": "BRB",
+            "BH": "BHR", "BL": "BLM", "BM": "BMU", "BQ": "BES"}
 SNAPSHOT = "1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc"
 S = 3
 W, H = 920*S, 640*S
@@ -63,6 +72,14 @@ def layer(name):
 
 def location(iso, lng, lat, inverse=False):
     lon0, lat0, km, _ = PLATES[iso]
+    if iso == "BQ":
+        # Bonaire is about 800 km from the two northern islands.
+        right = np.asarray(lng) > (558 if inverse else -65)
+        north = np.asarray(lat) < 374 if inverse else np.asarray(lat) > 17.57
+        bonaire = project(lng, lat, inverse, lon0, lat0, km, 305, 324)
+        saba = project(lng, lat, inverse, -63.238, 17.635, .042, 674, 252)
+        statia = project(lng, lat, inverse, -62.984, 17.492, .042, 686, 490)
+        return tuple(np.where(right, np.where(north, a, b), c) for a, b, c in zip(saba, statia, bonaire))
     # The Manuʻa group is some 100 km east of Tutuila, outside the main plate.
     if iso == "AS":
         inset = (np.asarray(lat) > 445) & (np.asarray(lng) > 579) if inverse else np.asarray(lng) > -170
@@ -88,14 +105,17 @@ def terrain_tile(key):
     return r*256 + g + b/256 - 32768
 
 
+def worldcover(tile):
+    return (f"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
+            f"ESA_WorldCover_10m_2021_v200_{tile}_Map.tif")
+
+
 def vegetation(key):
     x, y = key
     tile = f"{'S' if y < 0 else 'N'}{abs(y):02}{'W' if x < 0 else 'E'}{abs(x):03}"
     path = CACHE / f"trees-{tile}.npy"
     if not path.exists():
-        url = ("https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/"
-               f"ESA_WorldCover_10m_2021_v200_{tile}_Map.tif")
-        with rasterio.open(url) as f:
+        with rasterio.open(worldcover(tile)) as f:
             data = f.read(1, out_shape=(1125, 1125))
             np.save(path, ndi.gaussian_filter((data == 10).astype('f'), 3))
     return np.load(path)
@@ -126,6 +146,18 @@ def sample(iso, mask):
     return terrain, trees
 
 
+def island(tile, bounds):
+    """Trace the largest land mass in a small WorldCover window at native resolution."""
+    with rasterio.open(worldcover(tile)) as f:
+        window = f.window(*bounds)
+        cover = f.read(1, window=window)
+        land_mask = (cover != 0) & (cover != 80)
+        # Join the land classes before tracing the coast.
+        regions = rasterio.features.shapes(land_mask.astype("uint8"), mask=land_mask,
+                                           transform=f.window_transform(window))
+        return max((shape(poly) for poly, _ in regions), key=lambda geom: geom.area).simplify(.00012)
+
+
 def land(iso):
     if iso == "AX":
         url = (f"https://www.geoboundaries.org/data/snapshots/{SNAPSHOT}/gbOpen/"
@@ -137,11 +169,20 @@ def land(iso):
         url = (f"https://www.geoboundaries.org/data/snapshots/{SNAPSHOT}/gbOpen/"
                f"{key}/ADM0/geoBoundaries-{key}-ADM0.geojson")
         data = json.loads(download(url, key+".geojson").read_text())
-        return shape(data["features"][0]["geometry"])
+        geom = shape(data["features"][0]["geometry"])
+        if iso == "BQ":
+            # The gbOpen BES outline covers only Bonaire and Klein Bonaire.
+            saba = island("N15W066", (-63.28, 17.60, -63.20, 17.66))
+            statia = island("N15W063", (-63.0, 17.45, -62.93, 17.54))
+            return geom.union(saba).union(statia)
+        return geom
     with layer("admin_0_countries") as f:
         geom = next(shape(r.shape) for r in f.iterShapeRecords() if r.record.ISO_A2 == iso)
     if iso == "JP":
         return geom.intersection(box(128, 30, 147, 46))
+    if iso == "BR":
+        # Include Fernando de Noronha, excluding the remote Atlantic rock groups.
+        return geom.intersection(box(-75, -35, -31, 6))
     if iso == "AU":
         return geom.intersection(box(111, -44, 154.5, -9))
     return geom
@@ -204,14 +245,14 @@ def neighbors(iso):
 
 def base(iso, mask, h, trees, rng):
     distance = ndi.distance_transform_edt(~mask).astype("f")/S
-    if iso in {"AT", "AD", "AF", "AM", "BF"}:
+    if iso in {"AT", "AD", "AF", "AM", "BF", "BO"}:
         paper, coast, wash = (242, 231, 205), (168, 139, 102), (216, 199, 157)
-    elif iso in {"JP", "AI", "AG", "AS", "AW", "BB", "AU", "BD"}:
+    elif iso in {"JP", "AI", "AG", "AS", "AW", "BB", "AU", "BD", "BH", "BL", "BM", "BQ", "BS", "BR", "BN"}:
         paper, coast, wash = (207, 228, 223), (69, 138, 146), (247, 248, 218)
     else:
         paper, coast, wash = (197, 221, 225), (74, 132, 157), (231, 244, 234)
     art = np.full((H, W, 3), paper, dtype='f')
-    if iso in {"AE", "AL", "AO", "AR", "BA", "BG", "BE", "BD", "AZ", "AU"}:
+    if iso in {"AE", "AL", "AO", "AR", "BA", "BG", "BE", "BD", "AZ", "AU", "BN", "BJ", "BR", "BI", "BS", "BH"}:
         nearby = neighbors(iso)
         art[nearby] = [240, 230, 205]
         art[nearby & ~ndi.binary_erosion(nearby, iterations=2)] = [177, 163, 133]
@@ -224,6 +265,9 @@ def base(iso, mask, h, trees, rng):
 
     rock = ndi.gaussian_filter(np.maximum(0, h), 2)
     terrain = np.full_like(art, (222, 214, 154) if iso != 'IS' else (202, 205, 155))
+    if iso == "BO":
+        # Keep the Altiplano ochre and reserve white for the highest peaks.
+        rock = np.where(rock < 4000, rock * .4, 1600 + (rock - 4000) * .22)
     if iso == "AU":
         paint(terrain, (214, 146, 87), (rock-60)/400)
     paint(terrain, (94, 146, 104), ndi.gaussian_filter(trees, 4)*1.06)
@@ -266,6 +310,14 @@ def water(img, iso, mask):
             pen.line(pts, fill="#ecf1ca", width=6, joint="curve")
             pen.line(pts, fill="#317f9d", width=4, joint="curve")
     img.paste(streams, mask=Image.fromarray(np.asarray(streams)[:, :, 3]*mask))
+    if iso in {"BI", "BO"}:
+        # Keep the whole shoreline of the shared lakes visible across the border.
+        with layer("lakes") as lakes:
+            for record in lakes.iterShapeRecords(bbox=land(iso).bounds):
+                if record.record.name in {"Lake Tanganyika", "Lago Titicaca"}:
+                    img.paste("#569bad", mask=Image.fromarray(raster(shape(record.shape), iso)))
+        if iso == "BI":
+            return
     for lake in physical(iso, "lakes"):
         inside = raster(lake, iso)
         img.paste("#569bad", mask=Image.fromarray(((inside & ndi.binary_dilation(mask, iterations=12))*255).astype('uint8')))
@@ -278,6 +330,7 @@ def symbols(img, h, trees, mask, ice, iso):
     def poly(pts, color):
         pen.polygon([(round(x*S), round(y*S)) for x, y in pts], fill=color)
 
+    broadleaf = iso in {"AG", "AI", "AO", "AS", "AU", "AW", "BB", "BD", "BF", "BI", "BJ", "BL", "BN", "BQ", "BR", "BS"}
     forest = ndi.gaussian_filter(trees, 6)[::S, ::S]
     for j in range(0, 636, 6):
         for i in range(0, 916, 5):
@@ -285,7 +338,7 @@ def symbols(img, h, trees, mask, ice, iso):
             if forest[y,x] < .48 or rng.random() > forest[y,x]*.68:
                 continue
             d = rng.uniform(3.2, 7.3)
-            if iso in {"AI", "AS", "AG", "AO", "AW", "AU", "BB", "BD", "BF"}:
+            if broadleaf:
                 pen.line((x*S, (y-d/2)*S, x*S, y*S), "#584632", width=2)
                 pen.ellipse(((x-.34*d)*S,(y-d)*S,(x+.34*d)*S,(y-.25*d)*S), "#27583ccc")
                 pen.ellipse(((x-.32*d)*S,(y-d)*S,x*S,(y-.5*d)*S), "#91a453")
@@ -294,6 +347,8 @@ def symbols(img, h, trees, mask, ice, iso):
             poly([(x-.22*d,y), (x,y-d), (x-.04*d,y-.15*d)], "#85a26d")
             pen.line((x*S,y*S,x*S,y*S+3), "#584632", width=2)
 
+    snowcaps = iso not in {"AE", "AG", "AO", "AS", "AW", "BB", "BD", "BE", "BF", "BH", "BI", "BJ", "BL",
+                           "BM", "BN", "BQ", "BR", "BS"}
     tops = ndi.gaussian_filter(h, 6)[::S, ::S]
     local = ndi.maximum_filter(tops, size=13)
     threshold = PEAKS[iso]
@@ -311,7 +366,7 @@ def symbols(img, h, trees, mask, ice, iso):
         poly([peak, (x+.34*w,y-.14*d), (x+.63*w,y), r,foot,(x+.1*w,y-.34*d)], "#79634dba")
         for f in (.35,.52,.7):
             pen.line(((x+w*f)*S,(peak[1]+d*f)*S,(x+w*(f-.23))*S,(peak[1]+d*(f+.18))*S), "#493d32aa",width=2)
-        if iso == "IS" or (d > 11 and iso not in {"AG", "AS", "AO", "AE", "AW", "BB", "BD", "BF", "BE"}):
+        if iso == "IS" or (d > 11 and snowcaps):
             poly([(x-w*.49,y-.26*d),peak,(x+w*.49,y-.26*d),(x+w*.19,y-.43*d),
                   (x+w*.14,y-.24*d),(x-.03*w,y-.39*d),(x-.25*w,y-.27*d),(x-w*.23,y-.45*d)], "#fff9e8")
 
@@ -376,13 +431,17 @@ def render(iso):
     rng = np.random.default_rng(42)
     img, ice = base(iso, mask, h, trees, rng)
     symbols(img, h, trees, mask, ice, iso)
-    if iso not in {"AS", "AI", "AG", "AW", "AX", "BB"}:
+    if iso not in {"AS", "AI", "AG", "AW", "AX", "BB", "BL", "BM", "BQ", "BS", "BH"}:
         water(img, iso, mask)
     if iso == "JP":
         ryukyu(img)
     if iso == "AS":
         pen = ImageDraw.Draw(img, 'RGBA')
         pen.rectangle((579*S, 445*S, 888*S, 602*S), outline="#456c72ad", width=3)
+    if iso == "BQ":
+        pen = ImageDraw.Draw(img, 'RGBA')
+        for top, bottom in [(150, 363), (383, 606)]:
+            pen.rectangle((560*S, top*S, 886*S, bottom*S), outline="#456c72ad", width=3)
     art = np.asarray(img).astype("f")
     art += (noise(rng, 1)*3)[:, :, None]
     img = Image.fromarray(np.clip(art, 0, 255).astype('uint8'))

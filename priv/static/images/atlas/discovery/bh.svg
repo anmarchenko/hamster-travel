@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Arabian oryx -->
+  <g transform="translate(152 422) scale(1.21)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 92L19 88 11 76 25 86 23 71 32 90 91 89 107 78 102 89 123 94 74 99 30 98Z" fill="#ae9853"/>
+    <path d="M33 53L40 69 36 90M78 59L89 91M24 49Q18 53 19 75" stroke="#413735" stroke-width="3" fill="none"/>
+    <path d="M23 52Q26 37 44 43L68 44 84 27 96 37 82 66 40 63 31 58 28 71 19 91H14L21 68Z" fill="#fff1cc"/>
+    <path d="M26 48Q40 41 74 47L91 30 82 53 52 59Z" fill="#fffae9"/>
+    <path d="M32 54L41 63H78L73 93H68L70 68 43 66ZM78 32L89 40 94 26 78 20Z" fill="#413735"/>
+    <path d="M86 29L98 25 113 42 108 47 89 39Z" fill="#fffae9"/>
+    <path d="M94 26L102 32 94 37 90 31ZM105 43L112 40 115 44 108 47Z" fill="#24383a"/>
+    <circle cx="97" cy="32" r="2" fill="#fff1cc"/>
+    <circle cx="97" cy="32" r="1.35" fill="#24383a"/>
+    <path d="M92 28Q67 7 28 3M96 27Q76 8 38 1" stroke="#24383a" stroke-width="2.1" fill="none"/>
+  </g>
+</svg>

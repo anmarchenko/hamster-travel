@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Toco toucan -->
+  <g transform="translate(88 420) scale(1.09)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 81L95 74" stroke="#714631" stroke-width="6" fill="none"/>
+    <path d="M4 99L24 57Q15 6 53 8Q79 11 66 49L58 70 40 71Z" fill="#24383a"/>
+    <path d="M42 25Q49 8 64 19Q76 36 60 56Q48 52 42 25Z" fill="#fffae9"/>
+    <path d="M27 40Q41 29 51 56L19 84Z" fill="#345257"/>
+    <circle cx="53" cy="21" r="6" fill="#3e91a4"/>
+    <circle cx="53" cy="21" r="2" fill="#fff1cc"/>
+    <circle cx="53" cy="21" r="1.35" fill="#24383a"/>
+    <path d="M62 15Q129 6 123 45L68 36Z" fill="#efb659"/>
+    <path d="M65 27L117 31 123 45 68 36Z" fill="#de6928"/>
+    <path d="M109 20Q125 23 123 45L103 40Q114 32 109 20Z" fill="#24383a"/>
+    <path d="M41 70L47 80M54 68L62 78" stroke="#7ab4ae" stroke-width="2.4" fill="none"/>
+  </g>
+</svg>

@@ -421,14 +421,24 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
     test "illustrated guides turn from arrival to discovery and back", %{conn: conn} do
       conn = log_in_user(conn, user_fixture())
 
-      for iso <- ~w(JP AT IS AD AE AF AG AI AL AM AO AR AS AU AW AX AZ BA BB BD BE BF BG) do
+      for iso <-
+            ~w(JP AT IS AD AE AF AG AI AL AM AO AR AS AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS) do
         {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=arrival")
         assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Essentials']")
         view |> element("#reader-bottom [data-step=next]") |> render_click()
         assert_patch(view, "/atlas/#{iso}?page=discovery")
         assert has_element?(view, "#reader-bottom .atlas-tab[aria-current][title='Discovery']")
         assert has_element?(view, "#reader-top a[data-step=next][href$='page=landmarks-1']")
-        assert has_element?(view, ".discovery-plate .plate-capital[target='_blank']")
+
+        if iso == "BQ" do
+          refute has_element?(view, ".discovery-plate .plate-capital")
+          assert has_element?(view, ".discovery-plate .plate-city[target='_blank']", "Kralendijk")
+          assert has_element?(view, ".discovery-plate", "Sint Eustatius")
+          assert has_element?(view, ".discovery-plate", "Saba")
+        else
+          assert has_element?(view, ".discovery-plate .plate-capital[target='_blank']")
+        end
+
         refute has_element?(view, ".discovery-key", "Water")
         map = view |> render() |> Floki.parse_document!()
         highlights = Floki.attribute(map, ".discovery-plate .plate-highlight", "data-sight")
@@ -472,7 +482,9 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
             {"AE", 5},
             {"AR", 8},
             {"AU", 8},
-            {"BA", 5}
+            {"BA", 5},
+            {"BQ", 5},
+            {"BR", 10}
           ] do
         {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=discovery")
 
@@ -509,7 +521,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
         assert Enum.uniq_by(entries, & &1["art"]) == entries
 
         points = Map.fetch!(maps, iso)
-        assert Enum.count(points, &(&1["kind"] == "capital")) == 1
+        assert Enum.count(points, &(&1["kind"] == "capital")) == if(iso == "BQ", do: 0, else: 1)
         highlights = for point <- points, point["art"], do: point["art"]
         assert highlights != []
         assert Enum.uniq(highlights) == highlights

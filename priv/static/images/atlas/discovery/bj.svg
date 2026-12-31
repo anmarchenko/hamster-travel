@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- West African lion -->
+  <g transform="translate(659 221) scale(1.27)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1 92L19 88 11 76 25 86 23 71 32 90 91 89 107 78 102 89 123 94 74 99 30 98Z" fill="#ae9853"/>
+    <path d="M30 50C-1 48 32 76 6 76" stroke="#714631" stroke-width="3" fill="none"/>
+    <circle cx="6" cy="75" r="4" fill="#413735"/>
+    <path d="M21 57Q21 39 52 46L83 43 87 66 72 70 76 88 66 89 59 64 40 63 45 87 38 87 31 67 24 92 14 92Z" fill="#ca843c"/>
+    <path d="M25 57Q27 37 71 48L85 47 74 61 39 60 33 53 25 66Z" fill="#efb659"/>
+    <path d="M52 46L65 28 78 16 101 17 111 27 119 51 111 48 107 65 96 60 83 76 72 59 58 63Z" fill="#8e4026"/>
+    <circle cx="76" cy="30" r="8" fill="#714631"/>
+    <circle cx="106" cy="28" r="8" fill="#714631"/>
+    <path d="M73 32Q94 19 107 32L105 48 95 59 83 54Z" fill="#efb659"/>
+    <circle cx="93" cy="50" r="8" fill="#fff1cc"/>
+    <circle cx="83" cy="38" r="2" fill="#fff1cc"/>
+    <circle cx="83" cy="38" r="1.35" fill="#24383a"/>
+    <circle cx="100" cy="37" r="2" fill="#fff1cc"/>
+    <circle cx="100" cy="37" r="1.35" fill="#24383a"/>
+    <path d="M88 46H98L93 51ZM81 67L91 66 95 93H84Z" fill="#413735"/>
+  </g>
+</svg>

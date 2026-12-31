@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- American flamingo -->
+  <g transform="translate(562 23) scale(1.11)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 75L47 67 114 72 129 81 87 85 109 88 58 92 14 84 39 81Z" fill="#5aa6a6"/>
+    <path d="M15 76H31M54 85H76M87 80H118" stroke="#fffae9" stroke-width="1.8" fill="none"/>
+    <path d="M48 51L66 82M57 55L39 72 60 75" stroke="#b0483a" stroke-width="2" fill="none"/>
+    <path d="M16 59Q31 31 68 41Q85 69 16 59Z" fill="#e05646"/>
+    <path d="M23 54Q40 32 65 43Q51 56 23 54Z" fill="#ee8060"/>
+    <path d="M16 59L39 52 33 60Z" fill="#24383a"/>
+    <path d="M67 51C101 28 58 16 85 10" stroke="#df644d" stroke-width="6" fill="none"/>
+    <circle cx="87" cy="11" r="7" fill="#ee8060"/>
+    <circle cx="90" cy="10" r="2" fill="#fff1cc"/>
+    <circle cx="90" cy="10" r="1.35" fill="#24383a"/>
+    <path d="M92 9L101 16 96 25 95 18 88 15Z" fill="#24383a"/>
+  </g>
+</svg>

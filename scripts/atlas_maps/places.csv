@@ -283,3 +283,126 @@ BG,,sight,Roman Theatre,Римский театр,400,561,middle,plovdiv
 BG,,sight,Nessebar,Несебр,810,338,middle,nessebar
 BG,11837562,sight,Belogradchik,Белоградчик,241,186,middle,rocks
 BG,,sight,Tsarevets,Царевец,388,164,middle,tsarevets
+BH,290340,capital,Manama,Манама,449,107,end,
+BH,290332,city,Muharraq,Мухаррак,493,97,start,
+BH,385038,city,Riffa,Эр-Рифа,459,231,start,
+BH,290247,city,Hamad Town,Хамад,392,228,end,
+BH,290104,city,Sitra,Ситра,506,205,start,
+BH,290296,city,Zallaq,Заллак,386,277,end,
+BH,6942066,sight,Bahrain Fort,Форт Бахрейн,184,215,middle,fortbh
+BH,,sight,Tree of Life,Дерево жизни,590,394,middle,life
+BH,13575655,sight,Al-Fateh Mosque,Мечеть Аль-Фатих,736,263,middle,fateh
+BH,290158,sight,Pearling Path,Жемчужный путь,660,133,middle,pearls
+BH,,sight,Dilmun Mounds,Курганы Дильмуна,209,352,middle,mounds
+BI,426272,capital,Gitega,Гитега,476,328,start,
+BI,425378,city,Bujumbura,Бужумбура,339,350,start,
+BI,430569,city,Ngozi,Нгози,449,211,start,
+BI,423549,city,Rumonge,Румонге,332,480,end,
+BI,426700,city,Ruyigi,Руйиги,549,353,start,
+BI,433635,city,Rutana,Рутана,488,459,start,
+BI,430021,city,Cibitoke,Чибитоке,262,206,end,
+BI,423328,city,Bururi,Бурури,404,423,start,
+BI,,sight,Gishora drums,Барабаны Гишоры,714,305,middle,gishora
+BI,,sight,Karera Falls,Водопады Карера,686,481,middle,karera
+BI,,sight,Lake Tanganyika,Озеро Танганьика,163,423,middle,tanganyika
+BI,,park,Rusizi,Рузизи,139,287,middle,rusizi
+BJ,2392087,capital,Porto-Novo,Порто-Ново,519,540,start,
+BJ,2394819,city,Cotonou,Котону,490,601,start,
+BJ,2392204,city,Parakou,Параку,500,328,start,
+BJ,2395915,city,Abomey,Абомей,416,497,end,
+BJ,2394560,city,Djougou,Джугу,391,296,end,
+BJ,2392601,city,Natitingou,Натитингу,369,243,end,
+BJ,2393693,city,Kandi,Канди,526,174,start,
+BJ,2392308,city,Ouidah,Уида,425,576,end,
+BJ,2394227,sight,Ganvié,Ганвье,683,470,middle,ganvie
+BJ,,sight,Abomey Palaces,Дворцы Абомея,244,449,middle,abomey
+BJ,,sight,Door of No Return,Врата невозврата,211,566,middle,ouidah
+BJ,,sight,Amazon Monument,Памятник амазонке,728,592,middle,amazon
+BJ,12493383,park,Pendjari,Пенджари,305,167,middle,pendjari
+BL,3579132,capital,Gustavia,Густавия,326,394,end,
+BL,3578433,city,Saint-Jean,Сен-Жан,432,368,end,
+BL,3578558,city,Lorient,Лорьян,542,315,end,
+BL,3578337,city,Toiny,Туани,748,396,start,
+BL,3578852,city,Marigot,Мариго,627,281,start,
+BL,3578267,peak,Morne de Vitet,Морн-де-Вите,667,411,end,
+BL,3579073,sight,Fort Karl,Форт Карл,173,504,middle,gustavia
+BL,3579483,sight,Colombier Beach,Пляж Коломбье,338,161,middle,colombier
+BL,3579261,sight,Gouverneur Beach,Пляж Гувернёр,676,559,middle,gouverneur
+BM,3573197,capital,Hamilton,Гамильтон,416,396,end,
+BM,3573061,city,St George’s,Сент-Джордж,721,141,start,
+BM,3573029,city,Somerset,Сомерсет,191,398,end,
+BM,3573001,city,Flatts,Флэттс,525,310,end,
+BM,3572988,city,Tucker’s Town,Такерс-Таун,681,324,start,
+BM,,sight,Horseshoe Bay,Бухта Хорсшу,502,580,middle,horseshoe
+BM,,sight,King’s Square,Кингс-сквер,515,129,middle,george
+BM,3740514,sight,Crystal Cave,Хрустальная пещера,774,280,middle,crystal
+BM,11818959,sight,Gibbs Hill Lighthouse,Маяк Гиббс-Хилл,157,530,middle,gibbs
+BM,11818960,sight,Dockyard,Военная верфь,168,260,middle,dock
+BN,1820906,capital,Bandar Seri Begawan,Бандар-Сери-Бегаван,549,178,end,
+BN,1820491,city,Kuala Belait,Куала-Белайт,226,325,end,
+BN,1820187,city,Seria,Сериа,299,328,start,
+BN,1820071,city,Tutong,Тутонг,420,216,end,
+BN,1820903,city,Bangar,Бангар,649,258,start,
+BN,1820363,city,Muara,Муара,644,104,start,
+BN,1820557,city,Liang,Лианг,355,270,end,
+BN,,sight,Omar Ali Mosque,Мечеть Омара Али,759,220,middle,omar
+BN,13535832,sight,Kampong Ayer,Кампонг-Айер,485,367,middle,ayer
+BN,,park,Ulu Temburong,Улу-Тембуронг,791,434,middle,ulu
+BN,,sight,Jame’ Asr Mosque,Мечеть Джаме-Аср,392,127,middle,asr
+BO,3903987,capital,Sucre,Сукре,413,428,start,
+BO,3911925,city,La Paz,Ла-Пас,301,314,start,
+BO,3904906,city,Santa Cruz,Санта-Крус,485,377,start,
+BO,3919968,city,Cochabamba,Кочабамба,376,358,start,
+BO,3909234,city,Oruro,Оруро,342,393,start,
+BO,3903320,city,Tarija,Тариха,429,528,start,
+BO,3907584,city,Potosí,Потоси,359,441,end,
+BO,3902377,city,Trinidad,Тринидад,422,267,start,
+BO,3906108,peak,Sajama,Сахама,248,402,end,
+BO,3901900,sight,Salar de Uyuni,Солончак Уюни,130,495,middle,uyuni
+BO,3904119,sight,Isla del Sol,Остров Солнца,122,237,middle,sunisle
+BO,,sight,Tiwanaku,Тиуанако,124,350,middle,tiwanaku
+BO,3907581,sight,Cerro Rico,Серро-Рико,557,593,middle,potosi
+BO,3903987,sight,Old Sucre,Старый Сукре,670,456,middle,sucre
+BO,,sight,Valley of the Moon,Лунная долина,354,138,middle,valle
+BO,3919774,sight,Laguna Colorada,Лагуна-Колорада,226,604,middle,colorada
+BQ,3513563,city,Kralendijk,Кралендейк,390,364,start,
+BQ,3513765,city,Rincon,Ринкон,284,226,start,
+BQ,3513173,city,The Bottom,Боттом,630,311,start,
+BQ,3513426,city,Oranjestad,Ораньестад,670,550,start,
+BQ,3513594,sight,Klein Bonaire,Клейн-Бонайре,162,395,middle,klein
+BQ,,sight,White Slave Huts,Хижины невольников,209,546,middle,slaves
+BQ,3513216,park,Washington Slagbaai,Вашингтон-Слагбай,363,165,middle,washington
+BQ,3513258,peak,Mount Scenery,Гора Синери,804,295,middle,scenery
+BQ,3513352,sight,The Quill,Вулкан Квилл,803,492,middle,quill
+BR,3469058,capital,Brasília,Бразилиа,496,340,end,
+BR,3448439,city,São Paulo,Сан-Паулу,507,448,end,
+BR,3451190,city,Rio de Janeiro,Рио-де-Жанейро,593,451,start,
+BR,3470127,city,Belo Horizonte,Белу-Оризонти,548,392,end,
+BR,3450554,city,Salvador,Салвадор,634,296,start,
+BR,3399415,city,Fortaleza,Форталеза,653,167,start,
+BR,3663517,city,Manaus,Манаус,337,182,end,
+BR,3390760,city,Recife,Ресифи,697,269,start,
+BR,3405870,city,Belém,Белен,489,145,end,
+BR,3464975,city,Curitiba,Куритиба,486,500,end,
+BR,3465534,sight,Christ the Redeemer,Христос-Искупитель,561,602,middle,cristo
+BR,,sight,Iguaçu Falls,Водопады Игуасу,326,561,middle,iguacu
+BR,3455217,sight,Sugarloaf,Сахарная Голова,771,594,middle,sugarloaf
+BR,,sight,Meeting of the Waters,Слияние рек,224,289,middle,amazonas
+BR,6942257,park,Lençóis Maranhenses,Ленсойс-Мараньенсис,600,133,middle,lencois
+BR,,sight,Pelourinho,Пелуринью,826,376,middle,pelourinho
+BR,,sight,Brasília Cathedral,Собор Бразилиа,494,273,middle,brasilia
+BR,,sight,Pantanal,Пантанал,253,412,middle,pantanal
+BR,3455671,sight,Ouro Preto,Ору-Прету,787,476,middle,ouro
+BR,3389742,sight,Baía do Sancho,Бухта Саншу,792,229,middle,noronha
+BS,3571824,capital,Nassau,Нассау,360,245,end,
+BS,3572375,city,Freeport,Фрипорт,254,148,end,
+BS,3571913,city,Marsh Harbour,Марш-Харбор,416,103,start,
+BS,3572349,city,George Town,Джорджтаун,481,371,end,
+BS,3571898,city,Matthew Town,Мэтью-Таун,683,582,start,
+BS,3572640,city,Clarence Town,Кларенс-Таун,577,401,start,
+BS,3572313,city,Governor’s Harbour,Говернорс-Харбор,478,231,start,
+BS,,sight,Pink Sands Beach,Розовый пляж,648,176,middle,pink
+BS,,sight,Queen’s Staircase,Лестница королевы,195,289,middle,queens
+BS,,sight,Pig Beach,Пляж свиней,249,412,middle,pigs
+BS,,sight,Dean’s Blue Hole,Голубая дыра Дина,762,350,middle,deans
+BS,,sight,Gold Rock Beach,Пляж Голд-Рок,356,137,middle,lucayan

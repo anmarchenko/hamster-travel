@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Llama -->
+  <g transform="translate(650 144) scale(1.25)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 94L30 78 39 85 60 74 75 84 94 82 128 99 78 96 67 102 29 99Z" fill="#877967"/>
+    <path d="M2 94L34 89 58 99 87 90 108 96 66 103Z" fill="#575042"/>
+    <path d="M41 61L34 93M76 60L86 92" stroke="#413735" stroke-width="4" fill="none"/>
+    <path d="M24 45L59 41 74 46 83 23 81 7 91 17 104 22 114 33 108 38 93 35 89 57 76 70 69 95 63 94 65 66 43 68 51 91 45 91 29 65 22 56 14 39Z" fill="#bd7849"/>
+    <path d="M27 55L65 60 78 57 89 27 108 29 114 35 102 38 94 35 88 60 76 69 43 67Z" fill="#fff1cc"/>
+    <path d="M91 20L93 3 98 21Z" fill="#714631"/>
+    <circle cx="96" cy="25" r="2" fill="#fff1cc"/>
+    <circle cx="96" cy="25" r="1.35" fill="#24383a"/>
+    <circle cx="111" cy="32" r="1.8" fill="#24383a"/>
+    <path d="M35 41H61V58H35Z" fill="#b6322a"/>
+    <path d="M35 54L41 46 48 54 55 46 61 54" stroke="#efb659" stroke-width="2" fill="none"/>
+  </g>
+</svg>

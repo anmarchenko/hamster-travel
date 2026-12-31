@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linejoin="round" stroke-linecap="round">
+  <circle fill="#add8d9" cx="60" cy="36" r="32"/>
+  <path fill="#249999" d="M1 57H119L99 65 111 68 75 78 30 75 9 70 21 65Z"/>
+  <path stroke="#d4ece3" stroke-width="1.45" fill="none" d="M16 62H36M59 66H79M37 72H51M87 61H99M71 74H83"/>
+  <path fill="#c28a4f" d="M14 34h93v26h-93Z"/>
+  <g transform="translate(10 26) scale(1.15)">
+  <path fill="#e7bb78" d="M0 0H24L27 31H-3Z"/>
+  <path fill="#af7146" d="M16 0H24L27 31H15Z"/>
+  <path fill="#e7bb78" d="M0 -4h3v5h-3ZM7 -4h3v5h-3ZM14 -4h3v5h-3ZM21 -4h3v5h-3Z"/>
+  <path fill="#263e46" d="M4 8h2v5h-2ZM13 8h2v5h-2Z"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M0 3H20M0 19H6M7 25H13"/>
+  </g>
+  <g transform="translate(82 20) scale(1.32)">
+  <path fill="#e7bb78" d="M0 0H24L27 31H-3Z"/>
+  <path fill="#af7146" d="M16 0H24L27 31H15Z"/>
+  <path fill="#e7bb78" d="M0 -4h3v5h-3ZM7 -4h3v5h-3ZM14 -4h3v5h-3ZM21 -4h3v5h-3Z"/>
+  <path fill="#263e46" d="M4 8h2v5h-2ZM13 8h2v5h-2Z"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M0 3H20M0 19H6M7 25H13"/>
+  </g>
+  <g transform="translate(43 27) scale(0.7)">
+  <path fill="#e7bb78" d="M0 0H24L27 31H-3Z"/>
+  <path fill="#af7146" d="M16 0H24L27 31H15Z"/>
+  <path fill="#e7bb78" d="M0 -4h3v5h-3ZM7 -4h3v5h-3ZM14 -4h3v5h-3ZM21 -4h3v5h-3Z"/>
+  <path fill="#263e46" d="M4 8h2v5h-2ZM13 8h2v5h-2Z"/>
+  <path stroke="#f4dfb6" stroke-width="1" fill="none" d="M0 3H20M0 19H6M7 25H13"/>
+  </g>
+  <path fill="#c68d54" d="M27 44L66 34 90 40 95 64H26Z"/>
+  <path fill="#f4dfb6" d="M23 45L63 36 66 64H21Z"/>
+  <path fill="#734336" d="M42 64v-12q7.5-15 15 0v12Z"/>
+  <path stroke="#e7bb78" stroke-width="3" fill="none" d="M6 62L34 64M51 69L87 64 112 65"/>
+  <path stroke="#263e46" stroke-width="0.9" fill="none" d="M98 18v-11"/>
+  <path fill="#b44b30" d="M98 7l9 2-9 2Z"/>
+  <g transform="translate(28 16) scale(0.65)">
+  <path stroke="#263e46" stroke-width="1.4" fill="none" d="M0 4Q5 3 8 8Q10 3 16 3M17 0Q22 0 24 4Q26 0 31 0"/>
+  </g>
+</svg>

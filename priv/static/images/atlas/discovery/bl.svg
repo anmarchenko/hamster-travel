@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 640">
+  <!-- Sea turtle -->
+  <g transform="translate(44 219) scale(1.03)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31 55Q10 63 6 86Q19 89 43 71L41 58Q22 52 7 39L23 38ZM68 41Q63 3 98 6Q89 14 83 45ZM79 55Q121 60 115 94Q89 80 74 65Z" fill="#2a7063"/>
+    <path d="M73 44Q93 46 96 33Q116 18 123 35Q123 48 95 49L79 59Z" fill="#5d8755"/>
+    <circle cx="114" cy="34" r="2" fill="#fff1cc"/>
+    <circle cx="114" cy="34" r="1.35" fill="#24383a"/>
+    <path d="M14 68Q30 19 69 28Q97 32 94 59Q68 89 14 68Z" fill="#d4ac66"/>
+    <path d="M27 61L39 49 50 61 42 71 21 66ZM43 47L52 33 68 32 66 46 54 58ZM57 61L69 49 84 61 66 71 47 71ZM71 45L74 33 86 39 91 55 86 58ZM25 56L39 41 35 50Z" fill="#67512f"/>
+  </g>
+</svg>
