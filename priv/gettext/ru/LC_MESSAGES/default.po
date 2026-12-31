@@ -1904,13 +1904,13 @@ msgstr "Подключить Hamster Travel"
 
 #: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:15
 #, elixir-autogen, elixir-format
-msgid "Create trips and edit or delete itinerary items in trips you can edit."
-msgstr "Создавать поездки, редактировать и удалять элементы маршрута в доступных для редактирования поездках."
+msgid "Create trips, edit or delete itinerary items, and update journals, illustrations and personal entries."
+msgstr "Создавать поездки, изменять и удалять элементы маршрута, обновлять дневники, иллюстрации и ваши личные записи."
 
 #: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:12
 #, elixir-autogen, elixir-format
-msgid "Read trips that you can access, including private trip details and notes."
-msgstr "Читать доступные вам поездки, включая подробности личных поездок и заметки."
+msgid "Read your accessible trips, private trip details, notes, journals and personal entries."
+msgstr "Читать доступные вам поездки, включая подробности личных поездок, заметки, дневники и ваши личные записи."
 
 #: lib/hamster_travel_web/live/accounts_live/profile.ex:323
 #, elixir-autogen, elixir-format
@@ -4200,3 +4200,71 @@ msgstr "Погода по месяцам"
 #, elixir-autogen, elixir-format
 msgid "Soul"
 msgstr "Душа страны"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:200
+#, elixir-autogen, elixir-format
+msgid "Contents"
+msgstr "Оглавление"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:93
+#, elixir-autogen, elixir-format
+msgid "Could not save your journal entry."
+msgstr "Не удалось сохранить запись."
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:135
+#, elixir-autogen, elixir-format
+msgid "Edit entry"
+msgstr "Изменить запись"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:181
+#, elixir-autogen, elixir-format
+msgid "Itinerary"
+msgstr "В плане на день"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:165
+#, elixir-autogen, elixir-format
+msgid "Only you can read this entry."
+msgstr "Эту запись видите только вы."
+
+#: lib/hamster_travel_web/live/journal_live/book.ex:36
+#, elixir-autogen, elixir-format
+msgid "Route"
+msgstr "Маршрут"
+
+#: lib/hamster_travel_web/live/planning_live/show_trip.ex:75
+#, elixir-autogen, elixir-format
+msgid "Travel journal"
+msgstr "Дневник путешествия"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:13
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:6
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:35
+#: lib/hamster_travel_web/live/planning_live/index_plans.ex:37
+#, elixir-autogen, elixir-format
+msgid "Travel journals"
+msgstr "Дневники путешествий"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Vol. %{number}"
+msgstr "Том %{number}"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:173
+#, elixir-autogen, elixir-format
+msgid "What do you want to remember?"
+msgstr "Что хочется запомнить?"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:136
+#, elixir-autogen, elixir-format
+msgid "Write an entry"
+msgstr "Сделать запись"
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "Your journals will appear here as you finish trips."
+msgstr "Здесь появятся дневники завершённых путешествий."
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:128
+#, elixir-autogen, elixir-format
+msgid "From the trip plan"
+msgstr "Из плана поездки"

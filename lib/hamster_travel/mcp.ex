@@ -10,6 +10,7 @@ defmodule HamsterTravel.Mcp do
   alias HamsterTravel.Mcp.{
     Catalog,
     Guidance,
+    Journals,
     Locations,
     Markdown,
     MarkdownEdits,
@@ -79,6 +80,9 @@ defmodule HamsterTravel.Mcp do
          %{code: "insufficient_scope", message: "Reconnect with the required travel scope"}}
   end
 
+  defp execute(_user, "get_journal_skill", _args), do: {:ok, %{skill: Guidance.journal_skill()}}
+  defp execute(user, "get_journal", args), do: Journals.read(user, args)
+
   defp execute(user, "search_trips", args) do
     limit = args["limit"] || 20
     offset = args["offset"] || 0
@@ -139,7 +143,10 @@ defmodule HamsterTravel.Mcp do
     end)
     |> case do
       {:ok, {:written, result, trip}} ->
-        Planning.notify_trip_updated(trip)
+        if name in ~w(save_journal upload_journal_illustration),
+          do: Planning.notify_journal_updated(trip),
+          else: Planning.notify_trip_updated(trip)
+
         {:ok, result}
 
       {:ok, {:replayed, result}} ->
@@ -212,7 +219,18 @@ defmodule HamsterTravel.Mcp do
     Accounts.lock_user!(user)
 
     fingerprint_args =
-      if name == "upload_trip_photos", do: Photos.fingerprint_args(args), else: args
+      case name do
+        "upload_trip_photos" ->
+          Photos.fingerprint_args(args)
+
+        "upload_journal_illustration" when is_map_key(args, "files") ->
+          Map.update!(args, "files", fn files ->
+            Enum.map(files, &Map.delete(&1, "download_url"))
+          end)
+
+        _ ->
+          args
+      end
 
     fingerprint =
       :crypto.hash(:sha256, :erlang.term_to_binary({name, fingerprint_args}, [:deterministic]))
@@ -221,6 +239,9 @@ defmodule HamsterTravel.Mcp do
 
     case receipt do
       %Receipt{fingerprint: ^fingerprint, result: result} ->
+        if name in ~w(save_journal upload_journal_illustration),
+          do: Journals.authorize!(user, args)
+
         {:replayed, result}
 
       %Receipt{} ->
@@ -233,6 +254,18 @@ defmodule HamsterTravel.Mcp do
 
   defp perform_write(user, name, args, fingerprint) do
     if args["request_id"] == "", do: fail("invalid_arguments", "request_id must not be empty")
+
+    {trip, result} =
+      if name in ~w(save_journal upload_journal_illustration) do
+        Journals.write(user, name, args)
+      else
+        write_trip(user, name, args)
+      end
+
+    receipt(user, args, fingerprint, result, trip)
+  end
+
+  defp write_trip(user, name, args) do
     trip = prepare_trip(user, name, args)
 
     changes = write_changes(trip, user, name, args)
@@ -249,6 +282,10 @@ defmodule HamsterTravel.Mcp do
       }
       |> Map.merge(changes)
 
+    {trip, result}
+  end
+
+  defp receipt(user, args, fingerprint, result, trip) do
     if args["dry_run"], do: Repo.rollback({:preview, result})
 
     Repo.insert!(%Receipt{

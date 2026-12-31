@@ -1,0 +1,516 @@
+{
+  "document": {
+    "opening": {
+      "title": {
+        "en": "Three islands",
+        "ru": "Три острова"
+      },
+      "left": "ferry",
+      "right": "map",
+      "caption": {
+        "en": "Ferry plan",
+        "ru": "Паромы по плану поездки"
+      },
+      "source": "https://www.naturalearthdata.com/",
+      "credit": "Natural Earth",
+      "stops": [
+        {
+          "day_index": 1,
+          "text": {
+            "en": "Mahé → La Digue",
+            "ru": "Маэ → Ла-Диг"
+          }
+        },
+        {
+          "day_index": 3,
+          "text": {
+            "en": "La Digue → Praslin",
+            "ru": "Ла-Диг → Праслен"
+          }
+        },
+        {
+          "day_index": 7,
+          "text": {
+            "en": "Praslin → Mahé",
+            "ru": "Праслен → Маэ"
+          }
+        }
+      ],
+      "labels": [
+        {
+          "x": 261,
+          "y": 68,
+          "text": {
+            "en": "Praslin",
+            "ru": "Праслен"
+          }
+        },
+        {
+          "x": 449,
+          "y": 225,
+          "text": {
+            "en": "La Digue",
+            "ru": "Ла-Диг"
+          }
+        },
+        {
+          "x": 34,
+          "y": 494,
+          "text": {
+            "en": "Mahé",
+            "ru": "Маэ"
+          }
+        },
+        {
+          "x": 185,
+          "y": 408,
+          "size": 21,
+          "text": {
+            "en": "Victoria",
+            "ru": "Виктория"
+          }
+        },
+        {
+          "x": 321,
+          "y": 370,
+          "rotate": -19,
+          "day_index": 1
+        },
+        {
+          "x": 400,
+          "y": 237,
+          "anchor": "end",
+          "day_index": 3
+        },
+        {
+          "x": 151,
+          "y": 270,
+          "rotate": -41,
+          "day_index": 7
+        },
+        {
+          "x": 73,
+          "y": 39,
+          "anchor": "middle",
+          "size": 20,
+          "text": {
+            "en": "N",
+            "ru": "N"
+          }
+        },
+        {
+          "x": 481,
+          "y": 555,
+          "size": 17,
+          "anchor": "middle",
+          "text": {
+            "en": "10 km",
+            "ru": "10 км"
+          }
+        },
+        {
+          "x": 226,
+          "y": 464,
+          "size": 19,
+          "rotate": -13,
+          "text": {
+            "en": "INDIAN OCEAN",
+            "ru": "ИНДИЙСКИЙ ОКЕАН"
+          }
+        }
+      ]
+    },
+    "days": [
+      {
+        "day_index": 0,
+        "title": {
+          "en": "Bound for Mahé",
+          "ru": "Курс на Маэ"
+        },
+        "left": "berlin",
+        "right": "window",
+        "caption": {
+          "en": "To the islands",
+          "ru": "К островам"
+        },
+        "show_plan": false
+      },
+      {
+        "day_index": 1,
+        "title": {
+          "en": "From Mahé to La Digue",
+          "ru": "С Маэ на Ла-Диг"
+        },
+        "left": "victoria",
+        "right": "bird",
+        "place": {
+          "en": "La Digue",
+          "ru": "Ла-Диг"
+        },
+        "caption": {
+          "en": "Phaethon lepturus",
+          "ru": "Phaethon lepturus"
+        },
+        "note": {
+          "en": "In Creole this bird is called payanke. On Mahé, white-tailed tropicbirds sometimes nest high in the forest, tucked into ferns.",
+          "ru": "По-креольски эту птицу зовут паянке. На Маэ белохвостые фаэтоны порой гнездятся высоко в горном лесу, среди листьев папоротника."
+        },
+        "source": "https://natureseychelles.org/seychelles-wildlife/seabird-species/white-tailed-tropicbird/",
+        "right_width": 84
+      },
+      {
+        "day_index": 2,
+        "title": {
+          "en": "Cycling around the island",
+          "ru": "Велосипедный день по острову"
+        },
+        "left": "bicycle",
+        "right": "shore",
+        "place": {
+          "en": "La Digue",
+          "ru": "Ла-Диг"
+        },
+        "caption": {
+          "en": "Anse Source d’Argent",
+          "ru": "Anse Source d’Argent"
+        },
+        "note": {
+          "en": "At the water’s edge, the granite folds into deep flutes. Between the boulders, strips of white sand trace the little bays of La Digue.",
+          "ru": "У самой воды гранит собрался в складки. Между валунами тянутся узкие полоски белого песка, обводя маленькие бухты Ла-Дига."
+        },
+        "source": "https://www.seychelles.com/listingdetails/60e3ea38d0b8fb49b720b7d1",
+        "left_width": 72
+      },
+      {
+        "day_index": 3,
+        "title": {
+          "en": "Across to Praslin",
+          "ru": "Паром на Праслен"
+        },
+        "left": "wake",
+        "right": "beach",
+        "place": {
+          "en": "Praslin",
+          "ru": "Праслен"
+        },
+        "caption": {
+          "en": "Côte d’Or",
+          "ru": "Côte d’Or"
+        },
+        "note": {
+          "en": "Anse Volbert and Côte d’Or are two names for the same beach on Praslin. The second means ‘golden coast’.",
+          "ru": "Анс-Вольбер и Кот-д’Ор — два имени одного пляжа на Праслене. Второе в переводе с французского означает «Золотой берег»."
+        },
+        "source": "https://seychelles.com/blog-details/1924/highlights/charming-self-catering-accommodations-seychelles"
+      },
+      {
+        "day_index": 4,
+        "title": {
+          "en": "Curieuse and Saint-Pierre",
+          "ru": "Курьёз и Сен-Пьер"
+        },
+        "left": "curieuse",
+        "right": "tortoise",
+        "place": {
+          "en": "Praslin",
+          "ru": "Праслен"
+        },
+        "caption": {
+          "en": "Aldabrachelys gigantea",
+          "ru": "Aldabrachelys gigantea"
+        },
+        "note": {
+          "en": "The giant tortoises of Curieuse came here from Aldabra. Their new island was once called Île Rouge for its red soil.",
+          "ru": "Гигантских черепах привезли на Курьёз с атолла Альдабра. А сам Курьёз из-за цвета его почвы когда-то называли Красным островом."
+        },
+        "source": "https://www.seychelles.com/listingdetails/5fc5ea6adc028177ff6ad847",
+        "right_width": 84
+      },
+      {
+        "day_index": 5,
+        "title": {
+          "en": "Fond Ferdinand",
+          "ru": "Fond Ferdinand"
+        },
+        "left": "lookout",
+        "right": "parrot",
+        "place": {
+          "en": "Praslin",
+          "ru": "Праслен"
+        },
+        "caption": {
+          "en": "Kato nwar",
+          "ru": "Kato nwar"
+        },
+        "note": {
+          "en": "A whistle among the palms gives the Seychelles black parrot away. In the light, its feathers are the colour of smoke and bark.",
+          "ru": "Сейшельского чёрного попугая выдаёт свист в кронах пальм. А на свету видно, что перья у него серовато-бурые, в тон древесной коре."
+        },
+        "source": "https://natureseychelles.org/seychelles-wildlife/endemic-bird-species/seychelles-black-parrot/"
+      },
+      {
+        "day_index": 6,
+        "title": {
+          "en": "Vallée de Mai",
+          "ru": "Vallée de Mai"
+        },
+        "left": "fan",
+        "right": "grove",
+        "place": {
+          "en": "Praslin",
+          "ru": "Праслен"
+        },
+        "caption": {
+          "en": "Six species under one canopy",
+          "ru": "Шесть видов под одним пологом"
+        },
+        "note": {
+          "en": "All six species of palm native only to the Seychelles grow together here. The huge pleated fans overhead belong to the coco de mer.",
+          "ru": "Здесь бок о бок растут все шесть видов пальм, которые в природе встречаются только на Сейшелах. Огромные складчатые веера над тропой — листья коко-де-мер."
+        },
+        "source": "https://www.sif.sc/sites/default/files/downloads/SIF%20VDM%20MP%20-%20V4D16%20%28Print%20File%29.pdf",
+        "left_width": 82,
+        "link": "coco"
+      },
+      {
+        "day_index": 7,
+        "title": {
+          "en": "Snorkelling at the hotel",
+          "ru": "Снорклинг в отеле"
+        },
+        "left": "snorkel",
+        "right": "fish",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "Zanclus cornutus",
+          "ru": "Zanclus cornutus"
+        },
+        "note": {
+          "en": "The Moorish idol trails a white ribbon from its back. The curve of this fin gave the fish its scientific name, from the Greek for sickle.",
+          "ru": "За мавританским идолом тянется длинная белая лента. Это спинной плавник. Его изгиб дал рыбе родовое имя Zanclus, от греческого слова «серп»."
+        },
+        "source": "https://australian.museum/learn/animals/fishes/moorish-idol-zanclus-cornutus-linnaeus-1758/",
+        "left_width": 82,
+        "right_width": 84
+      },
+      {
+        "day_index": 8,
+        "title": {
+          "en": "Mangrove Boardwalk",
+          "ru": "Mangrove Boardwalk"
+        },
+        "left": "crab",
+        "right": "mangrove",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "Port Launay",
+          "ru": "Port Launay"
+        },
+        "note": {
+          "en": "From above, a tangle of roots. From the water, a maze of hiding places for young fish. Seven kinds of mangrove grow at Port Launay.",
+          "ru": "Сверху видна путаница корней. Под водой между ними целый лабиринт, где прячутся мальки. В Пор-Лоне растут семь видов мангровых деревьев."
+        },
+        "source": "https://www.ramsar.org/news/ramsar-convention-welcomes-seychelles-its-144th-contracting-party"
+      },
+      {
+        "day_index": 9,
+        "title": {
+          "en": "A garden under water",
+          "ru": "Подводный сад"
+        },
+        "left": "shoal",
+        "right": "reef",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "A colony in a branch",
+          "ru": "Целая колония на одной ветке"
+        },
+        "note": {
+          "en": "Each branch of stony coral is home to a colony of tiny animals. The polyps build a common limestone skeleton, leaving room between its branches for fish to shelter.",
+          "ru": "На ветке коралла живёт целая колония крошечных животных. Полипы вместе строят известковый скелет. Между его ветвями находят укрытие рыбы."
+        },
+        "source": "https://coralreef.noaa.gov/digital-corals/visual-media/infographics/what-makes-coral-reef"
+      },
+      {
+        "day_index": 10,
+        "title": {
+          "en": "Morne Seychellois National Park",
+          "ru": "Morne Seychellois National Park"
+        },
+        "left": "tea",
+        "right": "mountains",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "Morne Blanc",
+          "ru": "Morne Blanc"
+        },
+        "note": {
+          "en": "Tea grows high above the sea on Mahé. At Morne Blanc, the road over the mountains runs past a tea factory that opened in 1972.",
+          "ru": "На Маэ чай растёт высоко над океаном. У подножия Морн-Блана горная дорога проходит мимо чайной фабрики. Её открыли в 1972 году."
+        },
+        "source": "https://www.seychelles.com/blog-details/1819/highlights/3-must-take-home-locally-produced-goods",
+        "left_width": 82
+      },
+      {
+        "day_index": 11,
+        "title": {
+          "en": "A day in the shade",
+          "ru": "День в тени пальм"
+        },
+        "left": "hammock",
+        "right": "frangipani",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "Frangipani",
+          "ru": "Франжипани"
+        },
+        "note": {
+          "en": "A fragrant trick. Drawn by the scent, moths probe the white flowers for nectar. They leave dusted with pollen, still hungry.",
+          "ru": "Душистая уловка. Ночные бабочки летят на запах белых цветков, ищут нектар и уносят на себе пыльцу. А нектара у франжипани нет."
+        },
+        "source": "https://sciencemuseerne.dk/en/botanisk-have/plantehistorier/show/artikel/frangipani-plumeria"
+      },
+      {
+        "day_index": 12,
+        "title": {
+          "en": "Along the coast of Mahé",
+          "ru": "Вдоль берега Маэ"
+        },
+        "left": "road",
+        "right": "waterfall",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "Sauzier · Port Glaud",
+          "ru": "Sauzier · Port Glaud"
+        },
+        "note": {
+          "en": "Just inland from the salt water of Port Glaud, a stream slides down a broad slab of rock. The pool in the shade below is fresh water.",
+          "ru": "Совсем рядом с солёной бухтой Пор-Глод ручей сбегает по широкой каменной плите. Внизу, в тени деревьев, он наполняет маленькое пресное озеро."
+        },
+        "source": "https://islandtourseychelles.com/blog/sauzier-waterfall-mahe/"
+      },
+      {
+        "day_index": 13,
+        "title": {
+          "en": "Homeward bound",
+          "ru": "Дорога домой"
+        },
+        "left": "aerial",
+        "right": "airliner",
+        "place": {
+          "en": "Mahé",
+          "ru": "Маэ"
+        },
+        "caption": {
+          "en": "The flight home",
+          "ru": "Обратный рейс"
+        },
+        "show_plan": false
+      }
+    ],
+    "discoveries": [
+      {
+        "key": "coco",
+        "day_index": 6,
+        "title": {
+          "en": "Coco de mer",
+          "ru": "Коко-де-мер"
+        },
+        "place": {
+          "en": "Praslin · Vallée de Mai",
+          "ru": "Праслен · Vallée de Mai"
+        },
+        "subtitle": {
+          "en": "Lodoicea maldivica",
+          "ru": "Lodoicea maldivica"
+        },
+        "body": {
+          "en": "People once imagined a palm growing at the bottom of the sea. Its name, coco de mer, still carries that story. In the forest of Vallée de Mai on Praslin, you can see where the enormous seeds come from.",
+          "ru": "Когда-то люди верили, что эта пальма растёт на дне океана. Отсюда и название «морской кокос». А лес, в котором зреют эти огромные орехи, растёт в самом сердце Праслина, в долине Валле-де-Мэ."
+        },
+        "left": "seed",
+        "left_width": 57,
+        "left_caption": {
+          "en": "Two lobes, one seed. The largest in the world.",
+          "ru": "Две половинки одного семени. Самого большого в мире."
+        },
+        "sources": [
+          {
+            "label": "UNESCO",
+            "url": "https://whc.unesco.org/en/list/261/"
+          },
+          {
+            "label": "Kew",
+            "url": "https://www.kew.org/read-and-watch/double-coconut-largest-seed-in-the-world"
+          }
+        ],
+        "right": "palm",
+        "caption": {
+          "en": "A funnel for rain",
+          "ru": "Ловушка для дождя"
+        },
+        "note": {
+          "en": "The pleats in each fan guide rainwater down the trunk. Pollen and fragments of leaves collect at the roots, enriching the thin soil.",
+          "ru": "По складкам листа, как по желобкам, дождевая вода сбегает к стволу. Вместе с ней к корням попадают пыльца и обрывки листьев. Так пальма удобряет скудную почву."
+        },
+        "credit": "Flora & Fauna Web",
+        "source": "https://www.nparks.gov.sg/florafaunaweb/flora/2/6/2654"
+      }
+    ],
+    "cover": "shore",
+    "photo_art": "shell"
+  },
+  "illustrations": {
+    "aerial": "b75a9d079c2c9c31c26789f8e8eea0ba63126042c9f89a24fa2c79b06b5f62cd",
+    "airliner": "45ba3c39a895ce2e5c40a97add12258f9270a52ff70f212bc2cda8c1c41173f0",
+    "beach": "e1839f7e941e5a2092418f58d4607413747387d2ddd2ab26f8ab936a6a5d9f89",
+    "berlin": "592c02d39e57a71a6a0832ba01a0ee5c1467feef5fa8076ee4d0b81d26bd2ee9",
+    "bicycle": "00a9ff40ef8b3c878dbe150d03c420d809ce90406ba720fd034086d2458a35c7",
+    "bird": "f3439af575c78aa128146980c7ae1571d3f38cd340778d3ed62fab705d24ca32",
+    "crab": "3aebf2fd70d6c84130cc4e5e6eb08326f6817d9e9893938b61ef6593606b8cd5",
+    "curieuse": "18608ed755f4840f5da8433b3d9a0c36548bd7bd31cdeb93868e22c3034664d5",
+    "fan": "cfa6d7d52b7bd233e5b9045245442ec55be8d07970ef497627eae758afc34d03",
+    "ferry": "6d34b48fa381410dc5d4ba1601c697dbbc9160f4e7d568ba7efab345fad18c70",
+    "fish": "b9603bf284b375bd48f60da363ee03c374061c03dfbe98c1660f5c06727f91d8",
+    "frangipani": "eb146203f2bfdfe4d8d5c6ecbf86acc4005b756eca8b41779d09ffd8fb5eaa43",
+    "grove": "0a8947bd7dc2fd159286cd681cd5b198e086f20c752fd36736415c0b0227ea19",
+    "hammock": "1c36cedc79895e2d26d89869fbf305b70679925bc45f55215eeddcf5813a687d",
+    "lookout": "d9b97fd70127a2a2b8d88170e1e79704c723e1ebff2703ed4adee801718b4953",
+    "mangrove": "0cb0287b7d510c745e346ae35d0e2b4837876381191a8b5a777227499b1db479",
+    "map": "2bac042a7f42d0a310451c0e6e2016718a356044d624f0a34038a072eb083ae7",
+    "mountains": "d70037fd41a6d7282dda9ce218b5f297392a1bf1b2866500311d68d8bdacc1d7",
+    "palm": "379902d350195d3736536429c736e85fa64c054cd6ad4505e87ed5dde220a755",
+    "parrot": "68ff75e1fe6b0b27727cf3e4096fd68f3de3ce1f632d46f8675cf01798739abe",
+    "reef": "f2bf47dc0b9ea3500d3757b2096b80a62527c29275aa007ce02d23a635bcdfe3",
+    "road": "339d2c2088b9df59a30d998ff8e167b03e3c325de9c22b1c8ddf4627d5cdb4c8",
+    "seed": "dc57c5de834dfba35361af3f63516f8c63f117ae1309940bef495bdbb9d07205",
+    "shell": "d40a47fcc1406ee6993dd6d3ecb23f9fba13678c06c71d87267664be901ccbdb",
+    "shoal": "c811a9408654ba003430e9aa44636fb8693e55fbbb5350df779d72d1cd47201c",
+    "shore": "8910561030eae5320834c069112f51a0bd2b0da8ce64952c784d9c78ed0265ec",
+    "snorkel": "201783efda102c753b9495d39e0c8b70608bec663b4b6ab332b2f435dc4a1a68",
+    "tea": "f1c2d71311b1c6d3da316a6b285b1380e0b522bc526dd3280932578517bf7416",
+    "tortoise": "e40f88ada3308f58a4aa54baaf8c4a36d665e461d25d66b169681e0c374fbc3c",
+    "victoria": "6c3841a47cc91d0e4f46e16051428c2291a8bca59aaedddc5b10f670b938e425",
+    "wake": "8d6dcf63d5655342531a2ad0df1990219f823c28cdf941a32bd8beb2f6bd1498",
+    "waterfall": "46cb0da539b71f87673c8242a2038f1fcecd20ab6974966d75b516eebc916ed6",
+    "window": "fb4b838ba186989d69ce3c446059b7269f0dfe6c45cd9df804782382356e8767"
+  }
+}

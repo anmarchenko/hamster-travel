@@ -1,5 +1,6 @@
 defmodule HamsterTravel.Mcp.Catalog do
   @moduledoc "MCP tool definitions. Schemas are also enforced before executing any tool."
+  alias HamsterTravel.Mcp.JournalSchema
   alias HamsterTravel.Mcp.Schema, as: S
 
   @types ~w(destination accommodation transfer activity bookmarked_place note day_expense expense)
@@ -104,6 +105,30 @@ defmodule HamsterTravel.Mcp.Catalog do
       ),
       photo_upload_tool(),
       tool(
+        "get_journal_skill",
+        "Read the Hamster Travel skill for creating and editing illustrated journals.",
+        S.object(%{}),
+        :read
+      ),
+      tool(
+        "get_journal",
+        "Read a finished trip's shared journal, illustrations and revision. Private entries are opt-in.",
+        S.object(%{"trip_id" => S.string(36), "include_memories" => %{"type" => "boolean"}}, [
+          "trip_id"
+        ]),
+        :read
+      ),
+      tool(
+        "save_journal",
+        "Create or edit a journal. Upsert complete days and discoveries by key. Omitted records survive. Read get_journal_skill first.",
+        S.object(
+          Map.put(edit_fields(), "changes", JournalSchema.changes()),
+          ~w(request_id trip_id expected_revision changes)
+        ),
+        :update
+      ),
+      illustration_tool(),
+      tool(
         "delete_trip_items",
         "Delete explicitly requested items atomically. Linked expenses require delete_cost=true. Never infer removal from cleanup.",
         S.object(
@@ -127,6 +152,23 @@ defmodule HamsterTravel.Mcp.Catalog do
         :delete
       )
     ]
+  end
+
+  defp illustration_tool do
+    tool(
+      "upload_journal_illustration",
+      "Add or replace one named journal watercolor or map in S3. Supply one file attachment or base64 image bytes, and the journal revision.",
+      S.object(
+        Map.merge(edit_fields(), %{
+          "name" => S.string(60),
+          "files" => S.array(JournalSchema.attachment(), 1, 1),
+          "image_base64" => S.string(900_000)
+        }),
+        ~w(request_id trip_id expected_revision name)
+      ),
+      :update
+    )
+    |> Map.put("_meta", %{"openai/fileParams" => ["files"]})
   end
 
   defp photo_upload_tool do
@@ -376,7 +418,8 @@ defmodule HamsterTravel.Mcp.Catalog do
         "readOnlyHint" => mode == :read,
         "destructiveHint" => mode in [:delete, :update],
         "idempotentHint" => true,
-        "openWorldHint" => name in ~w(search_places upload_trip_photos)
+        "openWorldHint" =>
+          name in ~w(search_places upload_trip_photos upload_journal_illustration)
       },
       "securitySchemes" => [%{"type" => "oauth2", "scopes" => [scope]}]
     }

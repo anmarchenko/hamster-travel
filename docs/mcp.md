@@ -38,7 +38,7 @@ APIs. `Catalog` provides discovery and shared validation schemas; `Records` cont
 the existing persistence conventions. These semantics are confined to MCP; the website, planning models
 and database schema retain their existing behavior.
 OAuth uses the existing website login and consent, with separate hashed credentials. Successful
-writes store compact durable receipts and emit one trip update after commit. Individual planning
+writes store compact durable receipts and emit one trip or journal update after commit. Individual planning
 notifications are suppressed during the batch; failed writes, previews, and receipt replays emit none.
 
 `Mcp.Markdown` converts stored editor HTML to Markdown for MCP reads and uses MDEx to parse incoming
@@ -47,7 +47,7 @@ adapter targets the app's editor vocabulary and preserves note content. Editor p
 to hash original stored HTML, including formatting attributes.
 
 Use the existing Phoenix, Plug, Jason, Ecto, and crypto stack. No additional MCP library is added.
-V1 needs stateless JSON responses, discovery, and seven tools; a client stack, SSE processes, resource
+The server supports stateless JSON responses and tool discovery. A client stack, SSE processes, resource
 subscriptions, and additional supervision do not currently improve this interface. The protocol is
 isolated so an SDK can replace it if streaming, tasks, resources, or broader protocol coverage become
 necessary. The schema validator supports only the vocabulary emitted by this catalog; it is not a
@@ -481,6 +481,27 @@ Domain error codes:
 | photo_download_failed | Refresh the attachment's temporary download URL and retry with the same request ID and file ID |
 | photo_upload_failed | Check the image contents and storage availability, then retry |
 | photo_too_large | Use a photo of at most 25 MB |
+
+## Illustrated travel journals
+
+Open `/journals` from Trips. Each finished trip has an automatic volume for its author and listed
+participants. A first edit creates its shared edition in PostgreSQL. Personal memories are stored
+separately for each traveller. Photos follow the day of their activity, transfer or hotel check-in.
+
+- Call `get_journal_skill` for the [authoring workflow](../priv/skills/hamster-travel-journal/SKILL.md).
+- Read `get_journal` with the trip UUID for the document, named artwork URLs and journal revision.
+  Set `include_memories` only for requested edits to the caller's own entries.
+- Use `upload_journal_illustration` for a single attachment or base64 image. The server strips
+  metadata, converts to WebP and stores the result in S3. Illustration URLs are public. Use the
+  trip photo workflow for personal photographs.
+- Use `save_journal` to update the cover, map, days, discovery spreads or personal entries.
+  Supply complete records for the changed days and discoveries. Other records are preserved.
+  Each write needs a fresh request ID and the current journal revision, including after an upload.
+  Use `dry_run` to check a change before applying it. Re-read on a revision conflict.
+
+The Seychelles migration reads `priv/repo/seychelles.json` once, validates each original illustration
+against its SHA-256 digest and copies it into the target bucket. Existing editions are preserved.
+The reader always uses the database and configured storage. Future editions use the MCP tools.
 
 ## upload_trip_photos
 

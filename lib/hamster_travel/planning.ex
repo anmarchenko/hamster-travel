@@ -16,6 +16,10 @@ defmodule HamsterTravel.Planning do
       DayExpense,
       Destination,
       Expense,
+      Journal,
+      JournalArt,
+      JournalImport,
+      Journals,
       Location,
       Note,
       Photo,
@@ -58,6 +62,20 @@ defmodule HamsterTravel.Planning do
     Trip,
     Trips
   }
+
+  @doc "Finished trips authored or joined by this traveller, in volume order."
+  @spec list_journals(User.t()) :: [Trip.t()]
+  defdelegate list_journals(user), to: HamsterTravel.Planning.Journals, as: :list
+
+  @doc "Loads the itinerary and the reader's own diary entries."
+  @spec fetch_journal!(User.t(), String.t()) :: {Trip.t(), %{non_neg_integer() => String.t()}}
+  defdelegate fetch_journal!(user, slug), to: HamsterTravel.Planning.Journals, as: :fetch!
+
+  @doc "Saves a personal entry for a trip day. Clearing the text removes the entry."
+  @spec write_journal_entry(User.t(), String.t(), non_neg_integer(), String.t()) :: :ok | :error
+  defdelegate write_journal_entry(user, trip_id, day, body),
+    to: HamsterTravel.Planning.Journals,
+    as: :write
 
   @spec list_photos(Trip.t()) :: [HamsterTravel.Planning.Photo.t()]
   defdelegate list_photos(trip), to: HamsterTravel.Planning.Photos, as: :list
@@ -1679,6 +1697,15 @@ defmodule HamsterTravel.Planning do
 
   @spec without_broadcasts((-> result)) :: result when result: term()
   defdelegate without_broadcasts(fun), to: HamsterTravel.Planning.PubSub
+
+  @spec notify_journal_updated(Trip.t()) :: :ok
+  def notify_journal_updated(trip) do
+    Phoenix.PubSub.broadcast(
+      HamsterTravel.PubSub,
+      "journal:#{trip.id}",
+      {[:journal, :updated], trip.id}
+    )
+  end
 
   @spec notify_trip_updated(Trip.t()) :: {:ok, Trip.t()}
   def notify_trip_updated(trip),

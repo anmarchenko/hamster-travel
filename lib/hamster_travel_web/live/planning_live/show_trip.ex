@@ -66,6 +66,14 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
             {@trip.name}
             <:subtitle>
               {Cldr.date_range(@trip.start_date, @trip.end_date)}
+              <.link
+                :if={@trip.status == Trip.finished() && @can_edit}
+                navigate={~p"/journals/#{@trip.slug}"}
+                class="inline-flex items-center gap-1 mx-2 underline underline-offset-4"
+              >
+                <.icon name="hero-book-open" class="size-4" />
+                {gettext("Travel journal")}
+              </.link>
             </:subtitle>
             <:actions :if={@current_user}>
               <div id="trip-actions" class="trip-actions" role="group" aria-label={gettext("Actions")}>

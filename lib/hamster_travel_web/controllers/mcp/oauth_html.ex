@@ -9,10 +9,14 @@ defmodule HamsterTravelWeb.Mcp.OAuthHTML do
         {gettext("Allow %{client} to access your travel plans?", client: @client.name)}
       </p>
       <p :if={String.contains?(@scope, "travel:read")}>
-        {gettext("Read trips that you can access, including private trip details and notes.")}
+        {gettext(
+          "Read your accessible trips, private trip details, notes, journals and personal entries."
+        )}
       </p>
       <p :if={String.contains?(@scope, "travel:write")}>
-        {gettext("Create trips and edit or delete itinerary items in trips you can edit.")}
+        {gettext(
+          "Create trips, edit or delete itinerary items, and update journals, illustrations and personal entries."
+        )}
       </p>
       <.form for={%{}} action={~p"/oauth/authorize"} class="mt-6 flex gap-4">
         <input type="hidden" name="consent" value={@consent} />

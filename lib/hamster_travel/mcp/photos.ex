@@ -8,7 +8,8 @@ defmodule HamsterTravel.Mcp.Photos do
 
   @spec with_uploads((-> term())) :: term()
   def with_uploads(fun) do
-    previous = Process.put(@state_key, %{paths: [], photos: [], committed: false})
+    previous =
+      Process.put(@state_key, %{paths: [], photos: [], illustrations: [], committed: false})
 
     try do
       result = fun.()
@@ -20,7 +21,12 @@ defmodule HamsterTravel.Mcp.Photos do
       result
     after
       state = Process.get(@state_key)
-      unless state.committed, do: Enum.each(state.photos, &Planning.discard_photo_upload/1)
+
+      unless state.committed do
+        Enum.each(state.photos, &Planning.discard_photo_upload/1)
+        Enum.each(state.illustrations, &Planning.JournalArt.discard/1)
+      end
+
       Enum.each(state.paths, &File.rm/1)
       if previous, do: Process.put(@state_key, previous), else: Process.delete(@state_key)
     end
@@ -103,6 +109,8 @@ defmodule HamsterTravel.Mcp.Photos do
   end
 
   defp entity_name(_type, record), do: record.name
+
+  def track_illustration(key), do: track(:illustrations, key)
 
   defp track(field, value) do
     Process.put(@state_key, Map.update!(Process.get(@state_key), field, &[value | &1]))

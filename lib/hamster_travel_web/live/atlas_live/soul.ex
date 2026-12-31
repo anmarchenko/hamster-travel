@@ -6,6 +6,22 @@ defmodule HamsterTravelWeb.AtlasLive.Soul do
   @external_resource path
   @stories path |> File.read!() |> Jason.decode!()
 
+  @doc "A sourced country illustration for a journal margin."
+  def journal_detail(iso, index) do
+    with %{"symbols" => symbols} <- @stories[iso],
+         %{} = item <- Enum.at(symbols, index) do
+      copy = item[Gettext.get_locale(HamsterTravel.Utilities.Gettext)] || item["en"]
+
+      %{
+        art: art_path(item["art"]),
+        title: copy["title"],
+        note: copy["note"],
+        source: item["source"],
+        publisher: item["publisher"]
+      }
+    end
+  end
+
   @spec pages(String.t()) :: [String.t()]
   def pages(iso) do
     case @stories[iso] do

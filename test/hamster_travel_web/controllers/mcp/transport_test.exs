@@ -46,7 +46,8 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     refute initialized["result"]["instructions"] =~ "provider_id"
     refute initialized["result"]["instructions"] =~ "Geoapify"
     tools = rpc(tokens, "tools/list") |> json_response(200)
-    assert length(tools["result"]["tools"]) == 8
+    assert length(tools["result"]["tools"]) == 12
+    assert Enum.any?(tools["result"]["tools"], &(&1["name"] == "get_journal_skill"))
     assert Enum.any?(tools["result"]["tools"], &(&1["name"] == "search_places"))
 
     result =
@@ -80,6 +81,17 @@ defmodule HamsterTravelWeb.Mcp.TransportTest do
     assert location.location_source == :manual
     refute Map.has_key?(result["result"], "structuredContent")
     refute text =~ "author_id"
+  end
+
+  test "the authenticated client can fetch the complete journal skill", %{tokens: tokens} do
+    response =
+      rpc(tokens, "tools/call", %{"name" => "get_journal_skill", "arguments" => %{}})
+      |> json_response(200)
+
+    assert [%{"type" => "text", "text" => text}] = response["result"]["content"]
+
+    assert Jason.decode!(text)["skill"] ==
+             File.read!("priv/skills/hamster-travel-journal/SKILL.md")
   end
 
   test "read-only credentials cannot mutate and include an OAuth scope challenge", %{user: user} do

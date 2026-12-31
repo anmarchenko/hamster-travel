@@ -45,6 +45,8 @@ defmodule HamsterTravelWeb.Router do
       ] do
       live "/", Planning.IndexPlans
       live "/plans", Planning.IndexPlans
+      live "/journals", JournalLive, :index
+      live "/journals/:trip_slug", JournalLive, :show
       live "/drafts", Planning.IndexDrafts
       live "/trips/new", Planning.CreateTrip
       live "/trips/:trip_slug", Planning.ShowTrip

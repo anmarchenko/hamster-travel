@@ -1,7 +1,15 @@
 defmodule HamsterTravel.Mcp.Guidance do
   @moduledoc "Shared MCP guidance delivered during initialization."
 
+  @skill_path Path.expand("../../../priv/skills/hamster-travel-journal/SKILL.md", __DIR__)
+  @external_resource @skill_path
+  @journal_skill File.read!(@skill_path)
+  def journal_skill, do: @journal_skill
+
   @instructions """
+  For illustrated travel journals, call get_journal_skill for the full authoring workflow, then get_journal.
+  Use upload_journal_illustration and save_journal with journal revisions. Keep private memories separate from shared prose.
+
   Plan family trips, days, day trips, and activities; turn guides into itineraries and write cuisine or country notes.
   Use the host model and its browsing/document tools for research and generation. These tools read and save plans;
   they do not make reservations or verify live availability. Follow explicit user preferences; ask only for missing

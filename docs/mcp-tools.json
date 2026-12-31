@@ -1954,6 +1954,852 @@
     },
     {
       "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read the Hamster Travel skill for creating and editing illustrated journals.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object"
+      },
+      "name": "get_journal_skill",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:read"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      },
+      "description": "Read a finished trip's shared journal, illustrations and revision. Private entries are opt-in.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "include_memories": {
+            "type": "boolean"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "trip_id"
+        ],
+        "type": "object"
+      },
+      "name": "get_journal",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:read"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "description": "Create or edit a journal. Upsert complete days and discoveries by key. Omitted records survive. Read get_journal_skill first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "changes": {
+            "additionalProperties": false,
+            "properties": {
+              "cover": {
+                "anyOf": [
+                  {
+                    "maxLength": 60,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "days": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "body": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "caption": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 180,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 180,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "credit": {
+                      "maxLength": 90,
+                      "type": "string"
+                    },
+                    "day_index": {
+                      "maximum": 29,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "left": {
+                      "maxLength": 60,
+                      "type": "string"
+                    },
+                    "left_width": {
+                      "maximum": 100,
+                      "minimum": 20,
+                      "type": "integer"
+                    },
+                    "link": {
+                      "maxLength": 60,
+                      "type": "string"
+                    },
+                    "note": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "place": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 120,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 120,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "right": {
+                      "maxLength": 60,
+                      "type": "string"
+                    },
+                    "right_width": {
+                      "maximum": 100,
+                      "minimum": 20,
+                      "type": "integer"
+                    },
+                    "show_excerpt": {
+                      "type": "boolean"
+                    },
+                    "show_plan": {
+                      "type": "boolean"
+                    },
+                    "source": {
+                      "maxLength": 1500,
+                      "type": "string"
+                    },
+                    "title": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 180,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 180,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "day_index"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 30,
+                "minItems": 0,
+                "type": "array"
+              },
+              "discoveries": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "body": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "caption": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 180,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 180,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "credit": {
+                      "maxLength": 90,
+                      "type": "string"
+                    },
+                    "day_index": {
+                      "maximum": 29,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "key": {
+                      "maxLength": 60,
+                      "type": "string"
+                    },
+                    "left": {
+                      "maxLength": 60,
+                      "type": "string"
+                    },
+                    "left_caption": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 240,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 240,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "left_width": {
+                      "maximum": 100,
+                      "minimum": 20,
+                      "type": "integer"
+                    },
+                    "note": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 1200,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "place": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 120,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 120,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "position": {
+                      "maximum": 99,
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "right": {
+                      "maxLength": 60,
+                      "type": "string"
+                    },
+                    "right_width": {
+                      "maximum": 100,
+                      "minimum": 20,
+                      "type": "integer"
+                    },
+                    "source": {
+                      "maxLength": 1500,
+                      "type": "string"
+                    },
+                    "sources": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "label": {
+                            "maxLength": 90,
+                            "type": "string"
+                          },
+                          "url": {
+                            "maxLength": 1500,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "url",
+                          "label"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 6,
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "subtitle": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 120,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 120,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    },
+                    "title": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "en": {
+                          "maxLength": 180,
+                          "type": "string"
+                        },
+                        "ru": {
+                          "maxLength": 180,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "en"
+                      ],
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "day_index",
+                    "title"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 60,
+                "minItems": 0,
+                "type": "array"
+              },
+              "memories": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "body": {
+                      "maxLength": 2000,
+                      "type": "string"
+                    },
+                    "day_index": {
+                      "maximum": 29,
+                      "minimum": 0,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "day_index",
+                    "body"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 30,
+                "minItems": 0,
+                "type": "array"
+              },
+              "opening": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "body": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "en": {
+                            "maxLength": 1200,
+                            "type": "string"
+                          },
+                          "ru": {
+                            "maxLength": 1200,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "en"
+                        ],
+                        "type": "object"
+                      },
+                      "caption": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "en": {
+                            "maxLength": 180,
+                            "type": "string"
+                          },
+                          "ru": {
+                            "maxLength": 180,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "en"
+                        ],
+                        "type": "object"
+                      },
+                      "credit": {
+                        "maxLength": 90,
+                        "type": "string"
+                      },
+                      "labels": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "anchor": {
+                              "enum": [
+                                "start",
+                                "end",
+                                "middle"
+                              ]
+                            },
+                            "day_index": {
+                              "maximum": 29,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "rotate": {
+                              "maximum": 180,
+                              "minimum": -180,
+                              "type": "integer"
+                            },
+                            "size": {
+                              "maximum": 48,
+                              "minimum": 10,
+                              "type": "integer"
+                            },
+                            "text": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "en": {
+                                  "maxLength": 90,
+                                  "type": "string"
+                                },
+                                "ru": {
+                                  "maxLength": 90,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "en"
+                              ],
+                              "type": "object"
+                            },
+                            "x": {
+                              "maximum": 560,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "y": {
+                              "maximum": 600,
+                              "minimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 50,
+                        "minItems": 0,
+                        "type": "array"
+                      },
+                      "left": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "left_width": {
+                        "maximum": 100,
+                        "minimum": 20,
+                        "type": "integer"
+                      },
+                      "note": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "en": {
+                            "maxLength": 1200,
+                            "type": "string"
+                          },
+                          "ru": {
+                            "maxLength": 1200,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "en"
+                        ],
+                        "type": "object"
+                      },
+                      "right": {
+                        "maxLength": 60,
+                        "type": "string"
+                      },
+                      "right_width": {
+                        "maximum": 100,
+                        "minimum": 20,
+                        "type": "integer"
+                      },
+                      "source": {
+                        "maxLength": 1500,
+                        "type": "string"
+                      },
+                      "stops": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "day_index": {
+                              "maximum": 29,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "text": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "en": {
+                                  "maxLength": 120,
+                                  "type": "string"
+                                },
+                                "ru": {
+                                  "maxLength": 120,
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "en"
+                              ],
+                              "type": "object"
+                            }
+                          },
+                          "required": [
+                            "day_index",
+                            "text"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 30,
+                        "minItems": 0,
+                        "type": "array"
+                      },
+                      "title": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "en": {
+                            "maxLength": 180,
+                            "type": "string"
+                          },
+                          "ru": {
+                            "maxLength": 180,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "en"
+                        ],
+                        "type": "object"
+                      }
+                    },
+                    "required": [
+                      "title"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "photo_art": {
+                "anyOf": [
+                  {
+                    "maxLength": 60,
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "remove_days": {
+                "items": {
+                  "maximum": 29,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "maxItems": 30,
+                "minItems": 0,
+                "type": "array"
+              },
+              "remove_discoveries": {
+                "items": {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "maxItems": 60,
+                "minItems": 0,
+                "type": "array"
+              },
+              "remove_illustrations": {
+                "items": {
+                  "maxLength": 60,
+                  "type": "string"
+                },
+                "maxItems": 120,
+                "minItems": 0,
+                "type": "array"
+              },
+              "title": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "en": {
+                        "maxLength": 160,
+                        "type": "string"
+                      },
+                      "ru": {
+                        "maxLength": 160,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "en"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "dry_run": {
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "request_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "trip_id",
+          "expected_revision",
+          "changes"
+        ],
+        "type": "object"
+      },
+      "name": "save_journal",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:write"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "_meta": {
+        "openai/fileParams": [
+          "files"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "description": "Add or replace one named journal watercolor or map in S3. Supply one file attachment or base64 image bytes, and the journal revision.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "type": "boolean"
+          },
+          "expected_revision": {
+            "maxLength": 64,
+            "type": "string"
+          },
+          "files": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "download_url": {
+                  "maxLength": 8000,
+                  "type": "string"
+                },
+                "file_id": {
+                  "maxLength": 200,
+                  "type": "string"
+                },
+                "file_name": {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                "mime_type": {
+                  "maxLength": 100,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "download_url",
+                "file_id"
+              ],
+              "type": "object"
+            },
+            "maxItems": 1,
+            "minItems": 1,
+            "type": "array"
+          },
+          "image_base64": {
+            "maxLength": 900000,
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 60,
+            "type": "string"
+          },
+          "request_id": {
+            "maxLength": 80,
+            "type": "string"
+          },
+          "trip_id": {
+            "maxLength": 36,
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "trip_id",
+          "expected_revision",
+          "name"
+        ],
+        "type": "object"
+      },
+      "name": "upload_journal_illustration",
+      "securitySchemes": [
+        {
+          "scopes": [
+            "travel:write"
+          ],
+          "type": "oauth2"
+        }
+      ]
+    },
+    {
+      "annotations": {
         "destructiveHint": true,
         "idempotentHint": true,
         "openWorldHint": false,

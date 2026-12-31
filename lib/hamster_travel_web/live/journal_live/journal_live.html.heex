@@ -1,0 +1,247 @@
+<div class="journals">
+  <%= if @live_action == :index do %>
+    <.link navigate={~p"/plans"} class="journal-back">
+      <.icon name="hero-arrow-left" class="size-4" />{gettext("Plans")}
+    </.link>
+    <h1 class="journal-shelf-title">{gettext("Travel journals")}</h1>
+    <p :if={@volumes == []} class="text-center">
+      {gettext("Your journals will appear here as you finish trips.")}
+    </p>
+    <section id="journal-shelf">
+      <.link
+        :for={{trip, number} <- @volumes}
+        navigate={~p"/journals/#{trip.slug}"}
+        class="journal-volume"
+      >
+        <% {scene, style} = cover(trip) %>
+        <% doc = Book.document(trip) %>
+        <div class="journal-cover" style={style}>
+          <span>{gettext("Vol. %{number}", number: number)}</span>
+          <strong>{doc["title"] || trip.name}</strong>
+          <div class="journal-window">
+            <img
+              src={Book.art(trip, doc["cover"]) || ~p"/images/atlas/#{scene <> ".svg"}"}
+              loading="lazy"
+              alt=""
+            />
+          </div>
+          <span>{trip.start_date.year}</span>
+        </div>
+      </.link>
+    </section>
+  <% else %>
+    <div class="journal-links">
+      <.link navigate={~p"/journals"} class="journal-back">
+        <.icon name="hero-arrow-left" class="size-4" />{gettext("Travel journals")}
+      </.link>
+      <.link navigate={~p"/trips/#{@trip.slug}"} class="journal-back">
+        <span>{@trip.name}</span><.icon name="hero-arrow-up-right" class="size-4 shrink-0" />
+      </.link>
+    </div>
+    <div id="journal-reader" phx-hook="JournalReader" data-page={@page.key}>
+      <.spread_navigation
+        trip={@trip}
+        prev={@prev}
+        next={@next}
+        pages={@pages}
+        index={@index}
+        page={@page}
+      />
+      <article id="journal-spread" tabindex="-1" aria-label={@page.title}>
+        <%= case @page.kind do %>
+          <% :route -> %>
+            <% data = @page.data %>
+            <section class="journal-leaf journal-opening">
+              <p class="journal-kicker">{Cldr.date_range(@trip.start_date, @trip.end_date)}</p>
+              <h1>{data["title"] || @doc["title"] || @trip.name}</h1>
+              <p class="journal-hand">{Enum.map_join(@countries, " · ", &Geo.country_name/1)}</p>
+              <p :if={data["body"]}>{data["body"]}</p>
+              <.art trip={@trip} data={data} side="left" width={73} />
+              <ol :if={data["stops"]} class="journal-stops">
+                <li :for={stop <- data["stops"]}>
+                  <time>{Book.date(@trip, stop["day_index"])}</time>
+                  <.link patch={page_path(@trip, "day-#{stop["day_index"] + 1}")}>{stop["text"]}</.link>
+                </li>
+              </ol>
+            </section>
+            <section :if={data["right"]} class="journal-leaf journal-map-leaf">
+              <svg
+                :if={data["labels"]}
+                class="journal-map"
+                viewBox="0 0 560 600"
+                role="img"
+                aria-label={data["caption"] || data["title"]}
+              >
+                <image href={Book.art(@trip, data["right"])} width="560" height="600" />
+                <text
+                  :for={label <- data["labels"]}
+                  x={label["x"]}
+                  y={label["y"]}
+                  text-anchor={label["anchor"]}
+                  font-family={if label["day_index"], do: "JournalHand", else: "JournalSerif"}
+                  fill={if label["day_index"], do: "#ad4529", else: "#183f40"}
+                  font-size={label["size"] || if(label["day_index"], do: 25, else: 31)}
+                  transform={"rotate(#{label["rotate"] || 0} #{label["x"]} #{label["y"]})"}
+                >
+                  {label["text"] || Book.date(@trip, label["day_index"])}
+                </text>
+              </svg>
+              <.art :if={!data["labels"]} trip={@trip} data={data} side="right" />
+              <p :if={data["note"]}>{data["note"]}</p>
+              <p class="journal-credit">{data["caption"]} <.credit data={data} /></p>
+            </section>
+            <section :if={!data["right"]} class="journal-leaf journal-route">
+              <% {scene, style} = cover(@trip) %>
+              <img src={~p"/images/atlas/#{scene <> ".svg"}"} alt="" style={style} />
+              <ol class="journal-stops">
+                <li :for={stop <- Book.destinations(@trip)}>
+                  <time>{Cldr.date_without_year(Date.add(@trip.start_date, stop.start_day))}</time>
+                  <.link patch={page_path(@trip, "day-#{stop.start_day + 1}")}>{Geo.city_name(
+                    stop.city
+                  )}</.link>
+                </li>
+              </ol>
+              <.link
+                :if={@trip.destinations == []}
+                patch={page_path(@trip, "day-1")}
+                class="journal-hand"
+              >
+                {gettext("Day %{day}", day: 1)}
+              </.link>
+            </section>
+          <% :day -> %>
+            <% data = @page.data %>
+            <section class="journal-leaf journal-day">
+              <p class="journal-kicker">
+                {@page.date} · {gettext("Day %{day}", day: @page.index + 1)}
+              </p>
+              <h1>{@page.heading}</h1>
+              <p
+                :if={@page.place != "" && !String.contains?(@page.heading, @page.place)}
+                class="journal-hand"
+              >
+                {@page.place}
+              </p>
+              <.art trip={@trip} data={data} side="left" width={96} class="journal-scene" />
+              <p :if={data["body"]}>{data["body"]}</p>
+              <div :if={@page.excerpt && !@entries[@page.index]}>
+                <p class="journal-kicker">{gettext("From the trip plan")}</p>
+                <p class="journal-hand journal-quote">{@page.excerpt}</p>
+              </div>
+              <p :if={@entries[@page.index]} class="journal-memory">{@entries[@page.index]}</p>
+              <button id="journal-write" phx-click="write">
+                <.icon name="hero-pencil" class="size-4" />
+                {if @entries[@page.index],
+                  do: gettext("Edit entry"),
+                  else: gettext("Write an entry")}
+              </button>
+            </section>
+            <section class="journal-leaf journal-sights" data-study={data["right"]}>
+              <.art trip={@trip} data={data} side="right" class="island-study" />
+              <div :if={data["caption"] || data["note"]} class="journal-specimen">
+                <a
+                  :if={data["source"] && !data["credit"]}
+                  class="journal-caption"
+                  href={data["source"]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{data["caption"] || data["source"]}</a>
+                <h2 :if={!data["source"] || data["credit"]} class="journal-hand">
+                  {data["caption"]}
+                </h2>
+                <p :if={data["note"]}>{data["note"]}</p>
+                <.credit :if={data["credit"]} data={data} />
+              </div>
+              <.link
+                :if={@page.link}
+                class="journal-caption"
+                patch={page_path(@trip, data["link"])}
+              >{@page.link} →</.link>
+              <ol :if={@page.flights != []} class="journal-stops journal-flight">
+                <li :for={leg <- @page.flights}><time>{leg.time}</time>{leg.route}</li>
+              </ol>
+              <%= if @page.detail do %>
+                <% detail = @page.detail %>
+                <a
+                  class="journal-kicker"
+                  href={~p"/atlas/#{detail.country.iso}?page=soul"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {gettext("World atlas")} · {Geo.country_name(detail.country)}
+                </a>
+                <img class="journal-detail" src={detail.art} alt="" />
+                <h2 class="journal-hand">{detail.title}</h2>
+                <p>{detail.note}</p>
+                <p class="journal-credit">
+                  <a href={detail.source} target="_blank" rel="noopener noreferrer">{detail.publisher}</a>
+                </p>
+              <% end %>
+              <div :if={@page.stops != []} class="journal-itinerary">
+                <h2 class="journal-kicker">{gettext("Itinerary")}</h2>
+                <p :for={name <- @page.stops}>{name}</p>
+              </div>
+            </section>
+          <% :discovery -> %>
+            <% data = @page.data %>
+            <section class="journal-leaf journal-naturalist">
+              <p :if={data["place"]} class="journal-kicker">{data["place"]}</p>
+              <h1>{data["title"]}</h1>
+              <p :if={data["subtitle"]} class="journal-hand">{data["subtitle"]}</p>
+              <p :if={data["body"]}>{data["body"]}</p>
+              <.art trip={@trip} data={data} side="left" />
+              <p :if={data["left_caption"]} class="journal-hand">{data["left_caption"]}</p>
+              <p :if={data["sources"]} class="journal-credit">
+                <a
+                  :for={ref <- data["sources"]}
+                  href={ref["url"]}
+                  class="mr-3"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >{ref["label"]}</a>
+              </p>
+            </section>
+            <section class="journal-leaf journal-plate">
+              <.art trip={@trip} data={data} side="right" />
+              <p :if={data["caption"]} class="journal-hand">{data["caption"]}</p>
+              <p :if={data["note"]}>{data["note"]}</p>
+              <.credit data={data} />
+            </section>
+          <% :photos -> %>
+            <section :for={pic <- @page.photos} class="journal-leaf journal-print">
+              <button
+                type="button"
+                phx-click="open"
+                phx-target="#trip-photo-gallery"
+                phx-value-type={pic.type}
+                phx-value-entity_id={pic.entity_id}
+                phx-value-photo_id={pic.photo.id}
+                aria-label={gettext("View photo for %{entity}", entity: pic.label)}
+              >
+                <img src={Planning.photo_url(pic.photo, :display)} alt={pic.label} />
+                <span class="journal-hand">{pic.label}</span>
+              </button>
+            </section>
+            <section :if={length(@page.photos) == 1} class="journal-leaf journal-single">
+              <p class="journal-kicker">{@page.date}</p>
+              <img
+                :if={@doc["photo_art"]}
+                class="journal-sketch"
+                src={Book.art(@trip, @doc["photo_art"])}
+                alt=""
+              />
+              <p class="journal-hand">{@entries[hd(@page.photos).day]}</p>
+            </section>
+        <% end %>
+      </article>
+    </div>
+    <.manual_entry :if={@editing} page={@page} entry={@entries[@page.index]} />
+    <.live_component
+      module={PhotoGallery}
+      id="trip-photo-gallery"
+      trip={@trip}
+      current_user={@current_user}
+      can_edit={false}
+    />
+  <% end %>
+</div>

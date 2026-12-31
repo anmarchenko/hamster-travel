@@ -28,6 +28,14 @@ defmodule HamsterTravelWeb.Planning.IndexPlans do
           <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
           {gettext("Create trip")}
         </.button>
+        <.link
+          id="travel-journals"
+          navigate={~p"/journals"}
+          class="inline-flex items-center justify-center gap-2 min-h-11 hover:underline"
+        >
+          <.icon name="hero-book-open" class="size-5" />
+          {gettext("Travel journals")}
+        </.link>
         <form
           id="plans-search-form"
           phx-change="search"

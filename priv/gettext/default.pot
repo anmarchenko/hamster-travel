@@ -1909,12 +1909,12 @@ msgstr ""
 
 #: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:15
 #, elixir-autogen, elixir-format
-msgid "Create trips and edit or delete itinerary items in trips you can edit."
+msgid "Create trips, edit or delete itinerary items, and update journals, illustrations and personal entries."
 msgstr ""
 
 #: lib/hamster_travel_web/controllers/mcp/oauth_html.ex:12
 #, elixir-autogen, elixir-format
-msgid "Read trips that you can access, including private trip details and notes."
+msgid "Read your accessible trips, private trip details, notes, journals and personal entries."
 msgstr ""
 
 #: lib/hamster_travel_web/live/accounts_live/profile.ex:323
@@ -4201,4 +4201,72 @@ msgstr ""
 #: lib/hamster_travel_web/live/atlas_live/soul.ex:51
 #, elixir-autogen, elixir-format
 msgid "Soul"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:200
+#, elixir-autogen, elixir-format
+msgid "Contents"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:93
+#, elixir-autogen, elixir-format
+msgid "Could not save your journal entry."
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:135
+#, elixir-autogen, elixir-format
+msgid "Edit entry"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:181
+#, elixir-autogen, elixir-format
+msgid "Itinerary"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:165
+#, elixir-autogen, elixir-format
+msgid "Only you can read this entry."
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/book.ex:36
+#, elixir-autogen, elixir-format
+msgid "Route"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/show_trip.ex:75
+#, elixir-autogen, elixir-format
+msgid "Travel journal"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:13
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:6
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:35
+#: lib/hamster_travel_web/live/planning_live/index_plans.ex:37
+#, elixir-autogen, elixir-format
+msgid "Travel journals"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Vol. %{number}"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.ex:173
+#, elixir-autogen, elixir-format
+msgid "What do you want to remember?"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:136
+#, elixir-autogen, elixir-format
+msgid "Write an entry"
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "Your journals will appear here as you finish trips."
+msgstr ""
+
+#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:128
+#, elixir-autogen, elixir-format
+msgid "From the trip plan"
 msgstr ""

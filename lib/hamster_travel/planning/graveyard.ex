@@ -15,6 +15,7 @@ defmodule HamsterTravel.Planning.Graveyard do
     Destination,
     Expense,
     HotelRoutePreference,
+    Journals,
     Location,
     Note,
     Photos,
@@ -87,6 +88,8 @@ defmodule HamsterTravel.Planning.Graveyard do
         end),
       "day_expenses" => Enum.map(trip.day_expenses, &day_expense_payload/1),
       "notes" => Enum.map(trip.notes, &note_payload/1),
+      "journal" => Journals.volume_snapshot(trip),
+      "journal_entries" => Journals.snapshot(trip),
       "budget_categories" => Enum.map(trip.budget_categories, &budget_category_payload/1),
       "expenses" => standalone_expenses_payload(trip.expenses)
     }
@@ -317,6 +320,8 @@ defmodule HamsterTravel.Planning.Graveyard do
 
     restore_day_expenses(trip, Map.get(payload, "day_expenses", []))
     restore_notes(trip, Map.get(payload, "notes", []))
+    Journals.restore_volume(trip, payload["journal"])
+    Journals.restore(trip, Map.get(payload, "journal_entries", []))
     restore_budget_categories(trip, Map.fetch!(payload, "budget_categories"))
     restore_standalone_expenses(trip, Map.get(payload, "expenses", []))
   end

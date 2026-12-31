@@ -67,6 +67,7 @@ let hooks = {
   ...ActivityDragDrop,
   AtlasShelves,
   AtlasReader,
+  JournalReader: AtlasReader,
   DiscoveryMap,
   ...PackingDragDrop,
   ...PhotoGallery,

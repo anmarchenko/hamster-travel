@@ -52,6 +52,7 @@ defmodule HamsterTravel.Planning.Trip do
     has_many(:trip_participants, TripParticipant)
     has_many(:participants, through: [:trip_participants, :user])
 
+    has_one(:journal, HamsterTravel.Planning.Journal)
     has_many(:destinations, Destination)
     has_many(:cities, through: [:destinations, :city])
     has_many(:countries, through: [:cities, :country])
