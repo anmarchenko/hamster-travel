@@ -20,6 +20,35 @@ test.beforeEach(async ({ page }) => {
   expect(login.headers().location).not.toBe('/users/log_in');
 });
 
+test('atlas spreads keep the overview dimensions and open at the top', async ({ page }) => {
+  await page.goto('/atlas/JP');
+  await expect(page.locator(connected)).toBeAttached();
+  const reader = page.locator('#atlas-reader');
+  const guide = page.locator('#atlas-guide');
+  const dimensions = () => guide.evaluate(el => [el.offsetWidth, el.offsetHeight]);
+  const phone = await dimensions();
+  await guide.evaluate(el => { el.scrollTop = el.scrollHeight; });
+  expect(await guide.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+  await page.locator('#reader-bottom [data-step="next"]').tap();
+  await expect(reader).toHaveAttribute('data-page', 'soul');
+  expect(await dimensions()).toEqual(phone);
+  await expect(guide).toHaveJSProperty('scrollTop', 0);
+
+  await page.setViewportSize({ width: 2048, height: 1152 });
+  await page.keyboard.press('ArrowLeft');
+  await expect(reader).toHaveAttribute('data-page', 'overview');
+  const desktop = await dimensions();
+  expect(desktop[1]).toBeGreaterThan(phone[1]);
+  const next = page.locator('#reader-top a[data-step="next"]');
+  while (await next.count()) {
+    const target = new URL(await next.getAttribute('href'), page.url()).searchParams.get('page');
+    await page.keyboard.press('ArrowRight');
+    await expect(reader).toHaveAttribute('data-page', target);
+    expect(await dimensions(), target).toEqual(desktop);
+  }
+  await expect(reader).toHaveAttribute('data-page', 'arrival');
+});
+
 test('styles trip navigation and Petal forms across screen sizes and color modes', async ({ page, context }, testInfo) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

@@ -334,6 +334,9 @@
 #atlas-guide {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Keep both rows of bookmarks in place as the reader turns pages. */
+    height: clamp(49rem, 100svh - 18rem, 54rem);
+    overflow-y: auto;
     position: relative;
     margin: auto;
     background: var(--paper);
@@ -382,8 +385,8 @@
 .atlas-frontispiece img {
     width: 100%;
     height: 0;
-    flex: 1;
-    max-height: min(100cqw, max(34rem, 100vh - 33rem));
+    flex: 1 1 0px;
+    max-height: 100cqw;
     min-height: 65cqw;
 }
 
@@ -470,16 +473,18 @@
     #atlas-filter { width: 100%; gap: .5rem; }
     #atlas-filter input { font-size: 1rem; }
     #atlas-filter select { max-width: 48%; font-size: .875rem; }
-    #atlas-guide { display: block; max-width: 30rem; }
+    #atlas-guide { display: block; height: max(20rem, 100svh - 17.5rem); max-width: 30rem; }
     .atlas-navigation { max-width: 30rem; font-size: .875rem; margin-bottom: .75rem; }
     .atlas-frontispiece::after { display: none; }
     .atlas-frontispiece > div { padding: 1.75rem 10% 1rem; }
-    .atlas-frontispiece img { min-height: 0; height: 84cqw; flex: none; }
+    .atlas-frontispiece img { height: min(84cqw, 30svh); flex: none; }
     .atlas-page { background: none; padding: 1.75rem 1.2rem 1.6rem; gap: 1rem; font-size: .9375rem; }
     .atlas-page .atlas-flag { max-width: 7rem; max-height: 5rem; }
 }
 
 @media (max-width: 639px) {
+    /* Allow for the fixed mobile navigation below the book. */
+    #atlas-guide { height: max(20rem, 100svh - 21.5rem); }
     .atlas-stacks { grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); }
     .atlas-section { margin-top: 1rem; }
     .atlas-section h2 { font-size: 1.7rem; }
@@ -695,7 +700,6 @@ a.atlas-turn:hover { background: var(--rule); }
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    min-height: clamp(32rem, 45vw, 40rem);
     background: linear-gradient(90deg, transparent 43%, #39211126 50%, #49321c30 50%, transparent 57%);
 }
 .soul-essay > div {
@@ -714,7 +718,7 @@ a.atlas-turn:hover { background: var(--rule); }
 }
 .soul-essay p + p { margin-top: 1em; }
 @media (max-width: 760px) {
-    .soul-essay { display: block; min-height: 0; padding: 1.7rem 1.35rem 2rem; background: none; }
+    .soul-essay { display: block; padding: 1.7rem 1.35rem 2rem; background: none; }
     .soul-essay > div { padding: 0; }
     .soul-essay > div + div { margin-top: 1.125rem; }
 }
@@ -791,7 +795,6 @@ a.atlas-turn:hover { background: var(--rule); }
         padding: 0;
         gap: 0;
         background: linear-gradient(90deg, transparent 43%, #39211126 50%, #49321c30 50%, transparent 57%);
-        min-height: clamp(30rem, 48vw, 40rem);
     }
     .landmark-solo .landmark-art { width: 80%; margin: auto; }
     .landmark-solo .landmark-copy { width: 80%; margin: auto; }
@@ -799,11 +802,16 @@ a.atlas-turn:hover { background: var(--rule); }
 @media (max-width: 760px) {
     .atlas-landmark, .atlas-landmark + .atlas-landmark { padding: 1.7rem 1rem 1rem; gap: 1.15rem; background: none; }
     .atlas-landmark + .atlas-landmark { border-top: 1px solid var(--rule); }
+    .landmark-solo { min-height: 100%; }
     .landmark-copy footer { column-gap: 1rem; }
 }
 
 /* Discovery spreads */
 #atlas-discovery { grid-column: 1 / -1; min-width: 0; }
+@media (min-width: 761px) {
+    #atlas-discovery { display: flex; flex-direction: column; min-height: 0; }
+    #atlas-discovery > .discovery-plate { flex: 1; min-height: calc(100% - 8rem); }
+}
 .discovery-plate {
     display: block;
     width: 100%;

@@ -19,7 +19,9 @@ export default {
   updated() {
     if (this.page === this.el.dataset.page) return;
     this.page = this.el.dataset.page;
-    this.el.querySelector('article').focus({ preventScroll: true });
+    const guide = this.el.querySelector('#atlas-guide');
+    guide.scrollTop = 0;
+    guide.focus({ preventScroll: true });
     if (this.el.getBoundingClientRect().top < 0) this.el.scrollIntoView({ block: 'start' });
   },
   destroyed() {

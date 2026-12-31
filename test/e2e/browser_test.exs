@@ -836,7 +836,8 @@ defmodule HamsterTravelWeb.BrowserTest do
     IO.write(output)
   end
 
-  test "Chromium trip workflows" do
+  test "Chromium trip and atlas workflows" do
+    geonames_fixture()
     user = user_fixture()
     cover_trip = trip_fixture(user, %{name: "Cover E2E"})
     offline_trip = trip_fixture(user, %{name: "Offline E2E"})
