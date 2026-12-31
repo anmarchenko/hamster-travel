@@ -280,7 +280,7 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
       <h2>{gettext("Entry requirements")}</h2>
       <div :for={visa <- @essentials.visas} id={"atlas-visa-#{visa.passport}"} class="atlas-visa">
         <h3>
-          <.flag country={visa.passport} size={20} />
+          <.flag country={visa.passport} size={20} new_tab={false} />
           {if visa.passport == "RU", do: gettext("Russian passport"), else: gettext("German passport")}
         </h3>
         <p>{visa_text(visa.rule)}</p>

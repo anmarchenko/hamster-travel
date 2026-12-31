@@ -590,6 +590,7 @@ defmodule HamsterTravelWeb.CoreComponents do
 
   attr :country, :string, required: true
   attr :filters, :list, default: []
+  attr :new_tab, :boolean, default: true
   attr :rest, :global
   slot :inner_block, required: true
 
@@ -597,8 +598,8 @@ defmodule HamsterTravelWeb.CoreComponents do
     ~H"""
     <a
       href={~p"/atlas/#{String.upcase(@country)}?#{@filters}"}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={if @new_tab, do: "_blank"}
+      rel={if @new_tab, do: "noopener noreferrer"}
       {@rest}
     >
       {render_slot(@inner_block)}
@@ -610,6 +611,7 @@ defmodule HamsterTravelWeb.CoreComponents do
   attr(:size, :integer, required: true, values: [20, 40, 60, 160])
   attr(:class, :string, default: "")
   attr(:alt, :string, default: nil)
+  attr(:new_tab, :boolean, default: true)
 
   def flag(assigns) do
     iso = String.upcase(assigns.country)
@@ -625,6 +627,7 @@ defmodule HamsterTravelWeb.CoreComponents do
     ~H"""
     <.atlas_link
       country={@iso}
+      new_tab={@new_tab}
       title={@name}
       class="inline-flex min-h-6 shrink-0 items-center self-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
     >

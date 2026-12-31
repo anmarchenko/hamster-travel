@@ -186,6 +186,7 @@ defmodule HamsterTravelWeb.AtlasLive do
       }
       country={@book.country.iso}
       filters={@filters}
+      new_tab={false}
       class={["atlas-book", @mode == :spine && "atlas-upright"]}
       aria-label={@book.title}
       style={Cover.style(@book)}

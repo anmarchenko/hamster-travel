@@ -149,7 +149,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
 
       assert has_element?(view, "#continent-AS #book-JP .atlas-spine", "Japan")
       assert has_element?(view, "a#book-JP[href='/atlas/JP'] .atlas-spine img")
-      refute has_element?(view, "a.atlas-book:not([target='_blank'])")
+      refute has_element?(view, "a.atlas-book[target]")
       refute has_element?(view, ".atlas-spine a")
 
       flags =
@@ -185,7 +185,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert Enum.take(picks, 2) == ["featured-DE", "featured-FR"]
       assert length(Enum.uniq(picks)) == 8
 
-      assert has_element?(view, "#featured-DE[href='/atlas/DE?shelf=featured'][target='_blank']")
+      assert has_element?(view, "#featured-DE[href='/atlas/DE?shelf=featured']:not([target])")
       {:ok, guide, _} = live(conn, ~p"/atlas/DE?shelf=featured")
       assert has_element?(guide, ".atlas-navigation a[href='/atlas#featured-DE']")
       {:ok, _, html} = live(conn, ~p"/atlas")
@@ -227,7 +227,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#book-DE img[src='/images/atlas/de.svg']")
       refute has_element?(view, "#book-NE")
 
-      assert has_element?(view, "#book-DE[href='/atlas/DE?q=ger&continent=EU'][target='_blank']")
+      assert has_element?(view, "#book-DE[href='/atlas/DE?q=ger&continent=EU']:not([target])")
       {:ok, guide, _} = live(conn, ~p"/atlas/DE?q=ger&continent=EU")
       assert has_element?(guide, "#atlas-guide h1", "Germany")
       assert has_element?(guide, ".atlas-frontispiece img[src='/images/atlas/de.svg']")
@@ -360,12 +360,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
                ".atlas-page > a[href='/atlas/JP'] > img[src='https://flagcdn.com/jp.svg']"
              )
 
-      assert has_element?(view, ".atlas-navigation a[href='/atlas/JO'][target='_blank']")
-
-      refute has_element?(
-               view,
-               "a[href^='/atlas/']:not([data-phx-link='patch']):not([target='_blank'])"
-             )
+      assert has_element?(view, ".atlas-navigation a[href='/atlas/JO']")
+      refute has_element?(view, "a[href^='/atlas/'][target]")
 
       assert has_element?(view, ".atlas-navigation a[href='/atlas#book-JP']")
     end
@@ -405,8 +401,8 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert has_element?(view, "#reader-bottom a[data-step=next]")
       assert has_element?(view, "#atlas-visa-RU", "Russian passport")
       assert has_element?(view, "#atlas-visa-DE", "German passport")
-      assert has_element?(view, "#atlas-visa-RU a[href='/atlas/RU'][target='_blank']")
-      assert has_element?(view, "#atlas-visa-DE a[href='/atlas/DE'][target='_blank']")
+      assert has_element?(view, "#atlas-visa-RU a[href='/atlas/RU']:not([target])")
+      assert has_element?(view, "#atlas-visa-DE a[href='/atlas/DE']:not([target])")
       assert has_element?(view, "#atlas-visa-RU a[href$='russia.html']")
       assert has_element?(view, "#atlas-visa-DE a[href$='novisa.html']")
       view |> element("#reader-bottom .atlas-tab[aria-label='Overview']") |> render_click()
