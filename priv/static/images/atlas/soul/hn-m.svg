@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#f8cb67" cx="60" cy="40" rx="35" ry="35"/>
+<path fill="#697e43" d="M4 66Q30 20 64 54Q82 28 116 66L89 73H29Z"/>
+<path fill="#448264" d="M4 66Q30 60 64 54Q82 68 116 66L89 73H29Z"/>
+<g transform="translate(38 21) rotate(0) scale(0.61)">
+<path fill="#172e43" d="M-8 -2Q-4 -3 0 0Q4 -4 9 -3Q2 -1 0 2Q-4 -1 -8 -2"/>
+</g>
+<g transform="translate(51 17) rotate(0) scale(0.42)">
+<path fill="#172e43" d="M-8 -2Q-4 -3 0 0Q4 -4 9 -3Q2 -1 0 2Q-4 -1 -8 -2"/>
+</g>
+<g transform="translate(59 41) rotate(0) scale(1.09)">
+<path fill="#3a5b92" d="M-49 32L-14 -7L9 2Z"/>
+<g transform="translate(0 0) rotate(0) scale(1)">
+<path fill="#c94334" d="M-47 21Q-7 -26 18 -15Q33 12 -23 15Z"/>
+<ellipse fill="#c94334" cx="19" cy="-14" rx="12" ry="12"/>
+<path fill="#e9ae43" d="M29 -17L44 -11H29Z"/>
+<path fill="#3a5b92" d="M-32 8Q-12 -17 9 -5Q2 12 -32 8"/>
+<ellipse fill="#172e43" cx="22" cy="-16" rx="2" ry="2"/>
+<path fill="none" stroke="#7b3c2c" stroke-width="2" d="M0 10L3 20H8M10 8L14 18H20"/>
+</g>
+<ellipse fill="#ffe5ad" cx="22" cy="-14" rx="8" ry="8"/>
+<ellipse fill="#172e43" cx="23" cy="-14" rx="2" ry="2"/>
+<path fill="#172e43" d="M29 -19Q46 -12 35 0L28 -9Z"/>
+<path fill="#e9ae43" d="M-23 0Q-7 -14 11 -7L7 -3Z"/>
+</g>
+<g transform="translate(14 70) rotate(19) scale(0.85)">
+<path fill="none" stroke="#286159" stroke-width="0.7" d="M0 0Q-3 -14 1 -26"/>
+<g transform="translate(-1 -3) rotate(0) scale(1)">
+<path fill="#286159" d="M0 0Q-7 -1 -8 -7Q-1 -6 0 0M0 -1Q6 -2 7 -9Q0 -7 0 -1"/>
+</g>
+<g transform="translate(-1 -8) rotate(0) scale(1)">
+<path fill="#286159" d="M0 0Q-7 -1 -8 -7Q-1 -6 0 0M0 -1Q6 -2 7 -9Q0 -7 0 -1"/>
+</g>
+<g transform="translate(-1 -13) rotate(0) scale(1)">
+<path fill="#286159" d="M0 0Q-7 -1 -8 -7Q-1 -6 0 0M0 -1Q6 -2 7 -9Q0 -7 0 -1"/>
+</g>
+<g transform="translate(-1 -18) rotate(0) scale(1)">
+<path fill="#286159" d="M0 0Q-7 -1 -8 -7Q-1 -6 0 0M0 -1Q6 -2 7 -9Q0 -7 0 -1"/>
+</g>
+</g>
+</svg>

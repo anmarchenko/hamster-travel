@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="59" cy="40" rx="34" ry="34"/>
+<g transform="translate(38 41) rotate(-23) scale(1)">
+<path fill="#7b3c2c" d="M-5 25Q-23 -29 0 -33Q23 -29 5 25Z"/>
+<rect fill="#d28c55" x="-4" y="20" width="8" height="18" rx="0"/>
+<rect fill="#f8cb67" x="-11" y="-19" width="22" height="4" rx="0"/>
+</g>
+<g transform="translate(120 0) scale(-1 1)">
+<g transform="translate(38 41) rotate(-23) scale(1)">
+<path fill="#7b3c2c" d="M-5 25Q-23 -29 0 -33Q23 -29 5 25Z"/>
+<rect fill="#d28c55" x="-4" y="20" width="8" height="18" rx="0"/>
+<rect fill="#f8cb67" x="-11" y="-19" width="22" height="4" rx="0"/>
+</g>
+</g>
+<g transform="translate(60 58) rotate(17) scale(0.81)">
+<rect fill="#c94334" x="-25" y="-14" width="50" height="33" rx="0"/>
+<ellipse fill="#c94334" cx="0" cy="18" rx="25" ry="9"/>
+<g transform="translate(-18 0) rotate(0) scale(1)">
+<path fill="#f8cb67" d="M-6 -9L0 22L6 -9L0 8Z"/>
+</g>
+<g transform="translate(-6 0) rotate(0) scale(1)">
+<path fill="#f8cb67" d="M-6 -9L0 22L6 -9L0 8Z"/>
+</g>
+<g transform="translate(6 0) rotate(0) scale(1)">
+<path fill="#f8cb67" d="M-6 -9L0 22L6 -9L0 8Z"/>
+</g>
+<g transform="translate(18 0) rotate(0) scale(1)">
+<path fill="#f8cb67" d="M-6 -9L0 22L6 -9L0 8Z"/>
+</g>
+<ellipse fill="#7b3c2c" cx="0" cy="-12" rx="26" ry="10"/>
+<ellipse fill="#ffe5ad" cx="0" cy="-14" rx="26" ry="10"/>
+<ellipse fill="#d28c55" cx="0" cy="-14" rx="22" ry="7"/>
+</g>
+</svg>

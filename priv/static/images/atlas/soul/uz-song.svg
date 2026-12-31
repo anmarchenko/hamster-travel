@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="60" cy="40" rx="35" ry="35"/>
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<g transform="translate(46 45) rotate(0) scale(0.92)">
+<path fill="#c94334" d="M0 20L-35 16V-21L0 -17L35 -21V16Z"/>
+<path fill="#fff9e7" d="M0 17Q-14 10 -32 12V-24Q-12 -26 0 -18Z"/>
+<g transform="translate(-28 -17) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -12.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -7.4) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -2.6) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 2.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 7) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(0 0) scale(-1 1)">
+<path fill="#fff9e7" d="M0 17Q-14 10 -32 12V-24Q-12 -26 0 -18Z"/>
+<g transform="translate(-28 -17) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -12.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -7.4) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -2.6) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 2.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 7) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+</g>
+<path fill="#7b3c2c" d="M-1 16V-18L0 -16L1 -18V16Z"/>
+</g>
+<g transform="translate(75 59) rotate(23) scale(0.74)">
+<path fill="#7b3c2c" d="M0 -32C4 -18 21 -9 18 10C14 31 -21 29 -18 5Q-16 -9 0 -32"/>
+<path fill="#d28c55" d="M0 -32C4 -18 18 -9 15 10C11 25 -21 25 -18 5Q-16 -9 0 -32"/>
+<rect fill="#7b3c2c" x="-3" y="-69" width="6" height="50" rx="0"/>
+<ellipse fill="#512f32" cx="0" cy="0" rx="4" ry="4"/>
+<rect fill="#172e43" x="-8" y="10" width="16" height="2" rx="0"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="0.8" d="M-1 -65V10"/>
+<ellipse fill="#7b3c2c" cx="-5" cy="-65" rx="3" ry="3"/>
+<g transform="translate(0 0) scale(-1 1)">
+<path fill="none" stroke="#ffe5ad" stroke-width="0.8" d="M-1 -65V10"/>
+<ellipse fill="#7b3c2c" cx="-5" cy="-65" rx="3" ry="3"/>
+</g>
+</g>
+<g transform="translate(56 18) rotate(-12) scale(0.6)">
+<path fill="#172e43" d="M-6 7V-11L8 -15V3H6V-10L-4 -7V7Z"/>
+<ellipse fill="#172e43" cx="-9" cy="7" rx="5" ry="3.8"/>
+<ellipse fill="#172e43" cx="3" cy="3" rx="5" ry="3.8"/>
+</g>
+</svg>

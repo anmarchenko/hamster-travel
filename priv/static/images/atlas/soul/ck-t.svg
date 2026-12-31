@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="a0">
+<g transform="rotate(0 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(60 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(120 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(180 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(240 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(300 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#c94334" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+<g id="a1">
+<g transform="rotate(0 0 0)">
+<path fill="#ffc3ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(60 0 0)">
+<path fill="#ffc3ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(120 0 0)">
+<path fill="#ffc3ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(180 0 0)">
+<path fill="#ffc3ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(240 0 0)">
+<path fill="#ffc3ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(300 0 0)">
+<path fill="#ffc3ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#c94334" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+</defs>
+<ellipse fill="#f8cb67" cx="62" cy="41" rx="35" ry="35"/>
+<rect fill="#286159" x="15" y="12" width="90" height="58" rx="0"/>
+<rect fill="#286159" x="19" y="12" width="5" height="58" rx="0"/>
+<rect fill="#448264" x="29" y="12" width="5" height="58" rx="0"/>
+<rect fill="#286159" x="39" y="12" width="5" height="58" rx="0"/>
+<rect fill="#448264" x="49" y="12" width="5" height="58" rx="0"/>
+<rect fill="#286159" x="59" y="12" width="5" height="58" rx="0"/>
+<rect fill="#448264" x="69" y="12" width="5" height="58" rx="0"/>
+<rect fill="#286159" x="79" y="12" width="5" height="58" rx="0"/>
+<rect fill="#448264" x="89" y="12" width="5" height="58" rx="0"/>
+<rect fill="#286159" x="99" y="12" width="5" height="58" rx="0"/>
+<rect fill="#448264" x="15" y="14" width="90" height="3" rx="0"/>
+<rect fill="#448264" x="15" y="65" width="90" height="3" rx="0"/>
+<g transform="translate(32 28) rotate(0) scale(2.1)">
+<use href="#a0"/>
+</g>
+<g transform="translate(60 28) rotate(0) scale(2.1)">
+<use href="#a0"/>
+</g>
+<g transform="translate(88 28) rotate(0) scale(2.1)">
+<use href="#a0"/>
+</g>
+<g transform="translate(32 54) rotate(0) scale(2.1)">
+<use href="#a1"/>
+</g>
+<g transform="translate(60 54) rotate(0) scale(2.1)">
+<use href="#a1"/>
+</g>
+<g transform="translate(88 54) rotate(0) scale(2.1)">
+<use href="#a1"/>
+</g>
+</svg>

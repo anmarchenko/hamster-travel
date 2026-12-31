@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#f8cb67" cx="59" cy="40" rx="35" ry="35"/>
+<path fill="none" stroke="#ab5035" stroke-width="2" d="M26 60V13H93V57"/>
+<path fill="none" stroke="#25445a" stroke-width="2" d="M33 55V18H86V52"/>
+<path fill="none" stroke="#ab5035" stroke-width="2" d="M40 50V23H79V47"/>
+<path fill="none" stroke="#25445a" stroke-width="2" d="M47 45V28H72V42"/>
+<path fill="none" stroke="#ab5035" stroke-width="2" d="M54 40V33H65V37"/>
+<g transform="translate(59 61) rotate(0) scale(1.03)">
+<path fill="#25445a" d="M0 20L-35 16V-21L0 -17L35 -21V16Z"/>
+<path fill="#fff9e7" d="M0 17Q-14 10 -32 12V-24Q-12 -26 0 -18Z"/>
+<g transform="translate(-28 -17) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -12.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -7.4) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -2.6) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 2.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 7) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(0 0) scale(-1 1)">
+<path fill="#fff9e7" d="M0 17Q-14 10 -32 12V-24Q-12 -26 0 -18Z"/>
+<g transform="translate(-28 -17) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -12.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -7.4) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 -2.6) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 2.2) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+<g transform="translate(-28 7) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M0 0Q11 -1 23 3"/>
+</g>
+</g>
+<path fill="#7b3c2c" d="M-1 16V-18L0 -16L1 -18V16Z"/>
+</g>
+</svg>

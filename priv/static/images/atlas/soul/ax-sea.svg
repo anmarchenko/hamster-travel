@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#3a5b92" cx="60" cy="40" rx="35" ry="35"/>
+<path fill="#377985" d="M5 55H114L86 74H25Z"/>
+<rect fill="#d7e8df" x="32" y="63" width="22.2" height="0.8" rx="0.4"/>
+<rect fill="#d7e8df" x="59.38" y="65.7" width="34.78" height="0.8" rx="0.4"/>
+<rect fill="#d7e8df" x="56.42" y="68.4" width="47.36" height="0.8" rx="0.4"/>
+<g transform="translate(58 64) rotate(0) scale(0.99)">
+<path fill="#7b3c2c" d="M-50 -14H47L30 0H-32Z"/>
+<rect fill="#c94334" x="-42" y="-10" width="82" height="3" rx="0"/>
+<g transform="translate(-25 -15) rotate(0) scale(1)">
+<rect fill="#7b3c2c" x="0" y="-45" width="2" height="45" rx="0"/>
+<g transform="translate(0 -41) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+<g transform="translate(0 -28) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+<g transform="translate(0 -15) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+</g>
+<g transform="translate(-1 -15) rotate(0) scale(1)">
+<rect fill="#7b3c2c" x="0" y="-45" width="2" height="45" rx="0"/>
+<g transform="translate(0 -41) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+<g transform="translate(0 -28) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+<g transform="translate(0 -15) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+</g>
+<g transform="translate(23 -15) rotate(0) scale(1)">
+<rect fill="#7b3c2c" x="0" y="-45" width="2" height="45" rx="0"/>
+<g transform="translate(0 -41) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+<g transform="translate(0 -28) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+<g transform="translate(0 -15) rotate(0) scale(1)">
+<path fill="#ffe5ad" d="M-7 0H8L12 12H-11Z"/>
+<path fill="#fff9e7" d="M-7 0H6L4 10H-7Z"/>
+</g>
+</g>
+</g>
+<g transform="translate(96 17) rotate(0) scale(0.6)">
+<path fill="#172e43" d="M-8 -2Q-4 -3 0 0Q4 -4 9 -3Q2 -1 0 2Q-4 -1 -8 -2"/>
+</g>
+</svg>

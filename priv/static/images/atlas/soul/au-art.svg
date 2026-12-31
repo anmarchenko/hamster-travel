@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="60" cy="40" rx="35" ry="35"/>
+<ellipse fill="#f8cb67" cx="76" cy="28" rx="12" ry="12"/>
+<path fill="#e9ae43" d="M5 61Q41 26 113 65L63 73L25 71Z"/>
+<path fill="#d28c55" d="M14 68Q78 29 115 56L95 72H30Z"/>
+<g transform="translate(41 25) rotate(0) scale(0.66)">
+<path fill="#172e43" d="M-8 -2Q-4 -3 0 0Q4 -4 9 -3Q2 -1 0 2Q-4 -1 -8 -2"/>
+</g>
+<rect fill="#7b3c2c" x="18" y="18" width="65" height="49" rx="0"/>
+<rect fill="#d28c55" x="21" y="21" width="59" height="43" rx="0"/>
+<ellipse fill="#f8cb67" cx="58" cy="33" rx="9" ry="9"/>
+<path fill="#ab5035" d="M21 57L36 42L64 40L80 57Z"/>
+<ellipse fill="#ffe5ad" cx="25" cy="46" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="30.8" cy="49.37" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="36.6" cy="49.64" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="42.4" cy="46.56" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="48.2" cy="42.97" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="54" cy="42.16" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="59.8" cy="44.88" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="65.6" cy="48.63" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="71.4" cy="49.96" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="77.2" cy="47.65" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="25" cy="50" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="30.8" cy="53.37" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="36.6" cy="53.64" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="42.4" cy="50.56" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="48.2" cy="46.97" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="54" cy="46.16" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="59.8" cy="48.88" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="65.6" cy="52.63" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="71.4" cy="53.96" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="77.2" cy="51.65" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="25" cy="54" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="30.8" cy="57.37" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="36.6" cy="57.64" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="42.4" cy="54.56" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="48.2" cy="50.97" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="54" cy="50.16" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="59.8" cy="52.88" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="65.6" cy="56.63" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="71.4" cy="57.96" rx="1" ry="1"/>
+<ellipse fill="#ffe5ad" cx="77.2" cy="55.65" rx="1" ry="1"/>
+<g transform="translate(89 42) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(19) scale(0.85)">
+<rect fill="#172e43" x="-3" y="-35" width="6" height="70" rx="2"/>
+<rect fill="#e9ae43" x="-3" y="-31" width="6" height="2" rx="0"/>
+<rect fill="#e9ae43" x="-3" y="-12" width="6" height="2" rx="0"/>
+<rect fill="#e9ae43" x="-3" y="7" width="6" height="2" rx="0"/>
+<rect fill="#e9ae43" x="-3" y="26" width="6" height="2" rx="0"/>
+</g>
+</g>
+<ellipse fill="#c94334" cx="100" cy="11" rx="4" ry="4"/>
+</svg>

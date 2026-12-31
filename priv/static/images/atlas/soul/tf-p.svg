@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="54" cy="39" rx="34" ry="34"/>
+<path fill="#377985" d="M5 51H114L90 67L45 75L9 60Z"/>
+<path fill="#d7e8df" d="M11 51L33 13L43 28L64 11L87 41L98 33L111 51Z"/>
+<path fill="#fff9e7" d="M11 51L33 13L27 44L43 28L64 11L52 51ZM79 51L98 33L92 51Z"/>
+<path fill="#3a5b92" d="M43 28L33 51H52ZM64 11L87 41L72 51Z"/>
+<rect fill="#a7d1d6" x="25" y="53" width="27.6" height="0.8" rx="0.4"/>
+<rect fill="#a7d1d6" x="59.04" y="55.7" width="43.24" height="0.8" rx="0.4"/>
+<rect fill="#a7d1d6" x="55.36" y="58.4" width="58.88" height="0.8" rx="0.4"/>
+<rect fill="#a7d1d6" x="51.68" y="61.1" width="37.72" height="0.8" rx="0.4"/>
+<rect fill="#a7d1d6" x="48" y="63.8" width="53.36" height="0.8" rx="0.4"/>
+<rect fill="#a7d1d6" x="44.32" y="66.5" width="32.2" height="0.8" rx="0.4"/>
+<g transform="translate(54 73) rotate(0) scale(1.1)">
+<ellipse fill="#e9ae43" cx="0" cy="1" rx="13" ry="3"/>
+<ellipse fill="#172e43" cx="0" cy="-24" rx="14" ry="26"/>
+<ellipse fill="#d7e8df" cx="3" cy="-19" rx="10" ry="19"/>
+<ellipse fill="#172e43" cx="0" cy="-46" rx="10" ry="10"/>
+<path fill="#e9ae43" d="M7 -47L23 -43H7Z"/>
+<path fill="#e9ae43" d="M-6 -44Q0 -35 10 -41L6 -31Z"/>
+<path fill="#25445a" d="M-7 -37L-21 -10Q-3 -17 -7 -37"/>
+<ellipse fill="#fff9e7" cx="4" cy="-47" rx="1.3" ry="1.3"/>
+</g>
+<g transform="translate(84 66) rotate(0) scale(0.81)">
+<ellipse fill="#e9ae43" cx="0" cy="1" rx="13" ry="3"/>
+<ellipse fill="#172e43" cx="0" cy="-24" rx="14" ry="26"/>
+<ellipse fill="#d7e8df" cx="3" cy="-19" rx="10" ry="19"/>
+<ellipse fill="#172e43" cx="0" cy="-46" rx="10" ry="10"/>
+<path fill="#e9ae43" d="M7 -47L23 -43H7Z"/>
+<path fill="#e9ae43" d="M-6 -44Q0 -35 10 -41L6 -31Z"/>
+<path fill="#25445a" d="M-7 -37L-21 -10Q-3 -17 -7 -37"/>
+<ellipse fill="#fff9e7" cx="4" cy="-47" rx="1.3" ry="1.3"/>
+</g>
+<ellipse fill="#7b3c2c" cx="32" cy="60" rx="10" ry="14"/>
+<ellipse fill="#512f32" cx="35" cy="48" rx="7" ry="7"/>
+</svg>

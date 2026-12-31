@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#b7d7bd" cx="60" cy="40" rx="36" ry="36"/>
+<path fill="#448264" d="M4 66Q30 25 64 54Q82 33 116 66L89 73H29Z"/>
+<g transform="translate(25 70) rotate(-4) scale(1.43)">
+<g transform="rotate(-42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+</g>
+<g transform="translate(97 71) rotate(15) scale(1.51)">
+<g transform="rotate(-42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+</g>
+<g transform="rotate(17 44 46)">
+<ellipse fill="#512f32" cx="44" cy="46" rx="19" ry="29"/>
+<ellipse fill="#7b3c2c" cx="46" cy="46" rx="17" ry="25"/>
+<path fill="none" stroke="#d28c55" stroke-width="1.3" d="M40 26Q25 37 37 59"/>
+</g>
+<g transform="translate(120 0) scale(-1 1)">
+<g transform="rotate(17 44 46)">
+<ellipse fill="#512f32" cx="44" cy="46" rx="19" ry="29"/>
+<ellipse fill="#7b3c2c" cx="46" cy="46" rx="17" ry="25"/>
+<path fill="none" stroke="#d28c55" stroke-width="1.3" d="M40 26Q25 37 37 59"/>
+</g>
+</g>
+</svg>

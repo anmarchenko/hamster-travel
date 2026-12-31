@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="60" cy="39" rx="35" ry="35"/>
+<rect fill="#7b3c2c" x="12" y="26" width="96" height="44" rx="0"/>
+<rect fill="#ffe5ad" x="15" y="30" width="90" height="30" rx="0"/>
+<rect fill="#d7e8df" x="11" y="19" width="14" height="15" rx="3"/>
+<rect fill="#c94334" x="25" y="19" width="14" height="15" rx="3"/>
+<rect fill="#d7e8df" x="39" y="19" width="14" height="15" rx="3"/>
+<rect fill="#c94334" x="53" y="19" width="14" height="15" rx="3"/>
+<rect fill="#d7e8df" x="67" y="19" width="14" height="15" rx="3"/>
+<rect fill="#c94334" x="81" y="19" width="14" height="15" rx="3"/>
+<rect fill="#d7e8df" x="95" y="19" width="14" height="15" rx="3"/>
+<g transform="translate(43 59) rotate(0) scale(0.55)">
+<path fill="#286159" d="M-17 0Q-16 -23 0 -23Q16 -23 17 0Z"/>
+<rect fill="#d28c55" x="-4" y="-27" width="8" height="11" rx="3"/>
+<ellipse fill="#d28c55" cx="0" cy="-33" rx="10" ry="12"/>
+<path fill="#172e43" d="M-10 -29Q-16 -46 0 -47Q14 -47 10 -30L7 -38L-3 -40L-9 -36Z"/>
+<path fill="none" stroke="#172e43" stroke-width="1.1" d="M-6 -33H-3"/>
+<path fill="#e9ae43" d="M-3 -18L-8 -20L-6 -12L0 -16Z"/>
+<g transform="translate(0 0) scale(-1 1)">
+<path fill="none" stroke="#172e43" stroke-width="1.1" d="M-6 -33H-3"/>
+<path fill="#e9ae43" d="M-3 -18L-8 -20L-6 -12L0 -16Z"/>
+</g>
+<ellipse fill="#932e34" cx="0" cy="-27" rx="2" ry="2.6"/>
+</g>
+<g transform="translate(52 36) rotate(0) scale(0.37)">
+<ellipse fill="#d28c55" cx="60" cy="73" rx="39" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="72" rx="28.86" ry="1.8"/>
+<rect fill="#25445a" x="42" y="63" width="36" height="9" rx="3"/>
+<path fill="#25445a" d="M15 37Q22 69 60 69Q98 69 105 37Z"/>
+<path fill="#377985" d="M20 40Q28 65 61 66Q85 63 94 46Z"/>
+<ellipse fill="#25445a" cx="60" cy="37" rx="45" ry="14"/>
+<ellipse fill="#ffe5ad" cx="60" cy="37" rx="42" ry="11"/>
+</g>
+<rect fill="#d28c55" x="8" y="61" width="103" height="7" rx="0"/>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="60" cy="41" rx="35" ry="35"/>
+<ellipse fill="#d28c55" cx="60" cy="73" rx="39" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="72" rx="28.86" ry="1.8"/>
+<rect fill="#286159" x="42" y="63" width="36" height="9" rx="3"/>
+<path fill="#286159" d="M15 37Q22 69 60 69Q98 69 105 37Z"/>
+<path fill="#448264" d="M20 40Q28 65 61 66Q85 63 94 46Z"/>
+<ellipse fill="#286159" cx="60" cy="37" rx="45" ry="14"/>
+<ellipse fill="#d28c55" cx="60" cy="37" rx="42" ry="11"/>
+<g transform="translate(61 31) rotate(-6) scale(0.84)">
+<path fill="#25445a" d="M-31 0Q0 -24 32 0Q0 24 -31 0L-44 10V-10Z"/>
+<path fill="#d7e8df" d="M-25 1Q4 -6 32 0Q0 22 -25 1"/>
+<path fill="#25445a" d="M8 1L-4 9L-1 0ZM-14 -7L-6 -19L4 -11Z"/>
+<ellipse fill="#fff9e7" cx="19" cy="-2" rx="3" ry="3"/>
+<ellipse fill="#172e43" cx="20" cy="-2" rx="1.8" ry="1.8"/>
+<path fill="none" stroke="#d7e8df" stroke-width="1" d="M-15 -5l2 2l2 -2"/>
+<path fill="none" stroke="#d7e8df" stroke-width="1" d="M-10 -5l2 2l2 -2"/>
+<path fill="none" stroke="#d7e8df" stroke-width="1" d="M-5 -5l2 2l2 -2"/>
+<path fill="none" stroke="#d7e8df" stroke-width="1" d="M0 -5l2 2l2 -2"/>
+</g>
+<g transform="translate(60 38) rotate(0) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(86.02 34.33) rotate(64) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(73.92 43.81) rotate(128) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(41.43 32.48) rotate(192) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(36.15 40.92) rotate(256) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(65.81 38.9) rotate(320) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(86.96 33.66) rotate(384) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(68.62 43.97) rotate(448) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(37.65 32.9) rotate(512) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(39.43 40.1) rotate(576) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(71.34 39.78) rotate(640) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(86.64 33.09) rotate(704) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(62.91 43.99) rotate(768) scale(1)">
+<rect fill="#194647" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(34.91 33.43) rotate(832) scale(1)">
+<rect fill="#448264" x="0" y="0" width="3.8" height="1.6" rx="0.8"/>
+</g>
+<g transform="translate(82 49) rotate(-19) scale(1.2)">
+<g transform="translate(0 0) rotate(0) scale(1)">
+<path fill="#c94334" d="M-13 3Q-6 4 4 -3Q11 -5 10 0Q5 7 -13 3"/>
+<path fill="none" stroke="#286159" stroke-width="2" d="M9 -2L14 -5"/>
+<path fill="none" stroke="#eb6a48" stroke-width="0.9" d="M-3 3L6 -1"/>
+</g>
+</g>
+</svg>

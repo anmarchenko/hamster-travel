@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#f8cb67" cx="60" cy="40" rx="35" ry="35"/>
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<g transform="translate(48 38) rotate(0) scale(0.85)">
+<circle fill="none" stroke="#e9ae43" stroke-width="4" cx="-18" cy="0" r="13"/>
+<path fill="#286159" d="M-13 -20H13Q9 -12 13 -4Q27 21 10 23H-10Q-25 16 -13 -4Q-9 -12 -13 -20M9 -17L38 -23L14 0Z"/>
+<path fill="#e9ae43" d="M-15 -21L0 -33L15 -21Z"/>
+<rect fill="#e9ae43" x="-14" y="-13" width="28" height="3" rx="0"/>
+<rect fill="#e9ae43" x="-14" y="21" width="28" height="6" rx="2"/>
+<ellipse fill="#e9ae43" cx="0" cy="-34" rx="3" ry="3"/>
+<rect fill="#e9ae43" x="-18" y="7" width="36" height="3" rx="0"/>
+</g>
+<g transform="translate(59 73) rotate(0) scale(0.73)">
+<path fill="#a7d1d6" d="M-13 -32H13L10 0H-10Z"/>
+<path fill="#7b3c2c" d="M-10 -25H10L8 -3H-8Z"/>
+<ellipse fill="#d28c55" cx="0" cy="-25" rx="10" ry="2"/>
+<rect fill="#fff9e7" x="-7" y="-22" width="2" height="14" rx="1"/>
+<rect fill="#e9ae43" x="-12" y="-30" width="24" height="2" rx="0"/>
+</g>
+<g transform="translate(78 68) rotate(0) scale(0.73)">
+<path fill="#a7d1d6" d="M-13 -32H13L10 0H-10Z"/>
+<path fill="#7b3c2c" d="M-10 -25H10L8 -3H-8Z"/>
+<ellipse fill="#d28c55" cx="0" cy="-25" rx="10" ry="2"/>
+<rect fill="#fff9e7" x="-7" y="-22" width="2" height="14" rx="1"/>
+<rect fill="#e9ae43" x="-12" y="-30" width="24" height="2" rx="0"/>
+</g>
+<g transform="translate(97 63) rotate(0) scale(0.73)">
+<path fill="#a7d1d6" d="M-13 -32H13L10 0H-10Z"/>
+<path fill="#7b3c2c" d="M-10 -25H10L8 -3H-8Z"/>
+<ellipse fill="#d28c55" cx="0" cy="-25" rx="10" ry="2"/>
+<rect fill="#fff9e7" x="-7" y="-22" width="2" height="14" rx="1"/>
+<rect fill="#e9ae43" x="-12" y="-30" width="24" height="2" rx="0"/>
+</g>
+</svg>

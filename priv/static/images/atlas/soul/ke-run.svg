@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#f8cb67" cx="60" cy="40" rx="35" ry="35"/>
+<path fill="#d28c55" d="M4 71L45 33H91L115 71Z"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="1" d="M45 36L15 70"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="1" d="M58 36L44 70"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="1" d="M71 36L73 70"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="1" d="M84 36L102 70"/>
+<g transform="translate(35 63) rotate(0) scale(0.7)">
+<path fill="none" stroke="#512f32" stroke-width="5" d="M0 -21L13 -12L7 -2M0 -21L-10 -7L-24 -15M3 -38L-9 -34L-13 -24M4 -38L12 -29L24 -37"/>
+<ellipse fill="#512f32" cx="8" cy="-47" rx="6" ry="6"/>
+<path fill="#172e43" d="M2 -47Q1 -58 13 -52L15 -49L6 -50Z"/>
+<path fill="#448264" d="M7 -42H0L-6 -23L6 -19Z"/>
+<path fill="none" stroke="#172e43" stroke-width="7" d="M7 -15L0 -20L-6 -13"/>
+<path fill="none" stroke="#448264" stroke-width="4" d="M7 -2H14M-23 -16L-20 -21"/>
+</g>
+<g transform="translate(61 74) rotate(0) scale(1.16)">
+<path fill="none" stroke="#512f32" stroke-width="5" d="M0 -21L13 -12L7 -2M0 -21L-10 -7L-24 -15M3 -38L-9 -34L-13 -24M4 -38L12 -29L24 -37"/>
+<ellipse fill="#512f32" cx="8" cy="-47" rx="6" ry="6"/>
+<path fill="#172e43" d="M2 -47Q1 -58 13 -52L15 -49L6 -50Z"/>
+<path fill="#c94334" d="M7 -42H0L-6 -23L6 -19Z"/>
+<path fill="none" stroke="#172e43" stroke-width="7" d="M7 -15L0 -20L-6 -13"/>
+<path fill="none" stroke="#c94334" stroke-width="4" d="M7 -2H14M-23 -16L-20 -21"/>
+</g>
+<g transform="translate(91 63) rotate(0) scale(0.8)">
+<path fill="none" stroke="#512f32" stroke-width="5" d="M0 -21L13 -12L7 -2M0 -21L-10 -7L-24 -15M3 -38L-9 -34L-13 -24M4 -38L12 -29L24 -37"/>
+<ellipse fill="#512f32" cx="8" cy="-47" rx="6" ry="6"/>
+<path fill="#172e43" d="M2 -47Q1 -58 13 -52L15 -49L6 -50Z"/>
+<path fill="#172e43" d="M7 -42H0L-6 -23L6 -19Z"/>
+<path fill="none" stroke="#172e43" stroke-width="7" d="M7 -15L0 -20L-6 -13"/>
+<path fill="none" stroke="#172e43" stroke-width="4" d="M7 -2H14M-23 -16L-20 -21"/>
+</g>
+</svg>

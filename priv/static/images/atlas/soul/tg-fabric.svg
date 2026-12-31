@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="a0">
+<g transform="rotate(0 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(51.43 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(102.86 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(154.29 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(205.71 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(257.14 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(308.57 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#c94334" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+<g id="a1">
+<g transform="rotate(0 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(51.43 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(102.86 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(154.29 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(205.71 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(257.14 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(308.57 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#25445a" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+</defs>
+<ellipse fill="#a7d1d6" cx="60" cy="41" rx="35" ry="35"/>
+<g transform="rotate(-8 37 39)">
+<g transform="translate(37 39) rotate(0) scale(0.91)">
+<rect fill="#c94334" x="-24" y="-27" width="48" height="54" rx="0"/>
+<g transform="translate(-16 -17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(0 -17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(16 -17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(-16 0) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(0 0) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(16 0) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(-16 17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(0 17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(16 17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a0"/>
+</g>
+<circle fill="none" stroke="#ffe5ad" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+</g>
+</g>
+<g transform="rotate(11 80 40)">
+<g transform="translate(80 40) rotate(0) scale(0.96)">
+<rect fill="#25445a" x="-24" y="-27" width="48" height="54" rx="0"/>
+<g transform="translate(-16 -17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(0 -17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(16 -17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(-16 0) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(0 0) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(16 0) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(-16 17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(0 17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+<g transform="translate(16 17) rotate(0) scale(1)">
+<g transform="translate(0 0) rotate(0) scale(1.12)">
+<use href="#a1"/>
+</g>
+<circle fill="none" stroke="#f8cb67" stroke-width="0.6" cx="0" cy="0" r="7"/>
+</g>
+</g>
+</g>
+</svg>

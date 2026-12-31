@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#172e43" cx="59" cy="40" rx="36" ry="36"/>
+<path fill="#3a5b92" d="M9 49Q57 28 110 56Q50 98 9 49"/>
+<path fill="#8eae84" d="M18 47Q51 40 77 44L56 52L35 53L38 64Z"/>
+<g transform="translate(61 32) rotate(-26) scale(1)">
+<rect fill="#377985" x="-31" y="-12" width="28" height="24" rx="4"/>
+<rect fill="#a7d1d6" x="-26" y="-13" width="4" height="26" rx="0"/>
+<ellipse fill="#d7e8df" cx="4" cy="0" rx="19" ry="19"/>
+<ellipse fill="#25445a" cx="7" cy="0" rx="11" ry="11"/>
+<ellipse fill="#c94334" cx="8" cy="0" rx="5" ry="5"/>
+<path fill="none" stroke="#e9ae43" stroke-width="1" d="M-15 -11L-28 -29M-15 11L-39 24"/>
+</g>
+<g transform="translate(79 20) rotate(0) scale(1.11)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(38 13) rotate(0) scale(0.67)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+</svg>

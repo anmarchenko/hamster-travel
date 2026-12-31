@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#b7d7bd" cx="60" cy="40" rx="36" ry="36"/>
+<path fill="#448264" d="M4 66Q30 25 64 54Q82 33 116 66L89 73H29Z"/>
+<g transform="translate(25 70) rotate(-4) scale(1.43)">
+<g transform="rotate(-42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+</g>
+<g transform="translate(97 71) rotate(15) scale(1.51)">
+<g transform="rotate(-42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+</g>
+<rect fill="#ab5035" x="33" y="17" width="50" height="54" rx="0"/>
+<rect fill="#d28c55" x="29" y="14" width="50" height="51" rx="0"/>
+<rect fill="#ab5035" x="33" y="18" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="35.35" y="23" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="37.7" y="28" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="40.05" y="19" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="42.4" y="24" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="44.75" y="29" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="47.1" y="20" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="49.45" y="25" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="51.8" y="30" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="54.15" y="21" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="56.5" y="26" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="58.85" y="31" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="61.2" y="22" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="63.55" y="27" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="65.9" y="18" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="68.25" y="23" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="70.6" y="28" width="0.7" height="27" rx="0"/>
+<rect fill="#ab5035" x="72.95" y="19" width="0.7" height="27" rx="0"/>
+<g transform="rotate(-28 81 44)">
+<rect fill="#7b3c2c" x="78" y="24" width="7" height="48" rx="0"/>
+<rect fill="#512f32" x="62" y="18" width="38" height="16" rx="3"/>
+</g>
+</svg>

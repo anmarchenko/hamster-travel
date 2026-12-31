@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="a0">
+<g transform="rotate(0 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(72 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(144 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(216 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(288 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#e9ae43" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+</defs>
+<ellipse fill="#ffe5ad" cx="61" cy="40" rx="34" ry="34"/>
+<g transform="translate(7 3) rotate(0) scale(0.88)">
+<path fill="#377985" d="M0 64L20 32 28 40 49 14 67 34 80 25 120 64Z"/>
+<path fill="#d7e8df" d="M33 34L49 14 67 34 52 26 54 32 46 25 41 33 41 28Z M13 43L20 32 28 40 20 37Z M68 34L80 25 99 44 79 31 79 35Z"/>
+</g>
+<path fill="#286159" d="M4 66Q30 32 64 54Q82 40 116 66L89 73H29Z"/>
+<path fill="#194647" d="M4 66Q55 39 116 66L84 73H28Z"/>
+<path fill="#448264" d="M4 62Q47 27 94 58L114 66Q87 83 33 73Z"/>
+<g transform="translate(25 63) rotate(0) scale(1.15)">
+<path fill="#194647" d="M-1 0V-6H-8L-3 -15H-7L-2 -23H-5L0 -35L5 -23H2L7 -15H3L8 -6H1V0Z"/>
+</g>
+<g transform="translate(96 63) rotate(0) scale(0.95)">
+<path fill="#194647" d="M-1 0V-6H-8L-3 -15H-7L-2 -23H-5L0 -35L5 -23H2L7 -15H3L8 -6H1V0Z"/>
+</g>
+<path fill="none" stroke="#7b3c2c" stroke-width="10" d="M50 39C26 1 98 0 72 39"/>
+<path fill="none" stroke="#d28c55" stroke-width="3" d="M50 39C26 1 98 0 72 39"/>
+<rect fill="#c94334" x="47" y="30" width="28" height="12" rx="3"/>
+<g transform="translate(61 36) rotate(0) scale(0.87)">
+<use href="#a0"/>
+</g>
+<ellipse fill="#172e43" cx="61" cy="72" rx="5" ry="5"/>
+<path fill="#ab5035" d="M39 68L45 42H77L83 68Q60 78 39 68"/>
+<path fill="#e9ae43" d="M39 66L45 42H73L76 66Z"/>
+<path fill="#f8cb67" d="M46 64L50 42H58V64Z"/>
+<ellipse fill="#512f32" cx="61" cy="67" rx="22" ry="3"/>
+<g transform="translate(26 69) rotate(0) scale(0.9)">
+<use href="#a0"/>
+</g>
+</svg>

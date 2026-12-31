@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="a0">
+<g transform="rotate(0 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(72 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(144 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(216 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(288 0 0)">
+<path fill="#fff9e7" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#e9ae43" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+<g id="a1">
+<g transform="rotate(0 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(72 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(144 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(216 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(288 0 0)">
+<path fill="#ffe5ad" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#e9ae43" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+</defs>
+<ellipse fill="#f8cb67" cx="60" cy="40" rx="35" ry="35"/>
+<g transform="translate(60 41) rotate(0) scale(1.1)">
+<path fill="#932e34" d="M0 31C-63 -15 -19 -45 0 -21C19 -45 63 -15 0 31Z"/>
+</g>
+<g transform="translate(60 40) rotate(0) scale(1.03)">
+<path fill="#c94334" d="M0 31C-63 -15 -19 -45 0 -21C19 -45 63 -15 0 31Z"/>
+</g>
+<g transform="translate(60 40) rotate(0) scale(0.91)">
+<path fill="#fff9e7" d="M0 31C-63 -15 -19 -45 0 -21C19 -45 63 -15 0 31Z"/>
+</g>
+<g transform="translate(60 40) rotate(0) scale(0.82)">
+<path fill="#c94334" d="M0 31C-63 -15 -19 -45 0 -21C19 -45 63 -15 0 31Z"/>
+</g>
+<g transform="translate(46 30) rotate(0) scale(1.2)">
+<use href="#a0"/>
+</g>
+<g transform="translate(46 42) rotate(0) scale(0.61)">
+<use href="#a1"/>
+</g>
+<g transform="translate(120 0) scale(-1 1)">
+<g transform="translate(46 30) rotate(0) scale(1.2)">
+<use href="#a0"/>
+</g>
+<g transform="translate(46 42) rotate(0) scale(0.61)">
+<use href="#a1"/>
+</g>
+</g>
+<g transform="translate(60 46) rotate(0) scale(1.34)">
+<path fill="#d7e8df" d="M0 -6L6 0L0 6L-6 0Z"/>
+<path fill="#a7d1d6" d="M0 -3L3 0L0 3L-3 0Z"/>
+</g>
+<g transform="translate(60 57) rotate(0) scale(0.56)">
+<use href="#a0"/>
+</g>
+</svg>

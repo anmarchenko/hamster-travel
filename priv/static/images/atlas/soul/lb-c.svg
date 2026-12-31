@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#f8cb67" cx="60" cy="40" rx="35" ry="35"/>
+<path fill="#8eae84" d="M4 66Q30 52 64 54Q82 60 116 66L89 73H29Z"/>
+<g transform="translate(59 73) rotate(0) scale(0.97)">
+<rect fill="#7b3c2c" x="-4" y="-57" width="8" height="57" rx="0"/>
+<g transform="translate(0 -62) rotate(0) scale(0.38)">
+<path fill="#194647" d="M-36 0L-22 -2L-30 -4L-6 -8L0 -16L12 -7L34 -4L24 -2L38 2Q7 6 -36 0"/>
+</g>
+<g transform="translate(0 -51) rotate(0) scale(0.57)">
+<path fill="#286159" d="M-36 0L-22 -2L-30 -4L-6 -8L0 -16L12 -7L34 -4L24 -2L38 2Q7 6 -36 0"/>
+</g>
+<g transform="translate(0 -40) rotate(0) scale(0.76)">
+<path fill="#194647" d="M-36 0L-22 -2L-30 -4L-6 -8L0 -16L12 -7L34 -4L24 -2L38 2Q7 6 -36 0"/>
+</g>
+<g transform="translate(0 -29) rotate(0) scale(0.95)">
+<path fill="#286159" d="M-36 0L-22 -2L-30 -4L-6 -8L0 -16L12 -7L34 -4L24 -2L38 2Q7 6 -36 0"/>
+</g>
+<g transform="translate(0 -18) rotate(0) scale(1.14)">
+<path fill="#194647" d="M-36 0L-22 -2L-30 -4L-6 -8L0 -16L12 -7L34 -4L24 -2L38 2Q7 6 -36 0"/>
+</g>
+</g>
+<path fill="#fff9e7" d="M8 62L27 69H10Z"/>
+</svg>

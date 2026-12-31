@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<g transform="translate(45 45) rotate(0) scale(1.1)">
+<circle fill="none" stroke="#25445a" stroke-width="3" cx="-23" cy="-5" r="9"/>
+<g transform="translate(0 0) scale(-1 1)">
+<circle fill="none" stroke="#25445a" stroke-width="3" cx="-23" cy="-5" r="9"/>
+</g>
+<path fill="#377985" d="M-27 -12H27L22 11Q18 20 0 20Q-21 20 -22 11Z"/>
+<ellipse fill="#25445a" cx="0" cy="-12" rx="28" ry="5"/>
+<ellipse fill="#377985" cx="0" cy="-16" rx="23" ry="6"/>
+<rect fill="#25445a" x="-5" y="-25" width="10" height="7" rx="3"/>
+<rect fill="#377985" x="-6" y="16" width="12" height="6" rx="0"/>
+<g transform="translate(-18 3) rotate(0) scale(0.8)">
+<path fill="#25445a" d="M0 -6L6 0L0 6L-6 0Z"/>
+<path fill="#377985" d="M0 -3L3 0L0 3L-3 0Z"/>
+</g>
+<g transform="translate(-9 3) rotate(0) scale(0.8)">
+<path fill="#25445a" d="M0 -6L6 0L0 6L-6 0Z"/>
+<path fill="#377985" d="M0 -3L3 0L0 3L-3 0Z"/>
+</g>
+<g transform="translate(0 3) rotate(0) scale(0.8)">
+<path fill="#25445a" d="M0 -6L6 0L0 6L-6 0Z"/>
+<path fill="#377985" d="M0 -3L3 0L0 3L-3 0Z"/>
+</g>
+<g transform="translate(9 3) rotate(0) scale(0.8)">
+<path fill="#25445a" d="M0 -6L6 0L0 6L-6 0Z"/>
+<path fill="#377985" d="M0 -3L3 0L0 3L-3 0Z"/>
+</g>
+<g transform="translate(18 3) rotate(0) scale(0.8)">
+<path fill="#25445a" d="M0 -6L6 0L0 6L-6 0Z"/>
+<path fill="#377985" d="M0 -3L3 0L0 3L-3 0Z"/>
+</g>
+</g>
+<g transform="translate(86 70) rotate(0) scale(1.36)">
+<path fill="#a7d1d6" d="M-13 -32H13L10 0H-10Z"/>
+<path fill="#7b3c2c" d="M-10 -25H10L8 -3H-8Z"/>
+<ellipse fill="#d28c55" cx="0" cy="-25" rx="10" ry="2"/>
+<rect fill="#fff9e7" x="-7" y="-22" width="2" height="14" rx="1"/>
+<rect fill="#e9ae43" x="-12" y="-30" width="24" height="2" rx="0"/>
+</g>
+<g transform="translate(80 23) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1.9" d="M0 0C9 -8 -9 -11 1 -19"/>
+</g>
+<g transform="translate(90 23) rotate(0) scale(1)">
+<path fill="none" stroke="#d28c55" stroke-width="1.9" d="M0 0C9 -8 -9 -11 1 -19"/>
+</g>
+</svg>

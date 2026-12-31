@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#172e43" cx="59" cy="41" rx="35" ry="35"/>
+<g transform="translate(36 17) rotate(0) scale(1.14)">
+<path fill="#ffe5ad" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(83 36) rotate(0) scale(0.94)">
+<path fill="#d7e8df" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(61 39) rotate(26) scale(0.91)">
+<path fill="#3a5b92" d="M-6 6Q-18 17 -16 29L0 21L16 29Q15 12 6 6Z"/>
+<path fill="#d7e8df" d="M-7 21Q-13 -21 0 -37Q13 -21 7 21Z"/>
+<ellipse fill="#25445a" cx="0" cy="-7" rx="5" ry="5"/>
+<ellipse fill="#a7d1d6" cx="-1" cy="-8" rx="3" ry="3"/>
+<path fill="#eb6a48" d="M-5 23H6L0 43Z"/>
+</g>
+<g transform="translate(25 70) rotate(0) scale(0.67)">
+<path fill="#7b3c2c" d="M-5 0Q4 -32 0 -54Q7 -36 2 0Z"/>
+<g transform="rotate(-118 0 -52)">
+<path fill="#448264" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<g transform="rotate(-79 0 -52)">
+<path fill="#286159" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<g transform="rotate(-40 0 -52)">
+<path fill="#448264" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<g transform="rotate(-1 0 -52)">
+<path fill="#286159" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<g transform="rotate(38 0 -52)">
+<path fill="#448264" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<g transform="rotate(77 0 -52)">
+<path fill="#286159" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<g transform="rotate(116 0 -52)">
+<path fill="#448264" d="M0 -52Q-16 -73 -3 -83Q6 -67 0 -52"/>
+</g>
+<ellipse fill="#d28c55" cx="-6" cy="-50" rx="2.4" ry="4"/>
+<ellipse fill="#d28c55" cx="-3" cy="-46" rx="2.4" ry="4"/>
+<ellipse fill="#d28c55" cx="0" cy="-50" rx="2.4" ry="4"/>
+<ellipse fill="#d28c55" cx="3" cy="-46" rx="2.4" ry="4"/>
+<ellipse fill="#d28c55" cx="6" cy="-50" rx="2.4" ry="4"/>
+</g>
+<g transform="translate(82 64) rotate(0) scale(0.9)">
+<rect fill="#a7d1d6" x="-14" y="-4" width="28" height="7" rx="4"/>
+<ellipse fill="#a7d1d6" cx="-3" cy="-7" rx="7" ry="7"/>
+<ellipse fill="#a7d1d6" cx="6" cy="-5" rx="5" ry="5"/>
+</g>
+</svg>

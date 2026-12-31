@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#172e43" cx="60" cy="40" rx="36" ry="36"/>
+<ellipse fill="#3a5b92" cx="77" cy="24" rx="12" ry="12"/>
+<g transform="translate(49 18) rotate(0) scale(0.91)">
+<path fill="#d7e8df" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<path fill="#a7d1d6" d="M9 65Q59 37 110 64L89 75H32Z"/>
+<path fill="#e9ae43" d="M40 43H74L86 67L71 53H43L29 67Z"/>
+<rect fill="#d7e8df" x="40" y="21" width="34" height="24" rx="7"/>
+<rect fill="#25445a" x="46" y="25" width="22" height="10" rx="3"/>
+<ellipse fill="#377985" cx="63" cy="67" rx="0.73" ry="0.65"/>
+<ellipse fill="#d7e8df" cx="67.18" cy="66.06" rx="0.92" ry="0.8"/>
+<ellipse fill="#377985" cx="54.29" cy="67.16" rx="1.11" ry="0.95"/>
+<ellipse fill="#d7e8df" cx="71.5" cy="68.35" rx="1.3" ry="0.65"/>
+<ellipse fill="#377985" cx="60.84" cy="64.48" rx="0.73" ry="0.8"/>
+<ellipse fill="#d7e8df" cx="55.58" cy="69.41" rx="0.92" ry="0.95"/>
+<ellipse fill="#377985" cx="77.62" cy="66.19" rx="1.11" ry="0.65"/>
+<ellipse fill="#d7e8df" cx="48.48" cy="65.44" rx="1.3" ry="0.8"/>
+<ellipse fill="#377985" cx="69" cy="70.4" rx="0.73" ry="0.95"/>
+<ellipse fill="#d7e8df" cx="70.07" cy="63.45" rx="0.92" ry="0.65"/>
+<ellipse fill="#377985" cx="45.29" cy="68.72" rx="1.11" ry="0.8"/>
+<ellipse fill="#d7e8df" cx="82.57" cy="68.27" rx="1.3" ry="0.95"/>
+<ellipse fill="#377985" cx="52.25" cy="63.17" rx="0.73" ry="0.65"/>
+<ellipse fill="#d7e8df" cx="58.22" cy="71.51" rx="0.92" ry="0.8"/>
+<ellipse fill="#377985" cx="81.92" cy="64.25" rx="1.11" ry="0.95"/>
+<ellipse fill="#d7e8df" cx="39.25" cy="66.37" rx="1.3" ry="0.65"/>
+<ellipse fill="#377985" cx="78.95" cy="70.91" rx="0.73" ry="0.8"/>
+<ellipse fill="#d7e8df" cx="64.04" cy="61.73" rx="0.92" ry="0.95"/>
+<ellipse fill="#377985" cx="44.51" cy="70.85" rx="1.11" ry="0.65"/>
+<ellipse fill="#d7e8df" cx="89.92" cy="66.74" rx="1.3" ry="0.8"/>
+<ellipse fill="#377985" cx="41.76" cy="63.34" rx="0.73" ry="0.95"/>
+<ellipse fill="#d7e8df" cx="66.8" cy="72.81" rx="0.92" ry="0.65"/>
+</svg>

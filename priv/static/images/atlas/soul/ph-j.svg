@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<g id="a0">
+<g transform="rotate(0 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(72 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(144 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(216 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<g transform="rotate(288 0 0)">
+<path fill="#f8cb67" d="M0 0Q-5 -3 -1 -6L0 -5 1 -6Q5 -3 0 0"/>
+</g>
+<ellipse fill="#e9ae43" cx="0" cy="0" rx="1.6" ry="1.6"/>
+</g>
+</defs>
+<ellipse fill="#a7d1d6" cx="60" cy="40" rx="35" ry="35"/>
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<g transform="translate(59 61) rotate(0) scale(1.03)">
+<rect fill="#3a5b92" x="-46" y="-26" width="93" height="26" rx="4"/>
+<rect fill="#c94334" x="-42" y="-37" width="71" height="14" rx="2"/>
+<rect fill="#3a5b92" x="-45" y="-41" width="77" height="6" rx="2"/>
+<rect fill="#d7e8df" x="-39" y="-34" width="11" height="10" rx="1"/>
+<rect fill="#d7e8df" x="-26" y="-34" width="11" height="10" rx="1"/>
+<rect fill="#d7e8df" x="-13" y="-34" width="11" height="10" rx="1"/>
+<rect fill="#d7e8df" x="0" y="-34" width="11" height="10" rx="1"/>
+<rect fill="#d7e8df" x="13" y="-34" width="11" height="10" rx="1"/>
+<rect fill="#c94334" x="-46" y="-16" width="93" height="4" rx="0"/>
+<ellipse fill="#172e43" cx="-29" cy="0" rx="10" ry="10"/>
+<ellipse fill="#d7e8df" cx="-29" cy="0" rx="5" ry="5"/>
+<g transform="translate(0 0) scale(-1 1)">
+<ellipse fill="#172e43" cx="-29" cy="0" rx="10" ry="10"/>
+<ellipse fill="#d7e8df" cx="-29" cy="0" rx="5" ry="5"/>
+</g>
+<ellipse fill="#f8cb67" cx="42" cy="-20" rx="3" ry="3"/>
+</g>
+<g transform="translate(26 44) rotate(0) scale(0.95)">
+<use href="#a0"/>
+</g>
+<g transform="translate(42 44) rotate(0) scale(0.95)">
+<use href="#a0"/>
+</g>
+<g transform="translate(58 44) rotate(0) scale(0.95)">
+<use href="#a0"/>
+</g>
+<g transform="translate(74 44) rotate(0) scale(0.95)">
+<use href="#a0"/>
+</g>
+</svg>

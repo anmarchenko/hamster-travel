@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#b7d7bd" cx="60" cy="40" rx="36" ry="36"/>
+<path fill="#448264" d="M4 66Q30 25 64 54Q82 33 116 66L89 73H29Z"/>
+<g transform="translate(25 70) rotate(-4) scale(1.43)">
+<g transform="rotate(-42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+</g>
+<g transform="translate(97 71) rotate(15) scale(1.51)">
+<g transform="rotate(-42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(-14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(0 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(14 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(28 0 0)">
+<path fill="#448264" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+<g transform="rotate(42 0 0)">
+<path fill="#286159" d="M0 0L-2 -18L0 -29L3 -17Z"/>
+</g>
+</g>
+<ellipse fill="#7b3c2c" cx="52" cy="43" rx="29" ry="16"/>
+<rect fill="#7b3c2c" x="30" y="43" width="6" height="30" rx="2"/>
+<rect fill="#512f32" x="39" y="43" width="6" height="30" rx="2"/>
+<rect fill="#7b3c2c" x="62" y="43" width="6" height="30" rx="2"/>
+<rect fill="#512f32" x="71" y="43" width="6" height="30" rx="2"/>
+<path fill="none" stroke="#7b3c2c" stroke-width="13" d="M71 44L81 18"/>
+<ellipse fill="#512f32" cx="88" cy="21" rx="14" ry="7"/>
+<ellipse fill="#172e43" cx="90" cy="19" rx="1.6" ry="1.6"/>
+<ellipse fill="#7b3c2c" cx="76" cy="11" rx="3" ry="7"/>
+<g transform="translate(164 0) scale(-1 1)">
+<ellipse fill="#7b3c2c" cx="76" cy="11" rx="3" ry="7"/>
+</g>
+<path fill="none" stroke="#ffe5ad" stroke-width="2" d="M27 39h13"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="2" d="M27 44h13"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="2" d="M27 49h13"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="2" d="M27 54h13"/>
+<path fill="none" stroke="#ffe5ad" stroke-width="2" d="M27 59h13"/>
+</svg>

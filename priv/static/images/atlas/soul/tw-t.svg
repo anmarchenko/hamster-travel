@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#286159" cx="60" cy="40" rx="36" ry="36"/>
+<g transform="translate(61 41) rotate(-17) scale(0.99)">
+<g transform="rotate(0 0 0)">
+<rect fill="#e9ae43" x="-19" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-14" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-9" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-4" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="1" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="6" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="11" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="16" y="-32" width="2" height="11" rx="0"/>
+</g>
+<g transform="rotate(90 0 0)">
+<rect fill="#e9ae43" x="-19" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-14" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-9" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-4" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="1" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="6" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="11" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="16" y="-32" width="2" height="11" rx="0"/>
+</g>
+<g transform="rotate(180 0 0)">
+<rect fill="#e9ae43" x="-19" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-14" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-9" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-4" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="1" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="6" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="11" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="16" y="-32" width="2" height="11" rx="0"/>
+</g>
+<g transform="rotate(270 0 0)">
+<rect fill="#e9ae43" x="-19" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-14" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-9" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="-4" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="1" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="6" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="11" y="-32" width="2" height="11" rx="0"/>
+<rect fill="#e9ae43" x="16" y="-32" width="2" height="11" rx="0"/>
+</g>
+<rect fill="#172e43" x="-24" y="-24" width="48" height="48" rx="4"/>
+<rect fill="#25445a" x="-19" y="-19" width="38" height="38" rx="0"/>
+<rect fill="#71b4b8" x="-14" y="-14" width="28" height="28" rx="0"/>
+<g transform="rotate(0 0 0)">
+<rect fill="#d7e8df" x="-12" y="-12" width="17" height="6" rx="0"/>
+</g>
+<g transform="rotate(90 0 0)">
+<rect fill="#377985" x="-12" y="-12" width="17" height="6" rx="0"/>
+</g>
+<g transform="rotate(180 0 0)">
+<rect fill="#d7e8df" x="-12" y="-12" width="17" height="6" rx="0"/>
+</g>
+<g transform="rotate(270 0 0)">
+<rect fill="#377985" x="-12" y="-12" width="17" height="6" rx="0"/>
+</g>
+</g>
+</svg>

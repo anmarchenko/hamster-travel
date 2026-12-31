@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#a7d1d6" cx="62" cy="41" rx="34" ry="34"/>
+<g transform="translate(51 41) rotate(-13) scale(1)">
+<rect fill="#ab5035" x="-31" y="-32" width="62" height="64" rx="7"/>
+<rect fill="#d28c55" x="-28" y="-31" width="57" height="60" rx="7"/>
+<g transform="translate(-21 -21) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-11 -21) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-1 -21) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(9 -21) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(19 -21) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-21 -11) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-11 -11) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-1 -11) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(9 -11) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(19 -11) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-21 -1) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-11 -1) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-1 -1) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(9 -1) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(19 -1) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-21 9) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-11 9) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-1 9) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(9 9) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(19 9) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-21 19) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-11 19) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(-1 19) rotate(90) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(9 19) rotate(180) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+<g transform="translate(19 19) rotate(0) scale(1)">
+<path fill="#7b3c2c" d="M-3 -3L4 0L-3 3Z"/>
+</g>
+</g>
+<g transform="translate(86 45) rotate(39) scale(1.1)">
+<rect fill="#7b3c2c" x="-3" y="-35" width="6" height="70" rx="2"/>
+<rect fill="#e9ae43" x="-3" y="-31" width="6" height="2" rx="0"/>
+<rect fill="#e9ae43" x="-3" y="-12" width="6" height="2" rx="0"/>
+<rect fill="#e9ae43" x="-3" y="7" width="6" height="2" rx="0"/>
+<rect fill="#e9ae43" x="-3" y="26" width="6" height="2" rx="0"/>
+</g>
+</svg>
