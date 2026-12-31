@@ -690,6 +690,46 @@ a.atlas-turn:hover { background: var(--rule); }
     .atlas-weather td span { width: calc(100% - 2.7rem); }
 }
 
+/* Country essays */
+.soul-essay {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(32rem, 45vw, 40rem);
+    background: linear-gradient(90deg, transparent 43%, #39211126 50%, #49321c30 50%, transparent 57%);
+}
+.soul-essay > div {
+    align-self: center;
+    padding: clamp(2rem, 3.8vw, 4rem);
+    overflow-wrap: anywhere;
+}
+.soul-essay h1 {
+    font: 500 clamp(2rem, 3.15vw, 3.2rem)/1.07 var(--serif);
+    margin: .7rem 0 1.4rem;
+    text-wrap: balance;
+}
+.soul-essay p {
+    font: 400 clamp(1.125rem, 1.47vw, 1.4rem)/1.5 var(--serif);
+    text-wrap: pretty;
+}
+.soul-essay p + p { margin-top: 1em; }
+@media (max-width: 760px) {
+    .soul-essay { display: block; min-height: 0; padding: 1.7rem 1.35rem 2rem; background: none; }
+    .soul-essay > div { padding: 0; }
+    .soul-essay > div + div { margin-top: 1.125rem; }
+}
+@media (max-width: 460px) {
+    .atlas-controls-compact { gap: 0; }
+    .atlas-controls-compact .atlas-folio {
+        position: static;
+        margin-left: auto;
+        font-size: .8rem;
+    }
+    .atlas-controls-compact .atlas-turn:last-child { margin-left: .1rem; }
+    .atlas-controls-compact .atlas-tab { width: min(12vw, 44px); }
+    .atlas-controls-compact .atlas-ribbon { width: min(11vw, 40px); }
+}
+
 /* Illustrated landmarks */
 .atlas-landmark {
     display: flex;

@@ -13,32 +13,33 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
 
   def controls(assigns) do
     index = Enum.find_index(assigns.pages, &(&1 == assigns.page))
-    first = Enum.at(assigns.pages, 1)
-    sections = [{"overview", gettext("Overview")}, {first, gettext("Essentials")}]
 
-    discovery =
-      Enum.find(assigns.pages, &(&1 == "discovery" or String.starts_with?(&1, "landmarks-")))
+    titles = %{
+      overview: gettext("Overview"),
+      soul: gettext("Soul"),
+      discovery: gettext("Discovery"),
+      essentials: gettext("Essentials")
+    }
 
-    sections = if discovery, do: sections ++ [{discovery, gettext("Discovery")}], else: sections
-
-    current =
-      case assigns.page do
-        "overview" -> "overview"
-        page when page in ["planning", "arrival"] -> first
-        _ -> discovery
+    sections =
+      for page <- Enum.uniq_by(assigns.pages, &section/1) do
+        key = section(page)
+        {page, key, titles[key]}
       end
 
     assigns =
       assign(assigns,
         index: index,
-        first: first,
         sections: sections,
-        current: current,
-        discovery: discovery
+        current: section(assigns.page)
       )
 
     ~H"""
-    <nav id={"reader-#{@edge}"} class="atlas-controls" aria-label={gettext("Book navigation")}>
+    <nav
+      id={"reader-#{@edge}"}
+      class={["atlas-controls", length(@sections) > 3 && "atlas-controls-compact"]}
+      aria-label={gettext("Book navigation")}
+    >
       <.turn
         step="prev"
         page={if @index > 0, do: Enum.at(@pages, @index - 1)}
@@ -46,18 +47,19 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
         filters={@filters}
       />
       <.link
-        :for={{page, title} <- @sections}
+        :for={{page, key, title} <- @sections}
         class="atlas-tab"
         patch={page_path(@iso, page, @filters)}
         aria-label={title}
         title={title}
-        aria-current={if page == @current, do: "location"}
+        aria-current={if key == @current, do: "location"}
       >
         <span class="atlas-ribbon" aria-hidden="true">
-          <.icon :if={page == "overview"} name="hero-globe-alt" class="size-6" />
-          <.icon :if={page == @discovery} name="hero-map" class="size-6" />
+          <.icon :if={key == :overview} name="hero-globe-alt" class="size-6" />
+          <.icon :if={key == :soul} name="hero-heart" class="size-6" />
+          <.icon :if={key == :discovery} name="hero-map" class="size-6" />
           <svg
-            :if={page == @first}
+            :if={key == :essentials}
             class="size-6"
             viewBox="0 0 24 24"
             fill="none"
@@ -76,6 +78,12 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
     </nav>
     """
   end
+
+  defp section("overview"), do: :overview
+  defp section("soul"), do: :soul
+  defp section("symbols-" <> _), do: :soul
+  defp section(page) when page in ["planning", "arrival"], do: :essentials
+  defp section(_page), do: :discovery
 
   defp turn(assigns) do
     assigns =

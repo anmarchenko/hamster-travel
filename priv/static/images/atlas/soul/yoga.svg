@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#ffe5ad" cx="60" cy="40" rx="34" ry="34"/>
+<ellipse fill="#eb6a48" cx="60" cy="30" rx="20" ry="20"/>
+<path fill="#377985" d="M5 68L29 37 42 46 49 41 80 57 99 34 114 66Z"/>
+<path fill="#71b4b8" d="M3 63L116 62 100 72 23 72Z"/>
+<rect fill="#d7e8df" x="6" y="63" width="30.3" height="0.8" rx="0.4"/>
+<rect fill="#d7e8df" x="43.37" y="65.7" width="47.47" height="0.8" rx="0.4"/>
+<rect fill="#d7e8df" x="39.33" y="68.4" width="64.64" height="0.8" rx="0.4"/>
+<ellipse fill="#d28c55" cx="60" cy="73" rx="35" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="72" rx="25.9" ry="1.8"/>
+<path fill="none" stroke="#ab5035" stroke-width="4" d="M60 62L34 55Q26 58 51 68L68 63"/>
+<path fill="#c94334" d="M60 54Q46 51 34 53Q25 54 31 62L47 67 60 60Z"/>
+<path fill="none" stroke="#7b3c2c" stroke-width="4" d="M52 34L43 44 31 52 24 50"/>
+<ellipse fill="#7b3c2c" cx="60" cy="20" rx="7" ry="9"/>
+<path fill="#7b3c2c" d="M56 23V29L50 31 60 50Z"/>
+<g transform="translate(120 0) scale(-1 1)">
+<path fill="none" stroke="#ab5035" stroke-width="4" d="M60 62L34 55Q26 58 51 68L68 63"/>
+<path fill="#c94334" d="M60 54Q46 51 34 53Q25 54 31 62L47 67 60 60Z"/>
+<path fill="none" stroke="#7b3c2c" stroke-width="4" d="M52 34L43 44 31 52 24 50"/>
+<ellipse fill="#7b3c2c" cx="60" cy="20" rx="7" ry="9"/>
+<path fill="#7b3c2c" d="M56 23V29L50 31 60 50Z"/>
+</g>
+<ellipse fill="#172e43" cx="60" cy="12" rx="4" ry="4"/>
+<path fill="#172e43" d="M53 22Q51 10 60 13Q69 11 67 22L60 17Z"/>
+<path fill="#286159" d="M52 30L60 36 68 30Q72 38 68 43L70 55H50L52 43Q47 38 52 30Z"/>
+<path fill="none" stroke="#932e34" stroke-width="5" d="M35 58L72 68M85 58L47 68"/>
+<ellipse fill="#ab5035" cx="44" cy="68" rx="6" ry="2"/>
+<ellipse fill="#ab5035" cx="76" cy="68" rx="6" ry="2"/>
+<g transform="translate(28 24) rotate(0) scale(0.6)">
+<path fill="#172e43" d="M-8 -2Q-4 -3 0 0Q4 -4 9 -3Q2 -1 0 2Q-4 -1 -8 -2"/>
+</g>
+<g transform="translate(36 20) rotate(0) scale(0.46)">
+<path fill="#172e43" d="M-8 -2Q-4 -3 0 0Q4 -4 9 -3Q2 -1 0 2Q-4 -1 -8 -2"/>
+</g>
+</svg>

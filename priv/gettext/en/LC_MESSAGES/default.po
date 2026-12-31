@@ -4188,3 +4188,9 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Monthly weather"
 msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:19
+#: lib/hamster_travel_web/live/atlas_live/soul.ex:51
+#, elixir-autogen, elixir-format
+msgid "Soul"
+msgstr ""

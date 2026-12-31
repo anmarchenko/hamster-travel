@@ -233,6 +233,10 @@
                 <% end %>
               </p>
             </div>
+          <% "soul" -> %>
+            <Soul.spread book={@book} page={@page} />
+          <% "symbols-" <> _ -> %>
+            <Soul.spread book={@book} page={@page} />
           <% "planning" -> %>
             <Reader.planning
               book={@book}

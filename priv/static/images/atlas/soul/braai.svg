@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#c94334" d="M24 50Q11 36 37 18L41 31 58 2 65 23 82 12 83 30 95 25 99 53Z"/>
+<path fill="#f8cb67" d="M32 57Q20 41 45 34L56 17 68 41 76 31 89 54Z"/>
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<path fill="#172e43" d="M11 45Q19 81 60 76Q101 81 109 45Z"/>
+<ellipse fill="#25445a" cx="60" cy="45" rx="49" ry="17"/>
+<ellipse fill="#172e43" cx="60" cy="45" rx="46" ry="15"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M20 40.5l9 11"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M27 39.2l9 13"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M34 37.9l9 15"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M41 36.6l9 17"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M48 35.3l9 19"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M55 34l9 21"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M62 35.3l9 19"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M69 36.6l9 17"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M76 37.9l9 15"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M83 39.2l9 13"/>
+<path fill="none" stroke="#d28c55" stroke-width="1" d="M90 40.5l9 11"/>
+<path fill="none" stroke="#7b3c2c" stroke-width="6" d="M41 49C54 58 84 47 66 39S21 38 29 47S63 46 53 43L46 43"/>
+<path fill="none" stroke="#eb6a48" stroke-width="3" d="M41 48C54 56 84 46 66 38S21 37 29 46S63 45 53 42L46 42"/>
+<g transform="translate(79 43) rotate(20) scale(0.9)">
+<path fill="none" stroke="#ffe5ad" stroke-width="1.6" d="M0 -20V22"/>
+<rect fill="#ab5035" x="-5" y="-13" width="10" height="6" rx="2"/>
+<rect fill="#448264" x="-5" y="-6" width="10" height="6" rx="2"/>
+<rect fill="#eb6a48" x="-5" y="1" width="10" height="6" rx="2"/>
+<rect fill="#d28c55" x="-5" y="8" width="10" height="6" rx="2"/>
+</g>
+<g transform="translate(91 43) rotate(20) scale(0.9)">
+<path fill="none" stroke="#ffe5ad" stroke-width="1.6" d="M0 -20V22"/>
+<rect fill="#ab5035" x="-5" y="-13" width="10" height="6" rx="2"/>
+<rect fill="#448264" x="-5" y="-6" width="10" height="6" rx="2"/>
+<rect fill="#eb6a48" x="-5" y="1" width="10" height="6" rx="2"/>
+<rect fill="#d28c55" x="-5" y="8" width="10" height="6" rx="2"/>
+</g>
+</svg>

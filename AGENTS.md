@@ -9,6 +9,17 @@ Guidance for coding agents working in this repository.
   Write "X". Apply the same rule to equivalent wording in other languages.
 - Express technical constraints directly and preserve their meaning when editing prose.
 
+## World Atlas writing
+
+- For the Soul section in `priv/atlas/soul.json`, write a text-only opening spread in English and Russian.
+  Explore what shaped the country, what makes it distinctive and why a visitor might care. Keep itineraries
+  and practical advice out of the essay.
+- Each illustrated entry must explain what the symbol is, why it matters and what it reveals about the country.
+  Choose symbols for their significance, with no quota. Ground the writing in specific, verified details.
+  For sport, explain its place in everyday life and shared identity. Skip championship stories.
+  Consider distinctive food and drink alongside technology, sport, culture and nature.
+  Follow the [Soul editorial guidance](docs/atlas-maintenance.md#soul) when adding or revising entries.
+
 ## Project Overview
 - Phoenix LiveView app for family travel planning.
 - Context-driven design with domain boundaries for accounts, planning, packing, geo, social.

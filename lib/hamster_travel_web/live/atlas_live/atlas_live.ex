@@ -3,7 +3,7 @@ defmodule HamsterTravelWeb.AtlasLive do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.{Geo, Planning}
-  alias HamsterTravelWeb.AtlasLive.{Cover, Discovery, Reader}
+  alias HamsterTravelWeb.AtlasLive.{Cover, Discovery, Reader, Soul}
 
   @featured_count 8
 
@@ -150,8 +150,8 @@ defmodule HamsterTravelWeb.AtlasLive do
   end
 
   defp guide_pages(iso, essentials) do
-    pages = if essentials.climate, do: ~w(overview planning arrival), else: ~w(overview arrival)
-    pages ++ Discovery.pages(iso)
+    practical_pages = if essentials.climate, do: ~w(planning arrival), else: ~w(arrival)
+    ["overview"] ++ Soul.pages(iso) ++ Discovery.pages(iso) ++ practical_pages
   end
 
   defp capital_rows(_, []), do: []

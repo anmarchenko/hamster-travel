@@ -388,14 +388,25 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       {:ok, view, _} = live(log_in_user(conn, user_fixture()), ~p"/atlas/JP?q=jap&page=invalid")
 
       assert has_element?(view, "#reader-top button[disabled][aria-label='Previous page']")
+      book = view |> render() |> Floki.parse_document!()
 
       for edge <- ["top", "bottom"] do
+        assert Floki.attribute(book, "#reader-#{edge} .atlas-tab", "title") ==
+                 ~w(Overview Soul Discovery Essentials)
+
         assert has_element?(view, "#reader-#{edge} .atlas-tab[title='Overview'] .hero-globe-alt")
+        assert has_element?(view, "#reader-#{edge} .atlas-tab[title='Soul'] .hero-heart")
+        assert has_element?(view, "#reader-#{edge} .atlas-tab[title='Discovery'] .hero-map")
         assert has_element?(view, "#reader-#{edge} .atlas-tab[title='Essentials'] svg")
       end
 
       assert has_element?(view, "#reader-bottom .atlas-tab[aria-current][aria-label='Overview']")
       view |> element("#reader-top [data-step=next]") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap&page=soul")
+      assert has_element?(view, ".soul-essay h1")
+      view |> element("#reader-top .atlas-tab[title='Discovery']") |> render_click()
+      assert_patch(view, "/atlas/JP?q=jap&page=discovery")
+      view |> element("#reader-bottom .atlas-tab[aria-label='Essentials']") |> render_click()
       assert_patch(view, "/atlas/JP?q=jap&page=planning")
       assert has_element?(view, "#reader-top .atlas-tab[aria-current][aria-label='Essentials']")
       assert has_element?(view, "#atlas-power", "100 V")
@@ -419,7 +430,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
              )
 
       assert has_element?(view, "#atlas-emergency", "119")
-      assert has_element?(view, "#reader-bottom a[data-step=next]")
+      assert has_element?(view, "#reader-bottom button[disabled][aria-label='Next page']")
       assert has_element?(view, "#atlas-visa-RU", "Russian passport")
       assert has_element?(view, "#atlas-visa-DE", "German passport")
       assert has_element?(view, "#atlas-visa-RU a[href='/atlas/RU']:not([target])")
@@ -432,7 +443,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       view |> element("#reader-top .atlas-tab[aria-label='Essentials']") |> render_click()
       assert_patch(view, "/atlas/JP?q=jap&page=planning")
       view |> element("#reader-top [data-step=prev]") |> render_click()
-      assert_patch(view, "/atlas/JP?q=jap")
+      assert_patch(view, "/atlas/JP?q=jap&page=landmarks-5")
     end
 
     test "guidance without a station appears alongside entry requirements", %{conn: conn} do
@@ -456,13 +467,102 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       refute html =~ "atlas-seasons"
     end
 
-    test "illustrated guides turn from arrival to discovery and back", %{conn: conn} do
+    test "the opening spread shows both pages of the English essay without illustrations", %{
+      conn: conn
+    } do
+      conn = log_in_user(conn, user_fixture(%{locale: "en"}))
+      stories = "priv/atlas/soul.json" |> File.read!() |> Jason.decode!()
+
+      for {iso, story} <- stories do
+        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=soul")
+        assert has_element?(view, ".soul-essay h1", story["en"]["title"])
+        refute has_element?(view, "#atlas-guide img")
+
+        assert view
+               |> render()
+               |> Floki.parse_document!()
+               |> Floki.find(".soul-essay p")
+               |> Enum.map(&Floki.text/1) ==
+                 story["en"]["story"] ++ story["en"]["visit"]
+      end
+    end
+
+    test "the Soul bookmark opens a localised essay and sourced symbol spreads", %{conn: conn} do
+      stories = "priv/atlas/soul.json" |> File.read!() |> Jason.decode!()
+      assert Enum.all?(~w(JP AT IS), &Map.has_key?(stories, &1))
+      conn = log_in_user(conn, user_fixture(%{locale: "ru"}))
+
+      for {iso, story} <- stories do
+        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}")
+        view |> element("#reader-bottom .atlas-tab[title='Душа страны']") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=soul")
+        assert has_element?(view, ".soul-essay h1", story["ru"]["title"])
+        refute has_element?(view, "#atlas-guide img")
+        assert [_ | _] = story["symbols"]
+        assert [_ | _] = story["sources"]
+        assert Enum.all?(story["sources"], &String.starts_with?(&1, "https://"))
+
+        for {side, index} <- Enum.with_index(~w(story visit), 1) do
+          for locale <- ~w(en ru) do
+            assert String.trim(story[locale]["title"]) != ""
+            assert [_ | _] = story[locale][side]
+            assert Enum.all?(story[locale][side], &(String.trim(&1) != ""))
+          end
+
+          for paragraph <- story["ru"][side] do
+            assert has_element?(view, ".soul-essay > div:nth-child(#{index}) p", paragraph)
+          end
+        end
+
+        for {pair, n} <- story["symbols"] |> Enum.chunk_every(2) |> Enum.with_index(1) do
+          view |> element("#reader-top [data-step=next]") |> render_click()
+          assert_patch(view, "/atlas/#{iso}?page=symbols-#{n}")
+          assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Душа страны']")
+          assert has_element?(view, ".landmark-solo") == (length(pair) == 1)
+
+          for symbol <- pair do
+            for locale <- ~w(en ru), field <- ~w(title category note) do
+              assert String.trim(symbol[locale][field]) != ""
+            end
+
+            path = "/images/atlas/soul/#{symbol["art"]}.svg"
+            assert File.exists?("priv/static" <> path)
+            assert has_element?(view, ".landmark-art img[src='#{path}']")
+            assert has_element?(view, ".landmark-note", symbol["ru"]["note"])
+            assert "https://" <> _ = symbol["source"]
+
+            assert has_element?(
+                     view,
+                     "footer a[target='_blank'][href='#{symbol["source"]}']",
+                     symbol["publisher"]
+                   )
+          end
+        end
+
+        view |> element("#reader-top [data-step=next]") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=discovery")
+        view |> element("#reader-top .atlas-tab[title='Душа страны']") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=soul")
+        view |> element("#reader-top [data-step=prev]") |> render_click()
+        assert_patch(view, "/atlas/#{iso}")
+      end
+    end
+
+    test "illustrated guides open Discovery and return to the preceding section", %{conn: conn} do
       conn = log_in_user(conn, user_fixture())
+      stories = "priv/atlas/soul.json" |> File.read!() |> Jason.decode!()
 
       for iso <- File.read!("priv/atlas/discovery.json") |> Jason.decode!() |> Map.keys() do
-        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}?page=arrival")
-        assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Essentials']")
-        view |> element("#reader-bottom [data-step=next]") |> render_click()
+        {:ok, view, _} = live(conn, ~p"/atlas/#{iso}")
+        assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Overview']")
+
+        if Map.has_key?(stories, iso) do
+          view |> element("#reader-bottom .atlas-tab[title='Discovery']") |> render_click()
+        else
+          refute has_element?(view, ".atlas-tab[title='Soul']")
+          view |> element("#reader-bottom [data-step=next]") |> render_click()
+        end
+
         assert_patch(view, "/atlas/#{iso}?page=discovery")
         assert has_element?(view, "#reader-bottom .atlas-tab[aria-current][title='Discovery']")
         assert has_element?(view, "#reader-top a[data-step=next][href$='page=landmarks-1']")
@@ -511,7 +611,13 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
         end
 
         view |> element("#reader-top [data-step=prev]") |> render_click()
-        assert_patch(view, "/atlas/#{iso}?page=arrival")
+
+        if story = stories[iso] do
+          assert_patch(view, "/atlas/#{iso}?page=symbols-#{div(length(story["symbols"]) + 1, 2)}")
+        else
+          assert_patch(view, "/atlas/#{iso}")
+        end
+
         view |> element("#reader-top .atlas-tab[aria-label='Discovery']") |> render_click()
         assert_patch(view, "/atlas/#{iso}?page=discovery")
       end
@@ -548,7 +654,10 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
           end
 
         assert length(Enum.uniq(images)) == count
-        assert has_element?(view, "#reader-top button[disabled][aria-label='Next page']")
+        view |> element("#reader-top [data-step=next]") |> render_click()
+        assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Essentials']")
+        view |> element("#reader-bottom [data-step=prev]") |> render_click()
+        assert_patch(view, "/atlas/#{iso}?page=landmarks-#{div(count + 1, 2)}")
         view |> element("#reader-bottom .atlas-tab[title='Discovery']") |> render_click()
         assert_patch(view, "/atlas/#{iso}?page=discovery")
       end
@@ -622,7 +731,10 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       assert_patch(view, "/atlas/VA?page=arrival")
       refute has_element?(view, ".atlas-weather")
       assert has_element?(view, "#atlas-advice a")
-      assert has_element?(view, "#reader-top .atlas-folio", "2 / 5")
+      assert has_element?(view, "#reader-top .atlas-folio", "5 / 5")
+      assert has_element?(view, "#reader-top button[disabled][aria-label='Next page']")
+      view |> element("#reader-bottom [data-step=prev]") |> render_click()
+      assert_patch(view, "/atlas/VA?page=landmarks-2")
     end
 
     test "shows the role of each city in the guide", %{conn: conn} do

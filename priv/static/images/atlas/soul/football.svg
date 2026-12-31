@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#448264" cx="63" cy="41" rx="37" ry="37"/>
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<path fill="#fac52b" d="M46 9L56 14 66 9 86 15 101 34 85 45 78 36 79 74 34 74 34 36 27 45 11 34 26 15Z"/>
+<path fill="#194647" d="M43 10Q54 30 69 10L63 9Q56 16 48 9ZM11 34L14 30 29 41 27 45ZM101 34L98 30 83 41 85 45Z"/>
+<path opacity=".2" fill="#172e43" d="M35 32L39 66 76 74H34Z"/>
+<path fill="none" stroke="#286159" stroke-width="5" d="M44 38L50 34V56"/>
+<rect fill="#286159" x="57" y="31" width="15" height="27" rx="6"/>
+<rect fill="#fac52b" x="62" y="36" width="5" height="17" rx="2"/>
+<g transform="translate(91 61) rotate(0) scale(1.15)">
+<ellipse fill="#fff9e7" cx="0" cy="0" rx="15" ry="15"/>
+<path fill="#172e43" d="M-6 -3L0 -7 6 -3 4 4 -4 4ZM-14 -6L-12 0 -7 -3 -9 -10ZM14 -6L12 0 7 -3 9 -10ZM-12 9L-8 12 -5 9 -9 5ZM12 9L8 12 5 9 9 5ZM-6 -13L0 -10 6 -13 0 -15Z"/>
+<path fill="none" stroke="#25445a" stroke-width="0.8" d="M-6 -3H-10M6 -3H10M0 -4V-12M-4 4L-8 9M4 4L8 9"/>
+<ellipse stroke="#172e43" stroke-width="1.3" fill="none" cx="0" cy="0" rx="15" ry="15"/>
+</g>
+<g transform="translate(23 9) rotate(0) scale(0.95)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+</svg>

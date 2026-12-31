@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#eda954" cx="55" cy="40" rx="36" ry="36"/>
+<ellipse fill="#d28c55" cx="60" cy="74" rx="46" ry="3"/>
+<ellipse fill="#7b3c2c" cx="60" cy="73" rx="34.04" ry="1.8"/>
+<g transform="translate(42 40) rotate(0) scale(1.23)">
+<ellipse fill="#172e43" cx="0" cy="0" rx="25" ry="25"/>
+<ellipse fill="#7298a2" cx="0" cy="0" rx="23" ry="23"/>
+<ellipse fill="#ffe5ad" cx="0" cy="0" rx="20" ry="20"/>
+<g transform="rotate(0 0 0)">
+<ellipse fill="#172e43" cx="0" cy="-12" rx="6" ry="6"/>
+</g>
+<g transform="rotate(72 0 0)">
+<ellipse fill="#172e43" cx="0" cy="-12" rx="6" ry="6"/>
+</g>
+<g transform="rotate(144 0 0)">
+<ellipse fill="#172e43" cx="0" cy="-12" rx="6" ry="6"/>
+</g>
+<g transform="rotate(216 0 0)">
+<ellipse fill="#172e43" cx="0" cy="-12" rx="6" ry="6"/>
+</g>
+<g transform="rotate(288 0 0)">
+<ellipse fill="#172e43" cx="0" cy="-12" rx="6" ry="6"/>
+</g>
+<ellipse fill="#172e43" cx="0" cy="0" rx="3" ry="3"/>
+</g>
+<g transform="translate(77 51) rotate(-7) scale(1.1)">
+<rect fill="#172e43" x="-23" y="-10" width="49" height="32" rx="1"/>
+<rect fill="#c94334" x="-23" y="-10" width="49" height="7" rx="0"/>
+<path fill="#ffe5ad" d="M-23 -3l3 -7h5l-3 7Z"/>
+<path fill="#ffe5ad" d="M-13 -3l3 -7h5l-3 7Z"/>
+<path fill="#ffe5ad" d="M-3 -3l3 -7h5l-3 7Z"/>
+<path fill="#ffe5ad" d="M7 -3l3 -7h5l-3 7Z"/>
+<path fill="#ffe5ad" d="M17 -3l3 -7h5l-3 7Z"/>
+<g transform="rotate(-21 -23 -10)">
+<rect fill="#172e43" x="-23" y="-18" width="49" height="8" rx="0"/>
+<path fill="#ffe5ad" d="M-23 -18l3 8h5l-3 -8Z"/>
+<path fill="#ffe5ad" d="M-13 -18l3 8h5l-3 -8Z"/>
+<path fill="#ffe5ad" d="M-3 -18l3 8h5l-3 -8Z"/>
+<path fill="#ffe5ad" d="M7 -18l3 8h5l-3 -8Z"/>
+<path fill="#ffe5ad" d="M17 -18l3 8h5l-3 -8Z"/>
+</g>
+<path fill="none" stroke="#fff9e7" stroke-width="0.9" d="M-19 4H21M-19 12H21M-6 5V18M8 5V18"/>
+</g>
+<g transform="translate(90 18) rotate(0) scale(1.6)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(102 29) rotate(0) scale(0.7)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(14 12) rotate(0) scale(0.9)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+</svg>

@@ -1,0 +1,1355 @@
+{
+  "JP": {
+    "en": {
+      "title": "The beauty of a passing moment",
+      "story": [
+        "What would become of the cherry blossom parties if the trees stayed pink all year? Part of the pleasure of sitting under a flowering cherry is knowing that a little wind could bring the whole thing to an end.",
+        "The Japanese phrase mono no aware describes that tender awareness of things passing. The scholar Motoori Norinaga found it at the heart of The Tale of Genji, a story of love and loss that Murasaki Shikibu wrote at the imperial court a thousand years ago."
+      ],
+      "visit": [
+        "Hiroshige made a woodblock print of snow falling over the Sumida River. People in Edo knew that stretch of water well. For the price of a print they could take a single snowy afternoon home with them.",
+        "There’s a lovely twist to this feeling in Japan. The thought that something beautiful will soon be gone is reason enough to call your friends, pack a lunch and make a party of it."
+      ]
+    },
+    "ru": {
+      "title": "Пока цветёт сакура",
+      "story": [
+        "Интересно, собирались бы люди на пикники под сакурой, если бы она цвела круглый год? Сидеть под цветущей вишней так хорошо ещё и оттого, что стоит подняться ветру, и всё это великолепие облетит.",
+        "У японцев есть выражение «моно-но аварэ». Так называют щемящую нежность к тому, что уходит. Учёный Мотоори Норинага увидел в этом чувстве ключ к «Повести о Гэндзи». Эту историю любви и утрат тысячу лет назад написала придворная дама Мурасаки Сикибу."
+      ],
+      "visit": [
+        "На одной из гравюр Хиросигэ над рекой Сумидой густо идёт снег. Жители Эдо прекрасно знали этот вид. Но только на листе бумаги можно было унести домой один снежный день на знакомой реке.",
+        "В Японии у этого чувства есть удивительно жизнерадостная сторона. Мысль о том, что красота вот-вот исчезнет, — отличный повод позвонить друзьям, собрать еду для пикника и устроить праздник."
+      ]
+    },
+    "sources": [
+      "https://plato.stanford.edu/entries/japanese-aesthetics/",
+      "https://www.metmuseum.org/essays/seasonal-imagery-in-japanese-art",
+      "https://www.metmuseum.org/exhibitions/listings/2006/sensitivity-to-the-seasons-autumn-winter",
+      "https://www.metmuseum.org/art/collection/search/45320",
+      "https://www.japan.travel/en/ca/sakura-cherry-blossom/",
+      "https://www.japan.travel/en/spot/1675/",
+      "https://shop.uic.org/en/other-reports/9087-origin-and-financing-of-first-high-speed-lines-in-the-world.html",
+      "https://www.metmuseum.org/de/essays/yamato-e-painting",
+      "https://www.japan.go.jp/tomodachi/2014/autumn2014/the_shinkansen_japans_high-speed_rail.html",
+      "https://www.japan.travel/en/japans-local-treasures/kinosaki-onsen-hot-spring-town-2020/",
+      "https://whc.unesco.org/en/list/1418/"
+    ],
+    "symbols": [
+      {
+        "art": "hanami",
+        "publisher": "Japan Travel",
+        "source": "https://www.japan.travel/en/ca/sakura-cherry-blossom/",
+        "en": {
+          "category": "Spring",
+          "title": "Hanami",
+          "note": "Hanami is the spring custom of gathering under flowering trees. Across much of Japan the cherry blossom coincides with the start of the school year. Those short-lived flowers have come to stand for beginnings as well as endings."
+        },
+        "ru": {
+          "category": "Весна",
+          "title": "Ханами",
+          "note": "Ханами — весенний обычай собираться под цветущими деревьями. Во многих уголках Японии сакура зацветает к началу учебного года. Её недолгое цветение напоминает и о том, как быстро всё проходит, и о начале новой жизни."
+        }
+      },
+      {
+        "art": "wave",
+        "publisher": "The Met",
+        "source": "https://www.metmuseum.org/art/collection/search/39799",
+        "en": {
+          "category": "Woodblock prints",
+          "title": "The Great Wave",
+          "note": "In Hokusai’s woodblock print, a wave towers over three boats and seems ready to swallow Mount Fuji. This is one of Japan’s most famous views of its sacred mountain. Fuji is the tiny white peak between the claws of foam."
+        },
+        "ru": {
+          "category": "Гравюра",
+          "title": "Большая волна",
+          "note": "На гравюре Хокусая волна нависла над тремя лодками и, кажется, вот-вот накроет саму Фудзи. На одном из самых знаменитых изображений священной горы Японии ей достался крошечный просвет между когтями пены."
+        }
+      },
+      {
+        "art": "samurai",
+        "publisher": "The Met",
+        "source": "https://www.metmuseum.org/essays/samurai",
+        "en": {
+          "category": "History",
+          "title": "The samurai",
+          "note": "For centuries Japan’s warrior class also governed the country. The shoguns who commanded armies sponsored Noh theatre and commissioned temples and gardens. Some of Kyoto’s most tranquil places owe their existence to military rulers."
+        },
+        "ru": {
+          "category": "История",
+          "title": "Самураи",
+          "note": "Японией веками правила военная знать из сословия самураев. Сёгуны командовали армиями, покровительствовали театру но, строили храмы и разбивали сады. Некоторыми из самых тихих уголков Киото город обязан военным правителям."
+        }
+      },
+      {
+        "art": "sumo",
+        "publisher": "Japan Travel",
+        "source": "https://www.japan.travel/en/guide/experience-sumo/",
+        "en": {
+          "category": "Sport",
+          "title": "Sumo",
+          "note": "A sumo bout can be over in seconds. Before the wrestlers charge, they bow and scatter salt to purify the clay ring. The long prelude preserves the ties between one of Japan’s oldest sports and the rituals of Shinto shrines."
+        },
+        "ru": {
+          "category": "Спорт",
+          "title": "Сумо",
+          "note": "Поединок сумо порой длится считаные секунды. Перед схваткой борцы кланяются и разбрасывают соль, очищая глиняный круг. В этой долгой церемонии сохранилась связь японской борьбы с обрядами синтоистских святилищ."
+        }
+      },
+      {
+        "art": "sushi",
+        "publisher": "Japan Travel",
+        "source": "https://www.japan.travel/en/gastronomy/article-the-sushi-master-class/",
+        "en": {
+          "category": "Food",
+          "title": "Nigiri sushi",
+          "note": "A slice of fish pressed onto vinegared rice was once fast food in Edo. The bay supplied the catch, and a busy city supplied customers who could eat a piece with their fingers. The shape of nigiri still suits a street stall."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Нигири",
+          "note": "Ломтик рыбы на комочке риса с уксусом — так выглядела быстрая еда в Эдо. Рыбу ловили в заливе у самого города, а уличные торговцы лепили нигири так, чтобы их можно было взять пальцами и съесть за один укус."
+        }
+      },
+      {
+        "art": "ramen",
+        "publisher": "Japan Travel",
+        "source": "https://www.japan.travel/en/guide/a-guide-to-ramen-in-japan/",
+        "en": {
+          "category": "Food",
+          "title": "Ramen",
+          "note": "A bowl of wheat noodles that came to Japan from China became a map of Japanese tastes. In Sapporo the broth is rich with miso. In Kagoshima cooks give a pork broth extra depth with chicken and sardines."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Рамэн",
+          "note": "Пшеничная лапша в бульоне пришла в Японию из Китая. Теперь по миске рамэна можно изучать географию японской кухни. В Саппоро бульон заправляют пастой мисо, а в Кагосиме к свинине для навара добавляют курицу и сардины."
+        }
+      },
+      {
+        "art": "manga",
+        "publisher": "Web Japan",
+        "source": "https://web-japan.org/trends/11_culture/pop202503_manga-magazines.html",
+        "en": {
+          "category": "Comics",
+          "title": "Manga",
+          "note": "Many of Japan’s best-known animated series began as manga, comics published one instalment at a time. Long before a story reaches screens around the world, Japanese readers can be following it week by week in a thick magazine."
+        },
+        "ru": {
+          "category": "Комиксы",
+          "title": "Манга",
+          "note": "Многие знаменитые японские мультсериалы начинались с манги. Эти комиксы часто выходят по главам в толстых журналах. Задолго до того, как историю увидят на экранах по всему миру, в Японии уже ждут продолжения у газетного киоска."
+        }
+      },
+      {
+        "art": "shinkansen",
+        "publisher": "Nippon.com",
+        "source": "https://www.nippon.com/en/articles/-/18824",
+        "en": {
+          "category": "Railways",
+          "title": "The Shinkansen",
+          "note": "Japan opened the world’s first high-speed railway in 1964. The Shinkansen cut the journey from Tokyo to Osaka from six and a half hours to four. By 1965 a passenger could leave Tokyo in the morning, spend the afternoon in Osaka and be home that night."
+        },
+        "ru": {
+          "category": "Железные дороги",
+          "title": "Синкансэн",
+          "note": "В 1964 году Япония открыла первую в мире высокоскоростную железную дорогу. Синкансэн сократил путь из Токио в Осаку с шести с половиной часов до четырёх. Уже через год можно было утром выехать из Токио, провести полдня в Осаке и к ночи вернуться домой."
+        }
+      },
+      {
+        "art": "onsen",
+        "publisher": "Japan Travel",
+        "source": "https://www.japan.travel/en/experiences-in-japan/250/",
+        "en": {
+          "category": "Hot springs",
+          "title": "Onsen",
+          "note": "An onsen is a natural hot spring. In Japan whole towns grew around the custom of bathing together. In Kinosaki the streets serve as corridors between baths, with people strolling from one to the next in cotton robes."
+        },
+        "ru": {
+          "category": "Горячие источники",
+          "title": "Онсэн",
+          "note": "Онсэн — природный горячий источник. В Японии вокруг общих купален выросли целые курорты. В Киносаки улицы напоминают коридоры одной большой гостиницы. По ним из купальни в купальню ходят в лёгких хлопковых халатах."
+        }
+      }
+    ]
+  },
+  "AT": {
+    "en": {
+      "title": "An empire at the table",
+      "story": [
+        "A bowl of goulash in a Viennese café is a small reminder of how big Austria once was. People came to the Habsburg capital to find work. Recipes travelled with them, and a Hungarian stew became a Viennese favourite.",
+        "Musicians came to Vienna in search of an audience. In 1762 two children from Salzburg played for the imperial family. Six-year-old Wolfgang Mozart shared the occasion with his older sister Maria Anna."
+      ],
+      "visit": [
+        "There’s an art to lingering in Austria. In a Vienna coffee house someone has thought about how the afternoon might go. There’s a rack of newspapers, a chair by the window and something behind the glass counter that could easily justify a second coffee.",
+        "High in the Alps the table might be a plank of wood outside a hut. The cheese comes from the mountains, the bread is fresh and the view takes in the path all the way back down. Lunch can last as long as the climb."
+      ]
+    },
+    "ru": {
+      "title": "Империя за обедом",
+      "story": [
+        "По тарелке гуляша в венском кафе можно судить о размахе былой империи Габсбургов. В столицу съезжались на заработки со всех её концов и привозили из дома любимые рецепты. Так венгерский гуляш стал родным для Вены.",
+        "Музыканты тоже ехали в столицу. В 1762 году перед императорской семьёй выступили двое детей из Зальцбурга. Шестилетний Вольфганг Моцарт играл вместе со старшей сестрой Марией Анной."
+      ],
+      "visit": [
+        "Умение никуда не спешить в Австрии довели до искусства. В венской кофейне кто-то заранее подумал о том, как вы проведёте вторую половину дня. У окна стоит стул, на стойке лежат газеты, а за стеклом витрины непременно найдётся повод заказать ещё одну чашку кофе.",
+        "Высоко в Альпах столом служат несколько досок у входа в горный приют. На столе местный сыр и свежий хлеб, а внизу как на ладони вся тропа до самой долины. За обедом можно провести столько же времени, сколько ушло на подъём."
+      ]
+    },
+    "sources": [
+      "https://www.wien.info/en/now-on/grandnew/migrant-cuisine-1136380",
+      "https://www.habsburger.net/en/chapter/wolferl-and-nannerl-court",
+      "https://www.austria.info/en-gb/highlights/mountain-huts-for-a-break/",
+      "https://www.austria.info/en-us/regions/wilder-kaiser/",
+      "https://www.wien.info/en/dine-drink/viennese-cuisine/recipes/meat-fish/viennese-goulash-364202",
+      "https://mozarteum.at/en/wolfgang-amade-mozart",
+      "https://kv.mozarteum.at/en/work/die-zauberflote-7137",
+      "https://shop.sacher.com/en/frequently-asked-questions",
+      "https://www.wien.info/en/dine-drink/viennese-cuisine/hotel-cakes-348204"
+    ],
+    "symbols": [
+      {
+        "art": "mozart",
+        "publisher": "Austria Tourism",
+        "source": "https://www.austria.info/en-us/profiles/wolfgang-amadeus-mozart/",
+        "en": {
+          "category": "Music",
+          "title": "Mozart",
+          "note": "Wolfgang Amadeus Mozart grew up playing for the archbishop’s court in Salzburg. In Vienna he wrote operas for a much wider public. The Magic Flute brought a prince and a birdcatcher together on the stage of a suburban theatre."
+        },
+        "ru": {
+          "category": "Музыка",
+          "title": "Моцарт",
+          "note": "В Зальцбурге Вольфганг Амадей Моцарт служил при дворе архиепископа. В Вене его музыку услышала куда более широкая публика. В театре на окраине города в «Волшебной флейте» рядом с принцем на сцену вышел птицелов."
+        }
+      },
+      {
+        "art": "waltz",
+        "publisher": "Vienna Tourism",
+        "source": "https://www.wien.info/en/art-culture/music-stage-shows/dance/viennese-waltz-364278",
+        "en": {
+          "category": "Dance",
+          "title": "The Viennese waltz",
+          "note": "The Viennese waltz sends couples spinning round a ballroom in three quick beats. Johann Strauss took the dance around the world. In Austria his Blue Danube has a place of honour at the turn of the year, almost a second national anthem."
+        },
+        "ru": {
+          "category": "Танец",
+          "title": "Венский вальс",
+          "note": "Венский вальс кружит пары по залу на три счёта. Благодаря Иоганну Штраусу этот танец узнал весь мир. А в самой Австрии под его вальс «На прекрасном голубом Дунае» встречают Новый год. Он стал почти вторым гимном страны."
+        }
+      },
+      {
+        "art": "cafe",
+        "publisher": "UNESCO Austria",
+        "source": "https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/article/viennese-coffee-house-culture",
+        "en": {
+          "category": "Daily life",
+          "title": "Viennese coffee houses",
+          "note": "A Viennese coffee house has room for someone spending an afternoon alone behind a newspaper and a table of writers arguing over politics. For generations the price of a coffee bought a place in the city’s intellectual life."
+        },
+        "ru": {
+          "category": "Повседневная жизнь",
+          "title": "Венские кофейни",
+          "note": "В венской кофейне за одним столиком можно было весь день читать газеты, пока за соседним литераторы спорили о политике. Так за цену чашки кофе любой горожанин получал место в самом центре интеллектуальной жизни Вены."
+        }
+      },
+      {
+        "art": "sacher",
+        "publisher": "Hotel Sacher",
+        "source": "https://www.sacher.com/en/world-of-sacher/sacher-history/",
+        "en": {
+          "category": "Patisserie",
+          "title": "Sachertorte",
+          "note": "In 1832 a sixteen-year-old apprentice, Franz Sacher, created a chocolate cake for Prince Metternich’s guests. A thin layer of apricot jam cuts through the rich chocolate. A dessert made for a prince became a favourite of Vienna’s coffee houses."
+        },
+        "ru": {
+          "category": "Выпечка",
+          "title": "Торт «Захер»",
+          "note": "В 1832 году шестнадцатилетний ученик повара Франц Захер придумал для гостей князя Меттерниха шоколадный торт с прослойкой абрикосового джема. Десерт с княжеского стола стал классикой венских кофеен."
+        }
+      },
+      {
+        "art": "kiss",
+        "publisher": "Belvedere",
+        "source": "https://www.belvedere.at/sites/default/files/2025-11/PM_WienerModerne_EN.pdf#page=8",
+        "en": {
+          "category": "Painting",
+          "title": "The Kiss",
+          "note": "Gustav Klimt painted two lovers on a flowery bank and wrapped them in gold leaf. In The Kiss, skin looks real enough to touch while the robes dissolve into pattern. That meeting of painting and decorative art helped define Vienna’s modern style."
+        },
+        "ru": {
+          "category": "Живопись",
+          "title": "Поцелуй",
+          "note": "Густав Климт изобразил влюблённых на цветущем лугу и окутал их сусальным золотом. В «Поцелуе» лица кажутся живыми, а одежды сливаются в единый орнамент. В этом соединении живописи и декоративного искусства узнаётся венский модерн."
+        }
+      },
+      {
+        "art": "ski",
+        "publisher": "Austria Tourism",
+        "source": "https://www.austria.info/en-us/recommendations/ski-austria-like-a-local/arlberg/",
+        "en": {
+          "category": "Sport",
+          "title": "Alpine skiing",
+          "note": "In the Austrian village of St Anton, Hannes Schneider broke the art of skiing downhill into steps anyone could learn. His Arlberg method took beginners from a snowplough to parallel turns and gave ski schools around the world a way to teach the sport."
+        },
+        "ru": {
+          "category": "Спорт",
+          "title": "Горные лыжи",
+          "note": "В Санкт-Антоне Ханнес Шнайдер разбил обучение горным лыжам на понятные шаги от «плуга» до поворотов на параллельных лыжах. Школы по всему миру переняли его методику. Название ей дал австрийский горный край Арльберг."
+        }
+      },
+      {
+        "art": "schnitzel",
+        "publisher": "Vienna Tourism",
+        "source": "https://www.wien.info/en/dine-drink/viennese-cuisine/schnitzel-guide-1045840",
+        "en": {
+          "category": "Food",
+          "title": "Wiener Schnitzel",
+          "note": "A classic Wiener Schnitzel is a slice of veal pounded thin, coated in breadcrumbs and fried until golden. The dish that carries Vienna’s name has a second life on the street, where a schnitzel tucked into a bread roll becomes lunch on the move."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Венский шницель",
+          "note": "Для классического венского шницеля телятину тонко отбивают, обваливают в сухарях и жарят до золотистой корочки. У блюда, которое носит имя австрийской столицы, есть и уличная жизнь. Шницель кладут в разрезанную булочку и едят на ходу."
+        }
+      },
+      {
+        "art": "blunzn",
+        "publisher": "BMLUK",
+        "source": "https://www.bmluk.gv.at/themen/lebensmittel/trad-lebensmittel/Fleisch/Fleischprodukte/blutwurst_blunzn.html",
+        "en": {
+          "category": "Food",
+          "title": "Blunzn",
+          "note": "Austria’s blood sausage recalls the day a family slaughtered a pig and used every part of it. In parts of Burgenland, young neighbours once gathered to sing and share fried Blunzn with beetroot salad or sauerkraut."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Блунцн",
+          "note": "В австрийских деревнях кровяную колбасу блунцн делали в день забоя свиньи, когда старались пустить в дело всё. В Бургенланде молодёжь собиралась петь песни и есть жареную колбасу со свёклой или квашеной капустой."
+        }
+      }
+    ]
+  },
+  "IS": {
+    "en": {
+      "title": "A landscape full of names",
+      "story": [
+        "On Iceland’s south coast a farm name on a road sign can give away the setting of a medieval family feud. Keldur, where turf roofs almost disappear into the grass, was home to a character in Njál’s Saga.",
+        "The settlers brought Old Norse to the island. Icelandic has stayed close enough to that language for readers today to follow the sagas in the original. The neighbours in those stories still have addresses."
+      ],
+      "visit": [
+        "There’s a peculiar intimacy to a country with such a daunting landscape. A glacier fills the windscreen, the clouds close in and a few bends later a handful of farms come into view. Suddenly the family quarrels in the sagas feel much closer.",
+        "Even the heat under the ground has a place in the social life of the island. In a small town on a winter afternoon the outdoor pool is somewhere to catch up with the neighbours, ears stinging in the cold, everything below the waterline beautifully warm."
+      ]
+    },
+    "ru": {
+      "title": "Знакомые имена",
+      "story": [
+        "На юге Исландии название хутора на дорожном указателе может подсказать, где разыгралась средневековая семейная распря. В Кельдуре, где поросшие травой крыши сливаются с лугом, жил один из героев «Саги о Ньяле».",
+        "Первые поселенцы привезли на остров древнескандинавский язык. Исландский до сих пор так близок к нему, что саги читают в оригинале. А у героев этих историй до сих пор есть адреса."
+      ],
+      "visit": [
+        "Удивительно, как быстро обживаешься среди этих суровых пейзажей. Вот ледник занял всё лобовое стекло, потом скрылся в облаке, а за поворотом показалось несколько хуторов. И семейные ссоры из саг внезапно становятся куда понятнее.",
+        "Даже тепло земных недр здесь помогает поддерживать соседские отношения. Зимним днём в маленьком городке за новостями идут в открытый бассейн. Сидишь в горячей купели с соседями, уши щиплет мороз, а под водой блаженно тепло."
+      ]
+    },
+    "sources": [
+      "https://www.visiticeland.com/article/icelandic-language/",
+      "https://www.visiticeland.com/things-to-do/keldur-rangarvellir/",
+      "https://www.visiticeland.com/article/the-south-coast/",
+      "https://www.visiticeland.com/article/swimming-pool-culture-in-iceland/",
+      "https://www.visiticeland.com/article/westman-islands/"
+    ],
+    "symbols": [
+      {
+        "art": "pools",
+        "publisher": "Visit Iceland",
+        "source": "https://www.visiticeland.com/article/swimming-pool-culture-in-iceland/",
+        "en": {
+          "category": "Daily life",
+          "title": "Swimming pools",
+          "note": "In Iceland a public swimming pool doubles as a town square. Heat from underground keeps outdoor pools warm through winter. In the hot tub a neighbour and the mayor can sit shoulder to shoulder and talk local politics."
+        },
+        "ru": {
+          "category": "Повседневная жизнь",
+          "title": "Бассейны",
+          "note": "В Исландии бассейн служит ещё и городской площадью. Благодаря теплу земных недр под открытым небом купаются круглый год. В горячей купели можно оказаться плечом к плечу с мэром и обсудить с ним дела города."
+        }
+      },
+      {
+        "art": "sagas",
+        "publisher": "Penguin Classics",
+        "source": "https://www.penguin.co.uk/books/35347/njals-saga/9780140447699",
+        "en": {
+          "category": "Literature",
+          "title": "Njál’s Saga",
+          "note": "A fifty-year feud drives Njál’s Saga, one of Iceland’s great medieval family stories. The wisest man in it knows the law inside out. His struggle to stop the killings shows how much peace once depended on the word of neighbours."
+        },
+        "ru": {
+          "category": "Литература",
+          "title": "Сага о Ньяле",
+          "note": "В «Саге о Ньяле» кровная вражда длится полвека. Её герой в совершенстве знает законы, но остановить убийства ему не под силу. В этой средневековой семейной истории оживает Исландия, где мир зависел от умения соседей договориться."
+        }
+      },
+      {
+        "art": "puffin",
+        "publisher": "Visit Iceland",
+        "source": "https://www.visiticeland.com/article/meet-the-peculiar-puffins-in-iceland/",
+        "en": {
+          "category": "Wildlife",
+          "title": "Atlantic puffins",
+          "note": "About six in ten Atlantic puffins breed in Iceland. On the Westman Islands, young birds sometimes mistake town lights for the way out to sea. Helping these stranded chicks reach the ocean has become a local rite of summer."
+        },
+        "ru": {
+          "category": "Птицы",
+          "title": "Атлантический тупик",
+          "note": "В Исландии гнездятся около шести из десяти атлантических тупиков в мире. На островах Вестманнаэйяр птенцы порой летят на городские огни и теряют дорогу к морю. Под конец лета местные жители по традиции помогают им добраться до океана."
+        }
+      },
+      {
+        "art": "horse",
+        "publisher": "Visit Iceland",
+        "source": "https://www.visiticeland.com/article/the-icelandic-horse/",
+        "en": {
+          "category": "Riding",
+          "title": "The Icelandic horse",
+          "note": "The first settlers brought horses to Iceland. For centuries their descendants carried people and supplies between farms across rough ground. The breed’s famously smooth gait, the tölt, makes a little more sense after imagining that journey in the saddle."
+        },
+        "ru": {
+          "category": "Верховая езда",
+          "title": "Исландская лошадь",
+          "note": "Первых лошадей в Исландию привезли переселенцы. Веками на них ездили между хуторами, возили припасы и пасли овец. После долгого дня в седле особенно ценишь тёльт — удивительно плавный ход исландской лошади."
+        }
+      },
+      {
+        "art": "skyr",
+        "publisher": "Icelandic Provisions",
+        "source": "https://www.icelandicprovisions.com/what-is-skyr/history-of-skyr/",
+        "en": {
+          "category": "Food",
+          "title": "Skyr",
+          "note": "The thick, tangy dairy food Icelanders eat for breakfast also turns up in the medieval sagas. For generations mothers handed down both the recipe for skyr and a living starter culture for the next batch of milk."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Скир",
+          "note": "Густой кисломолочный скир знаком и героям средневековых исландских саг, и тем, кто сегодня садится завтракать в Рейкьявике. Из поколения в поколение матери передавали дочерям вместе с рецептом живую закваску для следующей порции молока."
+        }
+      }
+    ]
+  },
+  "IT": {
+    "en": {
+      "title": "A country of cities",
+      "story": [
+        "Italy was still centuries away from becoming a single country when Florence and Venice were commissioning the paintings we travel to see today. Paying for a chapel could express devotion, announce a family fortune and bring glory to a city all at once.",
+        "Sometimes the man who paid for an altarpiece is right there in the picture, kneeling among the saints in the height of local fashion."
+      ],
+      "visit": [
+        "That fierce attachment to one’s own city survives in the kitchen. Near the Rialto fish market in Venice, lunch can be a few bites of cicchetti chosen from the counter of a tiny bar and eaten standing up.",
+        "A short train ride away in Bologna, lunch might mean sitting down under a portico to a plate of fresh tagliatelle with a slow-cooked ragù. One of the great pleasures of travelling through Italy is having to learn a whole new menu every time you get off the train."
+      ]
+    },
+    "ru": {
+      "title": "У каждого города свой вкус",
+      "story": [
+        "До объединения Италии оставалось несколько столетий, когда во Флоренции и Венеции уже заказывали картины, ради которых мы сегодня туда едем. В городах эпохи Возрождения богатый горожанин мог разом выказать благочестие, блеснуть состоянием и прославить родной город. Достаточно было оплатить роспись капеллы.",
+        "Порой на алтарной картине виден и сам заказчик. Стоит на коленях среди святых, одетый по последней местной моде."
+      ],
+      "visit": [
+        "Ревнивая привязанность к родному городу особенно хорошо сохранилась на кухне. В Венеции у рыбного рынка Риальто на обед можно взять несколько крошечных закусок чикетти и съесть их стоя у стойки бара.",
+        "А совсем рядом, в Болонье, в обед садятся за стол под аркадами перед тарелкой свежих тальятелле с мясным рагу, которое томилось на огне несколько часов. Одно из главных удовольствий в Италии — сойти с поезда и обнаружить, что меню опять придётся изучать с нуля."
+      ]
+    },
+    "sources": [
+      "https://smarthistory.org/reframing-art-history/art-italian-renaissance-republics/",
+      "https://www.uffizi.it/en/artworks/birth-of-venus",
+      "https://www.italia.it/en/emilia-romagna/bologna/things-to-do/food-and-wine-experiences-in-bologna",
+      "https://www.veneziaunica.it/en/things-to-do-in-venice/venice-areas/sestieri/san-polo",
+      "https://whc.unesco.org/en/list/1650",
+      "https://smarthistory.org/renaissance-patrons/",
+      "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/european-renaissance-art-tp2.pdf#page=36"
+    ],
+    "symbols": [
+      {
+        "art": "renaissance",
+        "publisher": "Uffizi",
+        "source": "https://www.uffizi.it/en/artworks/birth-of-venus",
+        "en": {
+          "category": "The Renaissance",
+          "title": "The Birth of Venus",
+          "note": "In Renaissance Florence, Botticelli made the ancient goddess of love the heroine of a monumental painting. Venus sails ashore on a shell. The Italian fascination with the art and poetry of antiquity found a face the world still recognises."
+        },
+        "ru": {
+          "category": "Возрождение",
+          "title": "Рождение Венеры",
+          "note": "Во Флоренции эпохи Возрождения Боттичелли посвятил огромное полотно античной богине любви. Венера подплывает к берегу на раковине. Увлечение итальянцев искусством и поэзией древности обрело лицо, которое сегодня узнаёт весь мир."
+        }
+      },
+      {
+        "art": "opera",
+        "publisher": "The Met",
+        "source": "https://www.metmuseum.org/essays/the-opera",
+        "en": {
+          "category": "Music",
+          "title": "Italian opera",
+          "note": "Opera grew out of an experiment in Florence around 1600. Could singing bring the drama of ancient Greek theatre back to life? In 1637 Venice opened its first public opera house, and an entertainment for Italian courts began drawing paying crowds."
+        },
+        "ru": {
+          "category": "Музыка",
+          "title": "Итальянская опера",
+          "note": "Около 1600 года во Флоренции задались вопросом, можно ли с помощью пения возродить древнегреческую драму. Из этих опытов родилась опера. В 1637 году в Венеции открылся первый общедоступный оперный театр. Теперь услышать придворную музыку мог каждый, кто купил билет."
+        }
+      },
+      {
+        "art": "pasta",
+        "publisher": "Italia.it",
+        "source": "https://www.italia.it/it/puglia/bari/guida-storia-curiosita",
+        "en": {
+          "category": "Food",
+          "title": "Pasta",
+          "note": "In Italy the shape of a piece of pasta can give away where it was made. Puglia’s orecchiette are little cups named for their resemblance to ears. In the lanes of old Bari, women still shape them by hand in full view of the neighbourhood."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Паста",
+          "note": "В Италии по форме пасты можно угадать, откуда она родом. Крошечные чашечки ореккьетте из Апулии получили своё название за сходство с ушками. В старом Бари хозяйки до сих пор лепят их прямо на улице на глазах у соседей."
+        }
+      },
+      {
+        "art": "pizza",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/art-of-neapolitan-pizzaiuolo-00722",
+        "en": {
+          "category": "Food",
+          "title": "Neapolitan pizza",
+          "note": "In Naples, pizza is a craft with its own apprenticeship. A pizzaiuolo learns how to stretch the dough and turn it beside a wood fire. In a neighbourhood pizzeria, the next generation can see the entire trade at work across a counter."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Неаполитанская пицца",
+          "note": "В Неаполе приготовление пиццы — ремесло, которому учатся у мастера. Пиццайоло показывает ученику, как растянуть тесто и как поворачивать пиццу у огня в дровяной печи. В маленькой пиццерии весь этот урок проходит на глазах у соседей."
+        }
+      },
+      {
+        "art": "vespa",
+        "publisher": "Piaggio",
+        "source": "https://www.piaggiogroup.com/en/archive/press-releases/it-celebrates-its-75k-birthday-vespa-surpasses-milestone-19-million-units",
+        "en": {
+          "category": "Design",
+          "title": "Vespa",
+          "note": "The Vespa came out of a factory in Pontedera in 1946, as Italy was rebuilding after the war. This small scooter gave Italians a way to get around and, thanks to Roman Holiday, gave the world a lasting image of Italian freedom on two wheels."
+        },
+        "ru": {
+          "category": "Дизайн",
+          "title": "Vespa",
+          "note": "Первую «Веспу» выпустили в Понтедере в 1946 году, когда Италия восстанавливалась после войны. Стране нужен был доступный транспорт. А после фильма «Римские каникулы» маленький мотороллер стал для всего мира воплощением итальянской свободы на двух колёсах."
+        }
+      },
+      {
+        "art": "espresso",
+        "publisher": "Lavazza",
+        "source": "https://www.lavazza.com/en/business/food-service-stories/italian-coffee-culture",
+        "en": {
+          "category": "Coffee",
+          "title": "Espresso",
+          "note": "The Italian espresso machine was designed to save time in busy cafés. The small cup it produces has made a few spare minutes into a social ritual. A colleague asking “Un caffè?” is offering a break together."
+        },
+        "ru": {
+          "category": "Кофе",
+          "title": "Эспрессо",
+          "note": "Итальянскую кофемашину придумали, чтобы в людных барах быстрее подавать кофе. А маленькая чашка эспрессо превратила несколько свободных минут в целый ритуал. Когда коллега спрашивает «Un caffè?», он предлагает провести перерыв вместе."
+        }
+      },
+      {
+        "art": "masks",
+        "publisher": "Carnevale di Venezia",
+        "source": "https://carnevale.venezia.it/en/the-venice-carnival/masks-and-costumes/",
+        "en": {
+          "category": "Carnival",
+          "title": "Venetian masks",
+          "note": "At the Venice Carnival a mask could briefly put a nobleman and a shopkeeper on equal terms. The greeting “Good day, Madam Mask!” captures the pleasure of a city where, for a little while, nobody had to give away their rank."
+        },
+        "ru": {
+          "category": "Карнавал",
+          "title": "Венецианские маски",
+          "note": "На венецианском карнавале маска на время уравнивала аристократа и лавочника. «Добрый день, госпожа Маска!» — в этом старом приветствии вся прелесть праздника, когда можно было гулять по городу, сохраняя в тайне своё имя и положение."
+        }
+      }
+    ]
+  },
+  "FR": {
+    "en": {
+      "title": "A village on a label",
+      "story": [
+        "In Burgundy you can walk from one celebrated vineyard into another without noticing the boundary. For centuries, monks who tended these slopes kept track of how the wine changed from one patch of ground to the next.",
+        "The French word for the relationship between a place, the people who work it and the taste of what grows there is terroir. Once you start paying attention to place names, a French wine list becomes a very detailed map."
+      ],
+      "visit": [
+        "Across the Saône, in the Jura mountains, the same idea takes the form of a wheel of Comté. It takes so much milk to make one that farmers had to pool milk from several herds. A piece of cheese can belong to a whole village.",
+        "This is the pleasure of a long lunch in France. A question about the name on a label can lead to a conversation about the slope outside the window, who farms it and what grows on the other side of the road."
+      ]
+    },
+    "ru": {
+      "title": "По имени деревни",
+      "story": [
+        "В Бургундии можно перейти с одного знаменитого виноградника на другой и даже не заметить границы. Монахи, которые веками возделывали эти склоны, примечали, как от участка к участку меняется вкус вина.",
+        "У французов есть слово «терруар». Так называют связь между землёй, трудом людей и особым вкусом того, что здесь выросло. Стоит начать обращать внимание на названия деревень, и винная карта превращается в подробнейшую географическую."
+      ],
+      "visit": [
+        "По другую сторону Соны, в горах Юра, та же идея обрела форму сырного круга. Для одной головки конте требуется столько молока, что фермерам пришлось объединить удои нескольких стад. За одним куском сыра стоит труд целой деревни.",
+        "В этом и прелесть долгого французского обеда. Стоит спросить, что означает имя на этикетке, и вот вы уже обсуждаете, кому принадлежит склон за окном, кто его обрабатывает и что растёт через дорогу."
+      ]
+    },
+    "sources": [
+      "https://www.bourgogne-wines.com/winegrowers-and-expertise/a-story-of-time/the-contribution-of-the-monks-and-dukes-of-bourgogne/from-5th-to-15th-c.-wines-made-by-monks-and-trumpeted-by-the-dukes-of-bourgogne-across-europe%2C2517%2C9387.html",
+      "https://whc.unesco.org/en/list/1425",
+      "https://www.comte.com/une-tradition-millenaire/",
+      "https://www.metmuseum.org/exhibitions/listings/2016/manus-x-machina/exhibition-galleries",
+      "https://www.france.fr/en/article/franche-comte/"
+    ],
+    "symbols": [
+      {
+        "art": "baguette",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/artisanal-know-how-and-culture-of-baguette-bread-01883",
+        "en": {
+          "category": "Food",
+          "title": "The baguette",
+          "note": "The baguette is the long, crisp loaf that sets the rhythm of a French bakery. Bakers shape each one by hand and bake in batches through the day. Buying bread fresh gives neighbours a reason to cross paths every morning."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Багет",
+          "note": "Багет задаёт ритм французской булочной. Длинные узкие батоны формуют вручную и пекут небольшими партиями весь день. А привычка покупать хлеб свежим даёт соседям повод каждое утро встречаться у прилавка."
+        }
+      },
+      {
+        "art": "comte",
+        "publisher": "Comté",
+        "source": "https://www.comte.com/une-tradition-millenaire/",
+        "en": {
+          "category": "Food",
+          "title": "Comté",
+          "note": "A single wheel of Comté takes about 400 litres of milk. In the French Jura that simple fact brought farmers together. They pooled their milk in village dairies called fruitières, a tradition of cooperation that goes back to the Middle Ages."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Конте",
+          "note": "На одну головку сыра конте уходит около 400 литров молока. В горах Юра на востоке Франции эта нехитрая арифметика ещё в Средние века побудила соседей объединиться. Молоко с разных ферм по сей день свозят в общую деревенскую сыроварню."
+        }
+      },
+      {
+        "art": "monet",
+        "publisher": "Musée de l’Orangerie",
+        "source": "https://www.musee-orangerie.fr/en/node/33",
+        "en": {
+          "category": "Painting",
+          "title": "Monet’s Water Lilies",
+          "note": "Claude Monet spent years painting the pond in his garden at Giverny. The day after the 1918 Armistice he offered two water lily panels to France. His gift grew into a monument to peace that surrounds the viewer with water and sky."
+        },
+        "ru": {
+          "category": "Живопись",
+          "title": "«Кувшинки» Моне",
+          "note": "Клод Моне годами писал пруд в своём саду в Живерни. На следующий день после перемирия 1918 года он предложил подарить Франции два панно с кувшинками. Из этого дара вырос целый памятник миру. В залах «Оранжери» зрителя со всех сторон окружают вода и небо."
+        }
+      },
+      {
+        "art": "couture",
+        "publisher": "The Met",
+        "source": "https://www.metmuseum.org/essays/haute-couture",
+        "en": {
+          "category": "Fashion",
+          "title": "Haute couture",
+          "note": "Haute couture grew up in nineteenth-century Paris around a dress made for a single client. The name on the label might be one designer’s. The embroidery, pleats and silk flowers tell the story of a city full of specialist workshops."
+        },
+        "ru": {
+          "category": "Мода",
+          "title": "Высокая мода",
+          "note": "Высокая мода родилась в Париже XIX века. Каждое платье шили для одной заказчицы. На ярлыке могло стоять одно имя, а за вышивкой, тончайшими складками и шёлковыми цветами скрывался труд множества парижских мастерских."
+        }
+      },
+      {
+        "art": "tour",
+        "publisher": "Tour de France",
+        "source": "https://www.letour.fr/en/the-jerseys-tour-de-france/the-yellow-jersey",
+        "en": {
+          "category": "Cycling",
+          "title": "The Tour de France",
+          "note": "For a few weeks each summer, the Tour de France turns ordinary roads into a sporting arena. A village street and a mountain pass can both offer a front-row view. The flash of yellow in the pack marks the rider leading the race."
+        },
+        "ru": {
+          "category": "Велоспорт",
+          "title": "«Тур де Франс»",
+          "note": "Каждое лето на несколько недель велогонка «Тур де Франс» превращает обычные дороги страны в спортивную арену. Место в первом ряду найдётся и на деревенской улице, и на горном перевале. Лидера гонки среди десятков велосипедистов выдаёт жёлтая майка."
+        }
+      },
+      {
+        "art": "wine",
+        "publisher": "UNESCO",
+        "source": "https://whc.unesco.org/en/list/1425",
+        "en": {
+          "category": "Winegrowing",
+          "title": "French wine",
+          "note": "A French wine can take its name from a patch of ground small enough to walk around in minutes. In Burgundy generations of growers mapped how the character of a wine changes along a single hillside. They gave each plot a name of its own."
+        },
+        "ru": {
+          "category": "Виноделие",
+          "title": "Французское вино",
+          "note": "Французское вино может носить имя клочка земли, который легко обойти за несколько минут. В Бургундии виноградари из поколения в поколение подмечали, как меняется вкус вина в пределах одного склона. Так у каждого участка появилось своё имя."
+        }
+      }
+    ]
+  },
+  "MX": {
+    "en": {
+      "title": "A place at the table",
+      "story": [
+        "In the centre of Mexico City the cathedral stands beside the excavated steps of the Templo Mayor. The Spanish built their capital on the ruins of Tenochtitlan. A few paces separate the two cities.",
+        "Some of the oldest parts of Mexican life turn up at breakfast. Indigenous cooks discovered that soaking maize in alkaline water transformed the grain. That knowledge is still in every batch of traditional tortilla dough."
+      ],
+      "visit": [
+        "A market in Oaxaca can feel like an exhibition of all the things a pair of hands can do with maize. The same dough folds into a neat triangle around beans for a tetela or spreads into a tlayuda broad enough to share.",
+        "At the end of the maize harvest, tortillas and tamales appear among the flowers on family altars for the Day of the Dead. Someone has remembered exactly what a particular person loved to eat and made it for them again."
+      ]
+    },
+    "ru": {
+      "title": "Место за столом",
+      "story": [
+        "В центре Мехико рядом с кафедральным собором видны раскопанные ступени Темпло-Майор. Испанцы построили столицу на руинах Теночтитлана. Два города разделяют считаные шаги.",
+        "Некоторые древние обычаи Мексики проще всего обнаружить за завтраком. Коренные жители научились обрабатывать кукурузу водой с гашёной известью. Этим способом до сих пор готовят зерно для традиционных тортилий."
+      ],
+      "visit": [
+        "Рынок в Оахаке похож на выставку всего, что умелые руки могут сделать из кукурузы. Вот хозяйка заворачивает фасоль в треугольник из теста. Получается тетела. А рядом из такого же теста делают хрустящую тлаюду, лепёшку размером с поднос.",
+        "Под конец сбора кукурузы наступает День мёртвых. Среди цветов на домашних алтарях появляются тортильи и тамалес. Кто-то вспомнил, что особенно любил есть близкий человек, и снова приготовил для него это блюдо."
+      ]
+    },
+    "sources": [
+      "https://whc.unesco.org/en/list/412",
+      "https://www.inah.gob.mx/zonas/zona-arqueologica-templo-mayor",
+      "https://ich.unesco.org/en/RL/traditional-mexican-cuisine-community-family-and-communal-00400",
+      "https://www.lonelyplanet.com/articles/what-to-eat-and-drink-in-oaxca",
+      "https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054"
+    ],
+    "symbols": [
+      {
+        "art": "dead",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/indigenous-festivity-dedicated-to-the-dead-00054",
+        "en": {
+          "category": "Remembrance",
+          "title": "Día de Muertos",
+          "note": "On Día de Muertos, families welcome their dead home for a visit. In many Indigenous communities the occasion falls at the end of the maize harvest. A favourite dish set out on an altar keeps a loved one’s tastes alive at the family table."
+        },
+        "ru": {
+          "category": "Память",
+          "title": "День мёртвых",
+          "note": "В День мёртвых семьи встречают усопших родных как дорогих гостей. У многих коренных народов Мексики праздник совпадает с окончанием сбора кукурузы. На домашнем алтаре у каждого гостя своё угощение — блюдо, которое он любил при жизни."
+        }
+      },
+      {
+        "art": "frida",
+        "publisher": "V&A",
+        "source": "https://www.vam.ac.uk/articles/traditional-mexican-dress",
+        "en": {
+          "category": "Painting",
+          "title": "Frida Kahlo",
+          "note": "Frida Kahlo made her own face one of the most recognisable images in Mexican art. The embroidered clothing of the Zapotec women of Tehuantepec that she wore in life and in self-portraits expressed her pride in Mexico’s Indigenous traditions."
+        },
+        "ru": {
+          "category": "Живопись",
+          "title": "Фрида Кало",
+          "note": "Фрида Кало сделала собственное лицо одним из самых узнаваемых образов мексиканского искусства. И в жизни, и на автопортретах она носила вышитые наряды сапотекских женщин из Теуантепека. Так художница выражала свою любовь к культуре коренных народов Мексики."
+        }
+      },
+      {
+        "art": "maize",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/traditional-mexican-cuisine-community-family-and-communal-00400",
+        "en": {
+          "category": "Food",
+          "title": "Maize and tortillas",
+          "note": "A corn tortilla carries generations of Mexican farming and cooking in a few mouthfuls. The grain is cooked with lime before grinding, a process called nixtamalization. It releases nutrients in the maize and makes a dough that holds together under the palm."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Кукуруза и тортильи",
+          "note": "В тонкой кукурузной лепёшке сохранилось древнее изобретение народов Мексики. Перед помолом зёрна варят в воде с гашёной известью. Так организму легче усваивать питательные вещества кукурузы, а из теста можно ладонями вылепить тортилью."
+        }
+      },
+      {
+        "art": "tacos",
+        "publisher": "México en Frankfurt",
+        "source": "https://consulmex.sre.gob.mx/frankfurt/images/Boletn_Conectando_con_Mxico_Septiembre_de_2021.pdf#page=9",
+        "en": {
+          "category": "Food",
+          "title": "Tacos al pastor",
+          "note": "One of Mexico’s favourite street foods owes a debt to Lebanese immigrants. The turning spit of shawarma stayed. Spiced pork took the place of lamb, and a small corn tortilla caught the slices as they fell."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Тако аль пастор",
+          "note": "Одно из любимых уличных блюд Мексики родилось благодаря переселенцам из Ливана. От шаурмы остался вращающийся вертел. Место баранины заняла свинина в пряном маринаде, а тонкие ломтики мяса стали срезать на кукурузную лепёшку."
+        }
+      },
+      {
+        "art": "mariachi",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/mariachi-string-music-song-and-trumpet-00575?RL=00575",
+        "en": {
+          "category": "Music",
+          "title": "Mariachi",
+          "note": "Mariachi ensembles tell stories of Mexico’s regions in song. The violins and trumpets of modern mariachi accompany verses about local history, sung in Spanish and in the Indigenous languages of western Mexico."
+        },
+        "ru": {
+          "category": "Музыка",
+          "title": "Мариачи",
+          "note": "Мариачи — мексиканские ансамбли, в песнях которых живёт история родного края. Под звуки скрипок и труб поют и на испанском, и на языках коренных народов запада Мексики."
+        }
+      },
+      {
+        "art": "monarch",
+        "publisher": "UNESCO",
+        "source": "https://whc.unesco.org/en/list/1290",
+        "en": {
+          "category": "Migration",
+          "title": "Monarch butterflies",
+          "note": "Every autumn millions of monarchs arrive to winter in the mountain forests of central Mexico. The journey north and back takes several generations. The butterflies that reach the same groves the next year have never been there before."
+        },
+        "ru": {
+          "category": "Миграция",
+          "title": "Бабочки-монархи",
+          "note": "Каждую осень миллионы бабочек-монархов слетаются на зимовку в горные леса Центральной Мексики. За время пути на север и обратно сменяется несколько поколений. Через год в те же рощи прилетают бабочки, которые никогда прежде там не бывали."
+        }
+      }
+    ]
+  },
+  "BR": {
+    "en": {
+      "title": "The people in the circle",
+      "story": [
+        "Long before samba filled an avenue in Rio, people danced it in a circle in Bahia. Enslaved Africans and their descendants drew on traditions they had carried across the Atlantic. In samba de roda, the people around the edge sing and clap while dancers take turns in the centre.",
+        "Migrants from Bahia brought the dance south. In Rio it helped give rise to the samba that a whole neighbourhood might spend months preparing for Carnival."
+      ],
+      "visit": [
+        "The people at the edge of the circle can be just as interesting as the dancers. In capoeira, a musician can change the pace of the game with a single string. In São Paulo a local football pitch can bring together shopkeepers, families and a samba group.",
+        "Brazil’s distances can be hard to grasp. The pleasure of getting to know one small corner of it is discovering how many ways there are to join in."
+      ]
+    },
+    "ru": {
+      "title": "Кто стоит в кругу",
+      "story": [
+        "Задолго до того, как самба заполнила целый проспект в Рио, в Баии её танцевали в кругу. Обращённые в рабство африканцы и их потомки сохранили за океаном традиции музыки и танца. В самбе ди рода все поют и хлопают в ладоши, а в центр выходят по очереди.",
+        "Переселенцы из Баии привезли танец на юг. Так в Рио зарождалась самба, ради которой теперь целый квартал может месяцами готовиться к карнавалу."
+      ],
+      "visit": [
+        "Интереснее всего порой бывает на краю круга. В капоэйре музыкант с однострунным луком может изменить ход поединка. В Сан-Паулу вокруг футбольного поля собираются местные торговцы, семьи болельщиков и музыканты самбы.",
+        "Расстояния в Бразилии трудно себе представить. Зато стоит немного пожить в одном квартале, и обнаружится, сколькими способами можно стать своим. Для начала хватит и умения хлопать в такт."
+      ]
+    },
+    "sources": [
+      "https://ich.unesco.org/en/RL/samba-de-roda-from-the-reconcavo-of-bahia-00101",
+      "https://www.visitbrasil.com/location/salvador-pt/",
+      "https://ich.unesco.org/en/RL/roda-of-capoeira-00892",
+      "https://feel.visitbrasil.com/carnaval-experience-bastidores-do-carnaval-do-rio-na-cidade-do-samba",
+      "https://museudofutebol.org.br/exposicoes/vozes-da-varzea/",
+      "https://www.worldwildlife.org/places/pantanal/"
+    ],
+    "symbols": [
+      {
+        "art": "capoeira",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/capoeira-circle-00892?RL=00892",
+        "en": {
+          "category": "Martial arts",
+          "title": "Capoeira",
+          "note": "Capoeira is an Afro-Brazilian art in which a kick can be part of a dance or a challenge to an opponent. The two players in the middle depend on everyone around them. The circle claps and sings, and a single-stringed bow sets the pace."
+        },
+        "ru": {
+          "category": "Боевые искусства",
+          "title": "Капоэйра",
+          "note": "В капоэйре, искусстве афробразильцев, взмах ноги может быть и танцевальным движением, и вызовом сопернику. В центре круга двое, а участвуют все. Стоящие вокруг поют и хлопают в ладоши, темп задаёт однострунный музыкальный лук беримбау."
+        }
+      },
+      {
+        "art": "samba",
+        "publisher": "Visit Brasil",
+        "source": "https://www.visitbrasil.com/en/festivity/carnival-en/",
+        "en": {
+          "category": "Carnival",
+          "title": "Rio’s samba schools",
+          "note": "Rio’s samba schools are neighbourhood groups that turn a story into a Carnival parade. Musicians, dancers and costume makers work on a shared theme. For a few minutes on the avenue, a whole district gets to tell its story to the city."
+        },
+        "ru": {
+          "category": "Карнавал",
+          "title": "Школы самбы Рио",
+          "note": "Школы самбы в Рио объединяют жителей одного района. Каждый год они выбирают сюжет для карнавального шествия. Музыканты сочиняют самбу, танцоры разучивают движения, мастера шьют костюмы. Так целый район рассказывает свою историю городу."
+        }
+      },
+      {
+        "art": "football",
+        "publisher": "Museu do Futebol",
+        "source": "https://museudofutebol.org.br/exposicoes/vozes-da-varzea/",
+        "en": {
+          "category": "Sport",
+          "title": "Football",
+          "note": "One key to understanding Brazil is the neighbourhood football pitch. In São Paulo’s futebol de várzea, amateur clubs draw in local businesses, samba groups and entire families. Supporting a team is a way of belonging to a neighbourhood."
+        },
+        "ru": {
+          "category": "Спорт",
+          "title": "Футбол",
+          "note": "Чтобы понять Бразилию, стоит знать, как здесь устроен дворовый футбол. В Сан-Паулу вокруг любительских клубов собираются местные торговцы, музыканты самбы и целые семьи болельщиков. Болеть за свою команду здесь значит чувствовать себя частью района."
+        }
+      },
+      {
+        "art": "feijoada",
+        "publisher": "Prefeitura de Goiânia",
+        "source": "https://sme.goiania.go.gov.br/conexaoescola/eaja/feijoada-brasileira-2/",
+        "en": {
+          "category": "Food",
+          "title": "Feijoada",
+          "note": "Brazil’s best-known bean stew brings black beans, pork and sausage together in one pot. Its relatives are the meat and bean stews of Europe. The black beans and a sprinkling of cassava flour give this version its Brazilian character."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Фейжоада",
+          "note": "В одной кастрюле с чёрной фасолью томятся разные части свинины и колбаски. У фейжоады есть родня среди европейских похлёбок из бобов с мясом. Бразильскую версию легко узнать по цвету фасоли и муке из маниока, которую подают к столу."
+        }
+      },
+      {
+        "art": "jaguar",
+        "publisher": "Panthera",
+        "source": "https://www.panthera.org/blog-post/jaguar-experts-answer-your-questions",
+        "en": {
+          "category": "Wildlife",
+          "title": "The jaguar",
+          "note": "The largest cat in the Americas is as much at home in water as on land. In Brazil’s Pantanal, where the rivers flood vast grasslands, jaguars leap from the bank to seize caimans. Even the top predator here lives by the river."
+        },
+        "ru": {
+          "category": "Животные",
+          "title": "Ягуар",
+          "note": "Ягуар — самая крупная кошка Америки и отличный пловец. В бразильском Пантанале, где реки затопляют огромные луга, ягуары прыгают с берега в воду за кайманами. Здесь даже жизнь главного хищника подчинена реке."
+        }
+      },
+      {
+        "art": "toucan",
+        "publisher": "UNESP",
+        "source": "https://repositorio.unesp.br/entities/publication/a9e282f5-6830-4693-a533-c68693324391",
+        "en": {
+          "category": "Wildlife",
+          "title": "The toco toucan",
+          "note": "In Brazil’s Pantanal the toco toucan helps plant the forest that another famous bird needs. It spreads the seeds of the manduvi tree, whose hollows shelter nesting hyacinth macaws. The same toucan also raids their nests for eggs."
+        },
+        "ru": {
+          "category": "Птицы",
+          "title": "Большой тукан",
+          "note": "В бразильском Пантанале большой тукан помогает вырастить дом для другой знаменитой птицы. Он разносит семена мандуви, в дуплах которого гнездятся гиацинтовые ара. И он же разоряет их гнёзда, поедая яйца."
+        }
+      }
+    ]
+  },
+  "IN": {
+    "en": {
+      "title": "Where the pepper went",
+      "story": [
+        "You could trace a history of India by following a peppercorn. Its journey begins on the coast of Kerala, where the spice trade drew merchants across the sea. In the port of Kochi the road to a Jewish synagogue runs past shops in the old trading quarter.",
+        "A short ride away, a Portuguese church stands near the waterfront. All over India the people who came to trade, worship or settle left a trace in the local kitchen too."
+      ],
+      "visit": [
+        "In Kerala a morning’s catch might end up in a curry with coconut milk, ginger and green chillies. Inland in Hyderabad, the scent of a biryani escapes when the cook lifts the lid and the steam from the rice comes pouring out.",
+        "That’s the fascination of travelling through India. Just when the flavours of a place begin to feel familiar, a change of city can mean a new language, another religious calendar and a completely different idea of what to have for breakfast."
+      ]
+    },
+    "ru": {
+      "title": "По следам горошины перца",
+      "story": [
+        "Историю Индии можно рассказывать, проследив путь горошины перца. Начинается он на побережье Кералы. За пряностями сюда приплывали купцы из дальних стран. В портовом Коччи дорога к синагоге идёт мимо лавок старого торгового квартала.",
+        "В нескольких минутах езды отсюда, у воды, стоит португальская церковь. По всей Индии люди, приезжавшие торговать или искавшие новый дом, оставили свой след и в местной кухне."
+      ],
+      "visit": [
+        "В Керале рыбу утреннего улова могут потушить в кокосовом молоке с имбирём и зелёным перцем чили. В Хайдарабаде повар поднимает крышку, и вместе с клубами пара над рисом поднимается такой густой аромат бирьяни, что его почти можно попробовать на вкус.",
+        "В этом одно из главных удовольствий путешествия по Индии. Едва успеешь привыкнуть к местной еде, как в следующем городе тебя ждут другой язык, свой календарь праздников и совсем иные представления о том, что полагается есть на завтрак."
+      ]
+    },
+    "sources": [
+      "https://www.keralatourism.org/destination/jew-street-fort-kochi/215/",
+      "https://www.incredibleindia.gov.in/en/kerala/kochi/fort-kochi",
+      "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/kumarakom/food-and-cuisine.html",
+      "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/experiences/food-and-cuisine.html",
+      "https://www.incredibleindia.gov.in/en/telangana/hyderabad/the-best-local-foods-in-hyderabad",
+      "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/destinations/chennai/food-and-cuisine/dosa.html",
+      "https://www.prod.incredibleindia.gov.in/content/incredible-india-v2/en/experiences/art/cinema.html"
+    ],
+    "symbols": [
+      {
+        "art": "cinema",
+        "publisher": "British Film Institute",
+        "source": "https://www.bfi.org.uk/lists/10-great-bollywood-musicals",
+        "en": {
+          "category": "Cinema",
+          "title": "Bollywood",
+          "note": "Bollywood is Mumbai’s Hindi-language film industry, one of India’s many cinemas. A love story, a crime thriller and even a film about cricket can all make room for a song. Music gives characters a way to say what dialogue leaves unsaid."
+        },
+        "ru": {
+          "category": "Кино",
+          "title": "Болливуд",
+          "note": "Болливуд — та часть многоязычного индийского кино, которую снимают в Мумбаи на хинди. Здесь для песни найдётся место и в мелодраме, и в триллере, и даже в фильме о крикете. В песне герой может признаться в том, о чём молчит в разговоре."
+        }
+      },
+      {
+        "art": "cricket",
+        "publisher": "The Tribune",
+        "source": "https://www.tribuneindia.com/news/musings/gully-cricket-a-thing-of-the-past-314869/",
+        "en": {
+          "category": "Sport",
+          "title": "Cricket",
+          "note": "Street cricket helps explain India’s love of the game. In a narrow lane, or gully, three lines on a wall can serve as the wicket. Generations of children have made up their own rules. A ball in the neighbour’s house might cost you your turn at bat."
+        },
+        "ru": {
+          "category": "Спорт",
+          "title": "Крикет",
+          "note": "О том, как много для Индии значит крикет, лучше всего расскажет узкий переулок. Калитку заменяют три черты на стене. Так играло уже несколько поколений детей, и в каждом дворе свои правила. Попал мячом в соседский дом — отдавай биту."
+        }
+      },
+      {
+        "art": "diwali",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/deepavali-02312",
+        "en": {
+          "category": "Festival",
+          "title": "Diwali",
+          "note": "Diwali is India’s festival of lights. Across regions and communities the celebrations take different forms, but a small lamp at the door carries a shared wish. Light will overcome darkness, and good will prevail over evil."
+        },
+        "ru": {
+          "category": "Праздник",
+          "title": "Дивали",
+          "note": "Дивали — индийский праздник огней. В разных краях и общинах его отмечают по-своему. А у маленьких светильников, которые зажигают у порога, общий смысл — надежда на победу света над тьмой и добра над злом."
+        }
+      },
+      {
+        "art": "tiger",
+        "publisher": "NTCA India",
+        "source": "https://ntca.gov.in/faqs/",
+        "en": {
+          "category": "Wildlife",
+          "title": "The Bengal tiger",
+          "note": "India is home to most of the world’s wild tigers. A Bengal tiger needs room to roam and enough animals to hunt. Protecting it has given India a reason to conserve entire forests and the corridors between them."
+        },
+        "ru": {
+          "category": "Дикая природа",
+          "title": "Бенгальский тигр",
+          "note": "В Индии обитает большинство диких тигров мира. Бенгальскому тигру нужны обширные охотничьи угодья и достаточно добычи. Поэтому, спасая одного хищника, в Индии сохраняют целые леса и пути, по которым звери переходят из одного заповедника в другой."
+        }
+      },
+      {
+        "art": "yoga",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/yoga-01163",
+        "en": {
+          "category": "Traditions",
+          "title": "Yoga",
+          "note": "In the Indian tradition, yoga trains the attention as well as the body. A posture, a measured breath and a period of meditation all serve the same purpose. The movement familiar in studios around the world is one part of a philosophy of self-knowledge."
+        },
+        "ru": {
+          "category": "Традиции",
+          "title": "Йога",
+          "note": "В индийской традиции йога учит управлять и телом, и вниманием. В одной практике соединяются позы, размеренное дыхание и медитация. Знакомые во всём мире упражнения выросли из представления о том, что через тело можно лучше узнать себя."
+        }
+      },
+      {
+        "art": "sari",
+        "publisher": "Google Arts & Culture",
+        "source": "https://artsandculture.google.com/asset/no-31-seedha-palla-drape-gujarat-india/SAGgzhLhr7WHpA",
+        "en": {
+          "category": "Textiles",
+          "title": "The sari",
+          "note": "A traditional sari is a single length of cloth. The way a woman folds and drapes it can carry a regional signature. In the Gujarati style the ornate end comes forward over the right shoulder, giving the weaver’s work pride of place."
+        },
+        "ru": {
+          "category": "Ткани",
+          "title": "Сари",
+          "note": "Традиционное сари — один длинный отрез ткани. По тому, как уложены складки, порой можно узнать, из каких краёв родом наряд. В Гуджарате нарядный конец перекидывают через правое плечо вперёд, выставляя напоказ всё мастерство ткача."
+        }
+      },
+      {
+        "art": "dosa",
+        "publisher": "Kerala Tourism",
+        "source": "https://www.keralatourism.org/responsible-tourism/ethnic-cuisine/unit/subha-abhilash/637",
+        "en": {
+          "category": "Food",
+          "title": "Dosa",
+          "note": "In southern India rice and black gram can become a crisp golden breakfast. Ground together and left to ferment, they make the batter for dosa. In Kerala a hot dosa often comes with chutney and a bowl of lentil stew called sambar."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Доса",
+          "note": "На юге Индии день часто начинается с хрустящего золотистого блина. Для досы рис перемалывают вместе с чёрным машем и дают тесту забродить. В Керале к горячим блинам подают чатни и самбар, густую чечевичную похлёбку."
+        }
+      },
+      {
+        "art": "biryani",
+        "publisher": "Incredible India",
+        "source": "https://www.incredibleindia.gov.in/en/telangana/hyderabad/the-best-local-foods-in-hyderabad",
+        "en": {
+          "category": "Food",
+          "title": "Hyderabadi biryani",
+          "note": "In Hyderabad, cooks seal a pot of layered rice, meat and spices with a ring of dough. The technique is called dum. Trapped steam carries the aromas through the rice, giving the city’s famous biryani its fragrance."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Бирьяни из Хайдарабада",
+          "note": "В Хайдарабаде мясо, рис и пряности укладывают слоями, а щель между кастрюлей и крышкой залепляют тестом. Этот способ томления называется «дам». Пар остаётся внутри, и каждая рисинка пропитывается ароматом пряностей."
+        }
+      }
+    ]
+  },
+  "CN": {
+    "en": {
+      "title": "The long road to the table",
+      "story": [
+        "For centuries the problem of feeding Beijing had an answer hundreds of miles away, in the rice fields of southern China. Barges carried grain north along the Grand Canal, a chain of waterways stretching all the way from Hangzhou to the capital.",
+        "What made an empire possible was the ability to tie distant places together. What makes China so rewarding to travel through is how much those places still differ."
+      ],
+      "visit": [
+        "In Beijing a family can spend New Year’s Eve folding dumplings into the shape of old gold ingots. In Chongqing everyone reaches into the same simmering pot of chilli broth. In the canal town of Zhujiajiao near Shanghai, neighbours spend the morning over tea.",
+        "In each place the most interesting part of the meal might be the time it buys. By the time the last dumpling is folded or the last cup poured, everyone has had a chance to catch up."
+      ]
+    },
+    "ru": {
+      "title": "Путь к общему столу",
+      "story": [
+        "Веками ответ на вопрос, чем кормить Пекин, искали за сотни километров от столицы, на рисовых полях юга Китая. Зерно везли на север по Великому каналу. Цепочка водных путей протянулась от Ханчжоу до самого Пекина.",
+        "Империя умела связывать воедино далёкие друг от друга края. А путешествовать по Китаю так интересно во многом потому, что эти края до сих пор совершенно разные."
+      ],
+      "visit": [
+        "В Пекине накануне Нового года вся семья может провести вечер за лепкой пельменей в форме старинных золотых слитков. В Чунцине за столом тянутся палочками к общему котлу с огненным бульоном. В городке Чжуцзяцзяо у Шанхая соседи коротают утро за чаем у канала.",
+        "А общее у этих застолий, пожалуй, самое ценное — время на разговор. Пока слепят последний пельмень или разольют последнюю чашку чая, все успеют обменяться новостями."
+      ]
+    },
+    "sources": [
+      "https://whc.unesco.org/en/list/1443/",
+      "https://ich.unesco.org/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+      "https://english.shanghai.gov.cn/en-CityTour/20240925/6a29a3c41f3947cfbb6538390b9f033d.html",
+      "https://www.ichongqing.info/2021/01/01/hot-pot-chongqing-delicacies-animation-series",
+      "https://english.beijing.gov.cn/beijinginfo/culture/beijingfolklore/festivals/202110/t20211018_2514753.html"
+    ],
+    "symbols": [
+      {
+        "art": "tea",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/RL/traditional-tea-processing-techniques-and-associated-social-practices-in-china-01884",
+        "en": {
+          "category": "Hospitality",
+          "title": "Chinese tea",
+          "note": "China’s tea makers developed six broad families of tea by varying how they treat the leaves. Across that extraordinary range of local tastes, a freshly poured cup has a familiar social meaning. It’s how a host welcomes a guest."
+        },
+        "ru": {
+          "category": "Гостеприимство",
+          "title": "Китайский чай",
+          "note": "В Китае сложилось шесть основных видов чая. Разница между ними во многом зависит от того, как мастер обрабатывает лист. В каждой местности свои вкусы, а жест гостеприимства понятен по всей стране — хозяин наливает гостю чашку чая."
+        }
+      },
+      {
+        "art": "porcelain",
+        "publisher": "V&A",
+        "source": "https://www.vam.ac.uk/articles/chinese-blue-and-white-ceramics",
+        "en": {
+          "category": "Ceramics",
+          "title": "Blue and white porcelain",
+          "note": "Chinese potters painted white porcelain with cobalt blue, sometimes using pigment brought from the Middle East. The vessels travelled back along trade routes. From Persia to Europe, potters tried to capture that particular Chinese blue on white."
+        },
+        "ru": {
+          "category": "Керамика",
+          "title": "Сине-белый фарфор",
+          "note": "Китайские мастера расписывали белый фарфор синим кобальтом. Часть краски привозили с Ближнего Востока, а в обратный путь по торговым дорогам отправлялись готовые вазы и блюда. Китайской росписи подражали от Персии до Европы."
+        }
+      },
+      {
+        "art": "brush",
+        "publisher": "The Met",
+        "source": "https://www.metmuseum.org/essays/chinese-calligraphy",
+        "en": {
+          "category": "Art",
+          "title": "Calligraphy",
+          "note": "For centuries calligraphy held the highest place among China’s visual arts. Every stroke in a character has its proper turn. Within that order the pressure and speed of the brush reveal an individual hand as clearly as a voice."
+        },
+        "ru": {
+          "category": "Искусство",
+          "title": "Каллиграфия",
+          "note": "В Китае каллиграфию веками ценили выше всех других изобразительных искусств. У каждой черты иероглифа своё место в строгой последовательности. И всё же по нажиму и скорости кисти мастера узнают так же легко, как по голосу."
+        }
+      },
+      {
+        "art": "peking",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/peking-opera-00418?RL=00418",
+        "en": {
+          "category": "Theatre",
+          "title": "Peking opera",
+          "note": "Peking opera tells stories from Chinese history through song, acting and martial arts. On a nearly bare stage, a painted face can reveal a character’s temperament and a few precise movements can conjure an entire battle."
+        },
+        "ru": {
+          "category": "Театр",
+          "title": "Пекинская опера",
+          "note": "В пекинской опере истории из прошлого Китая рассказывают языком пения, жестов и боевых искусств. Сцена почти пуста. По рисунку грима можно узнать характер героя, а нескольких точных движений хватает, чтобы представить целое сражение."
+        }
+      },
+      {
+        "art": "festival",
+        "publisher": "UNESCO",
+        "source": "https://ich.unesco.org/en/RL/spring-festival-social-practices-of-the-chinese-people-in-celebration-of-traditional-new-year-02126",
+        "en": {
+          "category": "New Year",
+          "title": "Spring Festival",
+          "note": "The Spring Festival opens the traditional Chinese year. Its centre is the reunion meal on New Year’s Eve. In the days of cleaning, cooking and preparing for relatives, one household after another makes room for the family to be together again."
+        },
+        "ru": {
+          "category": "Новый год",
+          "title": "Праздник весны",
+          "note": "С Праздника весны в Китае начинается новый год по традиционному календарю. Главное событие — семейный ужин накануне. Дома убирают, запасаются продуктами и готовят любимые блюда родных ради вечера, когда все снова сядут за один стол."
+        }
+      },
+      {
+        "art": "jiaozi",
+        "publisher": "Beijing Municipality",
+        "source": "https://english.beijing.gov.cn/beijinginfo/culture/beijingfolklore/festivals/202110/t20211018_2514753.html",
+        "en": {
+          "category": "Food",
+          "title": "Jiaozi",
+          "note": "A folded dumpling in northern China can be a wish for prosperity. In Beijing families make jiaozi together for the New Year, pinching the edges into the curved shape of an old Chinese ingot."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Цзяоцзы",
+          "note": "На севере Китая в форму пельменя вложено пожелание достатка. В Пекине на Новый год цзяоцзы лепят всей семьёй. Края защипывают так, чтобы получился изгиб старинного китайского слитка."
+        }
+      },
+      {
+        "art": "panda",
+        "publisher": "WWF",
+        "source": "https://www.worldwildlife.org/species/giant-panda/",
+        "en": {
+          "category": "Wildlife",
+          "title": "The giant panda",
+          "note": "The giant panda lives in the mountain forests of China and feeds almost entirely on bamboo. Its fame has helped protect a whole landscape. Forests set aside for pandas also shelter hundreds of less familiar species."
+        },
+        "ru": {
+          "category": "Дикая природа",
+          "title": "Большая панда",
+          "note": "Большая панда живёт в горных лесах Китая и питается почти исключительно бамбуком. Известность чёрно-белого медведя помогла сберечь целые леса. Вместе с пандой в них нашли защиту сотни куда менее знаменитых видов."
+        }
+      },
+      {
+        "art": "hotpot",
+        "publisher": "iChongqing",
+        "source": "https://www.ichongqing.info/2021/01/01/hot-pot-chongqing-delicacies-animation-series",
+        "en": {
+          "category": "Food",
+          "title": "Chongqing hot pot",
+          "note": "A Chongqing hot pot puts the cooking in the middle of the table. The city’s boatmen and porters once gathered around pots of spicy broth on the wharves. Today a group of friends can spend a whole evening cooking one mouthful at a time."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Чунцинский хого",
+          "note": "В Чунцине еду готовят прямо за столом в общем котле с острым бульоном. У пристаней вокруг таких котлов собирались лодочники и грузчики. Сегодня компания друзей может провести за хого весь вечер, отваривая по одному кусочку."
+        }
+      }
+    ]
+  },
+  "ZA": {
+    "en": {
+      "title": "The streets people remember",
+      "story": [
+        "In Cape Town’s District Six Museum, old street signs hang above a map on the floor. Together they describe a neighbourhood that tens of thousands of people once called home.",
+        "In 1966 the apartheid government declared this part of the city a white area. More than 60,000 residents were forced out. Former neighbours and their families have helped piece the district back together in the museum, street by street, in their own words."
+      ],
+      "visit": [
+        "In Durban another chapter of South African history survives in a loaf of bread. In the nineteenth century Indian labourers arrived under indenture to work in the sugar cane fields. Today the city’s famous street lunch is a hollowed loaf filled with curry.",
+        "South Africa’s wild coast and the chance to see elephants at dawn can draw you across an ocean. What stays with you just as vividly might be the voice of someone describing a street that has vanished."
+      ]
+    },
+    "ru": {
+      "title": "Улицы, которые помнят",
+      "story": [
+        "В кейптаунском музее Шестого района над картой на полу висят старые таблички с названиями улиц. Перед вами квартал, который десятки тысяч людей когда-то называли домом.",
+        "В 1966 году власти ЮАР объявили эту часть города районом для белых. По законам апартеида отсюда выселили больше 60 тысяч человек. В музее бывшие соседи и их семьи по воспоминаниям воссоздали свой район, улицу за улицей."
+      ],
+      "visit": [
+        "В Дурбане ещё одна глава истории страны уместилась в буханке хлеба. В XIX веке сюда по контракту привозили рабочих из Индии на плантации сахарного тростника. Сегодня самый знаменитый уличный обед в городе — хлеб с вынутым мякишем, доверху наполненный карри.",
+        "Ради безлюдного берега океана и встречи со слонами на рассвете можно пролететь полмира. А запомнится, быть может, так же отчётливо голос человека, который рассказывает, какой была его улица, пока она ещё существовала."
+      ]
+    },
+    "sources": [
+      "https://sahistory.org.za/place/district-six-cape-town",
+      "https://www.districtsix.co.za/project/digging-deeper/",
+      "https://www.districtsix.co.za/project/streets-retracing-district-six/",
+      "https://www.southafrica.net/gl/en/travel/article/visit-the-boulders-beach-penguins",
+      "https://www.sanparks.org/parks/kruger/explore/fauna-flora/mammals",
+      "https://www.sanparks.org/parks/kruger/what-to-do/activities/game-drives",
+      "https://www.southafrica.net/gl/en/travel/article/east-meets-west-in-the-food-terroir-of-kwazulu-natal",
+      "https://www.birdlife.org/news/2021/04/25/artificial-colonies-provide-hope-for-penguins-in-south-africa/"
+    ],
+    "symbols": [
+      {
+        "art": "safari",
+        "publisher": "South African Tourism",
+        "source": "https://www.southafrica.net/gl/en/travel/article/the-big-five",
+        "en": {
+          "category": "Wildlife",
+          "title": "The Big Five",
+          "note": "The Big Five are the lion, leopard, elephant, rhino and buffalo. Hunters once grouped them by the danger of approaching them on foot. In South Africa the same five animals now draw people from around the world to see them alive in the wild."
+        },
+        "ru": {
+          "category": "Животные",
+          "title": "Большая пятёрка",
+          "note": "Лев, леопард, слон, носорог и буйвол попали в «большую пятёрку» из-за того, как опасно было охотиться на них пешком. Сегодня ради встречи с этими пятью животными в естественной среде в ЮАР приезжают со всего мира."
+        }
+      },
+      {
+        "art": "penguin",
+        "publisher": "SANParks",
+        "source": "https://www.sanparks.org/parks/table-mountain/what-to-do/attractions/boulders-penguin-colony",
+        "en": {
+          "category": "Wildlife",
+          "title": "African penguins",
+          "note": "African penguins breed only along the coasts of South Africa and Namibia. At Boulders, beside the houses of Simon’s Town, a rare mainland colony has made the survival of a seabird a very local concern."
+        },
+        "ru": {
+          "category": "Птицы",
+          "title": "Африканские пингвины",
+          "note": "Африканские пингвины гнездятся только у берегов ЮАР и Намибии. В Саймонстауне одна из немногих материковых колоний обосновалась на пляже Боулдерс рядом с жилыми домами. Здесь забота о редкой морской птице стала делом соседей."
+        }
+      },
+      {
+        "art": "braai",
+        "publisher": "South African Tourism",
+        "source": "https://www.southafrica.net/gl/en/trade/welcome/tip/south-african-food-slang",
+        "en": {
+          "category": "Food",
+          "title": "The braai",
+          "note": "In South Africa a braai is both a way of cooking over a fire and the gathering itself. A spiral of boerewors sausage may be the centrepiece, but the occasion begins long before the food is ready, with friends around the coals."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Браай",
+          "note": "В ЮАР словом «браай» называют и приготовление еды на огне, и саму встречу. На решётке ещё только начинает шипеть свёрнутая спиралью колбаса буреворс, а праздник уже в разгаре. Все друзья собрались у огня."
+        }
+      },
+      {
+        "art": "bunny",
+        "publisher": "South African Tourism",
+        "source": "https://www.southafrica.net/gl/en/travel/article/east-meets-west-in-the-food-terroir-of-kwazulu-natal",
+        "en": {
+          "category": "Food",
+          "title": "Bunny chow",
+          "note": "Durban’s signature street food is a portion of a white loaf hollowed out and filled with curry. The bread serves as bowl and spoon. The spices tell the story of the Indian community that helped shape the cooking of South Africa’s east coast."
+        },
+        "ru": {
+          "category": "Кухня",
+          "title": "Банни-чау",
+          "note": "В Дурбане из буханки белого хлеба вынимают мякиш и наливают внутрь карри. Хлеб служит и тарелкой, и ложкой. В аромате пряностей легко узнать, как сильно индийская община повлияла на кухню восточного побережья ЮАР."
+        }
+      }
+    ]
+  }
+}

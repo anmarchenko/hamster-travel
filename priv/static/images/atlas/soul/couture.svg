@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 84" stroke-linecap="round" stroke-linejoin="round">
+<ellipse fill="#ffc3ad" cx="60" cy="40" rx="33" ry="33"/>
+<ellipse fill="#d28c55" cx="59" cy="76" rx="38" ry="3"/>
+<ellipse fill="#7b3c2c" cx="59" cy="75" rx="28.12" ry="1.8"/>
+<path fill="#172e43" d="M57 64H60L56 76H49L55 72ZM64 64H67L69 73 74 76H66Z"/>
+<path fill="#172e43" d="M53 37Q37 44 24 65Q61 75 96 65Q82 42 67 37Z"/>
+<path fill="#25445a" d="M55 39L39 66 48 67Z M58 40L54 69 57 69Z"/>
+<path fill="#d28c55" d="M59 12V18L49 22 60 33Z"/>
+<path fill="#fff9e7" d="M50 18L41 21 38 43 41 45 47 28 51 35 46 43 60 47V31Z"/>
+<path fill="#ffe5ad" d="M49 18L48 25 52 24 50 27 60 35Z"/>
+<path fill="none" stroke="#172e43" stroke-width="3" d="M40 43L38 50"/>
+<g transform="translate(20 33) rotate(0) scale(0.88)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(27 25) rotate(0) scale(1.4)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(120 0) scale(-1 1)">
+<path fill="#25445a" d="M55 39L39 66 48 67Z M58 40L54 69 57 69Z"/>
+<path fill="#d28c55" d="M59 12V18L49 22 60 33Z"/>
+<path fill="#fff9e7" d="M50 18L41 21 38 43 41 45 47 28 51 35 46 43 60 47V31Z"/>
+<path fill="#ffe5ad" d="M49 18L48 25 52 24 50 27 60 35Z"/>
+<path fill="none" stroke="#172e43" stroke-width="3" d="M40 43L38 50"/>
+<g transform="translate(20 33) rotate(0) scale(0.88)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+<g transform="translate(27 25) rotate(0) scale(1.4)">
+<path fill="#e9ae43" d="M0 -5 Q.6 -.6 4 0 Q.6 .6 0 5 Q-.6 .6 -4 0 Q-.6 -.6 0 -5"/>
+</g>
+</g>
+<rect fill="#172e43" x="50" y="33" width="20" height="2" rx="0"/>
+<ellipse fill="#e9ae43" cx="60" cy="38" rx="1" ry="1"/>
+<ellipse fill="#e9ae43" cx="60" cy="31" rx="1" ry="1"/>
+<ellipse fill="#d28c55" cx="60" cy="11" rx="5" ry="7"/>
+<path fill="#172e43" d="M42 12Q48 8 53 7Q56 0 69 5L71 8Q79 9 80 13Z"/>
+<path fill="none" stroke="#c94334" stroke-width="1.5" d="M60 15h2"/>
+<path fill="none" stroke="#932e34" stroke-width="1" d="M33 53Q38 44 43 53"/>
+<rect fill="#c94334" x="30" y="51" width="16" height="10" rx="1"/>
+<rect fill="#e9ae43" x="37" y="53" width="3" height="2" rx="0"/>
+</svg>

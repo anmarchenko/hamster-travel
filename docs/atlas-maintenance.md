@@ -32,6 +32,32 @@ predating GDP prints a coverage notice. Partial sources, country coverage change
 or missing profiles fail the audit. Investigate failures before publishing.
 Use only completed runs as history.
 
+## Soul
+
+Apply these rules to new and existing country stories in `priv/atlas/soul.json`.
+
+- **Opening spread** — Write an essay across both pages, with no illustration. Find a thread through
+  the country’s history, culture or landscape. Show how it shapes life today and what a visitor might
+  experience. A specific scene can make the story memorable. Avoid instructions, itineraries, seasonal
+  recommendations and generalisations about national character.
+- **Selection** — Weigh cultural and natural significance across art, daily life, history, sport,
+  food and nature. Choose as many symbols as the evidence warrants. Landmarks belong in Discovery.
+- **Sport** — Show why the game matters to people in this country. Describe how communities play,
+  follow and adapt it. Leave out championship recaps, individual victories and trophy anecdotes.
+- **Food and drink** — Look at regional cooking and everyday meals alongside famous dishes.
+  Explain the local ingredient, history, craft or social custom that makes a dish revealing.
+  Keep the range of subjects broad, including technology, sport, the arts and nature.
+- **Symbol text** — Explain what the symbol is, why it matters and what it reveals about this country.
+  Let a concrete detail carry the point. For the Shinkansen, the change in travel time between Tokyo
+  and Osaka explains how high-speed rail reshaped daily life. Seat advice belongs in practical guidance.
+- **Sources and language** — Check the story and each symbol against reliable online sources such as
+  museums, local cultural institutions, primary accounts and conservation organisations. Record essay
+  references in `sources` and link each entry to a source that supports its central claim. Omit uncertain
+  details. Write natural English and Russian with the same facts and emphasis.
+- **Review** — Read both versions aloud or as continuous prose. Check that the reader could explain
+  why the symbol belongs in this country’s book. Review both languages on desktop and phone, including
+  the last spread when it has a single symbol.
+
 ## Essentials
 
 When the checkout includes `priv/atlas/essentials.json`, run this second check
