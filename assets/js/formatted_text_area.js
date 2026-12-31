@@ -52,10 +52,6 @@ const FormattedTextArea = {
         }),
         Link.configure({
           openOnClick: false,
-          HTMLAttributes: {
-            class:
-              "text-primary-600 dark:text-primary-400 underline underline-offset-2",
-          },
         }),
         Underline.configure({
           HTMLAttributes: {

@@ -290,6 +290,7 @@ test('reads loaded trip notes offline and picks up online edits on the next disc
   await packing.click();
   await expect(reader.getByRole('heading', { name: 'Packing' })).toBeFocused();
   await expect(reader.locator('strong')).toHaveText('Bring tickets');
+  await expect(reader.getByRole('link', { name: 'museum' })).toHaveCSS('text-decoration-line', 'underline');
   await expect(page.getByRole('button', { name: 'Edit', exact: true })).toHaveCount(0);
 
   await reader.getByRole('button', { name: 'Back to notes' }).click();
@@ -303,6 +304,10 @@ test('reads loaded trip notes offline and picks up online edits on the next disc
   await page.getByRole('link', { name: /Packing/ }).click();
   await expect(page).toHaveURL(/[?&]note=\d+/);
   const onlineReader = page.locator('[data-online-notebook]');
+  const museum = onlineReader.getByRole('link', { name: 'museum' });
+  await expect(museum).toHaveAttribute('href', 'https://example.com/museum');
+  await expect(museum).toHaveCSS('text-decoration-line', 'underline');
+  await expect(museum).not.toHaveCSS('color', await museum.evaluate(el => getComputedStyle(el.parentElement).color));
   await onlineReader.getByRole('button', { name: 'Edit', exact: true }).click();
   await onlineReader.getByLabel('Note title').fill('Updated packing');
   await onlineReader.getByRole('button', { name: 'Save', exact: true }).click();
@@ -333,6 +338,7 @@ test('pastes Markdown and saves rich text formatting across editor remounts', as
   await expect(editor.locator('strong')).toHaveText('Museum tickets');
   await expect(editor.locator('li')).toHaveText(['Train', 'Hotel']);
   await expect(editor.locator('a')).toHaveAttribute('href', 'https://example.com/booking');
+  await expect(editor.locator('a')).toHaveCSS('text-decoration-line', 'underline');
 
   await editor.press('ControlOrMeta+End');
   await editor.press('Enter');
@@ -347,6 +353,7 @@ test('pastes Markdown and saves rich text formatting across editor remounts', as
   await expect(notebook.locator('li')).toHaveText(['Train', 'Hotel']);
   await expect(notebook.locator('u')).toHaveText('Bring passports');
   await expect(notebook.getByRole('link', { name: 'Booking' })).toHaveAttribute('target', '_blank');
+  await expect(notebook.getByRole('link', { name: 'Booking' })).toHaveCSS('text-decoration-line', 'underline');
 
   await notebook.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(editor.locator('strong')).toHaveText('Museum tickets');

@@ -203,6 +203,16 @@ body[data-offline-readonly] [data-offline-lock] :is(
 }
 
 /* Rich Text Editor Styles */
+.formatted-content a[href],
+.formatted-text-area a[href] {
+    @apply text-primary-600 underline underline-offset-2 dark:text-primary-400;
+    overflow-wrap: anywhere;
+}
+
+.formatted-content a[href]:hover {
+    text-decoration-thickness: 2px;
+}
+
 .formatted-content ul:not([data-task-list="true"]) {
     @apply list-disc pl-5;
 }

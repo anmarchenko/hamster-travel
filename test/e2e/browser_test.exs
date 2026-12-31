@@ -845,7 +845,8 @@ defmodule HamsterTravelWeb.BrowserTest do
     note_fixture(%{
       trip_id: notes_trip.id,
       title: "Packing",
-      text: "<p><strong>Bring tickets</strong></p>"
+      text:
+        Mcp.Markdown.to_html("**Bring tickets** for the [museum](https://example.com/museum).")
     })
 
     note_fixture(%{trip_id: notes_trip.id, title: "Food", text: "<p>Visit the market</p>"})
