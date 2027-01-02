@@ -244,6 +244,15 @@ defmodule HamsterTravelWeb.CoreComponents do
     ~H"""
     <.flash title={gettext("Error!")} flash={@flash} />
     <div
+      id="app-notification"
+      phx-update="ignore"
+      role="status"
+      aria-atomic="true"
+      class="pointer-events-none fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[60] flex justify-end"
+    >
+      <span class="max-w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg empty:hidden dark:bg-zinc-100 dark:text-zinc-900"></span>
+    </div>
+    <div
       id="disconnected"
       data-offline-notice
       data-connection-state="connecting"
@@ -992,6 +1001,8 @@ defmodule HamsterTravelWeb.CoreComponents do
   attr(:money, Money, required: true)
   attr(:display_currency, :string, required: true)
   attr(:class, :string, default: nil)
+  attr(:tag, :string, values: ~w(div span), default: "div")
+  attr(:hide_zero, :boolean, default: false)
 
   slot(:suffix)
 
@@ -1006,25 +1017,29 @@ defmodule HamsterTravelWeb.CoreComponents do
       |> assign(:is_converted, is_converted)
 
     ~H"""
-    <div class={
-      build_class([
-        "whitespace-nowrap relative",
-        @is_converted && "border-b border-dotted border-gray-400 cursor-help group",
-        @class
-      ])
-    }>
+    <.dynamic_tag
+      :if={!@hide_zero || !Money.zero?(Money.round(@display_money))}
+      tag_name={@tag}
+      class={
+        build_class([
+          "whitespace-nowrap relative",
+          @is_converted && "border-b border-dotted border-gray-400 cursor-help group",
+          @class
+        ])
+      }
+    >
       {Cldr.format_money(@display_money.amount, @display_money.currency)}<span :if={@suffix != []}>{render_slot(
         @suffix
       )}</span>
-      <div
+      <.dynamic_tag
         :if={@is_converted}
+        tag_name={@tag}
         class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1 hidden group-hover:block w-max px-2 py-1 bg-gray-900 text-white text-xs rounded-sm shadow-lg z-50"
       >
         {Cldr.format_money(@original_money.amount, @original_money.currency)}
-        <div class="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-gray-900">
-        </div>
-      </div>
-    </div>
+        <span class="absolute bottom-full left-1/2 -translate-x-1/2 border-4 border-transparent border-b-gray-900"></span>
+      </.dynamic_tag>
+    </.dynamic_tag>
     """
   end
 

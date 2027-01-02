@@ -1,4 +1,5 @@
 import mapboxgl from 'mapbox-gl';
+import { showNotification } from './notification';
 
 const icons = {
   hotel: 'M3 21V7h18v14M3 12h18M7 7V3h10v4M7 16h3m4 0h3M10 21v-3h4v3',
@@ -373,12 +374,11 @@ const ActivityMap = {
   },
 
   async copyAddress(button) {
-    const status = button.parentElement.querySelector('[role="status"]');
     try {
       await navigator.clipboard.writeText(button.dataset.copyMapAddress);
-      status.textContent = this.snapshot.labels.address_copied;
+      showNotification(this.snapshot.labels.address_copied);
     } catch {
-      status.textContent = this.snapshot.labels.copy_failed;
+      showNotification(this.snapshot.labels.copy_failed);
     }
   },
 
@@ -398,9 +398,6 @@ const ActivityMap = {
       copy.dataset.copyMapAddress = address;
       actions.append(copy);
     }
-    const status = element('span', 'activity-map-copy-status');
-    status.setAttribute('role', 'status');
-    actions.append(status);
     content.append(actions);
   },
 

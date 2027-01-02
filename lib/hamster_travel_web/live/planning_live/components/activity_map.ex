@@ -423,16 +423,22 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
                 disabled={@open_form != nil}
               >
                 <span class="activity-map-stop">{index + 1}</span>
-                <span class="min-w-0">
-                  <strong>{activity.name}</strong>
+                <span class="min-w-0 flex-1">
+                  <span class="activity-map-card-title">
+                    <strong>{activity.name}</strong>
+                    <.money_display
+                      :if={activity.expense}
+                      money={activity.expense.price}
+                      display_currency={@display_currency}
+                      tag="span"
+                      hide_zero
+                      class="activity-map-price"
+                    />
+                  </span>
                   <span
                     :if={activity.location && activity.location.address}
                     class="activity-map-address"
                   >{activity.location.address}</span>
-                  <span :if={activity.expense} class="activity-map-address"><.money_display
-                    money={activity.expense.price}
-                    display_currency={@display_currency}
-                  /></span>
                   <span :if={!located?(activity)} class="activity-map-address">{gettext("No map pin")}</span>
                 </span>
               </button>
@@ -637,7 +643,6 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
         <.icon name="hero-clipboard-document" class="activity-map-stop-action-icon size-4" />
         <span class="activity-map-stop-action-label">{gettext("Copy address")}</span>
       </button>
-      <span role="status" class="activity-map-copy-status"></span>
     </div>
     """
   end

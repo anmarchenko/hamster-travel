@@ -16,6 +16,9 @@
 .activity-map-card{display:flex;position:relative;flex-wrap:wrap;border:1px solid transparent;border-left:3px solid var(--color-zinc-200);border-radius:6px;margin:2px 0}
 .activity-map-card.is-selected{border-color:var(--color-zinc-200);border-left-color:var(--day-color);background:var(--color-zinc-50)}
 .activity-map-card-main{display:flex;align-items:flex-start;gap:10px;padding:12px 8px;text-align:left;width:100%;font-size:13px}
+.activity-map-card-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.activity-map-price{flex-shrink:0;font-size:12px;color:var(--color-zinc-500)}
+.dark .activity-map-price{color:var(--color-zinc-400)}
 .activity-map-card-main strong{display:block;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
 .activity-map-stop{flex-shrink:0;width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:var(--color-zinc-100);font-size:12px;font-weight:600;color:var(--color-zinc-500)}
 .is-selected .activity-map-stop{background:var(--day-color);color:white}
@@ -220,8 +223,6 @@
 .dark .activity-map-sidebar .activity-map-stop-actions a,
 .dark .activity-map-sidebar .activity-map-stop-actions button { color:var(--color-primary-300) }
 .activity-map-stop-actions a:focus-visible { outline:2px solid var(--color-primary-500); outline-offset:2px }
-.activity-map-copy-status { flex-basis:100% }
-.activity-map-copy-status:not(:empty) { padding-bottom:4px }
 @media (max-width:767px) {
   .activity-map-activities { padding-top:8px }
   .activity-map-card.is-editable { min-height:88px }

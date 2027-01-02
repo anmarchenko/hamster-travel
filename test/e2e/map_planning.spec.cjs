@@ -582,7 +582,9 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await form.locator('input[name="activity[name]"]').fill('Unscheduled cafe');
   await form.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(form).toHaveCount(0);
-  await expect(page.locator('[data-map-activity]').filter({ hasText: 'Unscheduled cafe' })).toContainText('No map pin');
+  const unscheduled = page.locator('[data-map-activity]').filter({ hasText: 'Unscheduled cafe' });
+  await expect(unscheduled).toContainText('No map pin');
+  await expect(unscheduled.locator('.activity-map-price')).toHaveCount(0);
   await planner.getByRole('button', { name: 'Add activity', exact: true }).click();
   await form.locator('input[name="activity[name]"]').fill('Temporary stop');
   await form.getByRole('button', { name: 'Save', exact: true }).click();
@@ -631,6 +633,13 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   expect(dayPickerBox.y).toBeLessThan(mapBox.y);
   expect(mapBox.height).toBe(440);
 
+  const museumTitle = museum.locator('.activity-map-card-title');
+  await expect(museumTitle.locator('.activity-map-price')).toHaveText('€2,000.00');
+  const nameBox = await museumTitle.locator('strong').boundingBox();
+  const priceBox = await museumTitle.locator('.activity-map-price').boundingBox();
+  expect(priceBox.x).toBeGreaterThanOrEqual(nameBox.x + nameBox.width);
+  expect(Math.abs(priceBox.y - nameBox.y)).toBeLessThan(5);
+
   const mobileActions = await museum.locator('.activity-map-card-toolbar :is(a, button)').evaluateAll(controls =>
     controls.map(control => {
       const { top, width, height } = control.getBoundingClientRect();
@@ -645,8 +654,11 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   const museumPin = pins(page, 'activity').filter({ hasText: /^1$/ });
   await museumPin.click();
   const popup = page.locator('.activity-map-popup');
+  const notification = page.locator('#app-notification > span');
   await popup.getByRole('button', { name: 'Copy address', exact: true }).click();
-  await expect(popup.getByRole('status')).toHaveText('Address copied');
+  await expect(notification).toBeVisible();
+  await expect(notification).toHaveText('Address copied');
+  await expect(popup).not.toContainText('Address copied');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Museum Island, Berlin');
   const transit = new URL(await popup.getByRole('link', { name: 'Transit in Google Maps' }).getAttribute('href'));
   expect(transit.pathname).toBe('/maps/dir/');
@@ -655,8 +667,18 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   expect(transit.searchParams.has('origin')).toBe(false);
   await page.screenshot({ path: '/tmp/hamster-mobile-map-transit.png', animations: 'disabled' });
   await page.locator('.mapboxgl-popup-close-button').click();
-  await museum.getByRole('button', { name: 'Copy address', exact: true }).click();
-  await expect(museum.getByRole('status')).toHaveText('Address copied');
+  await expect(notification).toBeHidden();
+  const cardHeight = (await museum.boundingBox()).height;
+  const copyAddress = museum.getByRole('button', { name: 'Copy address', exact: true });
+  await copyAddress.click();
+  await expect(notification).toHaveText('Address copied');
+  expect((await museum.boundingBox()).height).toBe(cardHeight);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = () => Promise.reject(new Error('Clipboard unavailable'));
+  });
+  await copyAddress.click();
+  await expect(notification).toHaveText('Could not copy address');
+  await page.evaluate(() => { delete navigator.clipboard.writeText; });
   const today = planner.getByRole('button', { name: 'Today', exact: true });
   await expect(today).toHaveCount(0);
   await page.clock.setFixedTime(new Date('2023-06-12T16:30:00Z'));
@@ -715,7 +737,7 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   expect(errors).toEqual([]);
 
   // A visitor can inspect the public map; write controls remain absent.
-  const visitor = await browser.newContext();
+  const visitor = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   try {
     const failure = { failRoutes: true };
     await mapProvider(visitor, failure);
