@@ -2478,7 +2478,23 @@ msgid "Map is unavailable. You can continue planning in the list."
 msgstr ""
 
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
-msgid "Map legend"
+msgid "Address copied"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Copy address"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not copy address"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Today"
+msgstr ""
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Transit in Google Maps"
 msgstr ""
 
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex

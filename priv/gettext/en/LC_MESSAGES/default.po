@@ -2470,8 +2470,24 @@ msgid "Map is unavailable. You can continue planning in the list."
 msgstr "Map is unavailable. You can continue planning in the list."
 
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
-msgid "Map legend"
-msgstr "Map legend"
+msgid "Address copied"
+msgstr "Address copied"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Copy address"
+msgstr "Copy address"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not copy address"
+msgstr "Could not copy address"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Today"
+msgstr "Today"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Transit in Google Maps"
+msgstr "Transit in Google Maps"
 
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
 msgid "Move pin"

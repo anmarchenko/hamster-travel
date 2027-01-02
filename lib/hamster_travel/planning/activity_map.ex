@@ -20,6 +20,7 @@ defmodule HamsterTravel.Planning.ActivityMap do
   def build(trip, params) do
     cities = cities(trip)
     state = state(trip, params, cities)
+    state = if params[:compact], do: %{state | scope: "day"}, else: state
     days = days(trip, state)
     preferences = preferences(trip.id)
     activities = Planning.activities_for_day(state.day, trip.activities)
@@ -55,7 +56,6 @@ defmodule HamsterTravel.Planning.ActivityMap do
       hotel_start: hotel_start,
       hotel_end: hotel_end,
       color: color(state.day),
-      colors: Map.new(days, &{&1, color(&1)}),
       fit_key:
         Enum.join([state.scope, state.city_id, if(state.scope == "day", do: state.day)], ":")
     }

@@ -115,6 +115,55 @@ defmodule HamsterTravelWeb.Planning.ActivityMapTest do
     assert [%{"entity_id" => ^activity_id}] = snapshot(view)["pins"]
   end
 
+  test "compact map follows the day picker and keeps the selected day on resize", ctx do
+    {:ok, view, _} =
+      live(ctx.conn, ~p"/trips/#{ctx.trip.slug}?tab=activities&view=map&scope=all&day=2")
+
+    assert [_] = snapshot(view)["pins"]
+    view |> with_target("#trip-activity-map") |> render_hook("map_viewport", %{compact: true})
+    assert %{"scope" => "day", "day" => 1, "pins" => []} = snapshot(view)
+
+    view |> with_target("#trip-activity-map") |> render_hook("map_viewport", %{compact: false})
+    assert %{"scope" => "all", "day" => 1, "pins" => [_]} = snapshot(view)
+
+    view |> with_target("#trip-activity-map") |> render_hook("map_viewport", %{compact: true})
+    view |> form("#activity-map-sidebar-day-form", %{"day" => "1"}) |> render_change()
+    assert %{"scope" => "day", "day" => 0, "pins" => [pin]} = snapshot(view)
+    assert pin["entity_id"] == ctx.activity.id
+
+    view |> with_target("#trip-activity-map") |> render_hook("map_viewport", %{compact: false})
+    assert %{"scope" => "day", "day" => 0, "pins" => [_]} = snapshot(view)
+  end
+
+  test "Today opens the matching map day during a trip", ctx do
+    {:ok, view, _} =
+      live(ctx.conn, ~p"/trips/#{ctx.trip.slug}?tab=activities&view=map&scope=all&day=1")
+
+    shortcut = "#trip-activity-map [phx-click=map_today]"
+    hook = with_target(view, "#trip-activity-map")
+
+    render_hook(hook, "map_local_date", %{
+      date: Date.add(ctx.trip.start_date, -1) |> Date.to_iso8601()
+    })
+
+    refute has_element?(view, shortcut)
+
+    render_hook(hook, "map_local_date", %{
+      date: Date.add(ctx.trip.start_date, 1) |> Date.to_iso8601()
+    })
+
+    assert has_element?(view, shortcut, "Today")
+    view |> element(shortcut) |> render_click()
+    assert %{"scope" => "day", "day" => 1} = snapshot(view)
+    assert has_element?(view, shortcut <> ~s([aria-current="date"]))
+
+    render_hook(hook, "map_local_date", %{
+      date: Date.add(ctx.trip.start_date, ctx.trip.duration) |> Date.to_iso8601()
+    })
+
+    refute has_element?(view, shortcut)
+  end
+
   test "opening map view selects All days after a previous city or day filter", ctx do
     {:ok, view, _} = live(ctx.conn, ~p"/trips/#{ctx.trip.slug}?tab=activities&view=map")
 

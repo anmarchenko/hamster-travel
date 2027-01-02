@@ -76,6 +76,27 @@ const ActivityMap = {
         : result.places.length === 0 ? labels.nearby_empty : null, result.error);
     });
     this.readSnapshot();
+    this.compactViewport = window.matchMedia('(max-width: 767px)');
+    this.syncViewport = () => {
+      const compact = this.compactViewport.matches;
+      if (compact && this.expanded) this.onExpand();
+      if (this.connected) this.pushEventTo(this.el, 'map_viewport', {compact});
+    };
+    this.compactViewport.addEventListener('change', this.syncViewport);
+    if (this.compactViewport.matches) this.syncViewport();
+    this.syncLocalDate = () => {
+      if (!this.connected) return;
+      const now = new Date();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      const date = `${now.getFullYear()}-${month}-${day}`;
+      if (date === this.localDate) return;
+      this.localDate = date;
+      this.pushEventTo(this.el, 'map_local_date', {date});
+    };
+    this.syncLocalDate();
+    this.localDateTimer = setInterval(this.syncLocalDate, 60_000);
+    document.addEventListener('visibilitychange', this.syncLocalDate);
     this.onFit = () => this.fit({includeStations: true});
     this.onExpand = () => {
       this.expanded = !this.expanded;
@@ -92,6 +113,16 @@ const ActivityMap = {
       }
     };
     this.onLocalClick = event => {
+      const copyButton = event.target.closest('[data-copy-map-address]');
+      if (copyButton) {
+        this.copyAddress(copyButton);
+        return;
+      }
+      const stop = event.target.closest('.activity-map-card-main');
+      if (stop && this.compactViewport.matches && this.loaded && !this.snapshot.editing) {
+        const pin = this.markers.get(stop.getAttribute('phx-value-id'))?.pin;
+        if (pin) this.showPopup(pin);
+      }
       const formTrigger = event.target.closest('[phx-click="map_add"], [phx-click="map_edit"], [phx-click="map_open_move_day"]');
       if (formTrigger) this.formTrigger = formTrigger;
       if (event.target.closest('[phx-click="map_edit_bookmark"], [phx-click="map_new_bookmark"]')) {
@@ -290,10 +321,13 @@ const ActivityMap = {
     if (this.snapshot.selected !== this.lastSelected) {
       this.lastSelected = this.snapshot.selected;
       const entry = this.markers.get(this.snapshot.selected);
-      if (entry) this.showPopup(entry.pin);
-      else this.popup?.remove();
+      if (entry) {
+        if (!this.popup?.isOpen() || this.popupPinId !== entry.pin.id) this.showPopup(entry.pin);
+      } else {
+        this.popup?.remove();
+      }
       const card = this.el.querySelector(`[id="map-${this.snapshot.selected}"]`);
-      if (card) card.scrollIntoView({block: 'nearest', behavior: 'instant'});
+      if (card && !this.compactViewport.matches) card.scrollIntoView({block: 'nearest', behavior: 'instant'});
     }
     this.layoutPins();
     this.updateLegStatus();
@@ -337,6 +371,38 @@ const ActivityMap = {
     this.map.getSource('activity-pin-leaders')?.setData({type: 'FeatureCollection', features});
   },
 
+  async copyAddress(button) {
+    const status = button.parentElement.querySelector('[role="status"]');
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyMapAddress);
+      status.textContent = this.snapshot.labels.address_copied;
+    } catch {
+      status.textContent = this.snapshot.labels.copy_failed;
+    }
+  },
+
+  appendStopActions(content, pin) {
+    const labels = this.snapshot.labels;
+    const actions = element('div', 'activity-map-stop-actions');
+    const transit = element('a', '', labels.transit);
+    transit.href = pin.transit_url;
+    transit.target = '_blank';
+    transit.rel = 'noopener noreferrer';
+    actions.append(transit);
+
+    const address = pin.address?.trim();
+    if (address) {
+      const copy = element('button', '', labels.copy_address);
+      copy.type = 'button';
+      copy.dataset.copyMapAddress = address;
+      actions.append(copy);
+    }
+    const status = element('span', 'activity-map-copy-status');
+    status.setAttribute('role', 'status');
+    actions.append(status);
+    content.append(actions);
+  },
+
   showPopup(pin) {
     this.popupCluster = null;
     this.popup?.remove();
@@ -350,6 +416,7 @@ const ActivityMap = {
     if (pin.kind === 'hotel') {
       content.append(element('p', '', `${this.snapshot.labels.checkin}: ${this.dayText(pin.start_day)} · ${this.snapshot.labels.checkout}: ${this.dayText(pin.checkout_day)}`));
     }
+    this.appendStopActions(content, pin);
     appendPlaceLinks(content, pin);
     if (pin.kind === 'bookmark') {
       content.dataset.mapBookmark = pin.entity_id;
@@ -373,11 +440,11 @@ const ActivityMap = {
         content.append(actions);
       }
     }
-    if (pin.kind === 'bookmark') this.limitPopupHeight(content);
+    this.limitPopupHeight(content);
     this.popup = new mapboxgl.Popup({offset: 22, maxWidth: '280px', ...(pin.kind === 'bookmark' ? {anchor: 'top'} : {})})
       .setLngLat(point(pin)).setDOMContent(content).addTo(this.map);
     this.watchPopupStatus();
-    if (pin.kind === 'bookmark') this.fitPopup(content);
+    this.fitPopup(content);
   },
   placeAt(position) {
     if (!this.loaded) return null;
@@ -713,6 +780,7 @@ const ActivityMap = {
   },
   disconnected() {
     this.connected = false;
+    this.localDate = null;
     this.queueNearby();
     this.el.querySelectorAll('[data-map-category]').forEach(button => { button.disabled = true; });
     if (this.popupPlace && this.popup?.isOpen()) this.showPlace(this.popupPlace);
@@ -727,6 +795,8 @@ const ActivityMap = {
   reconnected() {
     const wasConnected = this.connected;
     this.connected = true;
+    this.syncViewport();
+    this.syncLocalDate();
     this.el.querySelectorAll('[data-map-category]').forEach(button => { button.disabled = !this.snapshot.nearby_available; });
     this.nearbyQueryKey = null;
     this.queueNearby();
@@ -744,6 +814,9 @@ const ActivityMap = {
     this.searchMarker?.remove();
     for (const entry of this.markers.values()) entry.marker.remove();
     this.map?.remove();
+    clearInterval(this.localDateTimer);
+    document.removeEventListener('visibilitychange', this.syncLocalDate);
+    this.compactViewport.removeEventListener('change', this.syncViewport);
     this.el.removeEventListener('click', this.onLocalClick);
     document.removeEventListener('keydown', this.onKey);
     window.removeEventListener('hamster:offline-read-only', this.onConnection);

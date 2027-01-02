@@ -1,5 +1,5 @@
 const { expect, test } = require('@playwright/test');
-test.use({ actionTimeout: 10_000 });
+test.use({ actionTimeout: 10_000, timezoneId: 'Asia/Tokyo' });
 
 // The real Mapbox SDK renders markers and routes. Provider responses are deterministic.
 async function mapProvider(context, options = {}) {
@@ -175,6 +175,8 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await planner.screenshot({ path: '/tmp/hamster-map-categories.png', animations: 'disabled' });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => document.documentElement.classList.add('dark'));
+  await expect.poll(async () => (await snapshot(page)).scope).toBe('day');
+  await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('3');
   await categories.scrollIntoViewIfNeeded();
   await expect(page.locator('#activity-map-nearby-status')).toBeHidden();
   await page.screenshot({ path: '/tmp/hamster-map-categories-mobile.png', animations: 'disabled' });
@@ -612,13 +614,53 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await page.context().setOffline(false);
   await expect(page.locator('body')).not.toHaveAttribute('data-offline-readonly', '');
   await expect(page.locator('[data-map-leg-kind=activity] [data-map-leg-status]').first()).toHaveText('8 min · 2.4 km');
+  for (const name of ['Fit', 'Expand map', 'Export map']) {
+    await expect(planner.getByRole('button', { name, exact: true })).toHaveText('');
+  }
+  await expect(planner.getByRole('button', { name: 'Bookmarks', exact: true })).toHaveText('0');
   await planner.scrollIntoViewIfNeeded();
   await page.screenshot({ path: '/tmp/hamster-map-e2e-desktop.png', animations: 'disabled' });
   await page.evaluate(() => document.documentElement.classList.add('dark'));
   await page.setViewportSize({ width: 390, height: 844 });
-  await planner.getByRole('button', { name: 'By city', exact: true }).click();
-  await expect(cityTabs).toBeVisible();
-  await expect(page.locator('#activity-map-city')).toHaveCount(0);
+  await expect.poll(async () => (await snapshot(page)).scope).toBe('day');
+  await expect(planner.getByRole('group', { name: 'Map display' })).toBeHidden();
+  await expect(page.locator('.activity-map-legend')).toHaveCount(0);
+  await expect(pins(page, 'activity')).toHaveCount(3);
+  const dayPickerBox = await page.locator('#activity-map-sidebar-day').boundingBox();
+  const mapBox = await page.locator('#activity-map-canvas').boundingBox();
+  expect(dayPickerBox.y).toBeLessThan(mapBox.y);
+  expect(mapBox.height).toBeGreaterThan(420);
+
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  const museumPin = pins(page, 'activity').filter({ hasText: /^1$/ });
+  await museumPin.click();
+  const popup = page.locator('.activity-map-popup');
+  await popup.getByRole('button', { name: 'Copy address', exact: true }).click();
+  await expect(popup.getByRole('status')).toHaveText('Address copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('Museum Island, Berlin');
+  const transit = new URL(await popup.getByRole('link', { name: 'Transit in Google Maps' }).getAttribute('href'));
+  expect(transit.pathname).toBe('/maps/dir/');
+  expect(transit.searchParams.get('travelmode')).toBe('transit');
+  expect(transit.searchParams.get('destination')).toBe('52.516,13.402');
+  expect(transit.searchParams.has('origin')).toBe(false);
+  await page.screenshot({ path: '/tmp/hamster-mobile-map-transit.png', animations: 'disabled' });
+  await page.locator('.mapboxgl-popup-close-button').click();
+  await museum.getByRole('button', { name: 'Copy address', exact: true }).click();
+  await expect(museum.getByRole('status')).toHaveText('Address copied');
+  const today = planner.getByRole('button', { name: 'Today', exact: true });
+  await expect(today).toHaveCount(0);
+  await page.clock.setFixedTime(new Date('2023-06-12T16:30:00Z'));
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await expect(today).toBeVisible();
+  await today.click();
+  await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('2');
+  await expect(today).toHaveAttribute('aria-current', 'date');
+  await expect(pins(page, 'activity')).toHaveCount(1);
+  await today.scrollIntoViewIfNeeded();
+  await page.screenshot({ path: '/tmp/hamster-map-today-mobile.png', animations: 'disabled' });
+
+  await page.locator('#activity-map-sidebar-day').selectOption('3');
+  await expect(pins(page, 'activity')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.locator('.activity-map-panel').scrollIntoViewIfNeeded();
   await page.screenshot({ path: '/tmp/hamster-map-e2e-mobile-dark.png', animations: 'disabled' });
@@ -630,12 +672,10 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await page.screenshot({ path: '/tmp/hamster-map-form-e2e-mobile-dark.png', animations: 'disabled' });
   await form.getByRole('button', { name: 'Cancel', exact: true }).filter({ visible: true }).click();
   await expect(page.locator('#activity-map-view')).toBeVisible();
-  await expect(cityTabs.getByRole('button', { name: 'Hamburg', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('3');
   await page.locator('.activity-map-card-main').click();
   await expect(page.locator('[phx-click=map_reorder]')).toHaveCount(0);
-  await planner.getByRole('button', { name: 'Expand map', exact: true }).click();
-  await expect(planner).toHaveClass(/is-expanded/);
-  await page.keyboard.press('Escape');
+  await expect(planner.locator('[data-map-expand]')).toBeHidden();
   await expect(planner).not.toHaveClass(/is-expanded/);
   expect(errors).toEqual([]);
 

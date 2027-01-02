@@ -29,8 +29,13 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
   end
 
   def update(assigns, socket) do
-    projection = Planning.activity_map(assigns.trip, assigns.params)
-    selected = socket.assigns[:selected]
+    socket = socket |> assign(assigns) |> assign_new(:compact, fn -> false end)
+    assigns = socket.assigns
+
+    projection =
+      Planning.activity_map(assigns.trip, Map.put(assigns.params, :compact, assigns.compact))
+
+    selected = assigns[:selected]
 
     selected =
       if Enum.any?(projection.activities, &("activity-#{&1.id}" == selected)), do: selected
@@ -47,7 +52,7 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
 
     {:ok,
      socket
-     |> assign(assigns)
+     |> assign_new(:local_date, fn -> nil end)
      |> assign_new(:error, fn -> nil end)
      |> assign_new(:inspected_place, fn -> nil end)
      |> assign_new(:search_query, fn -> "" end)
@@ -77,6 +82,7 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
         moving_activity:
           Enum.find(assigns.trip.activities, &(&1.id == assigns.moving_activity_id)),
         snapshot: snapshot(assigns),
+        today_day: today_day(assigns.trip, assigns.local_date),
         search_form:
           to_form(%{"query" => assigns.search_query}, as: :activity, id: "map-place-search")
       )
@@ -91,238 +97,36 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
       data-mapbox-style-url={@map_style}
       data-target={@myself}
     >
-      <aside class="activity-map-sidebar" aria-label={gettext("Day activities")}>
-        <p :if={@error} role="alert" class="mx-3 mt-3 text-sm text-red-600 dark:text-red-400">
-          {@error}
-        </p>
-        <div class="activity-map-day-nav">
-          <button
-            type="button"
-            phx-click="map_day"
-            phx-target={@myself}
-            phx-value-day={adjacent_day(@projection, -1)}
-            disabled={@open_form != nil || adjacent_day(@projection, -1) == nil}
-            aria-label={gettext("Previous day")}
-          ><.icon name="hero-chevron-left" class="h-4 w-4" /></button>
-          <form id="activity-map-sidebar-day-form" phx-change="map_day" phx-target={@myself}>
-            <label class="sr-only" for="activity-map-sidebar-day">{gettext("Activity list day")}</label>
-            <select id="activity-map-sidebar-day" name="day" disabled={@open_form != nil}>
-              <option
-                :for={day <- @projection.sidebar_days}
-                value={day + 1}
-                selected={day == @projection.day}
-              >
-                {day_label(@trip, day)}
-              </option>
-            </select>
-          </form>
-          <button
-            type="button"
-            phx-click="map_day"
-            phx-target={@myself}
-            phx-value-day={adjacent_day(@projection, 1)}
-            disabled={@open_form != nil || adjacent_day(@projection, 1) == nil}
-            aria-label={gettext("Next day")}
-          ><.icon name="hero-chevron-right" class="h-4 w-4" /></button>
-        </div>
-        <div class="activity-map-day-heading">
-          <span class="activity-map-day-dot" style={"background: #{@projection.color}"}></span>
-          <h2>{day_label(@trip, @projection.day)}</h2>
-        </div>
-        <div class="activity-map-activities" data-map-activities>
-          <p
-            :if={@projection.activities == []}
-            class="px-4 py-8 text-sm text-zinc-500 dark:text-zinc-400"
-          >
-            {gettext("No activities planned for this day.")}
-          </p>
-          <div :if={@projection.hotel_start} data-map-hotel-endpoint="start">
-            <div
-              data-photo-drop-type={@can_edit && !@editing && "accommodation"}
-              data-photo-drop-id={@can_edit && !@editing && @projection.hotel_start.hotel.id}
-            >
-              <.photo_drop_hint :if={@can_edit && !@editing} />
-              <.hotel_endpoint hotel={@projection.hotel_start.hotel} />
-              <.live_component
-                :if={@can_edit}
-                module={HamsterTravelWeb.Planning.PhotoUpload}
-                id={"map-hotel-start-#{@projection.hotel_start.hotel.id}-photo-upload"}
-                trip={@trip}
-                current_user={@current_user}
-                type="accommodation"
-                entity_id={@projection.hotel_start.hotel.id}
-                can_edit={@can_edit}
-              />
-            </div>
-            <.route_leg
-              leg={@projection.hotel_start.leg}
-              editable={@can_edit && !@editing}
-              target={@myself}
-            />
-          </div>
-          <div :for={{activity, index} <- Enum.with_index(@projection.activities)}>
-            <article
-              id={"map-activity-#{activity.id}"}
-              data-map-activity={activity.id}
-              data-photo-drop-type={@can_edit && !@editing && "activity"}
-              data-photo-drop-id={@can_edit && !@editing && activity.id}
-              class={[
-                "activity-map-card",
-                @can_edit && "is-editable",
-                @selected == "activity-#{activity.id}" && "is-selected"
-              ]}
-              style={"--day-color: #{@projection.color}"}
-            >
-              <.photo_drop_hint :if={@can_edit && !@editing} />
-              <button
-                type="button"
-                class="activity-map-card-main"
-                phx-click="map_select"
-                phx-target={@myself}
-                phx-value-id={"activity-#{activity.id}"}
-                aria-pressed={to_string(@selected == "activity-#{activity.id}")}
-                disabled={@open_form != nil}
-              >
-                <span class="activity-map-stop">{index + 1}</span>
-                <span class="min-w-0">
-                  <strong>{activity.name}</strong>
-                  <span
-                    :if={activity.location && activity.location.address}
-                    class="activity-map-address"
-                  >{activity.location.address}</span>
-                  <span :if={activity.expense} class="activity-map-address"><.money_display
-                    money={activity.expense.price}
-                    display_currency={@display_currency}
-                  /></span>
-                  <span :if={!located?(activity)} class="activity-map-address">{gettext("No map pin")}</span>
-                </span>
-              </button>
-              <span
-                :if={@can_edit && length(@projection.activities) > 1}
-                class="activity-map-order-actions"
-              >
-                <button
-                  :if={index > 0}
-                  type="button"
-                  phx-click="map_reorder"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  phx-value-direction="up"
-                  disabled={@editing}
-                  aria-label={gettext("Move activity up")}
-                  title={gettext("Move activity up")}
-                ><.icon name="hero-play-solid" class="h-3 w-3 -rotate-90" /></button>
-                <button
-                  :if={index < length(@projection.activities) - 1}
-                  type="button"
-                  phx-click="map_reorder"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  phx-value-direction="down"
-                  disabled={@editing}
-                  aria-label={gettext("Move activity down")}
-                  title={gettext("Move activity down")}
-                ><.icon name="hero-play-solid" class="h-3 w-3 rotate-90" /></button>
-              </span>
-              <div :if={@can_edit} class="activity-map-card-actions">
-                <button
-                  type="button"
-                  phx-click="map_edit"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={gettext("Edit activity")}
-                  title={gettext("Edit activity")}
-                ><.icon name="hero-pencil" class="h-4 w-4" /></button>
-                <button
-                  type="button"
-                  phx-click="map_begin_place"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={
-                    if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
-                  }
-                  title={
-                    if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
-                  }
-                ><.icon name="hero-map-pin" class="h-4 w-4" /></button>
-                <button
-                  :if={@trip.duration > 1}
-                  type="button"
-                  phx-click="map_open_move_day"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={gettext("Move to day")}
-                  title={gettext("Move to day")}
-                  aria-haspopup="dialog"
-                  aria-controls="map-move-activity-modal"
-                ><.icon name="hero-calendar-days" class="h-4 w-4" /></button>
-                <button
-                  type="button"
-                  class="activity-map-delete"
-                  phx-click="map_delete"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={gettext("Delete")}
-                  title={gettext("Delete")}
-                  data-confirm={gettext("Delete this activity?")}
-                ><.icon name="hero-trash" class="h-4 w-4" /></button>
-              </div>
-              <.live_component
-                :if={@can_edit}
-                module={HamsterTravelWeb.Planning.PhotoUpload}
-                id={"map-activity-#{activity.id}-photo-upload"}
-                trip={@trip}
-                current_user={@current_user}
-                type="activity"
-                entity_id={activity.id}
-                can_edit={@can_edit}
-              />
-            </article>
-            <.route_leg
-              :if={index < length(@projection.activity_legs)}
-              leg={Enum.at(@projection.activity_legs, index)}
-              editable={@can_edit && !@editing}
-              target={@myself}
-            />
-          </div>
-          <div :if={@projection.hotel_end} data-map-hotel-endpoint="end">
-            <.route_leg
-              leg={@projection.hotel_end.leg}
-              editable={@can_edit && !@editing}
-              target={@myself}
-            />
-            <div
-              data-photo-drop-type={@can_edit && !@editing && "accommodation"}
-              data-photo-drop-id={@can_edit && !@editing && @projection.hotel_end.hotel.id}
-            >
-              <.photo_drop_hint :if={@can_edit && !@editing} />
-              <.hotel_endpoint hotel={@projection.hotel_end.hotel} />
-              <.live_component
-                :if={@can_edit}
-                module={HamsterTravelWeb.Planning.PhotoUpload}
-                id={"map-hotel-end-#{@projection.hotel_end.hotel.id}-photo-upload"}
-                trip={@trip}
-                current_user={@current_user}
-                type="accommodation"
-                entity_id={@projection.hotel_end.hotel.id}
-                can_edit={@can_edit}
-              />
-            </div>
-          </div>
-        </div>
+      <div class="activity-map-day-nav">
         <button
-          :if={@can_edit}
           type="button"
-          class="activity-map-add"
-          phx-click="map_add"
+          phx-click="map_day"
           phx-target={@myself}
-          disabled={@open_form != nil}
-        ><.icon name="hero-plus" class="h-5 w-5" />{gettext("Add activity")}</button>
-      </aside>
+          phx-value-day={adjacent_day(@projection, -1)}
+          disabled={@open_form != nil || adjacent_day(@projection, -1) == nil}
+          aria-label={gettext("Previous day")}
+        ><.icon name="hero-chevron-left" class="h-4 w-4" /></button>
+        <form id="activity-map-sidebar-day-form" phx-change="map_day" phx-target={@myself}>
+          <label class="sr-only" for="activity-map-sidebar-day">{gettext("Activity list day")}</label>
+          <select id="activity-map-sidebar-day" name="day" disabled={@open_form != nil}>
+            <option
+              :for={day <- @projection.sidebar_days}
+              value={day + 1}
+              selected={day == @projection.day}
+            >
+              {day_label(@trip, day)}
+            </option>
+          </select>
+        </form>
+        <button
+          type="button"
+          phx-click="map_day"
+          phx-target={@myself}
+          phx-value-day={adjacent_day(@projection, 1)}
+          disabled={@open_form != nil || adjacent_day(@projection, 1) == nil}
+          aria-label={gettext("Next day")}
+        ><.icon name="hero-chevron-right" class="h-4 w-4" /></button>
+      </div>
       <section class="activity-map-panel" aria-label={gettext("Activity map")}>
         <div id="activity-map-view" class="activity-map-view" hidden={@editing}>
           <div class="activity-map-filters">
@@ -360,24 +164,43 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
                 disabled={@open_form != nil}
               >{city.name}</button>
             </div>
-            <button type="button" class="activity-map-fit" data-map-fit aria-label={gettext("Fit")}><.icon
-              name="hero-arrows-pointing-out"
-              class="h-4 w-4"
-            /><span class="activity-map-fit-label">{gettext("Fit")}</span></button>
+            <button
+              :if={@today_day != nil}
+              type="button"
+              class="activity-map-today"
+              phx-click="map_today"
+              phx-target={@myself}
+              disabled={@open_form != nil}
+              aria-current={
+                if @projection.scope == "day" && @projection.day == @today_day, do: "date"
+              }
+            >
+              {gettext("Today")}
+            </button>
             <button
               type="button"
+              class="activity-map-icon-button activity-map-fit"
+              data-map-fit
+              aria-label={gettext("Fit")}
+              title={gettext("Fit")}
+            >
+              <.icon name="hero-arrows-pointing-out" class="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              class="activity-map-icon-button"
               data-map-expand
               data-offline-local
               aria-label={gettext("Expand map")}
-            ><.icon
-              name="hero-viewfinder-circle"
-              class="h-4 w-4"
-            /></button>
+              title={gettext("Expand map")}
+            >
+              <.icon name="hero-viewfinder-circle" class="h-4 w-4" />
+            </button>
             <button
               :if={@current_user}
               id="open-map-export"
               type="button"
-              class="activity-map-export"
+              class="activity-map-icon-button"
               phx-click={JS.push_focus() |> JS.push("open_map_export")}
               aria-label={gettext("Export map")}
               title={gettext("Export map")}
@@ -385,7 +208,6 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
               aria-controls="map-export-modal"
             >
               <.icon name="hero-arrow-down-tray" class="h-4 w-4" />
-              <span class="activity-map-export-label">{gettext("Export map")}</span>
             </button>
             <div class="activity-map-bookmarks-menu">
               <button
@@ -400,7 +222,6 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
                 aria-controls="map-bookmarks-list"
               >
                 <.icon name="hero-bookmark" class="h-4 w-4" />
-                <span class="activity-map-bookmarks-label">{gettext("Bookmarks")}</span>
                 <span>{length(@trip.bookmarked_places)}</span>
               </button>
               <div :if={@show_bookmarks} id="map-bookmarks-list" class="activity-map-bookmarks-list">
@@ -509,22 +330,6 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
               <span>{gettext("Click the map to place the activity")}</span>
               <button type="button" data-map-cancel-place data-offline-local>{gettext("Cancel")}</button>
             </div>
-            <div class="activity-map-legend" aria-label={gettext("Map legend")}>
-              <span :for={day <- @projection.days}><i style={"background: #{@projection.colors[day]}"}></i>{gettext(
-                "Day"
-              )} {day + 1}</span>
-              <span><.icon name="hero-building-office-2" class="h-4 w-4 text-rose-700" />{gettext(
-                "Hotels"
-              )}</span>
-              <span :if={@projection.scope != "day"}><.icon
-                name="hero-map-pin"
-                class="h-4 w-4 text-slate-600 dark:text-slate-300"
-              />{gettext("Stations")}</span>
-              <span :if={@trip.bookmarked_places != []}><.icon
-                name="hero-bookmark"
-                class="h-4 w-4 text-yellow-700"
-              />{gettext("Bookmarks")}</span>
-            </div>
           </div>
         </div>
         <div :if={@editing} id="activity-map-editor" class="activity-map-editor">
@@ -555,6 +360,209 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
           />
         </div>
       </section>
+      <aside class="activity-map-sidebar" aria-label={gettext("Day activities")}>
+        <p :if={@error} role="alert" class="mx-3 mt-3 text-sm text-red-600 dark:text-red-400">
+          {@error}
+        </p>
+        <div class="activity-map-day-heading">
+          <span class="activity-map-day-dot" style={"background: #{@projection.color}"}></span>
+          <h2>{day_label(@trip, @projection.day)}</h2>
+        </div>
+        <div class="activity-map-activities" data-map-activities>
+          <p
+            :if={@projection.activities == []}
+            class="px-4 py-8 text-sm text-zinc-500 dark:text-zinc-400"
+          >
+            {gettext("No activities planned for this day.")}
+          </p>
+          <div :if={@projection.hotel_start} data-map-hotel-endpoint="start">
+            <div
+              data-photo-drop-type={@can_edit && !@editing && "accommodation"}
+              data-photo-drop-id={@can_edit && !@editing && @projection.hotel_start.hotel.id}
+            >
+              <.photo_drop_hint :if={@can_edit && !@editing} />
+              <.hotel_endpoint hotel={@projection.hotel_start.hotel} editing={@editing} />
+              <.live_component
+                :if={@can_edit}
+                module={HamsterTravelWeb.Planning.PhotoUpload}
+                id={"map-hotel-start-#{@projection.hotel_start.hotel.id}-photo-upload"}
+                trip={@trip}
+                current_user={@current_user}
+                type="accommodation"
+                entity_id={@projection.hotel_start.hotel.id}
+                can_edit={@can_edit}
+              />
+            </div>
+            <.route_leg
+              leg={@projection.hotel_start.leg}
+              editable={@can_edit && !@editing}
+              target={@myself}
+            />
+          </div>
+          <div :for={{activity, index} <- Enum.with_index(@projection.activities)}>
+            <article
+              id={"map-activity-#{activity.id}"}
+              data-map-activity={activity.id}
+              data-photo-drop-type={@can_edit && !@editing && "activity"}
+              data-photo-drop-id={@can_edit && !@editing && activity.id}
+              class={[
+                "activity-map-card",
+                @can_edit && "is-editable",
+                @selected == "activity-#{activity.id}" && "is-selected"
+              ]}
+              style={"--day-color: #{@projection.color}"}
+            >
+              <.photo_drop_hint :if={@can_edit && !@editing} />
+              <button
+                type="button"
+                class="activity-map-card-main"
+                phx-click="map_select"
+                phx-target={@myself}
+                phx-value-id={"activity-#{activity.id}"}
+                aria-pressed={to_string(@selected == "activity-#{activity.id}")}
+                disabled={@open_form != nil}
+              >
+                <span class="activity-map-stop">{index + 1}</span>
+                <span class="min-w-0">
+                  <strong>{activity.name}</strong>
+                  <span
+                    :if={activity.location && activity.location.address}
+                    class="activity-map-address"
+                  >{activity.location.address}</span>
+                  <span :if={activity.expense} class="activity-map-address"><.money_display
+                    money={activity.expense.price}
+                    display_currency={@display_currency}
+                  /></span>
+                  <span :if={!located?(activity)} class="activity-map-address">{gettext("No map pin")}</span>
+                </span>
+              </button>
+              <.stop_actions :if={!@editing} location={activity.location} />
+              <span
+                :if={@can_edit && length(@projection.activities) > 1}
+                class="activity-map-order-actions"
+              >
+                <button
+                  :if={index > 0}
+                  type="button"
+                  phx-click="map_reorder"
+                  phx-target={@myself}
+                  phx-value-id={activity.id}
+                  phx-value-direction="up"
+                  disabled={@editing}
+                  aria-label={gettext("Move activity up")}
+                  title={gettext("Move activity up")}
+                ><.icon name="hero-play-solid" class="h-3 w-3 -rotate-90" /></button>
+                <button
+                  :if={index < length(@projection.activities) - 1}
+                  type="button"
+                  phx-click="map_reorder"
+                  phx-target={@myself}
+                  phx-value-id={activity.id}
+                  phx-value-direction="down"
+                  disabled={@editing}
+                  aria-label={gettext("Move activity down")}
+                  title={gettext("Move activity down")}
+                ><.icon name="hero-play-solid" class="h-3 w-3 rotate-90" /></button>
+              </span>
+              <div :if={@can_edit} class="activity-map-card-actions">
+                <button
+                  type="button"
+                  phx-click="map_edit"
+                  phx-target={@myself}
+                  phx-value-id={activity.id}
+                  disabled={@editing}
+                  aria-label={gettext("Edit activity")}
+                  title={gettext("Edit activity")}
+                ><.icon name="hero-pencil" class="h-4 w-4" /></button>
+                <button
+                  type="button"
+                  phx-click="map_begin_place"
+                  phx-target={@myself}
+                  phx-value-id={activity.id}
+                  disabled={@editing}
+                  aria-label={
+                    if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
+                  }
+                  title={
+                    if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
+                  }
+                ><.icon name="hero-map-pin" class="h-4 w-4" /></button>
+                <button
+                  :if={@trip.duration > 1}
+                  type="button"
+                  phx-click="map_open_move_day"
+                  phx-target={@myself}
+                  phx-value-id={activity.id}
+                  disabled={@editing}
+                  aria-label={gettext("Move to day")}
+                  title={gettext("Move to day")}
+                  aria-haspopup="dialog"
+                  aria-controls="map-move-activity-modal"
+                ><.icon name="hero-calendar-days" class="h-4 w-4" /></button>
+                <button
+                  type="button"
+                  class="activity-map-delete"
+                  phx-click="map_delete"
+                  phx-target={@myself}
+                  phx-value-id={activity.id}
+                  disabled={@editing}
+                  aria-label={gettext("Delete")}
+                  title={gettext("Delete")}
+                  data-confirm={gettext("Delete this activity?")}
+                ><.icon name="hero-trash" class="h-4 w-4" /></button>
+              </div>
+              <.live_component
+                :if={@can_edit}
+                module={HamsterTravelWeb.Planning.PhotoUpload}
+                id={"map-activity-#{activity.id}-photo-upload"}
+                trip={@trip}
+                current_user={@current_user}
+                type="activity"
+                entity_id={activity.id}
+                can_edit={@can_edit}
+              />
+            </article>
+            <.route_leg
+              :if={index < length(@projection.activity_legs)}
+              leg={Enum.at(@projection.activity_legs, index)}
+              editable={@can_edit && !@editing}
+              target={@myself}
+            />
+          </div>
+          <div :if={@projection.hotel_end} data-map-hotel-endpoint="end">
+            <.route_leg
+              leg={@projection.hotel_end.leg}
+              editable={@can_edit && !@editing}
+              target={@myself}
+            />
+            <div
+              data-photo-drop-type={@can_edit && !@editing && "accommodation"}
+              data-photo-drop-id={@can_edit && !@editing && @projection.hotel_end.hotel.id}
+            >
+              <.photo_drop_hint :if={@can_edit && !@editing} />
+              <.hotel_endpoint hotel={@projection.hotel_end.hotel} editing={@editing} />
+              <.live_component
+                :if={@can_edit}
+                module={HamsterTravelWeb.Planning.PhotoUpload}
+                id={"map-hotel-end-#{@projection.hotel_end.hotel.id}-photo-upload"}
+                trip={@trip}
+                current_user={@current_user}
+                type="accommodation"
+                entity_id={@projection.hotel_end.hotel.id}
+                can_edit={@can_edit}
+              />
+            </div>
+          </div>
+        </div>
+        <button
+          :if={@can_edit}
+          type="button"
+          class="activity-map-add"
+          phx-click="map_add"
+          phx-target={@myself}
+          disabled={@open_form != nil}
+        ><.icon name="hero-plus" class="h-5 w-5" />{gettext("Add activity")}</button>
+      </aside>
       <div :if={@can_edit && @moving_activity} class="fixed inset-0 z-50" data-map-day-picker>
         <ActivityComponents.move_day_dialog
           id="map-move-activity-modal"
@@ -572,6 +580,7 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
   end
 
   attr :hotel, :map, required: true
+  attr :editing, :boolean, required: true
 
   defp hotel_endpoint(assigns) do
     ~H"""
@@ -579,9 +588,52 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
       <span class="activity-map-hotel-icon"><.icon name="hero-building-office-2" class="h-4 w-4" /></span>
       <div class="min-w-0">
         <strong>{@hotel.name}</strong>
+        <span :if={@hotel.location && @hotel.location.address} class="activity-map-address">
+          {@hotel.location.address}
+        </span>
+        <.stop_actions :if={!@editing} location={@hotel.location} />
       </div>
     </div>
     """
+  end
+
+  attr :location, :any, required: true
+
+  defp stop_actions(assigns) do
+    address = assigns.location && assigns.location.address
+    address = if is_binary(address), do: String.trim(address)
+
+    destination =
+      if located?(%{location: assigns.location}),
+        do: "#{assigns.location.lat},#{assigns.location.lon}",
+        else: address
+
+    assigns = assign(assigns, address: address, destination: destination)
+
+    ~H"""
+    <div :if={@destination && @destination != ""} class="activity-map-stop-actions" data-offline-local>
+      <a
+        href={transit_url(@destination)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {gettext("Transit in Google Maps")}
+      </a>
+      <button
+        :if={@address && @address != ""}
+        type="button"
+        data-copy-map-address={@address}
+      >
+        {gettext("Copy address")}
+      </button>
+      <span role="status" class="activity-map-copy-status"></span>
+    </div>
+    """
+  end
+
+  defp transit_url(destination) do
+    "https://www.google.com/maps/dir/?" <>
+      URI.encode_query(api: 1, destination: destination, travelmode: "transit")
   end
 
   attr :leg, :map, required: true
@@ -636,8 +688,37 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
 
   @impl true
   def handle_event(event, _params, %{assigns: %{open_form: form}} = socket)
-      when event in ~w(map_scope map_city map_day map_select) and not is_nil(form) do
+      when event in ~w(map_scope map_city map_day map_today map_select) and not is_nil(form) do
     {:noreply, assign(socket, :error, gettext("Save or cancel the current edit first."))}
+  end
+
+  def handle_event(
+        "map_viewport",
+        %{"compact" => compact},
+        %{assigns: %{compact: compact}} = socket
+      ),
+      do: {:noreply, socket}
+
+  def handle_event("map_viewport", %{"compact" => compact}, socket) when is_boolean(compact) do
+    {:ok, socket} = update(%{compact: compact}, socket)
+    {:noreply, socket}
+  end
+
+  def handle_event("map_local_date", %{"date" => value}, socket) when is_binary(value) do
+    case Date.from_iso8601(value) do
+      {:ok, date} -> {:noreply, assign(socket, :local_date, date)}
+      {:error, _reason} -> {:noreply, socket}
+    end
+  end
+
+  def handle_event("map_today", _params, socket) do
+    %{trip: trip, local_date: date, projection: projection} = socket.assigns
+
+    case today_day(trip, date) do
+      nil -> {:noreply, socket}
+      day when projection.scope == "day" and projection.day == day -> {:noreply, socket}
+      day -> navigate(socket, %{"scope" => "day", "day" => to_string(day + 1)})
+    end
   end
 
   def handle_event("map_scope", %{"scope" => scope}, socket),
@@ -654,6 +735,9 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
          end) do
       nil ->
         {:noreply, socket}
+
+      %{day_index: day} when day == socket.assigns.projection.day ->
+        {:noreply, assign(socket, selected: id, error: nil)}
 
       activity ->
         navigate(assign(socket, :selected, id), %{"day" => to_string(activity.day_index + 1)})
@@ -1074,7 +1158,7 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
     p = assigns.projection
 
     %{
-      pins: p.pins,
+      pins: Enum.map(p.pins, &Map.put(&1, :transit_url, transit_url("#{&1.lat},#{&1.lon}"))),
       centers: Enum.filter(p.cities, &(is_number(&1.lat) && is_number(&1.lon))),
       legs: p.legs,
       selected: assigns.selected,
@@ -1096,6 +1180,10 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
         failed: gettext("Route unavailable"),
         unavailable: gettext("Map is unavailable. You can continue planning in the list."),
         offline: gettext("Reconnect to load routes"),
+        copy_address: gettext("Copy address"),
+        address_copied: gettext("Address copied"),
+        copy_failed: gettext("Could not copy address"),
+        transit: gettext("Transit in Google Maps"),
         hotel: gettext("Hotel"),
         station: gettext("Station"),
         bookmark: gettext("Bookmarked place"),
@@ -1203,6 +1291,13 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
       }
     ]
   end
+
+  defp today_day(%{start_date: %Date{} = start_date, duration: duration}, %Date{} = date) do
+    day = Date.diff(date, start_date)
+    if day >= 0 && day < duration, do: day
+  end
+
+  defp today_day(_trip, _date), do: nil
 
   defp adjacent_day(p, delta) do
     index = Enum.find_index(p.sidebar_days, &(&1 == p.day))

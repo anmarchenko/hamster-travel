@@ -2473,8 +2473,24 @@ msgid "Map is unavailable. You can continue planning in the list."
 msgstr "Карта недоступна. Вы можете продолжить планирование списком."
 
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
-msgid "Map legend"
-msgstr "Обозначения на карте"
+msgid "Address copied"
+msgstr "Адрес скопирован"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Copy address"
+msgstr "Копировать адрес"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Could not copy address"
+msgstr "Не удалось скопировать адрес"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Today"
+msgstr "Сегодня"
+
+#: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
+msgid "Transit in Google Maps"
+msgstr "Общественный транспорт в Google Картах"
 
 #: lib/hamster_travel_web/live/planning_live/components/activity_map.ex
 msgid "Move pin"
