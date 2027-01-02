@@ -209,10 +209,11 @@ const ActivityMap = {
         if (dimensions !== this.dimensions) {
           this.dimensions = dimensions;
           this.map.resize();
-          if (this.loaded) {
-            const content = this.popup?.isOpen() && this.popup.getElement().querySelector('.activity-map-popup');
-            if (content) { this.limitPopupHeight(content); this.fitPopup(content); }
-            else this.fit();
+          const content = this.loaded && this.popup?.isOpen()
+            && this.popup.getElement().querySelector('.activity-map-popup');
+          if (content) {
+            this.limitPopupHeight(content);
+            this.fitPopup(content);
           }
         }
       });

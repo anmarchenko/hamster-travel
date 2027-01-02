@@ -1,4 +1,4 @@
-const { expect, test } = require('@playwright/test');
+const { devices, expect, test } = require('@playwright/test');
 test.use({ actionTimeout: 10_000, timezoneId: 'Asia/Tokyo' });
 
 // The real Mapbox SDK renders markers and routes. Provider responses are deterministic.
@@ -629,7 +629,17 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   const dayPickerBox = await page.locator('#activity-map-sidebar-day').boundingBox();
   const mapBox = await page.locator('#activity-map-canvas').boundingBox();
   expect(dayPickerBox.y).toBeLessThan(mapBox.y);
-  expect(mapBox.height).toBeGreaterThan(420);
+  expect(mapBox.height).toBe(440);
+
+  const mobileActions = await museum.locator('.activity-map-card-toolbar :is(a, button)').evaluateAll(controls =>
+    controls.map(control => {
+      const { top, width, height } = control.getBoundingClientRect();
+      return { top, width, height };
+    })
+  );
+  expect(mobileActions).toHaveLength(6);
+  expect(new Set(mobileActions.map(({ top }) => top)).size).toBe(1);
+  expect(mobileActions.every(({ width, height }) => width >= 44 && height >= 44)).toBe(true);
 
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   const museumPin = pins(page, 'activity').filter({ hasText: /^1$/ });
@@ -656,8 +666,33 @@ test('map scopes, selection, editing, placement, routing and responsive states',
   await expect(page.locator('#activity-map-sidebar-day')).toHaveValue('2');
   await expect(today).toHaveAttribute('aria-current', 'date');
   await expect(pins(page, 'activity')).toHaveCount(1);
+  const phone = devices['iPhone 16 Plus'];
+  const mapCanvas = page.locator('#activity-map-canvas');
+  await page.setViewportSize(phone.viewport);
+  await expect(mapCanvas).toHaveCSS('height', '440px');
   await today.scrollIntoViewIfNeeded();
   await page.screenshot({ path: '/tmp/hamster-map-today-mobile.png', animations: 'disabled' });
+
+  const dayPinDistance = () => mapCanvas.evaluate(canvas => {
+    const activity = canvas.querySelector('[data-kind="activity"]').getBoundingClientRect();
+    const hotel = canvas.querySelector('[data-kind="hotel"]').getBoundingClientRect();
+    return Math.hypot(activity.x - hotel.x, activity.y - hotel.y);
+  });
+  const fittedDistance = await dayPinDistance();
+  await planner.locator('.mapboxgl-ctrl-zoom-in').click();
+  await expect.poll(dayPinDistance).toBeGreaterThan(fittedDistance * 1.8);
+
+  // The available viewport height changes when the mobile browser controls move.
+  await page.evaluate(() => window.scrollBy(0, 100));
+  await page.setViewportSize(phone.screen);
+  await expect(mapCanvas).toHaveCSS('height', '440px');
+  expect(await dayPinDistance()).toBeGreaterThan(fittedDistance * 1.5);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  expect(await dayPinDistance()).toBeGreaterThan(fittedDistance * 1.5);
+  await planner.getByRole('button', { name: 'Fit', exact: true }).click();
+  await expect.poll(dayPinDistance).toBeLessThan(fittedDistance * 1.1);
 
   await page.locator('#activity-map-sidebar-day').selectOption('3');
   await expect(pins(page, 'activity')).toHaveCount(1);
@@ -707,4 +742,18 @@ test('map scopes, selection, editing, placement, routing and responsive states',
     await fallback.getByRole('button', { name: 'Plan as list', exact: true }).click();
     await expect(fallback.locator('[data-activity-id]')).toHaveCount(6);
   } finally { await unavailable.close(); }
+
+  await page.goto(`${url}&view=map&scope=day&day=1`);
+  await page.locator('[data-locale-switch][data-target-locale="ru"]').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  const hotel = page.locator('[data-map-hotel-endpoint=start]');
+  await expect(hotel.getByRole('link', { name: 'Общественный транспорт в Google Картах' })).toBeVisible();
+  await expect(hotel.getByRole('button', { name: 'Копировать адрес' })).toBeVisible();
+  await expect(hotel.locator('[data-map-leg-status]')).toContainText('км');
+  await hotel.evaluate(el => el.scrollIntoView({ block: 'start' }));
+  await page.screenshot({ path: '/tmp/hamster-map-itinerary-compact-ru.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 320, height: 700 });
+  await expect(museum.getByRole('button', { name: 'Копировать адрес' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+
 });

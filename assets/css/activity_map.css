@@ -145,7 +145,7 @@
   .activity-map-filters > [data-map-expand] { display:none }
   .activity-map-filters > button,
   .activity-map-bookmarks-toggle { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px }
-  .activity-map-surface { flex:none; height:clamp(340px, 55dvh, 620px) }
+  .activity-map-surface { flex:none; height:440px }
   .activity-map-placement { font-size:11px; white-space:normal; width:max-content }
   .activity-view-selector button { font-size:13px }
 }
@@ -204,7 +204,9 @@
   gap:0 12px;
   font-size:12px;
 }
-.activity-map-card > .activity-map-stop-actions { width:100%; padding:0 8px 0 43px }
+.activity-map-card-toolbar { width:100% }
+.activity-map-card-toolbar > .activity-map-stop-actions { padding:0 8px 0 43px }
+.activity-map-stop-action-icon { display:none }
 .activity-map-stop-actions a,
 .activity-map-stop-actions button {
   display:inline-flex;
@@ -221,6 +223,43 @@
 .activity-map-copy-status { flex-basis:100% }
 .activity-map-copy-status:not(:empty) { padding-bottom:4px }
 @media (max-width:767px) {
-  .activity-map-stop-actions a,
-  .activity-map-stop-actions button { min-height:44px }
+  .activity-map-activities { padding-top:8px }
+  .activity-map-card.is-editable { min-height:88px }
+  .activity-map-card-main,
+  .activity-map-card.is-editable .activity-map-card-main { padding-block:8px 0 }
+  .activity-map-sidebar .activity-map-address { margin-top:3px }
+  .activity-map-card-toolbar {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    padding:0 2px 3px 21px;
+  }
+  .activity-map-sidebar .activity-map-stop-actions,
+  .activity-map-card-toolbar .activity-map-card-actions { width:auto; padding:0; gap:0 }
+  .activity-map-card-toolbar .activity-map-stop-actions { max-width:100% }
+  .activity-map-hotel-endpoint .activity-map-stop-actions { margin-left:-13px }
+  .activity-map-sidebar .activity-map-stop-action-label { display:none }
+  .activity-map-sidebar .activity-map-stop-action-icon { display:inline-block }
+  .activity-map-sidebar .activity-map-stop-actions a,
+  .activity-map-sidebar .activity-map-stop-actions button,
+  .activity-map-card-toolbar .activity-map-card-actions button {
+    justify-content:center;
+    width:44px;
+    min-height:44px;
+    border-radius:4px;
+  }
+  .activity-map-popup .activity-map-stop-actions a,
+  .activity-map-popup .activity-map-stop-actions button { min-height:44px }
+  .activity-map-leg,
+  .activity-map-leg.is-hotel-leg {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:4px 10px;
+    margin-block:2px;
+    padding:4px 0 4px 16px;
+  }
+  .activity-map-modes { margin-top:0 }
+  .activity-map-modes button { min-height:32px }
+  .activity-map-retry { margin-left:0 }
 }

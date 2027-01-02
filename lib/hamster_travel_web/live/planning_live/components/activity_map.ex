@@ -436,7 +436,6 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
                   <span :if={!located?(activity)} class="activity-map-address">{gettext("No map pin")}</span>
                 </span>
               </button>
-              <.stop_actions :if={!@editing} location={activity.location} />
               <span
                 :if={@can_edit && length(@projection.activities) > 1}
                 class="activity-map-order-actions"
@@ -464,52 +463,58 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
                   title={gettext("Move activity down")}
                 ><.icon name="hero-play-solid" class="h-3 w-3 rotate-90" /></button>
               </span>
-              <div :if={@can_edit} class="activity-map-card-actions">
-                <button
-                  type="button"
-                  phx-click="map_edit"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={gettext("Edit activity")}
-                  title={gettext("Edit activity")}
-                ><.icon name="hero-pencil" class="h-4 w-4" /></button>
-                <button
-                  type="button"
-                  phx-click="map_begin_place"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={
-                    if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
-                  }
-                  title={
-                    if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
-                  }
-                ><.icon name="hero-map-pin" class="h-4 w-4" /></button>
-                <button
-                  :if={@trip.duration > 1}
-                  type="button"
-                  phx-click="map_open_move_day"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={gettext("Move to day")}
-                  title={gettext("Move to day")}
-                  aria-haspopup="dialog"
-                  aria-controls="map-move-activity-modal"
-                ><.icon name="hero-calendar-days" class="h-4 w-4" /></button>
-                <button
-                  type="button"
-                  class="activity-map-delete"
-                  phx-click="map_delete"
-                  phx-target={@myself}
-                  phx-value-id={activity.id}
-                  disabled={@editing}
-                  aria-label={gettext("Delete")}
-                  title={gettext("Delete")}
-                  data-confirm={gettext("Delete this activity?")}
-                ><.icon name="hero-trash" class="h-4 w-4" /></button>
+              <div
+                :if={@can_edit || (!@editing && activity.location)}
+                class="activity-map-card-toolbar"
+              >
+                <.stop_actions :if={!@editing} location={activity.location} />
+                <div :if={@can_edit} class="activity-map-card-actions">
+                  <button
+                    type="button"
+                    phx-click="map_edit"
+                    phx-target={@myself}
+                    phx-value-id={activity.id}
+                    disabled={@editing}
+                    aria-label={gettext("Edit activity")}
+                    title={gettext("Edit activity")}
+                  ><.icon name="hero-pencil" class="h-4 w-4" /></button>
+                  <button
+                    type="button"
+                    phx-click="map_begin_place"
+                    phx-target={@myself}
+                    phx-value-id={activity.id}
+                    disabled={@editing}
+                    aria-label={
+                      if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
+                    }
+                    title={
+                      if located?(activity), do: gettext("Move pin"), else: gettext("Place on map")
+                    }
+                  ><.icon name="hero-map-pin" class="h-4 w-4" /></button>
+                  <button
+                    :if={@trip.duration > 1}
+                    type="button"
+                    phx-click="map_open_move_day"
+                    phx-target={@myself}
+                    phx-value-id={activity.id}
+                    disabled={@editing}
+                    aria-label={gettext("Move to day")}
+                    title={gettext("Move to day")}
+                    aria-haspopup="dialog"
+                    aria-controls="map-move-activity-modal"
+                  ><.icon name="hero-calendar-days" class="h-4 w-4" /></button>
+                  <button
+                    type="button"
+                    class="activity-map-delete"
+                    phx-click="map_delete"
+                    phx-target={@myself}
+                    phx-value-id={activity.id}
+                    disabled={@editing}
+                    aria-label={gettext("Delete")}
+                    title={gettext("Delete")}
+                    data-confirm={gettext("Delete this activity?")}
+                  ><.icon name="hero-trash" class="h-4 w-4" /></button>
+                </div>
               </div>
               <.live_component
                 :if={@can_edit}
@@ -616,15 +621,21 @@ defmodule HamsterTravelWeb.Planning.ActivityMap do
         href={transit_url(@destination)}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={gettext("Transit in Google Maps")}
+        title={gettext("Transit in Google Maps")}
       >
-        {gettext("Transit in Google Maps")}
+        <.icon name="hero-map" class="activity-map-stop-action-icon size-4" />
+        <span class="activity-map-stop-action-label">{gettext("Transit in Google Maps")}</span>
       </a>
       <button
         :if={@address && @address != ""}
         type="button"
         data-copy-map-address={@address}
+        aria-label={gettext("Copy address")}
+        title={gettext("Copy address")}
       >
-        {gettext("Copy address")}
+        <.icon name="hero-clipboard-document" class="activity-map-stop-action-icon size-4" />
+        <span class="activity-map-stop-action-label">{gettext("Copy address")}</span>
       </button>
       <span role="status" class="activity-map-copy-status"></span>
     </div>
