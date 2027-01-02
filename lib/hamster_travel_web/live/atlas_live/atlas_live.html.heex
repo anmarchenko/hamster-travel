@@ -252,6 +252,8 @@
               book={@book}
               essentials={@essentials}
             />
+          <% "journals" <> _ -> %>
+            <Journals.spread book={@book} volumes={@volumes} />
         <% end %>
       </article>
       <Reader.controls

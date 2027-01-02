@@ -69,7 +69,7 @@ defmodule HamsterTravelWeb.Planning.ShowTrip do
               <.link
                 :if={@trip.status == Trip.finished() && @can_edit}
                 navigate={~p"/journals/#{@trip.slug}"}
-                class="inline-flex items-center gap-1 mx-2 underline underline-offset-4"
+                class="flex w-fit items-center gap-1 underline underline-offset-4 sm:inline-flex"
               >
                 <.icon name="hero-book-open" class="size-4" />
                 {gettext("Travel journal")}

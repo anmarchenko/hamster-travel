@@ -18,7 +18,8 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
       overview: gettext("Overview"),
       soul: gettext("Soul"),
       discovery: gettext("Discovery"),
-      essentials: gettext("Essentials")
+      essentials: gettext("Essentials"),
+      journals: gettext("Travel journals")
     }
 
     sections =
@@ -69,6 +70,7 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
             <rect x="2.5" y="6.5" width="19" height="14" rx="2.5" />
             <path d="M9 6.5v-2A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5v2M7 6.5v14m10-14v14" />
           </svg>
+          <.icon :if={key == :journals} name="hero-book-open" class="size-6" />
         </span>
       </.link>
       <span class="atlas-folio" aria-live={if @edge == "top", do: "polite"}>
@@ -83,6 +85,7 @@ defmodule HamsterTravelWeb.AtlasLive.Reader do
   defp section("soul"), do: :soul
   defp section("symbols-" <> _), do: :soul
   defp section(page) when page in ["planning", "arrival"], do: :essentials
+  defp section("journals" <> _), do: :journals
   defp section(_page), do: :discovery
 
   defp turn(assigns) do

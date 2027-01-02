@@ -13,20 +13,7 @@
         navigate={~p"/journals/#{trip.slug}"}
         class="journal-volume"
       >
-        <% {scene, style} = cover(trip) %>
-        <% doc = Book.document(trip) %>
-        <div class="journal-cover" style={style}>
-          <span>{gettext("Vol. %{number}", number: number)}</span>
-          <strong>{doc["title"] || trip.name}</strong>
-          <div class="journal-window">
-            <img
-              src={Book.art(trip, doc["cover"]) || ~p"/images/atlas/#{scene <> ".svg"}"}
-              loading="lazy"
-              alt=""
-            />
-          </div>
-          <span>{trip.start_date.year}</span>
-        </div>
+        <Book.volume trip={trip} number={number} />
       </.link>
     </section>
   <% else %>
@@ -91,7 +78,7 @@
               <p class="journal-credit">{data["caption"]} <.credit data={data} /></p>
             </section>
             <section :if={!data["right"]} class="journal-leaf journal-route">
-              <% {scene, style} = cover(@trip) %>
+              <% {scene, style} = Book.cover(@trip) %>
               <img src={~p"/images/atlas/#{scene <> ".svg"}"} alt="" style={style} />
               <ol class="journal-stops">
                 <li :for={stop <- Book.destinations(@trip)}>

@@ -3,7 +3,6 @@ defmodule HamsterTravelWeb.JournalLive do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.{Geo, Planning}
-  alias HamsterTravelWeb.AtlasLive.Cover
   alias HamsterTravelWeb.Cldr
   alias HamsterTravelWeb.JournalLive.Book
   alias HamsterTravelWeb.Planning.PhotoGallery
@@ -118,13 +117,6 @@ defmodule HamsterTravelWeb.JournalLive do
 
   defp page_path(trip, "route"), do: ~p"/journals/#{trip.slug}"
   defp page_path(trip, page), do: ~p"/journals/#{trip.slug}?page=#{page}"
-
-  defp cover(trip) do
-    case Book.countries(trip) do
-      [country | _] -> {Cover.scene(country.iso), Cover.style(%{country: country})}
-      [] -> {"islands", "--cloth: #235154; --sky: #e8dfc7"}
-    end
-  end
 
   attr :trip, :any, required: true
   attr :data, :map, required: true

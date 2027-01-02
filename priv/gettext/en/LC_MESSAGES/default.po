@@ -4230,6 +4230,8 @@ msgstr ""
 msgid "Travel journal"
 msgstr ""
 
+#: lib/hamster_travel_web/live/atlas_live/journals.ex:47
+#: lib/hamster_travel_web/live/atlas_live/reader.ex:22
 #: lib/hamster_travel_web/live/journal_live/journal_live.ex:13
 #: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:6
 #: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:35
@@ -4238,7 +4240,7 @@ msgstr ""
 msgid "Travel journals"
 msgstr ""
 
-#: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:19
+#: lib/hamster_travel_web/live/journal_live/book.ex:54
 #, elixir-autogen, elixir-format
 msgid "Vol. %{number}"
 msgstr ""
@@ -4256,4 +4258,9 @@ msgstr ""
 #: lib/hamster_travel_web/live/journal_live/journal_live.html.heex:8
 #, elixir-autogen, elixir-format
 msgid "Your journals will appear here as you finish trips."
+msgstr ""
+
+#: lib/hamster_travel_web/live/atlas_live/journals.ex:62
+#, elixir-autogen, elixir-format
+msgid "Open journal"
 msgstr ""

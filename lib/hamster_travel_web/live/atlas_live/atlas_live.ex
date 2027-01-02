@@ -3,7 +3,7 @@ defmodule HamsterTravelWeb.AtlasLive do
   use HamsterTravelWeb, :live_view
 
   alias HamsterTravel.{Geo, Planning}
-  alias HamsterTravelWeb.AtlasLive.{Cover, Discovery, Reader, Soul}
+  alias HamsterTravelWeb.AtlasLive.{Cover, Discovery, Journals, Reader, Soul}
 
   @featured_count 8
 
@@ -120,7 +120,8 @@ defmodule HamsterTravelWeb.AtlasLive do
 
         essentials = Geo.travel_essentials(iso)
 
-        pages = guide_pages(iso, essentials)
+        journals = Journals.spreads(socket.assigns.current_user, iso)
+        pages = guide_pages(iso, essentials) ++ Enum.map(journals, &elem(&1, 0))
 
         requested = socket.assigns.requested_page
         page = if requested in pages, do: requested, else: "overview"
@@ -129,6 +130,7 @@ defmodule HamsterTravelWeb.AtlasLive do
          assign(socket,
            pages: pages,
            page: page,
+           volumes: Journals.volumes(socket.assigns.current_user, journals, page),
            essentials: essentials,
            page_title: book.title,
            book: book,

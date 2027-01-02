@@ -1,10 +1,10 @@
 defmodule HamsterTravelWeb.JournalLive.Book do
   @moduledoc "Personal travel volumes built from dated trip records and private entries."
-  use Gettext, backend: HamsterTravel.Utilities.Gettext
+  use HamsterTravelWeb, :html
 
   alias HamsterTravel.Geo
   alias HamsterTravel.Planning.JournalArt
-  alias HamsterTravelWeb.AtlasLive.Soul
+  alias HamsterTravelWeb.AtlasLive.{Cover, Soul}
   alias HamsterTravelWeb.Cldr
 
   def destinations(trip), do: Enum.sort_by(trip.destinations, &{&1.start_day, &1.end_day, &1.id})
@@ -29,6 +29,36 @@ defmodule HamsterTravelWeb.JournalLive.Book do
 
   def art(trip, name) do
     if key = trip.journal.illustrations[name], do: JournalArt.src(key)
+  end
+
+  def cover(trip) do
+    case countries(trip) do
+      [country | _] -> {Cover.scene(country.iso), Cover.style(%{country: country})}
+      [] -> {"islands", "--cloth: #235154; --sky: #e8dfc7"}
+    end
+  end
+
+  attr :trip, :any, required: true
+  attr :number, :integer, required: true
+
+  def volume(assigns) do
+    {scene, style} = cover(assigns.trip)
+    doc = document(assigns.trip)
+    image = art(assigns.trip, doc["cover"]) || ~p"/images/atlas/#{scene <> ".svg"}"
+
+    assigns =
+      assign(assigns, style: style, title: doc["title"] || assigns.trip.name, image: image)
+
+    ~H"""
+    <div class="journal-cover" style={@style}>
+      <span>{gettext("Vol. %{number}", number: @number)}</span>
+      <strong>{@title}</strong>
+      <div class="journal-window">
+        <img src={@image} loading="lazy" alt="" />
+      </div>
+      <span>{@trip.start_date.year}</span>
+    </div>
+    """
   end
 
   def pages(trip) do

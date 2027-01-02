@@ -6,7 +6,7 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
   import HamsterTravel.GeoFixtures
   import HamsterTravel.PlanningFixtures
 
-  alias HamsterTravel.{Geo, Planning}
+  alias HamsterTravel.{Geo, Planning, Repo, Social}
   alias HamsterTravel.Geo.TouristVisas
   alias HamsterTravel.Planning.Trip
   alias HamsterTravelWeb.AtlasLive.{Cover, Reader}
@@ -382,6 +382,117 @@ defmodule HamsterTravelWeb.AtlasLiveTest do
       refute has_element?(view, "a[href^='/atlas/'][target]")
 
       assert has_element?(view, ".atlas-navigation a[href='/atlas#book-JP']")
+    end
+
+    test "the last bookmark opens the traveller's journals in each destination country", %{
+      conn: conn
+    } do
+      user = user_fixture()
+      conn = log_in_user(conn, user)
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      france = country_fixture()
+      paris = city_fixture(france, region_fixture(france))
+      trip = trip_fixture(user, %{name: "By train", status: Trip.finished()})
+
+      for {city, day} <- [{berlin, 0}, {paris, 1}, {berlin, 2}] do
+        {:ok, _} =
+          Planning.create_destination(trip, %{city_id: city.id, start_day: day, end_day: day})
+      end
+
+      Repo.insert!(%Planning.Journal{
+        trip_id: trip.id,
+        document: %{"cover" => "train", "opening" => %{"title" => %{"en" => "Two capitals"}}},
+        illustrations: %{"train" => "painted-train"}
+      })
+
+      {:ok, view, _} = live(conn, ~p"/atlas/DE?q=ger&page=arrival")
+
+      for edge <- ["top", "bottom"] do
+        assert has_element?(
+                 view,
+                 "#reader-#{edge} .atlas-tab[title='Travel journals'] .hero-book-open"
+               )
+      end
+
+      view |> element("#reader-bottom [data-step=next]") |> render_click()
+      assert_patch(view, "/atlas/DE?q=ger&page=journals")
+      assert has_element?(view, "#reader-top .atlas-tab[aria-current][title='Travel journals']")
+      assert has_element?(view, "#reader-bottom button[disabled][aria-label='Next page']")
+
+      assert has_element?(
+               view,
+               ".atlas-journal.landmark-solo .journal-cover img[src*='painted-train']"
+             )
+
+      assert has_element?(view, ".atlas-journal h2", "Two capitals")
+      assert has_element?(view, ".atlas-journal-places", ~r/^Berlin$/)
+      assert has_element?(view, "a.atlas-journal[href='/journals/#{trip.slug}']:not([target])")
+      view |> element("#reader-top [data-step=prev]") |> render_click()
+      assert_patch(view, "/atlas/DE?q=ger&page=arrival")
+
+      {:ok, view, _} = live(conn, ~p"/atlas/FR")
+      view |> element("#reader-top .atlas-tab[title='Travel journals']") |> render_click()
+      assert has_element?(view, ".atlas-journal-places", ~r/^Paris$/)
+      assert has_element?(view, "a.atlas-journal[href='/journals/#{trip.slug}']")
+    end
+
+    test "journals exclude other travellers and unfinished trips and include joined trips", %{
+      conn: conn
+    } do
+      user = user_fixture()
+      friend = user_fixture()
+      Social.add_friends(user.id, friend.id)
+      conn = log_in_user(conn, user)
+      berlin = Geo.find_city_by_geonames_id("2950159")
+      shared = trip_fixture(friend, %{name: "Guest", status: Trip.finished()})
+
+      for trip <- [shared, trip_fixture(user, %{}), trip_fixture(user, %{status: Trip.draft()})] do
+        {:ok, _} =
+          Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 1})
+      end
+
+      {:ok, view, _} = live(conn, ~p"/atlas/DE?page=journals")
+      assert has_element?(view, "#atlas-reader[data-page=overview]")
+      refute has_element?(view, ".atlas-tab[title='Travel journals']")
+      {:ok, _} = Planning.add_trip_participant(shared, friend, user.id)
+      {:ok, view, _} = live(conn, ~p"/atlas/DE?page=journals")
+      assert has_element?(view, ".atlas-journal.landmark-solo", "Guest")
+    end
+
+    test "journal spreads continue newest first and preserve shelf numbers", %{conn: conn} do
+      user = user_fixture()
+      berlin = Geo.find_city_by_geonames_id("2950159")
+
+      for year <- 2021..2024 do
+        date = Date.new!(year, 6, 12)
+
+        trip =
+          trip_fixture(user, %{
+            name: "Summer #{year}",
+            status: Trip.finished(),
+            start_date: date,
+            end_date: date
+          })
+
+        if year != 2022 do
+          {:ok, _} =
+            Planning.create_destination(trip, %{city_id: berlin.id, start_day: 0, end_day: 0})
+        end
+      end
+
+      {:ok, view, _} = live(log_in_user(conn, user), ~p"/atlas/DE?page=journals")
+      assert has_element?(view, ".atlas-journal:first-of-type .journal-cover", "Vol. 4")
+      assert has_element?(view, ".atlas-journal + .atlas-journal", "Summer 2023")
+      view |> element("#reader-top [data-step=next]") |> render_click()
+      assert_patch(view, "/atlas/DE?page=journals-2")
+      assert has_element?(view, ".atlas-journal.landmark-solo", "Summer 2021")
+
+      assert has_element?(
+               view,
+               "#reader-bottom .atlas-tab[aria-current][title='Travel journals']"
+             )
+
+      assert has_element?(view, "#reader-top button[disabled][aria-label='Next page']")
     end
 
     test "bookmarks preserve the search and show both passports on arrival", %{conn: conn} do

@@ -67,6 +67,15 @@ defmodule HamsterTravel.Planning do
   @spec list_journals(User.t()) :: [Trip.t()]
   defdelegate list_journals(user), to: HamsterTravel.Planning.Journals, as: :list
 
+  @spec list_journals(User.t(), [String.t()]) :: [Trip.t()]
+  defdelegate list_journals(user, ids), to: HamsterTravel.Planning.Journals, as: :list
+
+  @doc "Trip IDs and shelf numbers for a destination country, newest first."
+  @spec country_journal_index(User.t(), String.t()) :: [{String.t(), pos_integer()}]
+  defdelegate country_journal_index(user, iso),
+    to: HamsterTravel.Planning.Journals,
+    as: :country_index
+
   @doc "Loads the itinerary and the reader's own diary entries."
   @spec fetch_journal!(User.t(), String.t()) :: {Trip.t(), %{non_neg_integer() => String.t()}}
   defdelegate fetch_journal!(user, slug), to: HamsterTravel.Planning.Journals, as: :fetch!

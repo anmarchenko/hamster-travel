@@ -7,17 +7,43 @@ defmodule HamsterTravel.Planning.Journals do
   alias HamsterTravel.Planning.{Destinations, Journal, JournalEntry, Photo, Trip, TripParticipant}
   alias HamsterTravel.Repo
 
+  @volume_order [asc: :start_date, asc: :inserted_at, asc: :id]
+
   defp shelf(%User{id: id}) do
     joined = from p in TripParticipant, where: p.user_id == ^id, select: p.trip_id
 
     from t in Trip,
       where: t.status == ^Trip.finished() and (t.author_id == ^id or t.id in subquery(joined)),
-      order_by: [asc: t.start_date, asc: t.inserted_at, asc: t.id]
+      order_by: ^@volume_order
   end
 
-  def list(user) do
-    user
-    |> shelf()
+  def list(user), do: preload_volumes(shelf(user))
+
+  def list(user, ids) do
+    from(t in shelf(user), where: t.id in ^ids)
+    |> preload_volumes()
+  end
+
+  def country_index(user, iso) do
+    destinations =
+      from t in Trip, join: c in assoc(t, :cities), where: c.country_code == ^iso, select: t.id
+
+    # Number the whole shelf before filtering so the same trip keeps its volume number in every guide.
+    numbered =
+      from t in shelf(user),
+        windows: [volume: [order_by: ^@volume_order]],
+        select: %{id: t.id, number: over(row_number(), :volume)}
+
+    Repo.all(
+      from v in subquery(numbered),
+        where: v.id in subquery(destinations),
+        order_by: [desc: v.number],
+        select: {v.id, v.number}
+    )
+  end
+
+  defp preload_volumes(query) do
+    query
     |> Repo.all()
     |> Repo.preload([:journal, destinations: Destinations.preloading_query()])
   end
